@@ -32,11 +32,11 @@ namespace Assets.Scripts.Editor.New
         SerializedProperty dataAssign;
         public void Bind(T_HOLDER holder, SerializedProperty dataAssign)
         {
+            categorySelect.UnregisterValueChangedCallback(CategoryChange);
+            objectSelect.UnregisterValueChangedCallback(ObjectChange);
+
             this.holder = holder;
             this.dataAssign = dataAssign;
-
-            categorySelect.UnregisterAllRemovableCallbacks();
-            objectSelect.UnregisterAllRemovableCallbacks();
 
             int categoryId = dataAssign.FindPropertyRelative(nameof(DataAssign.categoryId)).intValue;
             int objectId = dataAssign.FindPropertyRelative(nameof(DataAssign.objectId)).intValue;
@@ -56,7 +56,7 @@ namespace Assets.Scripts.Editor.New
             }
             else
             {
-                categorySelect.value = category.Name;
+                categorySelect.SetValueWithoutNotify(category.Name);
 
                 
                 objectSelect.choices = category.ObjectChoices(onlyAvailable);
@@ -69,12 +69,12 @@ namespace Assets.Scripts.Editor.New
                 }
                 else
                 {
-                    objectSelect.value = dataObject.Name;
+                    objectSelect.SetValueWithoutNotify(dataObject.Name);
                 }
             }
 
-            categorySelect.RegisterCallback<ChangeEvent<string>>(CategoryChange, CallbackOptions.Removable);
-            objectSelect.RegisterCallback<ChangeEvent<string>>(ObjectChange, CallbackOptions.Removable);
+            categorySelect.RegisterValueChangedCallback(CategoryChange);//;, CallbackOptions.Removable);
+            objectSelect.RegisterValueChangedCallback(ObjectChange);
         }
 
         private void MarkEmpty(DropdownField field, int objectId)
@@ -82,14 +82,15 @@ namespace Assets.Scripts.Editor.New
             if (objectId > 0)
             {
                 field.style.color = Color.red;
-                field.value = "Missing!";
+                field.SetValueWithoutNotify("Missing!");
             }
             else
-                field.value = "None";
+                field.SetValueWithoutNotify("None");
         }
 
         void CategoryChange(ChangeEvent<string> changeEvent)
         {
+            Debug.Log("Categ change:" + changeEvent.newValue);
             if (changeEvent.newValue == changeEvent.previousValue)
                 return;
 
@@ -119,6 +120,7 @@ namespace Assets.Scripts.Editor.New
 
         private void ObjectChange(ChangeEvent<string> changeEvent)
         {
+            Debug.Log("Obj change:" + changeEvent.newValue);
             if (changeEvent.newValue == changeEvent.previousValue)
                 return;
             int categId = dataAssign.FindPropertyRelative(nameof(DataAssign.categoryId)).intValue;

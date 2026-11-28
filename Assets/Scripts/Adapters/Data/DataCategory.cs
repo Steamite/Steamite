@@ -53,6 +53,11 @@ public abstract class DataCategory<T> where T : DataObject
     }
 
     public int GetObjectIDByName(string newValue)
-        => Objects.FirstOrDefault(q => q.Name == newValue).id;
+    {
+        var a = Objects.FirstOrDefault(q => q.Name == newValue);
+        if (a == null)
+            return 0;
+        return a.id;
+    }
 #endif
 }
