@@ -7,14 +7,14 @@ using UnityEngine.UIElements;
 namespace Objectives
 {
     [Serializable]
-    public abstract class Objective : IUpdatable, IQuestCompositor
+    public class Objective : IUpdatable, IQuestCompositor
     {
-        [SerializeField, InspectorName("max")] protected int maxProgress;
+        [SerializeField] protected int maxProgress;
         [NonSerialized] protected int currentProgress;
         [NonSerialized] protected Quest quest;
 
         [CreateProperty]
-        public abstract string Descr { get; }
+        public virtual string Descr { get => throw new NotImplementedException(); }
 
         [CreateProperty]
         public int CurrentProgress
@@ -61,21 +61,11 @@ namespace Objectives
         }
         public virtual void Load() { }
 
-        public abstract void Cancel(QuestController controller);
+        public virtual void Cancel(QuestController controller) => throw new NotImplementedException();
 
         public override string ToString()
         {
             return $"{Descr} {currentProgress}/{maxProgress}";
-        }
-    }
-
-    public class DummyObjective : Objective
-    {
-        public override string Descr => throw new NotImplementedException();
-
-        public override void Cancel(QuestController controller)
-        {
-            throw new NotImplementedException();
         }
     }
 }

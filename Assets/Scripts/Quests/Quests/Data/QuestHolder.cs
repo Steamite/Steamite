@@ -18,7 +18,10 @@ public enum QuestState
 public class Quest : DataObject, IUpdatable
 {
     [SerializeField] public QuestState state = QuestState.Hidden;
-    [SerializeField] protected int timeToFail;
+    /// <summary>
+    /// Use only in editor
+    /// </summary>
+    [SerializeField] public int timeToFail;
     [CreateProperty] public int TimeToFail { get => timeToFail; set => timeToFail = value; }
     [SerializeReference] public List<QuestReward> rewards = new();
     [SerializeReference] public List<QuestPenalty> penalties = new();
@@ -231,7 +234,8 @@ public class Order : Quest
     public Order(OrderChoiceSave save)
     {
         TimeToFail = save.timeToFail;
-        objectives.Add(new ResourceObjective(new(save.resources, save.money)));
+
+        objectives.Add(new ResourceObjective(save.resources));
         penalties.Add(new TrustPenalty(save.penalty));
         rewards.Add(new TrustReward(save.gain));
     }

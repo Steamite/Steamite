@@ -66,13 +66,16 @@ public class StatRegister : DataGridWindow<BuildingStatCateg, Stat>
                 listView.reorderable = true;
                 listView.showAddRemoveFooter = true;
 
-                listView.itemsSource = ((Stat)dataGrid.itemsSource[i]).pairs;
-                listView.onAdd =
+                var pairListProp = GetWrapperAt(i).FindPropertyRelative(nameof(Stat.pairs));
+                listView.BindProperty(pairListProp);
+
+                //listView.itemsSource = ((Stat)dataGrid.itemsSource[i]).pairs;
+                /*listView.onAdd =
                     (el) =>
                     {
                         el.itemsSource.Add(new StatPair());
                         EditorUtility.SetDirty(Holder);
-                    };
+                    };*/
                 listView.makeItem =
                     () =>
                     {
@@ -89,10 +92,7 @@ public class StatRegister : DataGridWindow<BuildingStatCateg, Stat>
                 listView.bindItem =
                     (el, j) =>
                     {
-                        SerializedProperty statPair = serializedEntries
-                            .GetArrayElementAtIndex(i)
-                            .FindPropertyRelative(nameof(Stat.pairs))
-                            .GetArrayElementAtIndex(j);
+                        SerializedProperty statPair = pairListProp.GetArrayElementAtIndex(j);
 
                         MaskField maskField = el[0] as MaskField;
                         SerializedProperty mask = statPair.FindPropertyRelative(nameof(StatPair.mask));
@@ -109,9 +109,9 @@ public class StatRegister : DataGridWindow<BuildingStatCateg, Stat>
                     (el, j) =>
                     {
 
-                        ((MaskField)el[0]).Unbind();
+                        ((BindableElement)el[0]).Unbind();
                         // .UnregisterValueChangedCallback<int>(PairTypeChange);
-                        ((EnumField)el[1]).Unbind();
+                        ((StatRow)el[1]).Close();//.Unbind();
                         //.UnregisterValueChangedCallback<Enum>(ModChange);
                         //((DropdownField)el[2]).UnregisterValueChangedCallback<string>(UnderPropChange);
                         //((FloatField)el[3]).UnregisterValueChangedCallback<float>(FloatChange);

@@ -30,16 +30,16 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
     /// <summary>Fills the button style and recalculates head placement</summary>
     protected override void CreateGUI()
     {
-        questTypes = TypeCache.GetTypesDerivedFrom(typeof(Quest)).ToList();
-        objectiveTypes = TypeCache.GetTypesDerivedFrom(typeof(Objective)).ToList();
-        objectiveTypes.Remove(typeof(DummyObjective));
-        rewardTypes = TypeCache.GetTypesDerivedFrom(typeof(QuestReward)).ToList();
-        penaltyTypes = TypeCache.GetTypesDerivedFrom(typeof(QuestPenalty)).ToList();
+        questTypes =        TypeCache.GetTypesDerivedFrom<Quest>().ToList();
+        objectiveTypes =    TypeCache.GetTypesDerivedFrom<Objective>().ToList();
+        rewardTypes =       TypeCache.GetTypesDerivedFrom<QuestReward>().ToList();
+        penaltyTypes =      TypeCache.GetTypesDerivedFrom<QuestPenalty>().ToList();
 
         Holder = AssetDatabase.LoadAssetAtPath<QuestHolder>(QuestHolder.EDITOR_PATH);
         RecalculateAvailableObjects();
 
         base.CreateGUI();
+        dataGrid.horizontalScrollingEnabled = true;
         categorySelector.index = 0;
     }
 
@@ -78,20 +78,7 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
             }
 
         }
-    }/*
-    protected override bool LoadCategData(int index)
-    {
-        bool boo = base.LoadCategData(index);
-        if (boo)
-        {
-
-        }
-        else
-        {
-            selectedCategory = new QuestCategory();
-        }
-        return boo;
-    }*/
+    }
     #endregion
 
     Action onNextQuestChange;
@@ -107,13 +94,15 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
             bindCell = (el, i) =>
             {
                 IntegerField field = el as IntegerField;
+                field.BindProperty(GetWrapperAt(i).FindPropertyRelative(nameof(Quest.timeToFail)));/*
                 field.value = ((Quest)dataGrid.itemsSource[i]).TimeToFail;
-                field.RegisterValueChangedCallback(TimeToFailChange);
+                field.RegisterValueChangedCallback(TimeToFailChange);*/
             },
             unbindCell = (el, i) =>
             {
                 IntegerField field = el as IntegerField;
-                field.UnregisterValueChangedCallback(TimeToFailChange);
+                field.Unbind();
+                //field.UnregisterValueChangedCallback(TimeToFailChange);
             },
             resizable = false,
             width = 100,
@@ -148,8 +137,7 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
             bindCell = (el, i) =>
             {
                 (el as ObjectiveGridEditor).Bind(
-                        Holder as QuestHolder,
-                        dataGrid.itemsSource[i] as Quest,
+                        GetWrapperAt(i),
                         objectiveTypes);
             },
             resizable = true,
@@ -165,8 +153,7 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
             bindCell = (el, i) =>
             {
                 (el as QuestRewardEditor).Bind(
-                        Holder as QuestHolder,
-                        dataGrid.itemsSource[i] as Quest,
+                        GetWrapperAt(i),
                         rewardTypes);
             },
             resizable = true,
@@ -183,8 +170,7 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
             bindCell = (el, i) =>
             {
                 (el as QuestPenaltyEditor).Bind(
-                        Holder as QuestHolder,
-                        dataGrid.itemsSource[i] as Quest,
+                        GetWrapperAt(i),
                         penaltyTypes);
             },
             resizable = true,
@@ -192,18 +178,4 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
 
         });
     }
-
-    #region Change
-
-    void TimeToFailChange(ChangeEvent<int> ev)
-    {
-        int i = ev.target.GetRowIndex();
-        if (ev.previousValue != ev.newValue)
-        {
-            Quest quest = dataGrid.itemsSource[i] as Quest;
-            quest.TimeToFail = ev.newValue;
-            EditorUtility.SetDirty(Holder);
-        }
-    }
-    #endregion
 }

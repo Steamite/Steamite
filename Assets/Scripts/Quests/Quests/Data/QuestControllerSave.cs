@@ -17,17 +17,14 @@ public class QuestControllerSave
 public class OrderChoiceSave
 {
     public int timeToFail;
-    public ResourceSave resources;
+    public MoneyNew resources;
     public int gain;
     public int penalty;
-    public int money;
-
     public OrderChoiceSave() { }
     public OrderChoiceSave(Order order)
     {
         timeToFail = order.TimeToFail;
-        resources = new((order.objectives[0] as ResourceObjective).resource);
-        money = (order.objectives[0] as ResourceObjective).resource.Money.currentValue;
+        resources = (order.objectives[0] as ResourceObjective).resource;
         gain = (order.rewards[0] as TrustReward).gainAmmount;
         penalty = (order.penalties[0] as TrustPenalty).penaltyAmmount;
     }

@@ -18,17 +18,18 @@ public class QuestReward : IQuestCompositor
 [Serializable]
 public class QuestResourceReward : QuestReward
 {
-    public MoneyResource resource = new();
+    public MoneyNew resource = new();
 
     public override void ObtainReward()
     {
-        MyRes.DeliverToElevator(resource);
-        MyRes.ManageMoneyGlobal(resource.Money.currentValue);
+        // TODO
+        /*MyRes.DeliverToElevator(resource);
+        MyRes.ManageMoneyGlobal(resource.Money.currentValue);*/
     }
 
     public override void Init()
     {
-        resource.Init();
+        //resource.Init();
     }
     public override string ToString()
     {

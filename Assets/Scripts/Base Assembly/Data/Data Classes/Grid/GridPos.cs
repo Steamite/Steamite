@@ -92,6 +92,14 @@ public struct GridPos
             (int)z);
     }
 
+    public Vector3Int ToVecIntDig()
+    {
+        return new(
+            (int)x,
+            y,
+            (int)z);
+    }
+
     public Vector3 ToVec(float yOffset = 0)
     {
         return new(

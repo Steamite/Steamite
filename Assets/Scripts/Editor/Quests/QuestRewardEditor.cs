@@ -1,6 +1,9 @@
-﻿using System;
+﻿using Assets.Scripts.Editor.New.Resources;
+using Objectives;
+using System;
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 public class QuestRewardEditor : QuestCompositorList<QuestReward>
@@ -15,57 +18,41 @@ public class QuestRewardEditor : QuestCompositorList<QuestReward>
             makeCell = () => new(),
             bindCell = (el, i) =>
             {
-                if (itemsSource[i] is QuestResourceReward resourceReward)
+                var item = GetItemAt(i);
+                Button button;
+                switch (item.ReferencedType())
                 {
-                    el.style.display = DisplayStyle.Flex;
-                    ResourceCell cell = new ResourceCell();
-                    Button button;
-                    el.Add(button = new() { text = "Set Reward" });
-                    button.clicked += () => ButtonClick(i, cell);
+                    case nameof(QuestResourceReward):
+                        ResourceCellNew cell = new();
 
-                    cell.Open(resourceReward.resource, holder, true);
+                        button = new Button() { text = "set resources" };
+                        el.Add(button);
+                        button.clicked += () => ButtonClick(i, cell);
+
+
+                        cell.Bind(item.FindPropertyRelative(nameof(QuestResourceReward.resource)));
+                        break;
+                    case nameof(TrustReward):
+                        IntegerField integerField;
+                        el.Add(integerField = new());
+                        integerField.BindProperty(item.FindPropertyRelative(nameof(TrustReward.gainAmmount)));
+                        break;
+                    default:
+                        el.style.display = DisplayStyle.None;
+                        break;
                 }
-                else if (itemsSource[i] is TrustReward trustReward)
-                {
-                    el.style.display = DisplayStyle.Flex;
-                    IntegerField integerField;
-                    el.Add(integerField = new());
-                    integerField.value = trustReward.gainAmmount;
-                    integerField.RegisterValueChangedCallback<int>(ev =>
-                    {
-                        trustReward.gainAmmount = ev.newValue;
-                        EditorUtility.SetDirty(holder);
-                    });
-                }
-                else
-                    el.style.display = DisplayStyle.None;
             },
             unbindCell = (el, i) =>
             {
+                el.style.display = DisplayStyle.Flex;
                 el.Clear();
             }
 
         });
-        onAdd = (list) =>
-        {
-            data.rewards.Add(new QuestReward());
-            RefreshItems();
-        };
-
-        onRemove = (list) =>
-        {
-            data.rewards.Remove(list.selectedItem as QuestReward);
-            RefreshItems();
-        };
     }
 
-    public override void Bind(QuestHolder _holder, Quest _data, List<Type> _types)
+    public override void Bind(SerializedProperty _data, List<Type> _types)
     {
-        base.Bind(_holder, _data, _types);
-        itemsSource = _data.rewards;
+        base.Bind(_data.FindPropertyRelative(nameof(Quest.rewards)), _types);
     }
-
-    #region Changes
-
-    #endregion
 }

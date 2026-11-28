@@ -95,7 +95,7 @@ namespace InfoWindowElements
                     }
                     return;
                 case Order order:
-                    SetResWithoutBinding((order.objectives[0] as ResourceObjective).resource);
+                    //SetResWithoutBinding((order.objectives[0] as ResourceObjective).resource);
                     return;
                 default:
                     style.display = DisplayStyle.None;

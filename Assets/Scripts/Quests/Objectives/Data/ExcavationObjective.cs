@@ -9,11 +9,11 @@ namespace Objectives
     public class ExcavationObjective : Objective
     {
         public override string Descr => "Dig out marked rocks:";
-        public List<GridPos> needToRemove = new();
+        public List<Vector3Int> needToRemove = new();
 
         #region Constructors
         public ExcavationObjective() { }
-        public ExcavationObjective(List<GridPos> toRemove, Quest _quest)
+        public ExcavationObjective(List<Vector3Int> toRemove, Quest _quest)
         {
             needToRemove = toRemove.ToList();
             maxProgress = toRemove.Count;
@@ -23,12 +23,13 @@ namespace Objectives
         public override bool UpdateProgress(object data, QuestController controller)
         {
             bool res = false;
-            if (data is Rock rock && needToRemove.Remove(rock.GetPos()))
+            // TODO
+            /*if (data is Rock rock && needToRemove.Remove(rock.GetPos().ToVec()))
             {
                 res = base.UpdateProgress(data, controller);
                 if (res)
                     Cancel(controller);
-            }
+            }*/
             return res;
         }
 
@@ -39,11 +40,12 @@ namespace Objectives
             {
                 foreach (var item in needToRemove)
                 {
-                    if (MyGrid.GetGridItem(item) is Rock rock)
+
+                    /*if (MyGrid.GetGridItem(item) is Rock rock)
                     {
                         GameObject.Instantiate(controller.ExcavationIcon, item.ToVec(3), Quaternion.identity, rock.transform);
                         rock.isQuest = true;
-                    }
+                    }*/
                 }
                 controller.ExcavationObjectives.Add(this);
             }
@@ -55,11 +57,12 @@ namespace Objectives
             controller.ExcavationObjectives.Remove(this);
             foreach (var item in needToRemove)
             {
-                if (MyGrid.GetGridItem(item) is Rock rock)
+                // TODO
+                /*if (MyGrid.GetGridItem(item) is Rock rock)
                 {
                     rock.isQuest = false;
                     GameObject.Destroy(rock.transform.GetChild(0).gameObject);
-                }
+                }*/
             }
         }
 

@@ -89,7 +89,8 @@ public partial class OrderInterface : Tab, IUIElement
                 penaltyLabel.text = $"{order.penalties[0]}";
 
                 cost.Open(order);
-                if (MyRes.CanAfford(
+                // TODO
+                /*if (MyRes.CanAfford(
                     (order.objectives[0] as ResourceObjective).resource))
                 {
                     button.text = "Finish Order";
@@ -100,7 +101,7 @@ public partial class OrderInterface : Tab, IUIElement
                 {
                     button.text = "Not enough resources";
                     button.enabledSelf = false;
-                }
+                }*/
             }
         }
         else
@@ -114,7 +115,8 @@ public partial class OrderInterface : Tab, IUIElement
 
     void OrderFinish()
     {
-        MyRes.PayCostGlobal(order.orderObjective.resource);
+        // TODO
+        //MyRes.PayCostGlobal(order.orderObjective.resource);
         order.Complete(true, orderController);
         Open(orderController);
     }

@@ -23,7 +23,9 @@ namespace Assets.Scripts.Editor.New.Resources
                 bindItem = (el, i) =>
                 {
                     (el as ResourceRow).Bind(resourceProp.GetArrayElementAtIndex(i));
-                },/*
+                },
+                showAddRemoveFooter = true
+                /*
                 allowAdd = true,
                 allowRemove = true,
                 showBoundCollectionSize = true*/

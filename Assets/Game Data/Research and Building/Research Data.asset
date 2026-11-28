@@ -44,7 +44,11 @@ MonoBehaviour:
           ammounts: 
           baseResource:
             types:
-            - {fileID: 11400000, guid: 476987d8701b79b42acf9d04564a5ac0, type: 2}
+            - Name: Copper
+              description: 
+              id: 5208
+              color: {r: 1, g: 0.48381877, b: 0, a: 1}
+              image: {fileID: 0}
             ammounts: 00000000i
           money:
             baseValue: 5
@@ -97,7 +101,11 @@ MonoBehaviour:
           ammounts: 
           baseResource:
             types:
-            - {fileID: 11400000, guid: 1347ef2c9f2b3c44cb6f5e843e1d55bb, type: 2}
+            - Name: 
+              description: 
+              id: 0
+              color: {r: 0, g: 0, b: 0, a: 0}
+              image: {fileID: 0}
             ammounts: 0a000000i
           money:
             baseValue: 0

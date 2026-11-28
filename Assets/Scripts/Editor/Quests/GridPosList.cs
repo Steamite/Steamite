@@ -1,6 +1,8 @@
+using Objectives;
 using System;
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 public class EmptyEditorWindow : EditorWindow
@@ -19,7 +21,7 @@ public class GridPosList : ListView
         reorderable = false;
         virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight;
 
-        makeItem = () =>
+        /*makeItem = () =>
         {
             VisualElement visualElement = new();
             visualElement.style.flexDirection = FlexDirection.Row;
@@ -88,17 +90,16 @@ public class GridPosList : ListView
             EditorUtility.SetDirty(holder);
             RefreshItems();
             countChange?.Invoke(itemsSource.Count);
-        };
+        };*/
         allowAdd = true;
         allowRemove = true;
         showAddRemoveFooter = true;
 
     }
 
-    public void Bind(QuestHolder _holder, ref List<GridPos> _itemsSource, Action<int> _countChange)
+    public void Bind(SerializedProperty _itemsSource, Action<int> _countChange)
     {
-        holder = _holder;
-        itemsSource = _itemsSource;
+        this.BindProperty(_itemsSource.FindPropertyRelative(nameof(ExcavationObjective.needToRemove)));
         countChange = _countChange;
     }
 

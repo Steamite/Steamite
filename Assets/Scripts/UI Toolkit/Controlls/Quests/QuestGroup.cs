@@ -1,6 +1,7 @@
 using Objectives;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 [UxmlElement]
@@ -20,7 +21,7 @@ public partial class QuestGroup : ScrollView, IUIElement
         Quest quest = new();
         quest.Name = "Testing";
         quest.description = "test";
-        quest.objectives.Add(new ExcavationObjective(new() { new GridPos(1, 2, 3) }, quest));
+        quest.objectives.Add(new ExcavationObjective(new() { new Vector3Int(1, 2, 3) }, quest));
     }
 
     public void Open(object data)

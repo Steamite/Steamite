@@ -1,6 +1,8 @@
 using LocalMenuUtility;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -8,6 +10,10 @@ public static class ToolkitUtils
 {
     const string MULTY_COLUMN = "unity-multi-column-view__row-container";
     const string LIST_VIEW = "unity-list-view__item";
+
+#if UNITY_EDITOR
+    public static string ReferencedType(this SerializedProperty property) => property.managedReferenceFullTypename.Split(' ').Last().Split('.').Last();
+#endif
 
     /// <summary>
     /// Switches classes on an element with no transition duration, the duration must be on the classes, else it will not be restored afterwards.
