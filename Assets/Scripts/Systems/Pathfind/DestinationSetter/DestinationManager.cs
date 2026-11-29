@@ -60,6 +60,9 @@ public class DestinationManager : MonoBehaviour, IMousePosSetter
             positions = positions.AsArray(),
             level = world.CurrentLevelIndex
         });
+
+        ref var state = ref World.DefaultGameObjectInjectionWorld.Unmanaged.GetExistingSystemState<PathfindSystem>();
+        state.Enabled = true;
     }
 
     private void OnDestroy()

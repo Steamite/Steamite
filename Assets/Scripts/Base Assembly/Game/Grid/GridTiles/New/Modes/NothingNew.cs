@@ -11,6 +11,13 @@ public class NothingNew : GridTilesModeNew
     [Header("Colors")]
     [SerializeField] Color selectionColor;
 
+    IMousePosSetter posSetter;
+
+    private void Awake()
+    {
+        posSetter = GetComponent<IMousePosSetter>();
+    }
+
     public override void DownObject()
     {
         var tile = controller.world.GetActiveTile(
@@ -50,13 +57,14 @@ public class NothingNew : GridTilesModeNew
                 controller.clickedType = tile.Type;
                 controller.clickedIndex = localIndex;
 
-                GetComponent<IMousePosSetter>().SetPos(worldPos);
+                posSetter.SetPos(worldPos);
                 break;
             case TileType.Building:
             case TileType.Elevator:
             case TileType.PassableBuilding:
                 InfoWindowAdapter.Window.Open(localIndex, InfoMode.Building);
                 controller.SetBuildingHighligh(worldPos, false, tile.Amount, selectionColor);
+                posSetter.SetBuilding(tile.Amount);
                 break;
         }
     }

@@ -75,11 +75,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
             if (offers.digJobs.Count == 0 && offers.buildingJobs.Count == 0)
                 return;
 
-            foreach ((var pathfind, var nodes, var job, var hasJob, var remainingTime, var humanEntity) in SystemAPI.Query<
+            foreach ((var pathfind, var nodes, var job, var hasJob, var remainingTime,  var time, var humanEntity) in SystemAPI.Query<
                     RefRW<PathfindComponent>,
                     DynamicBuffer<PositionNode>,
                     RefRW<HumanJobData>,
                     EnabledRefRW<HumanJobData>,
+                    RefRW<RemainingTime>,
                     EnabledRefRW<RemainingTime>>()
                     .WithDisabled<HumanJobData>()
                     .WithPresent<RemainingTime>()
@@ -89,7 +90,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     break;
 
                 bool found = false;
-                found |= FindDigJobs(offers, world, levels, pathfind, nodes, job, remainingTime, humanEntity);
+                found |= FindDigJobs(offers, world, levels, pathfind, nodes, job, remainingTime, time, humanEntity);
                 /*if(found == false)
                 {
                     // check others
@@ -101,12 +102,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
         }
 
-        private static bool FindDigJobs(JobOffersComponent offers, WorldComponent world, DynamicBuffer<LevelComponent> levels, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanJobData> job, EnabledRefRW<RemainingTime> remainingTime, Entity humanEntity)
+        private static bool FindDigJobs(JobOffersComponent offers, WorldComponent world, DynamicBuffer<LevelComponent> levels, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanJobData> job, RefRW<RemainingTime> remainingTime, EnabledRefRW<RemainingTime> time, Entity humanEntity)
         {
             if (offers.digJobs.Count == 0)
                 return false;
 
-            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, remainingTime, nodes, offers.digJobs.AsArray(), world, offers.digRegions);
+            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, ref remainingTime.ValueRW, time, nodes, offers.digJobs.AsArray(), world, offers.digRegions);
             if (i == -1)
                 return false;
 

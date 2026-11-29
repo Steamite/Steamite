@@ -25,9 +25,9 @@ namespace Pathing
 
 
         [BurstCompile]
-        public void Execute(ref PathfindComponent humanPosition, ref DynamicBuffer<PositionNode> nodes, EnabledRefRW<RemainingTime> time)
+        public void Execute(ref PathfindComponent humanPosition, ref DynamicBuffer<PositionNode> nodes, ref RemainingTime remainingTime, EnabledRefRW<RemainingTime> time)
         {
-            Pathfind.FindPath(ref humanPosition, time, nodes, destination.positions, worldData);
+            Pathfind.FindPath(ref humanPosition, ref remainingTime, time, nodes, destination.positions, worldData);
             
         }
     }
@@ -49,7 +49,8 @@ namespace Pathing
         [BurstCompile]
         public static int FindPath(
             ref PathfindComponent humanPosition, 
-            in EnabledRefRW<RemainingTime> remainingTime,
+            ref RemainingTime remainingTime,
+            in EnabledRefRW<RemainingTime> time,
             in DynamicBuffer<PositionNode> nodes, 
             in NativeArray<int> destinations, 
             in WorldComponent worldData,
@@ -86,11 +87,12 @@ namespace Pathing
             // found a path
             if (foundIndex != -1)
             {
-                remainingTime.ValueRW = true;
+                remainingTime.remainingTime = GameTime.DeltaTime;
+                time.ValueRW = true;
             }
             else
             {
-                remainingTime.ValueRW = false;
+                time.ValueRW = false;
             }
 
             return foundIndex;
