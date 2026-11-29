@@ -17,14 +17,14 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Building
     public struct BuildingSaveData
     {
         public BuildingRenderData data;
-        public List<BuildingInventory> inventory;
-        public BuildingState state;
+        public List<ConstructionInventory> inventory;
+        public bool constructing;
 
-        public BuildingSaveData(BuildingRenderData data, List<BuildingInventory> inventory)
+        public BuildingSaveData(BuildingRenderData data, List<ConstructionInventory> inventory, bool isInConstruction)
         {
             this.data = data;
             this.inventory = inventory;
-            state = BuildingState.None;
+            this.constructing = isInConstruction;// BuildingState.None;
         }
     }
 

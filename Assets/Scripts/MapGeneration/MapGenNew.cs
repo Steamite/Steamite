@@ -174,19 +174,21 @@ public class MapGenNew : MonoBehaviour
         int _width = levelDimensions.sizes[0] * chunkSize;
         int centerPos = (_width / 2) - 1;
 
-        List<BuildingInventory> inventory = new()
-        {
-            new() { type = 3, cost = 0, stored = 10 },
-            new() { type = 5, cost = 0, stored = 50 },
-        };
+
+        List<ConstructionInventory> storageInventory = wrappers[2].FillCost(true).ToList();
+
 
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();
-        buildings.Add(TestBuilding(centerPos, 0, inventory));
+        buildings.Add(TestBuilding(centerPos, 0, storageInventory));
+
+        centerPos -= 5;
+        
+        buildings.Add(TestConstruction(centerPos, 0, 2, wrappers, 2));
 
 
         _width = levelDimensions.sizes[1] * chunkSize;
         centerPos = (_width / 2) - 1;
-        buildings.Add(TestBuilding(centerPos, 1, inventory));
+        buildings.Add(TestBuilding(centerPos, 1, storageInventory));
 
         BuildsAndChunksSaveNew buildsAndChunksSaveNew = new()
         {
@@ -209,16 +211,30 @@ public class MapGenNew : MonoBehaviour
         return buildsAndChunksSaveNew;
     }
 
-    BuildingSaveData TestBuilding(int _centerPos, int level, List<BuildingInventory> inventory)
+    BuildingSaveData TestBuilding(int _centerPos, int level, List<ConstructionInventory> inventory, bool isInConstruction = false, int rot = 0)
     {
         return new BuildingSaveData(
-            new()
+            new BuildingRenderData()
             {
-                encodedLocalPosition = Recalculation.BuildingPosFromPos(_centerPos, level, 0),
-                meshIndex = 2
+                encodedLocalPosition = Recalculation.BuildingPosFromPos(_centerPos, level, rot),
+                meshIndex = 2,
             },
-            inventory);
+            inventory,
+            isInConstruction);
     }
+
+    BuildingSaveData TestConstruction(int _centerPos, int level, short meshIndex, List<BuildingWrapper> wrappers, int rot = 0)
+    {
+        return new BuildingSaveData(
+            new BuildingRenderData()
+            {
+                encodedLocalPosition = Recalculation.BuildingPosFromPos(_centerPos, level, rot),
+                meshIndex = meshIndex,
+            },
+            wrappers[meshIndex].FillCost().ToList(),
+            true);
+    }
+
 
     async Awaitable CreateLevels(WorldComponent worldComponent, NativeArray<LevelComponent> levelArray, NativeArray<OverlayComponent> componentArray)
     {

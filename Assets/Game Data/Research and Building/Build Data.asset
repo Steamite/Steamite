@@ -451,8 +451,8 @@ MonoBehaviour:
               objectId: 47085
             amount: 10
           - assign:
-              categoryId: 12925
-              objectId: 5000
+              categoryId: 33938
+              objectId: 35799
             amount: 20
           - assign:
               categoryId: 78954

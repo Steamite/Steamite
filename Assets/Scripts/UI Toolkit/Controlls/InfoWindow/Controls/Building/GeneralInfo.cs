@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Systems.Buildings;
+using JobFind;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -50,15 +51,31 @@ namespace InfoWindowViews
             buildingEntity = buildings.buildingEntities[selectedIndex];
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
             var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
-            var resourceComponent = entManager.GetBuffer<BuildingInventory>(buildingEntity);
 
             StringBuilder textBuilder = new();
-
             textBuilder.AppendLine(buildComponent.state.ToString());
-            for (int i = 0; i < resourceComponent.Length; i++)
+
+
+            if (buildComponent.state.HasFlag(BuildingState.WaitingForResources))
             {
-                textBuilder.AppendLine(resourceComponent[i].ToStringManaged());
+                textBuilder.AppendLine("Waiting for resources: ");
+                var resourceComponent = entManager.GetBuffer<ConstructionInventory>(buildingEntity);
+                foreach (ConstructionInventory invent in resourceComponent)
+                {
+                    textBuilder.AppendLine(invent.ToStringManaged());
+                }
             }
+            else if (buildComponent.state.HasFlag(BuildingState.None))
+            {
+                textBuilder.AppendLine("Stored resources (available): ");
+                var resourceComponent = entManager.GetBuffer<StorageComponent>(buildingEntity);
+                foreach (var item in resourceComponent)
+                {
+                    textBuilder.AppendLine(item.ToString());
+                }
+            }
+
+
             secText.text = textBuilder.ToString();
 
             buildingRenderDatas = buildings.buildings;

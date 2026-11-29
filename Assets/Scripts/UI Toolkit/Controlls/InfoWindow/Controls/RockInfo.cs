@@ -42,7 +42,7 @@ public partial class RockInfo : InfoWindowControl
 
         
 
-        if(JobOfferLinker.instance.GetAssignedHuman(globalPosition, out Entity assignedHuman))
+        if(JobOfferManager.instance.GetAssignedHuman(globalPosition, out Entity assignedHuman))
         {
             if(prevData.assigned == Entity.Null || assignedHuman.Index != prevData.assigned.Index)
             {

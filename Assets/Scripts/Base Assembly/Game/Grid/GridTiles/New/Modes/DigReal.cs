@@ -18,7 +18,7 @@ public class DigReal : GridTilesModeNew
 
     [SerializeField] LevelRenderer renderer;
 
-    [SerializeField] JobOfferLinker jobLinker;
+    [SerializeField] JobOfferManager jobLinker;
 
     bool drag = false;
 

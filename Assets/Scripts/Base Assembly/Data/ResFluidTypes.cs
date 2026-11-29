@@ -66,7 +66,8 @@ public static class ResFluidTypes
         EditAssignsToRuntimeIndexes = new();
         RuntimeAllignedIndexes = new();
         byte i = 0;
-        foreach (var categ in _data.Categories)
+        var filtered = fullRes.Skip(1).SkipLast(1);
+        foreach (var categ in filtered)
         {
             foreach (var item in categ.Objects)
             {

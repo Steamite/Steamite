@@ -55,10 +55,10 @@ public class BuildingWrapper : DataObject
         throw new NotImplementedException();
     }
 
-    public ICollection<BuildingInventory> FillCost()
+    public ICollection<ConstructionInventory> FillCost(bool fillStored = false)
     {
         var resource = cost.resource;
-        BuildingInventory[] buildingInventories = new BuildingInventory[resource.Count];
+        ConstructionInventory[] buildingInventories = new ConstructionInventory[resource.Count];
 
         for (int i = 0; i < resource.Count; i++)
         {
@@ -68,7 +68,7 @@ public class BuildingWrapper : DataObject
             {
                 type = ResFluidTypes.GetRuntimeIndex(item.assign),
                 cost = item.amount,
-                stored = 0
+                stored = fillStored ? item.amount : (byte)0
             };
         }
 

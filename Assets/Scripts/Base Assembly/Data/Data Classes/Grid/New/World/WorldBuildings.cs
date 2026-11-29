@@ -3,6 +3,8 @@ using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes;
 using Assets.Scripts.Systems.Buildings;
+using JobFind;
+using Mono.Cecil;
 using System;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -63,8 +65,8 @@ namespace Buildings
                 }
                 else
                 {
-                    AddBuildingToArray(buildingsToLoad[i].data, buildingsToLoad[i].inventory);
-                    
+                    int index = AddBuildingToArray(buildingsToLoad[i].data);
+                    CreateEntity(index, buildingsToLoad[i].inventory, buildingsToLoad[i].constructing);
                 }
 
             }
@@ -109,7 +111,7 @@ namespace Buildings
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
-        int AddBuildingToArray(BuildingRenderData data, ICollection<BuildingInventory> resource)
+        int AddBuildingToArray(BuildingRenderData data)
         {
             int index;
             if(firstRemovedSpace <= lastIndex)
@@ -140,13 +142,10 @@ namespace Buildings
                 lastIndex++;
             }
 
-            CreateEntity(index, resource);
-
-
             return index;
         }
 
-        void CreateEntity(int index, ICollection<BuildingInventory> resource)
+        void CreateEntity(int index, ICollection<ConstructionInventory> resource, bool constructing = true)
         {
             // !!! Create new buildings, need to get resource data here !!!
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
@@ -154,17 +153,49 @@ namespace Buildings
             var ent = manager.CreateEntity();
             buildingEntities[index] = ent;
 
+            BuildingState state;
+
+            if (constructing)
+            {
+                state = BuildingState.Constructing;
+                foreach (var item in resource)
+                {
+                    if (item.stored != item.cost)
+                    {
+                        state |= BuildingState.WaitingForResources;
+                        var inventory = manager.AddBuffer<ConstructionInventory>(ent);
+                        foreach (var res in resource)
+                        {
+                            inventory.Add(res);
+                        }
+
+                        break;
+                    }
+                }
+
+            }
+            else
+            {
+                state = BuildingState.None;
+                var storage = manager.AddBuffer<StorageComponent>(ent);
+                foreach (var res in resource)
+                {
+                    storage.Add(new() 
+                    { 
+                        resType = res.type, 
+                        amountReal = res.stored, 
+                        amountAvailable = res.cost
+                    });
+                }
+            }
+
+
+
             manager.AddComponentData<BuildingComponent>(ent, new()
             {
                 listIndex = index,
-                state = BuildingState.Constructing
+                state = state
             });
-            
-            var inventory = manager.AddBuffer<BuildingInventory>(ent);
-            foreach (var item in resource)
-            {
-                inventory.Add(item);
-            }
         }
 
         /// <summary>
@@ -226,7 +257,9 @@ namespace Buildings
 
         public void PlaceBuilding(BuildingWrapper blueprint, BuildingRenderData buildingData)
         {
-            int arrayIndex = AddBuildingToArray(buildingData, blueprint.FillCost());
+            int arrayIndex = AddBuildingToArray(buildingData);
+
+            CreateEntity(arrayIndex, blueprint.FillCost());
 
             BuildingChanges.MarkTiles(
                 blueprint.blueprint, 

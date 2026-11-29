@@ -24,7 +24,7 @@ namespace Assets.Scripts.Systems.Buildings
 
 
     [InternalBufferCapacity(3)]
-    public struct BuildingInventory : IBufferElementData
+    public struct ConstructionInventory : IBufferElementData
     {
         /// <summary>
         /// 0 - 3

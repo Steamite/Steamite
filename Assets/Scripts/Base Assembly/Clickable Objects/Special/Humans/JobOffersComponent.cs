@@ -1,9 +1,11 @@
-﻿using Unity.Collections;
+﻿using System;
+using Unity.Collections;
 using Unity.Entities;
+using Unity.Jobs;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
-    public struct JobOffersComponent : IComponentData
+    public struct JobOffersComponent : IComponentData, IDisposable
     {
         /// <summary>
         /// Absolute world positions of the rocks.
@@ -18,11 +20,45 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
         public NativeList<DigAssign> assignedJobs;
 
+        /// <summary>
+        /// Key is resource type <br/>
+        /// Values is the entity that has atleast some resources
+        /// </summary>
+        public NativeParallelMultiHashMap<byte, Entity> pickupResourcePlaces;
+
+        /*
+        /// <summary>
+        /// Jobs that need resources for production, etc.
+        /// </summary>
+        public NativeList<Entity> supplyJobs;
+        */
 
         /// <summary>
-        /// Building to work on
+        /// Jobs that need resources for constructing.
+        /// </summary>
+        public NativeList<Entity> supplyConstructJobs;
+
+        /// <summary>
+        /// Building to construct (final step)
         /// </summary>
         public NativeList<Entity> buildingJobs;
+
+        public void Dispose()
+        {
+            if (digJobs.IsCreated)
+                digJobs.Dispose();
+            if (digRegions.IsCreated)
+                digRegions.Dispose();
+            if (impossibleToDig.IsCreated)
+                impossibleToDig.Dispose();
+
+            if (buildingJobs.IsCreated)
+                buildingJobs.Dispose();
+
+
+            if (assignedJobs.IsCreated)
+                assignedJobs.Dispose();
+        }
     }
 
     public struct DigAssign
@@ -32,11 +68,18 @@ namespace Assets.Scripts.Systems.Human.JobFind
     }
 
 
-    public struct JobCancelComponent : IComponentData
+    public struct JobCancelComponent : IComponentData, IDisposable
     {
         /// <summary>
         /// Canceled by player
         /// </summary>
         public NativeList<int> positionsToCancel;
+
+
+        public void Dispose()
+        {
+            if (positionsToCancel.IsCreated)
+                positionsToCancel.Dispose();
+        }
     }
 }
