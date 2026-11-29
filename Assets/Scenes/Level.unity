@@ -2918,6 +2918,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7620cb2d7da4a0a43ada5a1bf0d0c38f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BaseAssembly::Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.WorldBuildings
+  jobOfferManager: {fileID: 1587689418}
   buildingPrefabs: {fileID: 11400000, guid: 116323b1eb6a60342a1b0796e74ac72d, type: 2}
 --- !u!4 &5026351469592114601
 Transform:

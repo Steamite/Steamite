@@ -82,6 +82,20 @@ namespace JobFind
             toDigMarks.Clear();
         }
 
+        public void AddConstructionJob(Entity ent)
+        {
+            // ignore loaded, will pull later
+            if(jobEntity != Entity.Null)
+            {
+                offers.constructionJobs.Add(ent);
+            }
+        }
+
+        public void CancelConstructionJob(Entity toCancel)
+        {
+            cancels.constructionsToCancel.Add(toCancel);
+        }
+
         public void AfterLoad()
         {
             instance = this;
@@ -161,5 +175,7 @@ namespace JobFind
             assigned = default;
             return false;
         }
+
+        
     }
 }

@@ -30,7 +30,8 @@ namespace Buildings
         /// </summary>
         [NonSerialized] public NativeArray<BuildingRenderData> buildings;
         [NonSerialized] public NativeArray<Entity> buildingEntities;
-        
+
+        [SerializeField] JobOfferManager jobOfferManager;
         [SerializeField] BuildingData buildingPrefabs;
         int lastIndex = 0;
         int firstRemovedSpace = int.MaxValue;
@@ -176,6 +177,11 @@ namespace Buildings
                     {
                         inventory.Add(res);
                     }
+                    //manager.AddSupply(ent);
+                }
+                else
+                {
+                    jobOfferManager.AddConstructionJob(ent);
                 }
 
                 manager.AddComponentData<ConstructionProgressComponent>(ent, new()
@@ -183,6 +189,7 @@ namespace Buildings
                     currentProgress = 0,
                     maxProgress = sum
                 });
+
             }
             else
             {
@@ -238,6 +245,10 @@ namespace Buildings
 
             // destroy Entity
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+            if (manager.HasComponent<ConstructionProgressComponent>(buildingEntities[index]))
+            {
+                jobOfferManager.CancelConstructionJob(buildingEntities[index]);
+            }
             manager.DestroyEntity(buildingEntities[index]);
             buildingEntities[index] = Entity.Null;
         }
@@ -293,7 +304,9 @@ namespace Buildings
                 pts.Add(item);
             }
 
-            CreateEntity(arrayIndex, blueprint.FillCost(), pts);
+            // TODO
+            // change to false in real, true is only for testing new constructions
+            CreateEntity(arrayIndex, blueprint.FillCost(true), pts);
             points.Dispose();
 
 
