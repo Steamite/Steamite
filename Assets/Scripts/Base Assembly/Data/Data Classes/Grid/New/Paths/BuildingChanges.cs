@@ -19,6 +19,7 @@ public static class BuildingChanges
         ref WorldComponent worldComponent,
         in NativeArray<LevelComponent> levelArray,
         ref NativeArray<OverlayComponent> overlays,
+        ref NativeList<int> entryPoints,
         bool runtime = true)
     {
         uint encodedPosition = renderData.encodedLocalPosition;
@@ -67,7 +68,8 @@ public static class BuildingChanges
                         break;
                     case GridItemType.Entrance:
                         index++;
-                        OverlayChanges.SetEntrance(worldTemp, true, ref level, ref overlay, worldComponent.LargestLevelDimensionScaled);
+                        int worldIndex = OverlayChanges.SetEntrance(worldTemp, true, ref level, ref overlay, worldComponent.LargestLevelDimensionScaled);
+                        entryPoints.Add(worldIndex + (levelIndex * worldComponent.largestGridSize));
                         continue;
                 }
 

@@ -13,7 +13,7 @@ public static class OverlayChanges
     /// </summary>
     /// <param name="world"></param>
     /// <param name="add"></param>
-    public static void SetEntrance(int2 world, bool add, ref LevelComponent level, ref OverlayComponent overlay, int largestLevel)
+    public static int SetEntrance(int2 world, bool add, ref LevelComponent level, ref OverlayComponent overlay, int largestLevel)
     {
         int localIndex = Recalculation.LocalIndexFromWorldPos(world, level.offsetsScaled, level.dimensionsScaled);
         var gridTile = level.renderGrid[localIndex];
@@ -26,13 +26,12 @@ public static class OverlayChanges
             level.renderGrid[localIndex] = gridTile;
         }
 
+        int worldIndex = Recalculation.GlobalIndexFromWorldPos(world, largestLevel);
         if (gridTile.TType == TileType.Road)
         {
             if (entranceCount == 0)
             {
-                int worldIndex = Recalculation.GlobalIndexFromWorldPos(world, largestLevel);
                 overlay.overlayGrid[worldIndex] = overlay.overlayGrid[worldIndex].G((byte)(add ? 255 : 0));
-                
                 
                 Debug.Log($"Place Entrance on {world}");
             }
@@ -43,6 +42,7 @@ public static class OverlayChanges
             gridTile.otherData++;
             level.renderGrid[localIndex] = gridTile;
         }
+        return worldIndex;
     }
 
     public static void CleanPosAndUpdate(int gridIndex, LevelComponent level, OverlayComponent overlay)

@@ -7,6 +7,7 @@ using JobFind;
 using Mono.Cecil;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -66,7 +67,7 @@ namespace Buildings
                 else
                 {
                     int index = AddBuildingToArray(buildingsToLoad[i].data);
-                    CreateEntity(index, buildingsToLoad[i].inventory, buildingsToLoad[i].constructing);
+                    CreateEntity(index, buildingsToLoad[i].inventory, buildingsToLoad[i].entryPoints, buildingsToLoad[i].constructing);
                 }
 
             }
@@ -145,7 +146,7 @@ namespace Buildings
             return index;
         }
 
-        void CreateEntity(int index, ICollection<ConstructionInventory> resource, bool constructing = true)
+        void CreateEntity(int index, ICollection<ConstructionInventory> resource, IEnumerable<int> entrypoints, bool constructing = true)
         {
             // !!! Create new buildings, need to get resource data here !!!
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
@@ -196,6 +197,13 @@ namespace Buildings
                 listIndex = index,
                 state = state
             });
+
+            var buffer = manager.AddBuffer<EntryPoints>(ent);
+
+            foreach (var item in entrypoints)
+            {
+                buffer.Add(new() { position = item});
+            }
         }
 
         /// <summary>
@@ -258,16 +266,28 @@ namespace Buildings
         public void PlaceBuilding(BuildingWrapper blueprint, BuildingRenderData buildingData)
         {
             int arrayIndex = AddBuildingToArray(buildingData);
+            
 
-            CreateEntity(arrayIndex, blueprint.FillCost());
-
+            NativeList<int> points = new NativeList<int>(10, Allocator.Temp);
             BuildingChanges.MarkTiles(
                 blueprint.blueprint, 
                 buildingData, 
                 arrayIndex, 
-                ref worldComponent, 
+                ref worldComponent,
                 in levelArray,
-                ref overlays);
+                ref overlays,
+                ref points);
+
+            List<int> pts = new();
+            foreach (var item in points)
+            {
+                pts.Add(item);
+            }
+
+            CreateEntity(arrayIndex, blueprint.FillCost(), pts);
+            points.Dispose();
+
+
 
             levelRenderer.UpdateOverlayTexture();
         }

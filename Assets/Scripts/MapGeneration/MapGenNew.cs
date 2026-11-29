@@ -198,14 +198,27 @@ public class MapGenNew : MonoBehaviour
 
         for (int i = 0; i < buildings.Count; i++)
         {
+            var b = buildings[i];
+            NativeList<int> points = new NativeList<int>(10, Allocator.TempJob);
             BuildingChanges.MarkTiles(
-                wrappers[buildings[i].data.meshIndex].blueprint,
-                buildings[i].data,
+                wrappers[b.data.meshIndex].blueprint,
+                b.data,
                 i,
                 ref worldComponent,
                 in levelArray,
                 ref overlays,
+                ref points,
                 false);
+
+            b.entryPoints = new();
+            foreach (var item in points)
+            {
+                b.entryPoints.Add(item);
+            }
+
+            buildings[i] = b;
+
+            points.Dispose();
         }
 
         return buildsAndChunksSaveNew;

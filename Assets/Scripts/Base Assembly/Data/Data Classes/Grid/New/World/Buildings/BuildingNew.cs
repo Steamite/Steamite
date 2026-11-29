@@ -19,12 +19,14 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Building
         public BuildingRenderData data;
         public List<ConstructionInventory> inventory;
         public bool constructing;
+        public List<int> entryPoints;
 
         public BuildingSaveData(BuildingRenderData data, List<ConstructionInventory> inventory, bool isInConstruction)
         {
             this.data = data;
             this.inventory = inventory;
-            this.constructing = isInConstruction;// BuildingState.None;
+            this.constructing = isInConstruction;
+            entryPoints = null;
         }
     }
 

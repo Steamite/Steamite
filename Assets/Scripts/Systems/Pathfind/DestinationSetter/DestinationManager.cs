@@ -7,14 +7,14 @@ using UnityEngine;
 public class DestinationManager : MonoBehaviour, IMousePosSetter
 {
     Entity entity;
-    NativeArray<int> positions;
+    NativeList<int> positions;
 
     private void Start()
     {
         var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
         entity = manager.CreateEntity();
         manager.AddComponent<DestinationComponent>(entity);
-        positions = new(1, Allocator.Persistent);
+        positions = new(10, Allocator.Persistent);
     }
 
     public void SetPos(int2 worldPos)
@@ -24,15 +24,16 @@ public class DestinationManager : MonoBehaviour, IMousePosSetter
         var world = SceneRefs.World;
 
         int2 offsetStart = worldPos;
+        positions.Clear();
 
-        positions[0] = 
+        positions.Add(
             world.GridSizeScaled * world.CurrentLevelIndex 
             + offsetStart.y * world.LargestLevelDimensionScaled 
-            + offsetStart.x;
+            + offsetStart.x);
 
         manager.SetComponentData<DestinationComponent>(entity, new()
         {
-            positions = positions,
+            positions = positions.AsArray(),
             level = world.CurrentLevelIndex
         });
 
@@ -40,10 +41,31 @@ public class DestinationManager : MonoBehaviour, IMousePosSetter
         ref var state = ref World.DefaultGameObjectInjectionWorld.Unmanaged.GetExistingSystemState<PathfindSystem>();
         state.Enabled = true;
     }
+    public void SetBuilding(int index)
+    {
+        var world = SceneRefs.World;
+        var bEntity = world.WorldBuildings.buildingEntities[index];
+
+        var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+        var buffer = manager.GetBuffer<EntryPoints>(bEntity);
+
+        positions.Clear();
+        foreach (var item in buffer)
+        {
+            positions.Add(item.position);
+        }
+
+        manager.SetComponentData<DestinationComponent>(entity, new()
+        {
+            positions = positions.AsArray(),
+            level = world.CurrentLevelIndex
+        });
+    }
 
     private void OnDestroy()
     {
         if(positions.IsCreated)
             positions.Dispose();
     }
+
 }
