@@ -71,53 +71,66 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var world = SystemAPI.GetSingleton<WorldComponent>();
             var levels = SystemAPI.GetSingletonBuffer<LevelComponent>();
 
+
             if (offers.digJobs.Count == 0 && offers.buildingJobs.Count == 0)
                 return;
 
             foreach ((var pathfind, var nodes, var job, var hasJob, var remainingTime, var humanEntity) in SystemAPI.Query<
-                RefRW<PathfindComponent>,
-                DynamicBuffer<PositionNode>,
-                RefRW<HumanJobData>,
-                EnabledRefRW<HumanJobData>,
-                EnabledRefRW<RemainingTime>>()
-                .WithDisabled<HumanJobData>()
-                .WithPresent<RemainingTime>()
-                .WithEntityAccess())
+                    RefRW<PathfindComponent>,
+                    DynamicBuffer<PositionNode>,
+                    RefRW<HumanJobData>,
+                    EnabledRefRW<HumanJobData>,
+                    EnabledRefRW<RemainingTime>>()
+                    .WithDisabled<HumanJobData>()
+                    .WithPresent<RemainingTime>()
+                    .WithEntityAccess())
             {
-                /*if (job.ValueRO.jobType != JobType.Free)
-                    continue;
-*/
                 if (offers.digJobs.Count == 0)
                     break;
 
-                int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, remainingTime, nodes, offers.digJobs.AsArray(), world, offers.digRegions);
-                if (i == -1)
-                    continue;
+                bool found = false;
+                found |= FindDigJobs(offers, world, levels, pathfind, nodes, job, remainingTime, humanEntity);
+                /*if(found == false)
+                {
+                    // check others
+                }*/
 
-                if(nodes.Length > 0)
-                    nodes.RemoveAt(nodes.Length - 1);
-                
-                if (nodes.Length == 0)
-                    pathfind.ValueRW.currentWaypoint = -1;
 
-                int levelNumber = offers.digJobs[i] / world.largestGridSize;
-                int onLevel = offers.digJobs[i] % world.largestGridSize;
-
-                int2 levelPosition = new int2(
-                    onLevel % world.LargestLevelDimensionScaled,
-                    onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].offsetsScaled;
-
-                job.ValueRW.targetLevel = levelNumber;
-                job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].dimensionsScaled);
-                job.ValueRW.jobType = JobType.Dig;
-
-                hasJob.ValueRW = true;
-
-                offers.assignedJobs.Add(new() { assignHuman = humanEntity, position = offers.digJobs[i] });
-                offers.digJobs.RemoveAt(i);
-                offers.digRegions.RemoveAt(i);
+                if (found)
+                    hasJob.ValueRW = true;
             }
         }
 
+        private static bool FindDigJobs(JobOffersComponent offers, WorldComponent world, DynamicBuffer<LevelComponent> levels, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanJobData> job, EnabledRefRW<RemainingTime> remainingTime, Entity humanEntity)
+        {
+            if (offers.digJobs.Count == 0)
+                return false;
+
+            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, remainingTime, nodes, offers.digJobs.AsArray(), world, offers.digRegions);
+            if (i == -1)
+                return false;
+
+            if (nodes.Length > 0)
+                nodes.RemoveAt(nodes.Length - 1);
+
+            if (nodes.Length == 0)
+                pathfind.ValueRW.currentWaypoint = -1;
+
+            int levelNumber = offers.digJobs[i] / world.largestGridSize;
+            int onLevel = offers.digJobs[i] % world.largestGridSize;
+
+            int2 levelPosition = new int2(
+                onLevel % world.LargestLevelDimensionScaled,
+                onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].offsetsScaled;
+
+            job.ValueRW.targetLevel = levelNumber;
+            job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].dimensionsScaled);
+            job.ValueRW.jobType = JobType.Dig;
+
+            offers.assignedJobs.Add(new() { assignHuman = humanEntity, position = offers.digJobs[i] });
+            offers.digJobs.RemoveAt(i);
+            offers.digRegions.RemoveAt(i);
+            return true;
+        }
     }
 }

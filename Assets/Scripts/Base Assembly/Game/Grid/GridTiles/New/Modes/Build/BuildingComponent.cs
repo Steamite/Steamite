@@ -38,6 +38,11 @@ namespace Assets.Scripts.Systems.Buildings
         {
             return $"type: {type} stored: {stored} / {cost}";
         }
+
+        public readonly string ToStringManaged()
+        {
+            return $"type: {ResFluidTypes.GetResByIndex(type).Name}, stored: {stored} / {cost}";
+        }
     }
 
     [InternalBufferCapacity(3)]

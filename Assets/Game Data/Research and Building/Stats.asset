@@ -28,7 +28,7 @@ MonoBehaviour:
         description: 
         id: 392309819
         pairs:
-        - mask: 1
+        - mask: 13
           statValue:
             mod: 2
             modAmmount: 15

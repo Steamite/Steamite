@@ -176,7 +176,8 @@ public class MapGenNew : MonoBehaviour
 
         List<BuildingInventory> inventory = new()
         {
-            new() { type = 10, cost = 0, stored = 50 }
+            new() { type = 3, cost = 0, stored = 10 },
+            new() { type = 5, cost = 0, stored = 50 },
         };
 
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();

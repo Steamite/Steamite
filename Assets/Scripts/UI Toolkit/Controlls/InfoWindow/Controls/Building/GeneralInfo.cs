@@ -57,7 +57,7 @@ namespace InfoWindowViews
             textBuilder.AppendLine(buildComponent.state.ToString());
             for (int i = 0; i < resourceComponent.Length; i++)
             {
-                textBuilder.AppendLine(resourceComponent[i].ToString());
+                textBuilder.AppendLine(resourceComponent[i].ToStringManaged());
             }
             secText.text = textBuilder.ToString();
 

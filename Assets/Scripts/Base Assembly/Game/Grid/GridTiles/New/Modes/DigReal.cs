@@ -18,7 +18,7 @@ public class DigReal : GridTilesModeNew
 
     [SerializeField] LevelRenderer renderer;
 
-    [SerializeField] MonoBehaviour jobLinker;
+    [SerializeField] JobOfferLinker jobLinker;
 
     bool drag = false;
 
@@ -109,7 +109,6 @@ public class DigReal : GridTilesModeNew
 
         int2 position;
         int worldIndex;
-        IDigManager manager = jobLinker as IDigManager;
 
         GridWorld world = SceneRefs.World;
         var level = world.currentLevel;
@@ -127,7 +126,7 @@ public class DigReal : GridTilesModeNew
             {
                 if (world.GetActiveTile(x, y).TType == TileType.Wall)
                 {
-                    manager.MarkTile(globalIndex);
+                    jobLinker.MarkTile(globalIndex);
                     overlay.markedTilesGrid.Set(worldIndex, !removing);
                     overlay.overlayGrid[worldIndex] = overlay.overlayGrid[worldIndex].R((byte)(removing ? 0: 255));
                 }
@@ -139,7 +138,7 @@ public class DigReal : GridTilesModeNew
                 worldIndex++;
             }
         }
-        manager.ApplyMark(!removing);
+        jobLinker.ApplyMark(!removing);
 
         renderer.UpdateOverlayTexture();
         controller.RefreshHover();

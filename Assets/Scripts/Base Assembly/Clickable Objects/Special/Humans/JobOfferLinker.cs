@@ -1,10 +1,12 @@
-﻿using Assets.Scripts.Systems.Human.JobFind;
+﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
+using Assets.Scripts.Systems.Human.JobFind;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 namespace JobFind
 {
@@ -87,8 +89,22 @@ namespace JobFind
 
         public void ApplyMark(bool add)
         {
-            if(add)
-                digJob.AddRange(toDigMarks);
+            if (add) 
+            {
+                GridWorld world = SceneRefs.World;
+                foreach (var item in toDigMarks)
+                {
+                    if (world.path[item] > 0)
+                    {
+                        digJob.Add(item);
+                        digRegions.Add(RegionChanges.GetAdjacentRegions(item, world.offsets, world.pathRegions));
+                    }
+                    else
+                    {
+                        impossibleToDig.Add(item);
+                    }
+                }
+            }
             else
             {
                 positionsToCancel.AddRange(toDigMarks);

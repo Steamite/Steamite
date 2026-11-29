@@ -20,7 +20,8 @@ MonoBehaviour:
     Icon: {fileID: 0}
   - id: 2
     Name: Test
-    Objects: []
+    Objects:
+    - rid: 8842880087582835067
     Icon: {fileID: 0}
   - id: 3
     Name: Orders
@@ -30,10 +31,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1153726695335526400
-      type: {class: TrustPenalty, ns: , asm: Quests}
-      data:
-        penaltyAmmount: 15
     - rid: 8808251705770377216
       type: {class: Quest, ns: , asm: Quests}
       data:
@@ -43,12 +40,13 @@ MonoBehaviour:
         state: 0
         timeToFail: 40
         rewards:
-        - rid: 8808251705770377219
+        - rid: 8842880087582835142
         penalties:
-        - rid: 1153726695335526400
+        - rid: 8842880087582835192
         objectives:
         - rid: 8808251705770377217
         - rid: 8808251705770377218
+        - rid: 8842880087582835168
         nextQuests: []
     - rid: 8808251705770377217
       type: {class: AnyExcavationObjective, ns: Objectives, asm: Quests}
@@ -59,16 +57,9 @@ MonoBehaviour:
       data:
         maxProgress: 0
         needToRemove:
-        - x: 9
-          z: 5
-          y: 0
-        - x: 10
-          z: 5
-          y: 0
-    - rid: 8808251705770377219
-      type: {class: TrustReward, ns: , asm: Quests}
-      data:
-        gainAmmount: 30
+        - {x: 9, y: 0, z: 5}
+        - {x: 10, y: 0, z: 5}
+        - {x: 5, y: 0, z: 7}
     - rid: 8808251705770377220
       type: {class: Quest, ns: , asm: Quests}
       data:
@@ -97,13 +88,58 @@ MonoBehaviour:
       data:
         maxProgress: 0
         resource:
-          types: []
-          ammounts: 
-          baseResource:
-            types:
-            - {fileID: 11400000, guid: 980911e3c0dcaac498249b372f434607, type: 2}
-            - {fileID: 11400000, guid: 476987d8701b79b42acf9d04564a5ac0, type: 2}
-            ammounts: 140000000a000000i
-          money:
-            baseValue: 0
-            currentValue: 0
+          resource: []
+          moneyCost: 0
+    - rid: 8842880087582835067
+      type: {class: Quest, ns: , asm: Quests}
+      data:
+        Name: sdsadas
+        description: q
+        id: 49760
+        state: 0
+        timeToFail: 0
+        rewards: []
+        penalties: []
+        objectives: []
+        nextQuests: []
+    - rid: 8842880087582835142
+      type: {class: QuestResourceReward, ns: , asm: Quests}
+      data:
+        resource:
+          resource:
+          - assign:
+              categoryId: 78954
+              objectId: 0
+            amount: 0
+          - assign:
+              categoryId: 78954
+              objectId: 55019
+            amount: 70
+          - assign:
+              categoryId: 12925
+              objectId: 5000
+            amount: 255
+          moneyCost: 0
+    - rid: 8842880087582835168
+      type: {class: ResourceObjective, ns: Objectives, asm: Quests}
+      data:
+        maxProgress: 0
+        resource:
+          resource:
+          - assign:
+              categoryId: 33938
+              objectId: 5208
+            amount: 10
+          - assign:
+              categoryId: 78954
+              objectId: 62941
+            amount: 255
+          - assign:
+              categoryId: 0
+              objectId: 0
+            amount: 0
+          moneyCost: 50
+    - rid: 8842880087582835192
+      type: {class: TrustPenalty, ns: , asm: Quests}
+      data:
+        penaltyAmmount: 40

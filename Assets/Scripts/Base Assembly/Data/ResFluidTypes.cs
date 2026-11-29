@@ -118,7 +118,6 @@ public static class ResFluidTypes
 
     public static ResourceType GetResByIndex(int i)
     {
-        return None;
         return resources[i];
     }
     

@@ -342,12 +342,12 @@ MonoBehaviour:
         cost:
           resource:
           - assign:
-              categoryId: 12925
-              objectId: 0
+              categoryId: 78954
+              objectId: 62941
             amount: 0
           - assign:
-              categoryId: 0
-              objectId: 0
+              categoryId: 33938
+              objectId: 35799
             amount: 0
           - assign:
               categoryId: 0

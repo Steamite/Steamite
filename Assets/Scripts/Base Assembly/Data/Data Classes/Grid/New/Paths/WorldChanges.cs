@@ -73,7 +73,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths
                     localIndex,
                     tile.TType == TileType.Wall ? 2 : 1);
             }
-                
+
 
             level.renderGrid[localIndex] = tile;
         }

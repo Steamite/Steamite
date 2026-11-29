@@ -133,6 +133,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             }
         }
 
+        public NativeArray<int> offsets => world.offsets;
         WorldComponent world;
         [NonSerialized] public NativeArray<LevelComponent> levelArray;
         [NonSerialized] public NativeArray<OverlayComponent> overlayArray;

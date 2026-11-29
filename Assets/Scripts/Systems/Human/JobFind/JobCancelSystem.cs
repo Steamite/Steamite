@@ -27,10 +27,6 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var pathfind = SystemAPI.GetComponentLookup<PathfindComponent>();
             var positionNodes = SystemAPI.GetBufferLookup<PositionNode>();
 
-            offers.impossibleToDig.AddRange(offers.digJobs);
-            offers.digJobs.Clear();
-            offers.digRegions.Clear();
-
             foreach (var position in cancels.positionsToCancel)
             {
                 bool found = false;
@@ -45,7 +41,21 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 }
                 if (found)
                     continue;
-                
+
+                for (int i = 0; i < offers.digJobs.Count; i++)
+                {
+                    if (offers.digJobs[i] == position)
+                    {
+                        found = true;
+                        offers.digJobs.RemoveAt(i);
+                        offers.digRegions.RemoveAt(i);
+                        break;
+                    }
+                }
+                if (found)
+                    continue;
+
+
                 for (int i = 0; i < offers.assignedJobs.Count; i++)
                 {
                     if (offers.assignedJobs[i].position == position)
