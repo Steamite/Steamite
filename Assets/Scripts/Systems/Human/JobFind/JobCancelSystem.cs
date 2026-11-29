@@ -20,13 +20,46 @@ namespace Assets.Scripts.Systems.Human.JobFind
         {
             var offers = SystemAPI.GetSingleton<JobOffersComponent>();
             var cancels = SystemAPI.GetSingleton<JobCancelComponent>();
-            
+
 
             var humans = SystemAPI.GetComponentLookup<HumanJobData>();
             var times = SystemAPI.GetComponentLookup<RemainingTime>();
             var pathfind = SystemAPI.GetComponentLookup<PathfindComponent>();
             var positionNodes = SystemAPI.GetBufferLookup<PositionNode>();
+            CancelDigs(offers, cancels, humans, times, pathfind, positionNodes);
 
+            foreach (var item in cancels.constructionsToCancel)
+            {
+                bool found = false;
+                for (int i = 0; i < offers.constructionJobs.Count; i++)
+                {
+                    if (offers.constructionJobs[i] == item)
+                    {
+                        found = true;
+                        offers.constructionJobs.RemoveAt(i);
+                        break;
+                    }
+                }
+                if (found)
+                    continue;
+                
+                for (int i = 0; i < offers.assignedConstructionJobs.Count; i++)
+                {
+                    if (offers.assignedConstructionJobs[i].building == item)
+                    {
+                        FreeHuman(ref humans, ref times, ref pathfind, ref positionNodes, offers.assignedConstructionJobs[i].assignHuman);
+
+                        offers.assignedConstructionJobs.RemoveAt(i);
+                        break;
+                    }
+                }
+            }
+
+            cancels.positionsToCancel.Clear();
+        }
+
+        private static void CancelDigs(JobOffersComponent offers, JobCancelComponent cancels, ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes)
+        {
             foreach (var position in cancels.positionsToCancel)
             {
                 bool found = false;
@@ -56,40 +89,42 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     continue;
 
 
-                for (int i = 0; i < offers.assignedJobs.Count; i++)
+                for (int i = 0; i < offers.assignedDigJobs.Count; i++)
                 {
-                    if (offers.assignedJobs[i].position == position)
+                    if (offers.assignedDigJobs[i].position == position)
                     {
-                        var ent = offers.assignedJobs[i].assignHuman;
-                        
-                        humans.SetComponentEnabled(ent, false);
-                        times.SetComponentEnabled(ent, false);
-                        humans.GetRefRW(ent).ValueRW.Clear();
+                        var ent = offers.assignedDigJobs[i].assignHuman;
+                        FreeHuman(ref humans, ref times, ref pathfind, ref positionNodes, ent);
 
-
-
-                        var rw = pathfind.GetRefRW(ent);
-                        var nodes = positionNodes[ent];
-
-                        if (rw.ValueRO.currentWaypoint > -1)
-                        {
-                            var node = nodes[rw.ValueRO.currentWaypoint];
-                            nodes.Clear();
-
-                            nodes.Add(node);
-                            rw.ValueRW.currentWaypoint = 0;
-                        }
-                        else
-                            nodes.Clear();
-
-                        offers.assignedJobs.RemoveAt(i);
+                        offers.assignedDigJobs.RemoveAt(i);
 
                         break;
                     }
                 }
-
             }
-            cancels.positionsToCancel.Clear();
+        }
+
+        private static void FreeHuman(ref ComponentLookup<HumanJobData> humans, ref ComponentLookup<RemainingTime> times, ref ComponentLookup<PathfindComponent> pathfind, ref BufferLookup<PositionNode> positionNodes, Entity ent)
+        {
+            humans.SetComponentEnabled(ent, false);
+            times.SetComponentEnabled(ent, false);
+            humans.GetRefRW(ent).ValueRW.Clear();
+
+
+
+            var rw = pathfind.GetRefRW(ent);
+            var nodes = positionNodes[ent];
+
+            if (rw.ValueRO.currentWaypoint > -1)
+            {
+                var node = nodes[rw.ValueRO.currentWaypoint];
+                nodes.Clear();
+
+                nodes.Add(node);
+                rw.ValueRW.currentWaypoint = 0;
+            }
+            else
+                nodes.Clear();
         }
     }
 }

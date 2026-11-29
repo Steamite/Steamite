@@ -22,6 +22,11 @@ namespace Assets.Scripts.Systems.Buildings
         public BuildingState state;
     }
 
+    public struct ConstructionProgressComponent : IComponentData
+    {
+        public float currentProgress;
+        public float maxProgress;
+    }
 
     [InternalBufferCapacity(3)]
     public struct ConstructionInventory : IBufferElementData

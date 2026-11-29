@@ -148,7 +148,6 @@ namespace Buildings
 
         void CreateEntity(int index, ICollection<ConstructionInventory> resource, IEnumerable<int> entrypoints, bool constructing = true)
         {
-            // !!! Create new buildings, need to get resource data here !!!
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
             var ent = manager.CreateEntity();
@@ -159,21 +158,31 @@ namespace Buildings
             if (constructing)
             {
                 state = BuildingState.Constructing;
+                int sum = 0;
+                bool needsResources = false;
                 foreach (var item in resource)
                 {
                     if (item.stored != item.cost)
                     {
-                        state |= BuildingState.WaitingForResources;
-                        var inventory = manager.AddBuffer<ConstructionInventory>(ent);
-                        foreach (var res in resource)
-                        {
-                            inventory.Add(res);
-                        }
-
-                        break;
+                        needsResources = true;
+                    }
+                    sum += item.cost;
+                }
+                if (needsResources)
+                {
+                    state |= BuildingState.WaitingForResources;
+                    var inventory = manager.AddBuffer<ConstructionInventory>(ent);
+                    foreach (var res in resource)
+                    {
+                        inventory.Add(res);
                     }
                 }
 
+                manager.AddComponentData<ConstructionProgressComponent>(ent, new()
+                {
+                    currentProgress = 0,
+                    maxProgress = sum
+                });
             }
             else
             {

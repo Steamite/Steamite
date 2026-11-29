@@ -69,7 +69,7 @@ namespace Pathing
                     ((int)math.floor(humanPosition.position.x)),
 
                 startingPositions = destinations,
-                startingPositionsRegions = digRegions,
+                startingPositionsRegions = digRegions,                
                 path = worldData.path,
                 regions = worldData.regions,
                 gridWidth = worldData.LargestLevelDimensionScaled,

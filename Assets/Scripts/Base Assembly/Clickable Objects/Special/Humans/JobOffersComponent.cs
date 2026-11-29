@@ -18,7 +18,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
         public NativeList<int> impossibleToDig;
 
-        public NativeList<DigAssign> assignedJobs;
+        public NativeList<DigAssign> assignedDigJobs;
+        public NativeList<EntityAssign> assignedConstructionJobs;
 
         /// <summary>
         /// Key is resource type <br/>
@@ -41,7 +42,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <summary>
         /// Building to construct (final step)
         /// </summary>
-        public NativeList<Entity> buildingJobs;
+        public NativeList<Entity> constructionJobs;
 
         public void Dispose()
         {
@@ -52,18 +53,32 @@ namespace Assets.Scripts.Systems.Human.JobFind
             if (impossibleToDig.IsCreated)
                 impossibleToDig.Dispose();
 
-            if (buildingJobs.IsCreated)
-                buildingJobs.Dispose();
+            if (supplyConstructJobs.IsCreated)
+                supplyConstructJobs.Dispose();
 
+            if (constructionJobs.IsCreated)
+                constructionJobs.Dispose();
 
-            if (assignedJobs.IsCreated)
-                assignedJobs.Dispose();
+            if (pickupResourcePlaces.IsCreated)
+                pickupResourcePlaces.Dispose();
+
+            if (assignedDigJobs.IsCreated)
+                assignedDigJobs.Dispose();
+
+            if (assignedConstructionJobs.IsCreated)
+                assignedConstructionJobs.Dispose();
         }
     }
 
     public struct DigAssign
     {
         public int position;
+        public Entity assignHuman;
+    }
+
+    public struct EntityAssign
+    {
+        public Entity building;
         public Entity assignHuman;
     }
 
@@ -74,12 +89,17 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// Canceled by player
         /// </summary>
         public NativeList<int> positionsToCancel;
+        public NativeList<Entity> constructionsToCancel;
 
 
         public void Dispose()
         {
             if (positionsToCancel.IsCreated)
                 positionsToCancel.Dispose();
+
+
+            if (constructionsToCancel.IsCreated)
+                constructionsToCancel.Dispose();
         }
     }
 }

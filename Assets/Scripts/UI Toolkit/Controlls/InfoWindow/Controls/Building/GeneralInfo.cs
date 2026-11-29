@@ -52,6 +52,13 @@ namespace InfoWindowViews
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
             var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
 
+
+            secText.text = ConstructInfo(entManager, buildComponent).ToString();
+            buildingRenderDatas = buildings.buildings;
+        }
+
+        private StringBuilder ConstructInfo(EntityManager entManager, BuildingComponent buildComponent)
+        {
             StringBuilder textBuilder = new();
             textBuilder.AppendLine(buildComponent.state.ToString());
 
@@ -65,7 +72,12 @@ namespace InfoWindowViews
                     textBuilder.AppendLine(invent.ToStringManaged());
                 }
             }
-            else if (buildComponent.state.HasFlag(BuildingState.None))
+            else if (buildComponent.state.HasFlag(BuildingState.Constructing))
+            {
+                var constructionProgress = entManager.GetComponentData<ConstructionProgressComponent>(buildingEntity);
+                textBuilder.AppendLine($"Progress: {constructionProgress.currentProgress:0.##}/{constructionProgress.maxProgress}");
+            }
+            else
             {
                 textBuilder.AppendLine("Stored resources (available): ");
                 var resourceComponent = entManager.GetBuffer<StorageComponent>(buildingEntity);
@@ -75,14 +87,15 @@ namespace InfoWindowViews
                 }
             }
 
-
-            secText.text = textBuilder.ToString();
-
-            buildingRenderDatas = buildings.buildings;
+            return textBuilder;
         }
 
         public override bool Update()
         {
+            var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
+            var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
+            secText.text = ConstructInfo(entManager, buildComponent).ToString();
+
             return buildingRenderDatas[selectedIndex].IsValid;
         }
     }

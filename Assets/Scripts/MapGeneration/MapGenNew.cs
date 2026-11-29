@@ -244,9 +244,11 @@ public class MapGenNew : MonoBehaviour
                 encodedLocalPosition = Recalculation.BuildingPosFromPos(_centerPos, level, rot),
                 meshIndex = meshIndex,
             },
-            wrappers[meshIndex].FillCost().ToList(),
+            // test without searching for resources
+            wrappers[meshIndex].FillCost(true).ToList(),
             true);
     }
+
 
 
     async Awaitable CreateLevels(WorldComponent worldComponent, NativeArray<LevelComponent> levelArray, NativeArray<OverlayComponent> componentArray)

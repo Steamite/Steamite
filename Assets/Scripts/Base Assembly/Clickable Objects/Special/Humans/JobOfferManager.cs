@@ -96,16 +96,17 @@ namespace JobFind
                 digJobs = new NativeList<int>(50, Allocator.Persistent),
                 digRegions = new NativeList<uint>(50, Allocator.Persistent),
                 impossibleToDig = new NativeList<int>(50, Allocator.Persistent),
-                assignedJobs = new NativeList<DigAssign>(10, Allocator.Persistent),
+                assignedDigJobs = new NativeList<DigAssign>(10, Allocator.Persistent),
+                assignedConstructionJobs = new NativeList<EntityAssign>(10, Allocator.Persistent),
 
-
-                buildingJobs = new NativeList<Entity>(20, Allocator.Persistent),
+                constructionJobs = new NativeList<Entity>(20, Allocator.Persistent),
                 supplyConstructJobs = new NativeList<Entity>(20, Allocator.Persistent),
                 pickupResourcePlaces = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent)
             };
 
             cancels = new()
             {
+                constructionsToCancel = new NativeList<Entity>(10, Allocator.Persistent),
                 positionsToCancel = new NativeList<int>(10, Allocator.Persistent)
             };
 
@@ -124,7 +125,7 @@ namespace JobFind
                 }
                 else if (building.state.HasFlag(BuildingState.Constructing))
                 {
-                    offers.buildingJobs.Add(buildEntity);
+                    offers.constructionJobs.Add(buildEntity);
                 }
                 else
                 {
@@ -148,7 +149,7 @@ namespace JobFind
 
         public bool GetAssignedHuman(int globalPosition, out Entity assigned) 
         {
-            foreach (var item in offers.assignedJobs)
+            foreach (var item in offers.assignedDigJobs)
             {
                 if(item.position == globalPosition)
                 {
