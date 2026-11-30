@@ -35,10 +35,9 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
             var jobCancel = SystemAPI.GetSingleton<JobCancelComponent>();
 
-            foreach ((var jobData, var pathing, var isFree, var time) in SystemAPI.Query<
+            foreach ((var jobData, var pathing, var time) in SystemAPI.Query<
                 RefRW<HumanJobData>, 
-                RefRO<PathfindComponent>, 
-                EnabledRefRW<HumanJobData>, 
+                RefRO<PathfindComponent>,
                 RefRW<RemainingTime>>())
             {
                 if (jobData.ValueRO.jobType == JobType.Free)
