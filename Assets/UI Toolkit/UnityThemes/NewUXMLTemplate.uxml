@@ -7,4 +7,6 @@
     <ui:DropdownField label="Dropdown" choices="a,b,c" index="1"/>
     <ui:EnumField label="Enum" value="Center" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"/>
     <ui:Button text="Button"/>
+    <ui:SliderInt label="SliderInt" value="42" high-value="100" show-input-field="true" fill="true" enabled="false" style="width: 100%;"/>
+    <ui:Toggle label="Toggle" enabled="false" value="true"/>
 </ui:UXML>

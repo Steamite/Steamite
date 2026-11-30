@@ -3226,6 +3226,7 @@ MonoBehaviour:
   - {fileID: 6086404398923934763}
   - {fileID: 1855733983}
   - {fileID: 1222757009}
+  - {fileID: 1587689418}
   afterLoads:
   - {fileID: 8150810313726245683}
   - {fileID: 977506021}
@@ -3236,7 +3237,6 @@ MonoBehaviour:
   - {fileID: 220867761}
   - {fileID: 709068454}
   - {fileID: 569057775}
-  - {fileID: 1587689418}
   _world: {fileID: 4967022013944964021}
 --- !u!114 &8150810313726245686
 MonoBehaviour:

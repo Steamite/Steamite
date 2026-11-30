@@ -20,6 +20,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
 
         protected override void OnCreate()
         {
+            RequireForUpdate<WorldComponent>();
             Shader.SetGlobalFloat("_CellSize", 1);
             Shader.SetGlobalFloat("_HeightY", 1);
 

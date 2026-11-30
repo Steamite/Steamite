@@ -10,12 +10,6 @@ namespace Settings
 
     public class SettingsWindow : DoubleWindow
     {
-        List<Vector2Int> windowSizes = new()
-        {
-            new Vector2Int(1366, 768),
-            new Vector2Int(1920, 1080),
-            new Vector2Int(2560, 1440),
-        };
         Resolution[] resolutions;
 
         List<string> screenSettings = new()
@@ -23,15 +17,6 @@ namespace Settings
             "Fullscreen",
             "Borderless",
             "Windowed",
-        };
-
-        List<int> fps = new()
-        {
-            30,
-            60,
-            90,
-            120,
-            144,
         };
 
         Button resetSettings;
@@ -46,7 +31,10 @@ namespace Settings
 
         Toggle vsyncToggle;
         DropdownField screenDropdown;
-        DropdownField fpsDropdown;
+
+        VisualElement fpsGroup;
+        Toggle fpsToggle;
+        SliderInt fpsSlider;
         DropdownField resolutionDropdown;
     
         public override void Init(VisualElement root)
@@ -83,11 +71,14 @@ namespace Settings
                 UpdateButtonState(); 
             });
 
+            fpsGroup = menu.Q<VisualElement>("FPS-Group");
             vsyncToggle = menu.Q<Toggle>("VSync-Toggle");
             vsyncToggle.RegisterValueChangedCallback((q) => 
             { 
                 data.VSync = q.newValue; 
-                UpdateButtonState(); 
+                UpdateButtonState();
+                fpsGroup.enabledSelf = !data.VSync;
+                fpsSlider.enabledSelf = data.LimitedFPS && !data.VSync;
             });
 
 
@@ -104,12 +95,22 @@ namespace Settings
             });
 
 
-            fpsDropdown = menu.Q<DropdownField>("FPS-Dropdown");
-            fpsDropdown.choices = fps.ConvertAll(f => f.ToString());
-            fpsDropdown.RegisterValueChangedCallback((q) =>
+            fpsToggle = menu.Q<Toggle>("FPS-Toggle");
+            fpsToggle.RegisterValueChangedCallback(q =>
             {
-                data.MaxFPS = int.Parse(q.newValue);
+                data.LimitedFPS = q.newValue;
                 UpdateButtonState();
+                fpsSlider.enabledSelf = data.LimitedFPS && !data.VSync;
+            });
+
+            fpsSlider = menu.Q<SliderInt>("FPS-Slider");
+            fpsSlider.lowValue = 30;
+            fpsSlider.highValue = 200;
+            fpsSlider.RegisterValueChangedCallback(q =>
+            {
+                data.MaxFPS = q.newValue;
+                UpdateButtonState();
+
             });
 
 
@@ -150,7 +151,7 @@ namespace Settings
 
             if (isMainMenu)
             {
-                gameObject.GetComponent<MyMainMenu>().OpenWindow("settings");
+                gameObject.GetComponent<MyMainMenu>().OpenWindow(2);
             }
             else
             {
@@ -190,8 +191,14 @@ namespace Settings
             int i = (int)data.fullScreenMode;
             if(i == 3)
                 i = 2;
+
             screenDropdown.SetValueWithoutNotify(screenSettings[i]);
-            fpsDropdown.SetValueWithoutNotify(data.MaxFPS.ToString());
+
+            fpsGroup.enabledSelf = !data.VSync;
+            fpsSlider.enabledSelf = data.LimitedFPS;
+
+            fpsToggle.SetValueWithoutNotify(data.LimitedFPS);
+            fpsSlider.SetValueWithoutNotify(data.MaxFPS);
             resolutionDropdown.SetValueWithoutNotify($"{data.Width}x{data.Height}");
             UpdateButtonState();
         }
@@ -201,10 +208,8 @@ namespace Settings
             bool b = !data.Equals(Settings.GetData());
 
             saveSettings.ToggleStyleButton(b);
-            saveSettings.enabledSelf = b;
 
             revertSettings.ToggleStyleButton(b);
-            revertSettings.enabledSelf = b;
         }
 
         void SaveSettings()

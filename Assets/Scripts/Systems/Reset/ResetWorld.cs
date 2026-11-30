@@ -1,4 +1,5 @@
 ﻿using Assets.Scripts.Systems.HumanHiding;
+using Assets.Scripts.Systems.Rendering.Buildings;
 using Unity.Entities;
 using UnityEngine;
 
@@ -28,6 +29,9 @@ namespace Assets.Scripts.Systems.Reset
             ref var hider = ref World.DefaultGameObjectInjectionWorld.Unmanaged
                 .GetExistingSystemState<SphereHiderSystem>();
             hider.Enabled = true;
+
+            var renderSystem = World.DefaultGameObjectInjectionWorld.GetExistingSystemManaged<BuildingRenderSystem>();
+            renderSystem.Enabled = false;
         }
     }
 }

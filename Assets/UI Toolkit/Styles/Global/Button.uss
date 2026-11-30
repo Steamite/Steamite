@@ -85,4 +85,60 @@
     -unity-slice-type: tiled;
 }
 
+.unity-toggle__input {
+    flex-grow: 0;
+    min-width: 40px;
+    aspect-ratio: 1;
+    align-self: center;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
 
+.unity-base-field:focus:enabled > .unity-base-field__label {
+    color: var(--text-primary);
+}
+
+.unity-toggle__input:hover > #unity-checkmark {
+    transition-duration: 0.2s;
+    background-color: var(--hover);
+}
+
+.unity-toggle__input:disabled:hover > #unity-checkmark {
+    background-color: var(--interactable);
+}
+
+.unity-toggle__input:checked > #unity-checkmark {
+    background-image: url("project://database/Assets/Sprites/Icons/Gear.png?fileID=2800000&guid=fd35f4632523ad441b9cd8631eecdbc2&type=3#Gear");
+    background-size: 75% 75%;
+}
+
+#unity-checkmark {
+    flex-grow: 0;
+    min-width: 40px;
+    border-top-color: var(--border);
+    border-right-color: var(--border);
+    border-bottom-color: var(--border);
+    border-left-color: var(--border);
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    aspect-ratio: 1;
+    align-self: center;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    background-color: var(--interactable);
+    transition-duration: 0.2s;
+}

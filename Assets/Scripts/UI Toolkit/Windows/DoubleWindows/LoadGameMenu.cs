@@ -117,7 +117,7 @@ public class LoadGameMenu : DoubleWindow
                 selectedWorld = -1;
                 selectedSave = -1;
                 UpdateGrids();
-                gameObject.GetComponent<MyMainMenu>().OpenWindow("load");
+                gameObject.GetComponent<MyMainMenu>().OpenWindow(1);
 
             }
             else

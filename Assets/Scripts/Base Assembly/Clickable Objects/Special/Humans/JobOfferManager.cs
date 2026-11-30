@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 
 namespace JobFind
 {
-    public class JobOfferManager : MonoBehaviour, IAfterLoad, IDigManager
+    public class JobOfferManager : MonoBehaviour, IBeforeLoad, IDigManager
     {
         Entity jobEntity;
         JobOffersComponent offers;
@@ -85,10 +85,20 @@ namespace JobFind
         public void AddConstructionJob(Entity ent)
         {
             // ignore loaded, will pull later
-            if(jobEntity != Entity.Null)
-            {
+            /*if(jobEntity != Entity.Null)
+            {*/
                 offers.constructionJobs.Add(ent);
-            }
+            //}
+        }
+
+
+        public void AddSupplyJob(Entity ent)
+        {
+            /*if(jobEntity != Entity.Null)
+            {
+
+            }*/
+            offers.supplyConstructJobs.Add(ent);
         }
 
         public void CancelConstructionJob(Entity toCancel)
@@ -96,7 +106,7 @@ namespace JobFind
             cancels.constructionsToCancel.Add(toCancel);
         }
 
-        public void AfterLoad()
+        public void BeforeInit()
         {
             instance = this;
 
@@ -124,7 +134,7 @@ namespace JobFind
                 positionsToCancel = new NativeList<int>(10, Allocator.Persistent)
             };
 
-            var buildings = SceneRefs.World.WorldBuildings.buildingEntities;
+            /*var buildings = SceneRefs.World.WorldBuildings.buildingEntities;
             foreach (var buildEntity in buildings)
             {
                 if (buildEntity == Entity.Null)
@@ -152,7 +162,7 @@ namespace JobFind
                         }
                     }
                 }
-            }
+            }*/
 
 
             manager.AddComponentData(jobEntity, offers);
@@ -175,7 +185,5 @@ namespace JobFind
             assigned = default;
             return false;
         }
-
-        
     }
 }

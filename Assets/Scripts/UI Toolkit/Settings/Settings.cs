@@ -86,16 +86,25 @@ namespace Settings
             FixMaxResolution();
             Screen.SetResolution(settings.Width, settings.Height, settings.fullScreenMode);
             QualitySettings.SetQualityLevel(settings.QualityLevel);
-            QualitySettings.vSyncCount = settings.VSync ? 1 : 0;
-            if(settings.VSync == false)
-                Application.targetFrameRate = settings.MaxFPS;
-            else
-                Application.targetFrameRate = -1;
+            ApplyFrames();
 
             player.SetVolume(settings.Mute, settings.MasterVolume, settings.MusicVolume, settings.EffectVolume);
 
             SaveToDisk();
         }
+
+        void ApplyFrames()
+        {
+            QualitySettings.vSyncCount = settings.VSync ? 1 : 0;
+            if (settings.VSync == false)
+            {
+                if(settings.LimitedFPS)
+                    Application.targetFrameRate = settings.MaxFPS;
+                else
+                    Application.targetFrameRate = -1;
+            }
+        }
+
 
         void SaveToDisk()
         {

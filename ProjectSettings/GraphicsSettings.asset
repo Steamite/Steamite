@@ -37,7 +37,7 @@ GraphicsSettings:
   m_PreloadedShaders: []
   m_PreloadShadersBatchTimeLimit: -1
   m_GraphicsStateCollection: {fileID: -6766982352335285333, guid: 47a81b88a92bc284a8216376209134c8, type: 3}
-  m_CollectionStartupAction: 2
+  m_CollectionStartupAction: 1
   m_TraceSavePath: TracedCollection
   m_TraceSendToEditor: 1
   m_AdditionalWarmupCollections: []

@@ -8,36 +8,43 @@
             <ui:Button text="Close" tooltip="Close" name="Close-Button" class="close-button"/>
             <ui:Label text="Settings" name="Settings-Header" style="font-size: 60px; -unity-text-align: middle-left; top: 0; bottom: 5%; margin-top: 0; margin-right: 5%; margin-bottom: 0; margin-left: auto; padding-top: 5px; padding-right: 0; padding-bottom: 5px; padding-left: 0;"/>
         </ui:VisualElement>
-        <ui:TabView style="min-height: 90%;">
-            <ui:Tab label="General" style="padding-top: 15px; padding-right: 15px; padding-bottom: 15px; padding-left: 15px; min-height: 100%;">
+        <ui:TabView style="flex-grow: 1;">
+            <ui:Tab label="Volume" style="padding-top: 15px; padding-right: 15px; padding-bottom: 15px; padding-left: 15px; min-height: 100%;">
                 <ui:ScrollView horizontal-scroller-visibility="Hidden">
                     <ui:VisualElement name="Group" style="flex-grow: 1;">
                         <ui:VisualElement style="flex-grow: 1; flex-direction: row; justify-content: space-between;">
                             <ui:Label text="Volume" class="param-title"/>
                             <ui:Toggle label="Mute" name="Music-Toggle" class="param" style="align-self: center; font-size: 30px;"/>
                         </ui:VisualElement>
-                        <ui:SliderInt label="Master" value="42" high-value="100" name="Master-Volume-Slider" fill="true" show-input-field="true" class="param" style="width: 100%;"/>
-                        <ui:SliderInt label="Music" value="42" high-value="100" name="Music-Volume-Slider" fill="true" show-input-field="true" class="param" style="width: 100%;"/>
-                        <ui:SliderInt label="Effects" value="42" high-value="100" name="Effect-Volume-Slider" fill="true" show-input-field="true" class="param" style="width: 100%;"/>
+                        <ui:SliderInt label="Master" value="42" high-value="100" name="Master-Volume-Slider" fill="true" show-input-field="true" class="param"/>
+                        <ui:SliderInt label="Music" value="42" high-value="100" name="Music-Volume-Slider" fill="true" show-input-field="true" class="param"/>
+                        <ui:SliderInt label="Effects" value="42" high-value="100" name="Effect-Volume-Slider" fill="true" show-input-field="true" class="param"/>
                     </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:Tab>
+            <ui:Tab label="Graphics" style="padding-top: 15px; padding-right: 15px; padding-bottom: 15px; padding-left: 15px; min-height: 100%;">
+                <ui:ScrollView horizontal-scroller-visibility="Hidden">
                     <ui:VisualElement name="Group" style="flex-grow: 1;">
                         <ui:VisualElement name="Title" style="flex-grow: 1; flex-direction: row; justify-content: space-between;">
                             <ui:Label text="Graphics" class="param-title"/>
                         </ui:VisualElement>
-                        <ui:DropdownField label="Dropdown" name="Fullscreen-Dropdown" class="param"/>
+                        <ui:DropdownField label="Window mode" name="Fullscreen-Dropdown" class="param"/>
                         <ui:Toggle label="Vsync" name="VSync-Toggle" class="param"/>
-                        <ui:DropdownField label="FPS limit" name="FPS-Dropdown" class="param"/>
+                        <ui:VisualElement enabled="false" name="FPS-Group">
+                            <ui:Toggle label="Limit FPS" name="FPS-Toggle" class="param"/>
+                            <ui:SliderInt label="FPS limit" value="42" high-value="100" show-input-field="true" name="FPS-Slider" fill="true" class="param"/>
+                        </ui:VisualElement>
                         <ui:DropdownField label="Resolution" name="Resolution-Dropdown" class="param"/>
                     </ui:VisualElement>
                 </ui:ScrollView>
-                <ui:VisualElement style="flex-direction: row; position: absolute; bottom: 0; padding-right: 0; padding-left: 0; padding-top: 0; padding-bottom: 0; width: 100%; justify-content: space-between;">
-                    <ui:Button text="Default" name="Reset-Settings-Button" class="settings-button" style="align-self: flex-end;"/>
-                    <ui:VisualElement name="VisualElement">
-                        <ui:Button text="Revert" name="Revert-Settings-Button" class="settings-button"/>
-                        <ui:Button text="Save" name="Save-Settings-Button" class="settings-button"/>
-                    </ui:VisualElement>
-                </ui:VisualElement>
             </ui:Tab>
         </ui:TabView>
+        <ui:VisualElement name="VisualElement" style="flex-direction: row; position: relative; padding-right: 10px; padding-left: 10px; padding-top: 10px; padding-bottom: 10px; width: 100%; justify-content: space-between;">
+            <ui:Button text="Default" name="Reset-Settings-Button" class="settings-button" style="align-self: flex-end;"/>
+            <ui:VisualElement name="VisualElement" style="flex-direction: row; width: 600px; justify-content: space-between;">
+                <ui:Button text="Revert" name="Revert-Settings-Button" class="settings-button"/>
+                <ui:Button text="Save" name="Save-Settings-Button" class="settings-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

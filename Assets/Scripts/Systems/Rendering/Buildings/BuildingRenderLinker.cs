@@ -18,7 +18,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
         public void Init(GridWorld world)
         {
             BuildingRenderSystem system = UploadBuildingData(world.WorldBuildings.GetInitialRenderData(), world.levelArray);
-            world.WorldBuildings.buildingRenderer = new(system.batches, system.args, system.argBuffer);
+            world.WorldBuildings.buildingRenderer = new(system.batches, system.args, system.argBuffer, system);
 
             world.AttachChange((LevelComponent level, int i, int newIndex) =>
             {

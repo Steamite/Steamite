@@ -63,7 +63,7 @@ namespace StartMenu
         public void OpenWindow(ClickEvent _ = null)
         {
             worlds.Open();
-            gameObject.GetComponent<MyMainMenu>().OpenWindow("new");
+            gameObject.GetComponent<MyMainMenu>().OpenWindow(0);
         }
 
         public void CloseWindow(ClickEvent _ = null) => gameObject.GetComponent<MyMainMenu>().CloseWindow();

@@ -174,7 +174,7 @@ namespace Buildings
                     {
                         inventory.Add(res);
                     }
-                    //manager.AddSupply(ent);
+                    jobOfferManager.AddSupplyJob(ent);
                 }
                 else
                 {
@@ -301,9 +301,7 @@ namespace Buildings
                 pts.Add(item);
             }
 
-            // TODO
-            // change to false in real, true is only for testing new constructions
-            CreateEntity(arrayIndex, blueprint.FillCost(true), pts);
+            CreateEntity(arrayIndex, blueprint.FillCost(), pts);
             points.Dispose();
 
 

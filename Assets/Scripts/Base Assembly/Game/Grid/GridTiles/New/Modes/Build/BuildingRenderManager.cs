@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using Unity.Collections;
+using Unity.Entities;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -18,9 +19,7 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes
         GraphicsBuffer argsBuffer;
         RenderBatch[] renderBatches;
         IndirectDrawIndexedArgs[] args;
-
-
-        public BuildingRenderManager(RenderBatch[] batches, IndirectDrawIndexedArgs[] args, GraphicsBuffer argsBuffer)
+        public BuildingRenderManager(RenderBatch[] batches, IndirectDrawIndexedArgs[] args, GraphicsBuffer argsBuffer, SystemBase renderSystem)
         {
             this.renderBatches = batches;
             this.args = args;

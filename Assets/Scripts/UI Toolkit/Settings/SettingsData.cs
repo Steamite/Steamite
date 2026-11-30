@@ -13,6 +13,7 @@ namespace Settings
         public int EffectVolume;// { get; set; }
 
         public bool VSync;// { get; set; }
+        public bool LimitedFPS;// { get; set; }
         public int MaxFPS;// { get; set; }
         public FullScreenMode fullScreenMode;// { get; set; }
         
@@ -29,6 +30,7 @@ namespace Settings
                    MusicVolume == data.MusicVolume &&
                    EffectVolume == data.EffectVolume &&
                    VSync == data.VSync &&
+                   LimitedFPS == data.LimitedFPS &&
                    MaxFPS == data.MaxFPS &&
                    fullScreenMode == data.fullScreenMode &&
                    Width == data.Width &&
@@ -44,6 +46,7 @@ namespace Settings
             hash.Add(MusicVolume);
             hash.Add(EffectVolume);
             hash.Add(VSync);
+            hash.Add(LimitedFPS);
             hash.Add(MaxFPS);
             hash.Add(fullScreenMode);
             hash.Add(Width);

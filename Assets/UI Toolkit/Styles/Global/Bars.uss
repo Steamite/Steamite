@@ -58,21 +58,20 @@
     background-color: var(--finished);
 }
 
-SliderInt {
-    width: 60%;
+.unity-slider-int__input {
     margin-left: 3%;
     margin-top: 0;
     margin-right: 0;
     margin-bottom: 0;
 }
 
-SliderInt #unity-text-field {
+.unity-slider-int__input #unity-text-field {
     width: 32%;
     -unity-text-align: upper-center;
     max-width: 33%;
 }
 
-SliderInt #unity-tracker {
+.unity-slider-int__input #unity-tracker {
     border-top-width: 3px;
     border-right-width: 3px;
     border-bottom-width: 3px;
@@ -95,7 +94,7 @@ SliderInt #unity-tracker {
     top: 11px;
 }
 
-SliderInt #unity-fill {
+.unity-base-slider #unity-fill {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
@@ -103,7 +102,7 @@ SliderInt #unity-fill {
     background-color: var(--text-secondary);
 }
 
-SliderInt #unity-dragger {
+.unity-slider-int__input #unity-dragger {
     border-top-left-radius: 2px;
     border-top-right-radius: 2px;
     border-bottom-right-radius: 2px;
@@ -122,6 +121,25 @@ SliderInt #unity-dragger {
     top: 20px;
 }
 
-SliderInt #unity-dragger:hover {
+.unity-slider-int__input #unity-dragger:disabled:hover {
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    border-bottom-left-radius: 2px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    height: 26px;
+    width: 6%;
+    background-color: var(--interactable);
+    border-top-color: var(--border);
+    border-right-color: var(--border);
+    border-bottom-color: var(--border);
+    border-left-color: var(--border);
+    top: 20px;
+}
+
+.unity-slider-int__input #unity-dragger:hover {
     background-color: var(--hover);
 }
