@@ -25,7 +25,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// Key is resource type <br/>
         /// Values is the entity that has atleast some resources
         /// </summary>
-        public NativeParallelMultiHashMap<byte, Entity> pickupResourcePlaces;
+        public NativeParallelMultiHashMap<byte, Entity> storagePlaces;
 
         /*
         /// <summary>
@@ -37,7 +37,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <summary>
         /// Jobs that need resources for constructing.
         /// </summary>
-        public NativeList<Entity> supplyConstructJobs;
+        public NativeList<Entity> supplyJobs;
+        public NativeList<Entity> impossibleSupplyJobs;
 
         /// <summary>
         /// Building to construct (final step)
@@ -53,14 +54,16 @@ namespace Assets.Scripts.Systems.Human.JobFind
             if (impossibleToDig.IsCreated)
                 impossibleToDig.Dispose();
 
-            if (supplyConstructJobs.IsCreated)
-                supplyConstructJobs.Dispose();
+            if (supplyJobs.IsCreated)
+                supplyJobs.Dispose();
+            if (impossibleSupplyJobs.IsCreated)
+                impossibleSupplyJobs.Dispose();
 
             if (constructionJobs.IsCreated)
                 constructionJobs.Dispose();
 
-            if (pickupResourcePlaces.IsCreated)
-                pickupResourcePlaces.Dispose();
+            if (storagePlaces.IsCreated)
+                storagePlaces.Dispose();
 
             if (assignedDigJobs.IsCreated)
                 assignedDigJobs.Dispose();

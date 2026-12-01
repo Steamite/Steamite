@@ -98,7 +98,7 @@ namespace JobFind
             {
 
             }*/
-            offers.supplyConstructJobs.Add(ent);
+            offers.supplyJobs.Add(ent);
         }
 
         public void CancelConstructionJob(Entity toCancel)
@@ -124,8 +124,9 @@ namespace JobFind
                 assignedConstructionJobs = new NativeList<EntityAssign>(10, Allocator.Persistent),
 
                 constructionJobs = new NativeList<Entity>(20, Allocator.Persistent),
-                supplyConstructJobs = new NativeList<Entity>(20, Allocator.Persistent),
-                pickupResourcePlaces = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent)
+                supplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
+                impossibleSupplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
+                storagePlaces = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent)
             };
 
             cancels = new()

@@ -37,6 +37,7 @@ namespace Assets.Scripts.Systems.Buildings
         /// </summary>
         public byte type;
         public byte stored;
+        public byte ordered;
         public byte cost;
 
         public readonly override string ToString()

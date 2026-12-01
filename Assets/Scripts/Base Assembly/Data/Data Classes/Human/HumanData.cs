@@ -69,7 +69,8 @@ namespace Humans
     {
         Free,
         Dig,
-        Construct
+        Construct,
+        Supply
     }
     /*
         [InternalBufferCapacity(3)]
