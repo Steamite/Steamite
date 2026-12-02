@@ -1,5 +1,3 @@
-
-
 .Icon {
     flex-grow: 0;
     width: 12.5%;
@@ -20,4 +18,8 @@
     align-items: center;
     height: 100%;
     width: 100%;
+}
+
+.unity-slider-int__input > #unity-text-field {
+    width: 20%;
 }

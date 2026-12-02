@@ -181,9 +181,11 @@ public class MapGenNew : MonoBehaviour
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();
         buildings.Add(TestBuilding(centerPos, 0, storageInventory));
 
-        centerPos -= 5;
-        
-        buildings.Add(TestConstruction(centerPos, 0, 2, wrappers, 2));
+        int2 constructionPos = new(centerPos, centerPos - 10);
+        buildings.Add(TestConstruction(constructionPos, 0, 2, wrappers, true, 2));
+
+        constructionPos.x += 10;
+        buildings.Add(TestConstruction(constructionPos, 0, 2, wrappers, false, 2));
 
 
         _width = levelDimensions.sizes[1] * chunkSize;
@@ -236,16 +238,16 @@ public class MapGenNew : MonoBehaviour
             isInConstruction);
     }
 
-    BuildingSaveData TestConstruction(int _centerPos, int level, short meshIndex, List<BuildingWrapper> wrappers, int rot = 0)
+    BuildingSaveData TestConstruction(int2 position, int level, short meshIndex, List<BuildingWrapper> wrappers, bool fill, int rot = 0)
     {
         return new BuildingSaveData(
             new BuildingRenderData()
             {
-                encodedLocalPosition = Recalculation.BuildingPosFromPos(_centerPos, level, rot),
+                encodedLocalPosition = Recalculation.BuildingPosFromPos(position, level, rot),
                 meshIndex = meshIndex,
             },
             // test without searching for resources
-            wrappers[meshIndex].FillCost(true).ToList(),
+            wrappers[meshIndex].FillCost(fill).ToList(),
             true);
     }
 

@@ -27,8 +27,18 @@ namespace Pathing
         [BurstCompile]
         public void Execute(ref PathfindComponent humanPosition, ref DynamicBuffer<PositionNode> nodes, ref RemainingTime remainingTime, EnabledRefRW<RemainingTime> time)
         {
-            Pathfind.FindPath(ref humanPosition, ref remainingTime, time, nodes, destination.positions, worldData);
+            int found = Pathfind.FindPath(ref humanPosition, nodes, destination.positions, worldData);
             
+            if (found != -1)
+            {
+                remainingTime.remainingTime = GameTime.DeltaTime;
+                time.ValueRW = true;
+            }
+            else
+            {
+                time.ValueRW = false;
+            }
+
         }
     }
     [BurstCompile]
@@ -48,12 +58,11 @@ namespace Pathing
         /// <returns></returns>
         [BurstCompile]
         public static int FindPath(
-            ref PathfindComponent humanPosition, 
-            ref RemainingTime remainingTime,
-            in EnabledRefRW<RemainingTime> time,
+            ref PathfindComponent humanPosition,
             in DynamicBuffer<PositionNode> nodes, 
             in NativeArray<int> destinations, 
             in WorldComponent worldData,
+            in bool removeLast = false,
             in NativeList<uint> digRegions = default)
         {
             k_InitMarker.Begin();
@@ -81,24 +90,18 @@ namespace Pathing
             k_InitMarker.End();
 
             pathfindingNew.Execute();
-            int foundIndex = EndSearch(ref humanPosition, nodes, worldData, positions, foundDestination);
-
-
-            // found a path
-            if (foundIndex != -1)
-            {
-                remainingTime.remainingTime = GameTime.DeltaTime;
-                time.ValueRW = true;
-            }
-            else
-            {
-                time.ValueRW = false;
-            }
+            int foundIndex = EndSearch(ref humanPosition, nodes, worldData, positions, foundDestination, removeLast);
 
             return foundIndex;
         }
 
-        static int EndSearch(ref PathfindComponent humanPosition, in DynamicBuffer<PositionNode> nodes, WorldComponent worldData, NativeList<int> positions, NativeReference<int> foundDestination)
+        static int EndSearch(
+            ref PathfindComponent humanPosition, 
+            in DynamicBuffer<PositionNode> nodes, 
+            WorldComponent worldData, 
+            NativeList<int> positions, 
+            NativeReference<int> foundDestination,
+            bool removeLast)
         {
             k_FinishMarker.Begin();
             nodes.Clear();
@@ -111,24 +114,31 @@ namespace Pathing
 
                 return -1;
             }
-
-            humanPosition.currentWaypoint = 0;
-            for (int i = 1; i < positions.Length; i++)
+            int len = removeLast ? positions.Length - 1 : positions.Length; 
+            
+            // doesn't count the first node
+            if (len <= 1)
+                humanPosition.currentWaypoint = -1;
+            else
             {
-                int levelPosition = positions[i] % worldData.largestGridSize;
-                int yPosition = positions[i] / worldData.largestGridSize;
-
-                int2 pos = new int2(
-                    positions[i] % worldData.LargestLevelDimensionScaled,
-                    levelPosition / worldData.LargestLevelDimensionScaled);
-
-                nodes.Add(new()
+                humanPosition.currentWaypoint = 0;
+                for (int i = 1; i < len; i++)
                 {
-                    position = new(
-                    pos.x,
-                    yPosition,
-                    pos.y)
-                });
+                    int levelPosition = positions[i] % worldData.largestGridSize;
+                    int yPosition = positions[i] / worldData.largestGridSize;
+
+                    int2 pos = new int2(
+                        positions[i] % worldData.LargestLevelDimensionScaled,
+                        levelPosition / worldData.LargestLevelDimensionScaled);
+
+                    nodes.Add(new()
+                    {
+                        position = new(
+                        pos.x,
+                        yPosition,
+                        pos.y)
+                    });
+                }
             }
 
             int val = foundDestination.Value;

@@ -38,6 +38,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// Jobs that need resources for constructing.
         /// </summary>
         public NativeList<Entity> supplyJobs;
+        public NativeList<Entity> filledSupplyJobs;
         public NativeList<Entity> impossibleSupplyJobs;
 
         /// <summary>
@@ -56,6 +57,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             if (supplyJobs.IsCreated)
                 supplyJobs.Dispose();
+            if (filledSupplyJobs.IsCreated)
+                filledSupplyJobs.Dispose();
             if (impossibleSupplyJobs.IsCreated)
                 impossibleSupplyJobs.Dispose();
 
@@ -93,7 +96,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// </summary>
         public NativeList<int> positionsToCancel;
         public NativeList<Entity> constructionsToCancel;
-
+        public NativeList<Entity> supplyCancel;
 
         public void Dispose()
         {
@@ -103,6 +106,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             if (constructionsToCancel.IsCreated)
                 constructionsToCancel.Dispose();
+
+            if (supplyCancel.IsCreated)
+                supplyCancel.Dispose();
         }
     }
 }

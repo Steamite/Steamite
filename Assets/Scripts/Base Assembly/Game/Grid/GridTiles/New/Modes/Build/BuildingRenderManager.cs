@@ -80,7 +80,7 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes
 
         public void MoveBlueprint(uint pos)
         {
-            pos = Recalculation.BuildingPosToFixedBuildingPos(pos, SceneRefs.World.currentLevel.offsetsScaled);
+            pos = Recalculation.LocalBuildingPosToWorldBuildingPos(pos, SceneRefs.World.currentLevel.offsetsScaled);
 
             renderBatches[0].instanceData[0] = pos;
             renderBatches[0].UpdateInstanceData();

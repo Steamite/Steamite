@@ -110,7 +110,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
 
                 RenderBatch batch = renderBatches[batchIndex];
 
-                position = Recalculation.BuildingPosToFixedBuildingPos(position, levels[y].offsetsScaled);
+                position = Recalculation.LocalBuildingPosToWorldBuildingPos(position, levels[y].offsetsScaled);
                 batch.instanceData[batch.numberOfItems] = position;
 
                 build.renderIndex = (short)(batch.startIndex + batch.numberOfItems);

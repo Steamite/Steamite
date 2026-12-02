@@ -33,7 +33,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             offers.impossibleSupplyJobs.AddRange(offers.supplyJobs);
             offers.supplyJobs.Clear();
 
-            for (int i = offers.impossibleSupplyJobs.Count - 1; i >= 0; i++)// offers.impossibleSupplyJobs var supply in offers.impossibleSupplyJobs)
+            for (int i = offers.impossibleSupplyJobs.Count - 1; i >= 0; i--)// offers.impossibleSupplyJobs var supply in offers.impossibleSupplyJobs)
             {
                 var supply = offers.impossibleSupplyJobs[i];
                 var invent = inventories[supply];
@@ -44,6 +44,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     {
                         offers.supplyJobs.Add(supply);
                         offers.impossibleSupplyJobs.RemoveAt(i);
+                        break;
                     }
                 }
             }

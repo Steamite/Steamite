@@ -8,13 +8,13 @@ using UnityEngine;
 
 namespace Pathing
 {
-    public class PathfindPrefabAuthoring : MonoBehaviour
+    public class HumanPrefabAuthoring : MonoBehaviour
     {
         [SerializeField] HumanPrefabData prefabData;
 
-        class PathfindPrefabBaker : Baker<PathfindPrefabAuthoring>
+        class PathfindPrefabBaker : Baker<HumanPrefabAuthoring>
         {
-            public override void Bake(PathfindPrefabAuthoring authoring)
+            public override void Bake(HumanPrefabAuthoring authoring)
             {
                 int count = authoring.prefabData.count;
                 float speed = authoring.prefabData.speed;
@@ -24,11 +24,13 @@ namespace Pathing
                 AddComponent<Prefab>(ent);
 
                 AddComponent<PathfindComponent>(ent, new() { position = 6008});
-                AddComponent<HumanJobData>(ent, new() { jobType = JobType.Free, buildingInterest = default, targetPosition = -1});
+
+                AddComponent<HumanJobData>(ent, new() { jobType = JobType.Free, buildingInterest = Entity.Null, targetPosition = -1, destinationInterest = Entity.Null, targetLevel = -1});
                 AddComponent<RemainingTime>(ent, new() { remainingTime = 0 });
                 SetComponentEnabled<RemainingTime>(ent, false);
                 SetComponentEnabled<HumanJobData>(ent, false);
-                //AddComponent<HumanIsFree>(ent, new());
+
+                AddComponent<HumanInventory>(ent);
                 AddBuffer<PositionNode>(ent);
 
                 var e = CreateAdditionalEntity(TransformUsageFlags.None);

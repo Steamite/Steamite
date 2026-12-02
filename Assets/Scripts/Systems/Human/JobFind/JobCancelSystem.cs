@@ -26,85 +26,15 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var times = SystemAPI.GetComponentLookup<RemainingTime>();
             var pathfind = SystemAPI.GetComponentLookup<PathfindComponent>();
             var positionNodes = SystemAPI.GetBufferLookup<PositionNode>();
+            
             CancelDigs(offers, cancels, humans, times, pathfind, positionNodes);
-
-            foreach (var item in cancels.constructionsToCancel)
-            {
-                bool found = false;
-                for (int i = 0; i < offers.constructionJobs.Count; i++)
-                {
-                    if (offers.constructionJobs[i] == item)
-                    {
-                        found = true;
-                        offers.constructionJobs.RemoveAt(i);
-                        break;
-                    }
-                }
-                if (found)
-                    continue;
-                
-                for (int i = 0; i < offers.assignedConstructionJobs.Count; i++)
-                {
-                    if (offers.assignedConstructionJobs[i].building == item)
-                    {
-                        FreeHuman(ref humans, ref times, ref pathfind, ref positionNodes, offers.assignedConstructionJobs[i].assignHuman);
-
-                        offers.assignedConstructionJobs.RemoveAt(i);
-                        break;
-                    }
-                }
-            }
+            CancelConstruction(offers, cancels, humans, times, pathfind, positionNodes);
+            //CancelSupply(offers, cancels, humans, times, pathfind, positionNodes);
 
             cancels.positionsToCancel.Clear();
         }
 
-        private static void CancelDigs(JobOffersComponent offers, JobCancelComponent cancels, ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes)
-        {
-            foreach (var position in cancels.positionsToCancel)
-            {
-                bool found = false;
-                for (int i = 0; i < offers.impossibleToDig.Count; i++)
-                {
-                    if (offers.impossibleToDig[i] == position)
-                    {
-                        found = true;
-                        offers.impossibleToDig.RemoveAt(i);
-                        break;
-                    }
-                }
-                if (found)
-                    continue;
-
-                for (int i = 0; i < offers.digJobs.Count; i++)
-                {
-                    if (offers.digJobs[i] == position)
-                    {
-                        found = true;
-                        offers.digJobs.RemoveAt(i);
-                        offers.digRegions.RemoveAt(i);
-                        break;
-                    }
-                }
-                if (found)
-                    continue;
-
-
-                for (int i = 0; i < offers.assignedDigJobs.Count; i++)
-                {
-                    if (offers.assignedDigJobs[i].position == position)
-                    {
-                        var ent = offers.assignedDigJobs[i].assignHuman;
-                        FreeHuman(ref humans, ref times, ref pathfind, ref positionNodes, ent);
-
-                        offers.assignedDigJobs.RemoveAt(i);
-
-                        break;
-                    }
-                }
-            }
-        }
-
-        private static void FreeHuman(ref ComponentLookup<HumanJobData> humans, ref ComponentLookup<RemainingTime> times, ref ComponentLookup<PathfindComponent> pathfind, ref BufferLookup<PositionNode> positionNodes, Entity ent)
+        static void FreeHuman(ref ComponentLookup<HumanJobData> humans, ref ComponentLookup<RemainingTime> times, ref ComponentLookup<PathfindComponent> pathfind, ref BufferLookup<PositionNode> positionNodes, Entity ent)
         {
             humans.SetComponentEnabled(ent, false);
             times.SetComponentEnabled(ent, false);

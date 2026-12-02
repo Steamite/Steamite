@@ -83,9 +83,30 @@ public static class Recalculation
             levelArray[levelIndex].dimensionsScaled);
     }
 
-    public static uint BuildingPosToFixedBuildingPos(uint pos, int offsetsScaled)
-    {
+    public static int2 WorldPosFromWorldIndex(int world, int levelGridDim)
+        => new(world % levelGridDim, world / levelGridDim);
 
+    public static int3 GlobalPosFromGlobalIndex(int global, int levelDimScaled, int levelGridSize)
+    {
+        int levelIndex = global / levelGridSize;
+
+        int2 pos = WorldPosFromWorldIndex(
+            global % levelGridSize,
+            levelDimScaled);
+
+        return new(pos.x, levelIndex, pos.y);
+    }
+
+    #region Buildings
+
+    /// <summary>
+    /// Adding offset to the local position to create world position.
+    /// </summary>
+    /// <param name="pos"></param>
+    /// <param name="offsetsScaled"></param>
+    /// <returns></returns>
+    public static uint LocalBuildingPosToWorldBuildingPos(uint pos, int offsetsScaled)
+    {
         uint offset = (uint)offsetsScaled;
         uint x = (pos & 0x3FF) + offset;
         uint z = ((pos >> 10) & 0x3FF) + offset;
@@ -96,14 +117,20 @@ public static class Recalculation
     /// <summary>
     /// See: <see cref="BuildingRenderData.encodedLocalPosition"/>
     /// </summary>
-    /// <param name="posToPlace"></param>
-    /// <param name="level"></param>
+    /// <param name="pos">adsadsa</param>
+    /// <param name="level">dsa</param>
     /// <param name="rot"></param>
     /// <returns></returns>
-    public static uint BuildingPosFromPos(int posToPlace, int level, int rot) => (uint)(
-        (posToPlace & 0x3FF) | 
-        ((posToPlace & 0x3FF) << 10) | 
+    public static uint BuildingPosFromPos(int pos, int level, int rot) 
+        => BuildingPosFromPos(new int2(pos, pos), level, rot);
+    
+    /// <inheritdoc cref="BuildingPosFromPos(int, int, int)"/>
+    public static uint BuildingPosFromPos(int2 pos, int level, int rot) => (uint)(
+        (pos.x & 0x3FF) |
+        ((pos.y & 0x3FF) << 10) |
         ((level & 0x7) << 20) |
-        ((rot & 0x3) << 22));
+        ((rot & 0x3) << 23));
+
+    #endregion
 }
 

@@ -56,6 +56,10 @@ namespace Assets.Scripts.Systems.Human.JobFind
     }
 */
 
+    /// <summary>
+    /// Only the header of the system.
+    /// All specific jobs have their own file.
+    /// </summary>
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(JobCheckAvailabilitySystem))]
     [BurstCompile]
     public partial struct JobFindingSystem : ISystem
@@ -75,7 +79,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
 
 
-            if (offers.digJobs.Count == 0 && offers.constructionJobs.Count == 0)
+            if (AreThereJobs(offers))
                 return;
 
             var world = SystemAPI.GetSingleton<WorldComponent>();
@@ -83,225 +87,43 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             var entryPoints = SystemAPI.GetBufferLookup<EntryPoints>();
 
-            BufferLookup<StorageComponent> storageLookups;
+            BufferLookup<StorageComponent> storageLookups = default;
+            BufferLookup<ConstructionInventory> constructionLookups = default;
             if(offers.supplyJobs.Count > 0)
             {
                 storageLookups = SystemAPI.GetBufferLookup<StorageComponent>();
-
+                constructionLookups = SystemAPI.GetBufferLookup<ConstructionInventory>();
             }
 
-            foreach ((var pathfind, var nodes, var job, var hasJob, var remainingTime,  var time, var humanEntity) in SystemAPI.Query<
+            foreach ((var pathfind, var nodes, var job, var inventory, var hasJob, var time, var humanEntity) in SystemAPI.Query<
                     RefRW<PathfindComponent>,
                     DynamicBuffer<PositionNode>,
                     RefRW<HumanJobData>,
+                    RefRW<HumanInventory>,
                     EnabledRefRW<HumanJobData>,
-                    RefRW<RemainingTime>,
                     EnabledRefRW<RemainingTime>>()
                     .WithDisabled<HumanJobData>()
                     .WithPresent<RemainingTime>()
                     .WithEntityAccess())
             {
-                if (offers.digJobs.Count == 0 && offers.constructionJobs.Count == 0)
+                if (AreThereJobs(offers))
                     break;
 
-                bool found = false;
-                found |= FindDigJobs(offers, world, levels, pathfind, nodes, job, remainingTime, time, humanEntity);
-                if (found == false)
-                    found |= FindConstructionJob(offers, world, levels, pathfind, nodes, job, remainingTime, time, entryPoints, humanEntity);
-
+                bool found = 
+                    FindDigJobs(offers, world, levels, pathfind, nodes, job, humanEntity) || 
+                    
+                    FindConstructionJob(offers, world, levels, pathfind, nodes, job, entryPoints, humanEntity) ||
+                    
+                    FindSupplyJob(offers, world, levels, pathfind, nodes, job, entryPoints, constructionLookups, storageLookups, inventory, humanEntity);
 
                 if (found)
+                {
                     hasJob.ValueRW = true;
-            }
-        }
-
-        private static bool FindDigJobs(JobOffersComponent offers, WorldComponent world, DynamicBuffer<LevelComponent> levels, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanJobData> job, RefRW<RemainingTime> remainingTime, EnabledRefRW<RemainingTime> time, Entity humanEntity)
-        {
-            if (offers.digJobs.Count == 0)
-                return false;
-
-            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, ref remainingTime.ValueRW, time, nodes, offers.digJobs.AsArray(), world, offers.digRegions);
-            if (i == -1)
-                return false;
-
-            if (nodes.Length > 0)
-                nodes.RemoveAt(nodes.Length - 1);
-
-            if (nodes.Length == 0)
-                pathfind.ValueRW.currentWaypoint = -1;
-
-            int levelNumber = offers.digJobs[i] / world.largestGridSize;
-            int onLevel = offers.digJobs[i] % world.largestGridSize;
-
-            int2 levelPosition = new int2(
-                onLevel % world.LargestLevelDimensionScaled,
-                onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].offsetsScaled;
-
-            job.ValueRW.targetLevel = levelNumber;
-            job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].dimensionsScaled);
-            job.ValueRW.jobType = JobType.Dig;
-
-            offers.assignedDigJobs.Add(new() { assignHuman = humanEntity, position = offers.digJobs[i] });
-            offers.digJobs.RemoveAt(i);
-            offers.digRegions.RemoveAt(i);
-            return true;
-        }
-
-        private static bool FindConstructionJob(JobOffersComponent offers, WorldComponent world, DynamicBuffer<LevelComponent> levels, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanJobData> job, RefRW<RemainingTime> remainingTime, EnabledRefRW<RemainingTime> time, BufferLookup<EntryPoints> bufferLookup, Entity humanEntity)
-        {
-            if (offers.constructionJobs.Count == 0)
-                return false;
-
-
-            // create positions, maybe cache them?
-            NativeList<int> entryPoints = new(offers.constructionJobs.Count * 3, Allocator.TempJob);
-            NativeArray<int> indexes = new(offers.constructionJobs.Count, Allocator.TempJob);
-            int start = 0;
-            for (int x = 0; x < offers.constructionJobs.Count; x++)// var construction in offers.constructionJobs)
-            {
-                var construction = offers.constructionJobs[x];
-                indexes[x] = start;
-
-                foreach (var point in bufferLookup[construction])
-                {
-                    entryPoints.Add(point.position);
-                    start++;
+                    time.ValueRW = true;
                 }
             }
-
-            int entryPointIndex = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, ref remainingTime.ValueRW, time, nodes, entryPoints.AsArray(), world);
-            if (entryPointIndex == -1)
-            {
-                indexes.Dispose();
-                entryPoints.Dispose();
-                return false;
-            }
-
-            // get the building index
-            int buildingIndex = indexes.Length - 1;
-            for (int j = 1; j < indexes.Length; j++)
-            {
-                if (indexes[j] <= entryPointIndex)
-                {
-                    buildingIndex = j - 1;
-                    break;
-                }
-            }
-            indexes.Dispose();
-
-            // filter path
-            if (nodes.Length == 0)
-                pathfind.ValueRW.currentWaypoint = -1;
-
-
-            int levelNumber = entryPoints[entryPointIndex] / world.largestGridSize;
-            int onLevel = entryPoints[entryPointIndex] % world.largestGridSize;
-
-            int2 levelPosition = new int2(
-                onLevel % world.LargestLevelDimensionScaled,
-                onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].offsetsScaled;
-
-            job.ValueRW.targetLevel = levelNumber;
-            job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].dimensionsScaled);
-            job.ValueRW.buildingInterest = offers.constructionJobs[buildingIndex];
-            job.ValueRW.jobType = JobType.Construct;
-
-            offers.assignedConstructionJobs.Add(new() { assignHuman = humanEntity, building = offers.constructionJobs[buildingIndex] });
-            offers.constructionJobs.RemoveAt(buildingIndex);
-
-            entryPoints.Dispose();
-            return true;
         }
-
-        private static bool FindSupplyJob(JobOffersComponent offers, WorldComponent world, DynamicBuffer<LevelComponent> levels, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanJobData> job, RefRW<RemainingTime> remainingTime, EnabledRefRW<RemainingTime> time, BufferLookup<EntryPoints> bufferLookup, BufferLookup<ConstructionInventory> constructionLookup, BufferLookup<StorageComponent> storageLookups, Entity humanEntity)
-        {
-            if (offers.supplyJobs.Count == 0)
-                return false;
-
-            // create positions, maybe cache them, like rocks?
-            NativeList<Entity> supplyJobs = offers.supplyJobs;
-
-            NativeList<int> entryPoints = new(offers.supplyJobs.Count * 3, Allocator.TempJob);
-            NativeArray<int> indexes = new(offers.supplyJobs.Count, Allocator.TempJob);
-
-            int start = 0;
-
-            for (int x = 0; x < supplyJobs.Count; x ++)// var construction in offers.constructionJobs)
-            {
-                var construction = supplyJobs[x];
-                indexes[x] = start;
-
-                /*var inventory = constructionLookup[construction];
-                bool hasSources = false;
-                foreach (ConstructionInventory invent in inventory)
-                {
-                    byte resType = invent.type;
-                    int done = invent.ordered + invent.stored;
-                    
-                    if(done < invent.cost)
-                    {
-                        if(offers.storagePlaces.TryGetFirstValue(resType, out Entity store, out var iterator))
-                        {
-                            hasSources = true;
-                            while (offers.storagePlaces.TryGetNextValue(out store, ref iterator))
-                            {
-
-                            }
-                        }
-                    }
-                }
-
-
-                foreach (var point in bufferLookup[construction])
-                {
-                    entryPoints.Add(point.position);
-                    start++;
-                }*/
-            }
-            
-
-            int entryPointIndex = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, ref remainingTime.ValueRW, time, nodes, entryPoints.AsArray(), world);
-            if (entryPointIndex == -1)
-            {
-                indexes.Dispose();
-                entryPoints.Dispose();
-                return false;
-            }
-
-            // get the building index
-            int buildingIndex = indexes.Length - 1;
-            for (int j = 1; j < indexes.Length; j++)
-            {
-                if (indexes[j] <= entryPointIndex)
-                {
-                    buildingIndex = j - 1;
-                    break;
-                }
-            }
-            indexes.Dispose();
-
-            // filter path
-            if (nodes.Length == 0)
-                pathfind.ValueRW.currentWaypoint = -1;
-
-
-            int levelNumber = entryPoints[entryPointIndex] / world.largestGridSize;
-            int onLevel = entryPoints[entryPointIndex] % world.largestGridSize;
-
-            int2 levelPosition = new int2(
-                onLevel % world.LargestLevelDimensionScaled,
-                onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].offsetsScaled;
-
-            job.ValueRW.targetLevel = levelNumber;
-            job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].dimensionsScaled);
-            job.ValueRW.buildingInterest = offers.constructionJobs[buildingIndex];
-            job.ValueRW.jobType = JobType.Supply;
-
-            offers.assignedConstructionJobs.Add(new() { assignHuman = humanEntity, building = offers.constructionJobs[buildingIndex] });
-            offers.constructionJobs.RemoveAt(buildingIndex);
-            
-            entryPoints.Dispose();
-            return true;
-        }
+        bool AreThereJobs(JobOffersComponent offers)
+            => offers.digJobs.Count == 0 && offers.constructionJobs.Count == 0 && offers.supplyJobs.Count == 0;
     }
 }

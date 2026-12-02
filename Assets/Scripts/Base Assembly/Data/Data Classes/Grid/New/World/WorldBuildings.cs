@@ -166,6 +166,7 @@ namespace Buildings
                     }
                     sum += item.cost;
                 }
+
                 if (needsResources)
                 {
                     state |= BuildingState.WaitingForResources;
@@ -200,6 +201,8 @@ namespace Buildings
                         amountReal = res.stored, 
                         amountAvailable = res.cost
                     });
+
+                    jobOfferManager.AddStorage(res.type, ent);
                 }
             }
 

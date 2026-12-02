@@ -6,8 +6,8 @@ using Unity.Mathematics;
 
 namespace Humans
 {
-    [InternalBufferCapacity(3)]
-    public struct HumanInventory : IBufferElementData
+    //[InternalBufferCapacity(3)]
+    public struct HumanInventory : IComponentData
     {
         /// <summary>
         /// 0 - 3
@@ -15,6 +15,9 @@ namespace Humans
         /// </summary>
         public byte type;
         public byte stored;
+        /// <summary>
+        /// can be theoreticaly remove (and use just stored, if there's one storage trip)
+        /// </summary>
         public byte ordered;
     }
 
@@ -39,6 +42,7 @@ namespace Humans
         public float3 position;
     }
 
+
     /// <summary>
     /// Enabled only the worker has an active job
     /// </summary>
@@ -47,6 +51,7 @@ namespace Humans
         public int targetLevel;
         public int targetPosition;
         public Entity buildingInterest;
+        public Entity destinationInterest;
 
         public JobType jobType;
 
@@ -55,6 +60,7 @@ namespace Humans
             targetLevel = -1;
             targetPosition = -1;
             buildingInterest = Entity.Null;
+            destinationInterest = Entity.Null;
             jobType = JobType.Free;
         }
     }
@@ -70,6 +76,7 @@ namespace Humans
         Free,
         Dig,
         Construct,
+        Pickup,
         Supply
     }
     /*
