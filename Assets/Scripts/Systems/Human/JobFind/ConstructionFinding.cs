@@ -51,21 +51,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 }
             }
             indexes.Dispose();
-/*
-            // filter path
-            if (nodes.Length == 0)
-                pathfind.ValueRW.currentWaypoint = -1;*/
 
+            job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
+                        entryPoints[entryPointIndex],
+                        levels.AsNativeArray(),
+                        world.largestGridSize,
+                        out job.ValueRW.targetLevel);
 
-            int levelNumber = entryPoints[entryPointIndex] / world.largestGridSize;
-            int onLevel = entryPoints[entryPointIndex] % world.largestGridSize;
-
-            int2 levelPosition = new int2(
-                onLevel % world.LargestLevelDimensionScaled,
-                onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].offsetsScaled;
-
-            job.ValueRW.targetLevel = levelNumber;
-            job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].dimensionsScaled);
             job.ValueRW.buildingInterest = offers.constructionJobs[buildingIndex];
             job.ValueRW.jobType = JobType.Construct;
 

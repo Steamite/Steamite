@@ -31,7 +31,6 @@ namespace Assets.Scripts.Systems.Human.JobFind
             CancelConstruction(offers, cancels, humans, times, pathfind, positionNodes);
             //CancelSupply(offers, cancels, humans, times, pathfind, positionNodes);
 
-            cancels.positionsToCancel.Clear();
         }
 
         static void FreeHuman(ref ComponentLookup<HumanJobData> humans, ref ComponentLookup<RemainingTime> times, ref ComponentLookup<PathfindComponent> pathfind, ref BufferLookup<PositionNode> positionNodes, Entity ent)

@@ -54,16 +54,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
 
 
-            int levelNumber = entryPoints[entryPointIndex] / world.largestGridSize;
-            int onLevel = entryPoints[entryPointIndex] % world.largestGridSize;
+            job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
+                        entryPoints[entryPointIndex],
+                        levels.AsNativeArray(),
+                        world.largestGridSize,
+                        out job.ValueRW.targetLevel);
 
-            int2 levelPosition = new int2(
-                onLevel % world.LargestLevelDimensionScaled,
-                onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].offsetsScaled;
-
-            job.ValueRW.targetLevel = levelNumber;
-            job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].dimensionsScaled);
-            
             job.ValueRW.buildingInterest = storageEntity;
             job.ValueRW.destinationInterest = offers.supplyJobs[0];
             job.ValueRW.jobType = JobType.Pickup;
@@ -79,7 +75,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             bool finished = true;
             foreach (var item in destination)
             {
-                if(item.cost < (item.stored + item.ordered))
+                if(item.cost > (item.stored + item.ordered))
                 {
                     finished = false;
                     break;

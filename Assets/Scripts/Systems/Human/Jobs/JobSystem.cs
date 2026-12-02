@@ -6,12 +6,12 @@ using Grid.New;
 using Humans;
 using JobFind;
 using Pathing;
-using Rendering;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Jobs;
+using Unity.Mathematics;
+using UnityEngine;
+using UnityEngine.LightTransport;
 
 namespace Assets.Scripts.Systems.Human.Jobs
 {
@@ -35,6 +35,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             var levels = SystemAPI.GetSingletonBuffer<LevelComponent>();
             var overlayBuffers = SystemAPI.GetSingletonBuffer<OverlayComponent>();
 
+            var jobOffers = SystemAPI.GetSingletonRW<JobOffersComponent>();
             var change = SystemAPI.GetSingletonRW<OverlayChangeComponent>();
 
             var jobCancel = SystemAPI.GetSingleton<JobCancelComponent>();
@@ -74,7 +75,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 else if (jobData.ValueRO.jobType == JobType.Pickup)
                 {
                     Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.buildingInterest, time);
-                    /*jobData.ValueRW.jobType = JobType.Supply;
+                    
 
                     var epBuffer = entryPointLookup[jobData.ValueRO.destinationInterest];
                     NativeArray<int> entryPoints = new(epBuffer.Length, Allocator.TempJob);
@@ -84,14 +85,40 @@ namespace Assets.Scripts.Systems.Human.Jobs
                     }
 
                     int found = Pathing.Pathfind.FindPath(ref pathing.ValueRW, nodes, entryPoints, worldComponent);
-                    entryPoints.Dispose();*/
+                    if(found == -1)
+                    {
+                        entryPoints.Dispose();
+                        Debug.LogError("Problem!");
+                        Debug.LogError("Problem!");
+                        Debug.LogError("Problem!");
+                        Debug.LogError("Problem!");
+                        Debug.LogError("Problem!");
+                        Debug.LogError("Problem!");
+                        return;
+                    }
+
+
+                    jobData.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
+                        entryPoints[found], 
+                        levels.AsNativeArray(), 
+                        worldComponent.largestGridSize, 
+                        out jobData.ValueRW.targetLevel);
+                    jobData.ValueRW.jobType = JobType.Supply;
+                    entryPoints.Dispose();
                 }
                 else if(jobData.ValueRO.jobType == JobType.Supply)
                 {
-                    if(Store(supplyLookup, ref inventory.ValueRW, jobData.ValueRO.destinationInterest, time))
+                    var ent = jobData.ValueRO.destinationInterest;
+                    if (Store(supplyLookup, ref inventory.ValueRW, ent, time))
                     {
-                        jobCancel.supplyCancel.Add(jobData.ValueRO.destinationInterest);
+                        ecb.RemoveComponent<ConstructionInventory>(ent);
+                        ecb.AddComponent<ConstructionProgressComponent>(ent);
+                        buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
+                        jobCancel.supplyCancel.Add(ent);
+                        jobOffers.ValueRO.constructionJobs.Add(ent);
                     }
+
+                    jobData.ValueRW.Clear();
                 }
             }
         }
