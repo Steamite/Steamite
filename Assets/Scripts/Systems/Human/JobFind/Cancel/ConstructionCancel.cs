@@ -42,6 +42,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     }
                 }
             }
+            // clear supply
             cancels.constructionsToCancel.Clear();
         }
     }

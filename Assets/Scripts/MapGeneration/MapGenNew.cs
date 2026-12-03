@@ -204,7 +204,7 @@ public class MapGenNew : MonoBehaviour
             NativeList<int> points = new NativeList<int>(10, Allocator.TempJob);
             BuildingChanges.MarkTiles(
                 wrappers[b.data.meshIndex].blueprint,
-                b.data,
+                b.data.encodedLocalPosition,
                 i,
                 ref worldComponent,
                 in levelArray,

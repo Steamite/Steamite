@@ -28,6 +28,7 @@ namespace Assets.Scripts.Systems.Buildings
         public float maxProgress;
     }
 
+
     [InternalBufferCapacity(3)]
     public struct ConstructionInventory : IBufferElementData
     {

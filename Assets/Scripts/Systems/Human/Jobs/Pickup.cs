@@ -13,6 +13,8 @@ namespace Assets.Scripts.Systems.Human.Jobs
             Entity buildingInterest,
             RefRW<RemainingTime> time)
         {
+            // TODO: use time to make the transfer take time
+
             byte invType = inventory.type;
 
             var storageComponent = storageLookup[buildingInterest];

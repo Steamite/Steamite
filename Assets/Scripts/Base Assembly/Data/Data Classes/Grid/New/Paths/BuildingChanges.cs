@@ -14,7 +14,7 @@ public static class BuildingChanges
 
     public static void MarkTiles(
         BuildingGrid blueprint, 
-        BuildingRenderData renderData,
+        uint encodedLocalPosition,
         int arrayIndex,
         ref WorldComponent worldComponent,
         in NativeArray<LevelComponent> levelArray,
@@ -22,28 +22,19 @@ public static class BuildingChanges
         ref NativeList<int> entryPoints,
         bool runtime = true)
     {
-        uint encodedPosition = renderData.encodedLocalPosition;
-        int levelIndex = (int)(encodedPosition >> 20) & 0x3;
-
-        int2 worldPos = 
-            new int2(
-                (int)encodedPosition & 0x3FF, 
-                (int)(encodedPosition >> 10) & 0x3FF) 
-            + levelArray[levelIndex].offsetsScaled;
-
+        int2 worldPos = Recalculation.WorldPosFromBuildingPos(
+            encodedLocalPosition,
+            out int levelIndex,
+            out int rot) + levelArray[levelIndex].offsetsScaled;
 
         int2 size = blueprint.size;
-        size.y -= 1;
-        uint rot = (renderData.encodedLocalPosition >> 23) & 0x3;
-
-
         int2 worldTemp;
-        int index = 0;
+        int tileIndex = 0;
 
         LevelComponent level = levelArray[levelIndex];
         OverlayComponent overlay = overlays[levelIndex];
 
-        for (int i = -1; i < size.y; i++)
+        for (int i = -1; i < size.y - 1; i++)
         {
             for (int j = 0; j < size.x; j++)
             {
@@ -55,7 +46,7 @@ public static class BuildingChanges
                 int locaIndex = Recalculation.LocalIndexFromWorldPos(worldTemp, level.offsetsScaled, level.dimensionsScaled);
 
                 LevelGridTile tile = default;
-                switch (blueprint.itemArray[index])
+                switch (blueprint.itemArray[tileIndex])
                 {
                     case GridItemType.Road:
                         tile = LevelGridTile.Building(arrayIndex);
@@ -67,7 +58,7 @@ public static class BuildingChanges
                         tile = LevelGridTile.Elevator(arrayIndex);
                         break;
                     case GridItemType.Entrance:
-                        index++;
+                        tileIndex++;
                         int worldIndex = OverlayChanges.SetEntrance(worldTemp, true, ref level, ref overlay, worldComponent.LargestLevelDimensionScaled);
                         entryPoints.Add(worldIndex + (levelIndex * worldComponent.largestGridSize));
                         continue;
@@ -90,36 +81,31 @@ public static class BuildingChanges
 
 
 
-                index++;
+                tileIndex++;
             }
         }
     }
 
     public static void UnMarkTiles(
         BuildingGrid blueprint, 
-        in BuildingRenderData buildingRenderData, 
+        in uint encodedLocalPosition, 
         ref WorldComponent worldComponent, 
         in NativeArray<LevelComponent> levelArray,
         ref NativeArray<OverlayComponent> overlays)
     {
-        int2 size = blueprint.size;
-        size.y -= 1;
-        uint rot = (buildingRenderData.encodedLocalPosition >> 23) & 0x3;
-
-        int2 worldPos = new int2(
-            (int)buildingRenderData.encodedLocalPosition & 0x3FF,
-            (int)(buildingRenderData.encodedLocalPosition >> 10) & 0x3FF);
-        int levelIndex = (int)(buildingRenderData.encodedLocalPosition >> 20) & 0x3;
+        int2 worldPos = Recalculation.WorldPosFromBuildingPos(
+            encodedLocalPosition, 
+            out int levelIndex, 
+            out int rot) + levelArray[levelIndex].offsetsScaled;
         
-
+        int2 size = blueprint.size;
         int2 worldTemp;
         int tileIndex = 0;
+
         LevelComponent level = levelArray[levelIndex];
         OverlayComponent overlay = overlays[levelIndex];
 
-        worldPos += level.offsetsScaled;
-
-        for (int i = -1; i < size.y; i++)
+        for (int i = -1; i < size.y - 1; i++)
         {
             for (int j = 0; j < size.x; j++)
             {
@@ -145,5 +131,52 @@ public static class BuildingChanges
                 tileIndex++;
             }
         }
+    }
+
+    public static bool TestPlacement(
+        BuildingGrid blueprint,
+        uint encodedLocalPosition,
+        LevelComponent levelComponent)
+    {
+        int2 worldPos = Recalculation.WorldPosFromBuildingPos(
+            encodedLocalPosition, 
+            out int _, 
+            out int rot) 
+            + levelComponent.offsetsScaled;
+
+        int2 size = blueprint.size;
+        int2 worldTemp;
+        int tileIndex = 0;
+
+        int entryPointCount = 0;
+
+        for (int i = -1; i < size.y-1; i++)
+        {
+            for (int j = 0; j < size.x; j++)
+            {
+                int2 rotPos = new(
+                    j * cosTable[rot] - i * sinTable[rot],
+                    j * sinTable[rot] + i * cosTable[rot]);
+
+                worldTemp = worldPos + rotPos;
+                int locaIndex = Recalculation.LocalIndexFromWorldPos(worldTemp, levelComponent.offsetsScaled, levelComponent.dimensionsScaled);
+
+                LevelGridTile tile = levelComponent.renderGrid[locaIndex];
+                switch (blueprint.itemArray[tileIndex])
+                {
+                    case GridItemType.Entrance:
+                        if (tile.TType == TileType.Road || tile.TType == TileType.Empty)
+                            entryPointCount++;
+                        break;
+                    default:
+                        if (tile.TType != TileType.Road && tile.TType != TileType.Empty)
+                            return false;
+                        break;
+                }
+                tileIndex++;
+            }
+        }
+        return entryPointCount > 0;
+            
     }
 }

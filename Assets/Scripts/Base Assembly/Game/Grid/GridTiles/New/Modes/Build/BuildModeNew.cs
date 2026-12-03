@@ -26,6 +26,7 @@ public class BuildModeNew : GridTilesModeNew
     {
         base.InitMode(_mouseController);
         buildingRenderer = SceneRefs.World.WorldBuildings.buildingRenderer;
+        
         SceneRefs.World.AttachChange(OnLevelChange);
     }
 
@@ -34,18 +35,12 @@ public class BuildModeNew : GridTilesModeNew
         if (wrapper == null)
             return;
 
-        uint change = 
-            (uint)(oldLevel.offsetsScaled - level.offsetsScaled);
+        BuildPositionUpdate(controller.hoverWorldPosition);
 
-        uint x = (0x3FF & buildingPos) + change;
-        uint z = ((0x3FF & (buildingPos >> 10)) + change) << 10;
 
-        uint pos = (x | z) | (buildingPos & (0x3 << 23));
-        uint y = (uint)(0x7 & newLevel) << 20;
-
-        buildingPos = pos | y;
-        
         buildingRenderer.MoveBlueprint(buildingPos);
+
+        UpdateEmmissionColor();
     }
 
     public void AttachToWrapperChange(Action<BuildingWrapper> action) => onWrapperChange += action;
@@ -85,39 +80,19 @@ public class BuildModeNew : GridTilesModeNew
     public void UpdateEmmissionColor()
     {
         blueprintMaterial.SetColor("_EmmissionColor",
-                TestPlacement(wrapper.blueprint.size, controller.hoverWorldPosition)
+                BuildingChanges.TestPlacement(wrapper.blueprint, buildingPos, SceneRefs.World.currentLevel)
                 ? availableColor
                 : unavailableColor);
     }
 
-    readonly static int[] cosTable = { 1, 0, -1, 0 };
-    readonly static int[] sinTable = { 0, 1, 0, -1 };
     public override void DownObject()
     {
-        int2 size = wrapper.blueprint.size;
-        size.y -= 1;
-
-        uint rot = (buildingPos >> 23) & 0x3;
-
-        int x = size.x * cosTable[rot] - size.y * sinTable[rot];
-        int y = size.x * sinTable[rot] + size.y * cosTable[rot];
-        size.x = x;
-        size.y = y;
-
         int2 world = controller.hoverWorldPosition;
-        
-        if(size.x < 0)
-        {
-            world.x += size.x + 1;
-            size.x = -size.x;
-        }
-        if (size.y < 0)
-        {
-            world.y += size.y + 1;
-            size.y = -size.y;
-        }
-        if (!TestPlacement(size, world))
+        BuildPositionUpdate(world);
+
+        if (!BuildingChanges.TestPlacement(wrapper.blueprint, buildingPos, SceneRefs.World.currentLevel))// TestPlacement(size, world))
             return;
+        
 
         buildingBlueprint.encodedLocalPosition = buildingPos;
 
@@ -138,7 +113,7 @@ public class BuildModeNew : GridTilesModeNew
         }
     }
 
-    public bool TestPlacement(int2 size, int2 world)
+/*    public bool TestPlacement(int2 size, int2 world)
     {
         int originalX = world.x;
         for (int j = 0; j < size.y; j++)
@@ -155,7 +130,7 @@ public class BuildModeNew : GridTilesModeNew
             world.y++;
         }
         return true;
-    }
+    }*/
 
     public override void ExitMod()
     {
@@ -236,9 +211,9 @@ public class BuildModeNew : GridTilesModeNew
         if (discardRot)
             maskedPosition = 0;
         else
-            maskedPosition = (uint)(buildingPos & ~0xFFFFF);
+            maskedPosition = (uint)(buildingPos & ~0x7FFFFF);
 
-        buildingPos = (uint)((fixedPos.x & 0x3FF) | ((fixedPos.y & 0x3FF) << 10)) | maskedPosition;
+        buildingPos = (uint)((fixedPos.x & 0x3FF) | ((fixedPos.y & 0x3FF) << 10) | ((SceneRefs.World.CurrentLevelIndex & 0x7) << 20)) | maskedPosition;
     }
 
 

@@ -1,4 +1,5 @@
 ﻿using Grid.New;
+using ModesNew;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,6 +17,16 @@ public class NothingNew : GridTilesModeNew
     private void Awake()
     {
         posSetter = GetComponent<IMousePosSetter>();
+    }
+
+    public override void InitMode(MouseController _mouseController)
+    {
+        base.InitMode(_mouseController);
+        SceneRefs.World.AttachChange((_, _) =>
+        {
+            InfoWindowAdapter.Window.Close();
+            controller.DeselectObjects();
+        });
     }
 
     public override void DownObject()
@@ -64,7 +75,7 @@ public class NothingNew : GridTilesModeNew
             case TileType.PassableBuilding:
                 InfoWindowAdapter.Window.Open(localIndex, InfoMode.Building);
                 controller.SetBuildingHighligh(worldPos, false, tile.Amount, selectionColor);
-                posSetter.SetBuilding(tile.Amount);
+                //posSetter.SetBuilding(tile.Amount);
                 break;
         }
     }

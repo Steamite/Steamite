@@ -35,15 +35,18 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var construction = offers.supplyJobs[0];
 
             bool hasSources = false;
+
+            /// possible to change order, eg. if I add priority :)
+            /// right now it's ordered by time of addition (FIFO)
             var destination = constructionLookup[construction];
 
             var storageEntity = FindBestStorage(ref offers, ref hasSources, destination, pathfind, entrypointLookup, world);
-            var p = entrypointLookup[storageEntity];
+            var entrance = entrypointLookup[storageEntity];
 
-            NativeArray<int> entryPoints = new(p.Length, Allocator.TempJob);
-            for (int i = 0; i < p.Length; i++)
+            NativeArray<int> entryPoints = new(entrance.Length, Allocator.TempJob);
+            for (int i = 0; i < entrance.Length; i++)
             {
-                entryPoints[i] = p[i].position;
+                entryPoints[i] = entrance[i].position;
             }
 
             int entryPointIndex = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, entryPoints, world);
@@ -66,8 +69,10 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             var storage = storageLookups[storageEntity];
 
+            // TODO: more material types ?
             (byte type, byte amount) = GetBestMaterial(destination, storage);
-            OrderMaterials(destination, storage, type, amount);
+            if (OrderMaterials(destination, storage, type, amount))
+                offers.storagePlaces.Remove(type, storageEntity);
             
             inventory.ValueRW.type = type;
             inventory.ValueRW.ordered = amount;
@@ -117,7 +122,15 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
             return (bestType, bestAm);
         }
-        static void OrderMaterials(DynamicBuffer<ConstructionInventory> destination, DynamicBuffer<StorageComponent> storage, byte type, byte amount)
+        /// <summary>
+        /// Adds order to the destination, and storage.
+        /// </summary>
+        /// <param name="destination"></param>
+        /// <param name="storage"></param>
+        /// <param name="type"></param>
+        /// <param name="amount"></param>
+        /// <returns>Returns true if the storage no longer has any available resource of this type</returns>
+        static bool OrderMaterials(DynamicBuffer<ConstructionInventory> destination, DynamicBuffer<StorageComponent> storage, byte type, byte amount)
         {
             for (int i = 0; i < destination.Length; i++)
             {
@@ -137,13 +150,18 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     var s = storage[i];
                     s.amountAvailable -= amount;
                     storage[i] = s;
+                    if(s.amountAvailable == 0)
+                    {
+                        return true;
+                    }
                     break;
                 }
             }
+            return false;
         }
 
         /// <summary>
-        /// returns closest storage, that has any needed resources.
+        /// Returns closest storage, that has any needed resources.
         /// </summary>
         /// <param name="offers"></param>
         /// <param name="hasSources"></param>

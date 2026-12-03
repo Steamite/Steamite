@@ -99,8 +99,6 @@ namespace ModesNew
 
             ClearHoverMaterial();
             ClearSelectMaterial();
-
-            world.AttachChange(OnLevelChange);
         }
 
         static float2 maxDim = new(1920, 1080);
@@ -254,20 +252,6 @@ namespace ModesNew
 
 
         bool inChange = false;
-        
-        void OnLevelChange(int old, int newLevel)
-        {
-            switch (activeModeIndex)
-            {
-                case 0:
-                    InfoWindowAdapter.Window.Close();
-                    DeselectObjects();
-                    break;
-                case (int)ControlMode.Build:
-                    ((BuildModeNew)activeMode).UpdateEmmissionColor();
-                    break;
-            }
-        }
 
         /// <summary>
         /// Changes the current tool mod, and manages transitions betwean them.

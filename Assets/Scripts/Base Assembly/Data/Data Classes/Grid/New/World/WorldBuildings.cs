@@ -262,7 +262,7 @@ namespace Buildings
             BuildingWrapper wrapper = buildingPrefabs.GetBuilding(building.meshIndex);
             BuildingChanges.UnMarkTiles(
                 wrapper.blueprint, 
-                building, 
+                building.encodedLocalPosition, 
                 ref worldComponent, 
                 in levelArray,
                 ref overlays);
@@ -291,7 +291,7 @@ namespace Buildings
             NativeList<int> points = new NativeList<int>(10, Allocator.Temp);
             BuildingChanges.MarkTiles(
                 blueprint.blueprint, 
-                buildingData, 
+                buildingData.encodedLocalPosition, 
                 arrayIndex, 
                 ref worldComponent,
                 in levelArray,

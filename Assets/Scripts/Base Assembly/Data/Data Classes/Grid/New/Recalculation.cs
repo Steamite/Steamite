@@ -100,7 +100,7 @@ public static class Recalculation
     #region Buildings
 
     /// <summary>
-    /// Adding offset to the local position to create world position.
+    /// Adding offset to the local position to create world position, changes only X and Z, leaves the rest alone.
     /// </summary>
     /// <param name="pos"></param>
     /// <param name="offsetsScaled"></param>
@@ -130,6 +130,14 @@ public static class Recalculation
         ((pos.y & 0x3FF) << 10) |
         ((level & 0x7) << 20) |
         ((rot & 0x3) << 23));
+    
+    public static int2 WorldPosFromBuildingPos(uint packedPos, out int level, out int rot)
+    {
+        level = (int)(packedPos >> 20) & 0x7;
+        rot =   (int)(packedPos >> 23) & 0x3;
+        return new int2((int)packedPos & 0x3FF, (int)((packedPos >> 10) & 0x3FF));
+    }
+
 
     #endregion
 }
