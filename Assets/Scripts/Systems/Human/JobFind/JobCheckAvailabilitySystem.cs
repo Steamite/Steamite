@@ -40,7 +40,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
                 foreach (var item in invent)
                 {
-                    if(offers.storagePlaces.TryGetFirstValue(item.type, out var _, out var _))
+                    if(offers.SourceEntities.TryGetFirstValue(item.type, out var _, out var _))
                     {
                         offers.supplyJobs.Add(supply);
                         offers.impossibleSupplyJobs.RemoveAt(i);

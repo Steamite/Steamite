@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 
 namespace JobFind
 {
-    public class JobOfferManager : MonoBehaviour, IBeforeLoad, IDigManager
+    public class JobOfferManager : MonoBehaviour, IBeforeLoad
     {
         Entity jobEntity;
         JobOffersComponent offers;
@@ -40,7 +40,7 @@ namespace JobFind
 
         public void ApplyMark(bool add)
         {
-            if (add) 
+            if (add)
             {
                 GridWorld world = SceneRefs.World;
                 foreach (var item in toDigMarks)
@@ -58,27 +58,19 @@ namespace JobFind
             }
             else
             {
-                cancels.positionsToCancel.AddRange(toDigMarks);
+                cancels.digsToCancel.AddRange(toDigMarks);
             }
             toDigMarks.Clear();
         }
 
         public void AddConstructionJob(Entity ent)
         {
-            // ignore loaded, will pull later
-            /*if(jobEntity != Entity.Null)
-            {*/
-                offers.constructionJobs.Add(ent);
-            //}
+            offers.constructionJobs.Add(ent);
         }
 
 
         public void AddSupplyJob(Entity ent)
         {
-            /*if(jobEntity != Entity.Null)
-            {
-
-            }*/
             offers.supplyJobs.Add(ent);
         }
 
@@ -101,23 +93,26 @@ namespace JobFind
                 digJobs = new NativeList<int>(50, Allocator.Persistent),
                 digRegions = new NativeList<uint>(50, Allocator.Persistent),
                 impossibleToDig = new NativeList<int>(50, Allocator.Persistent),
-                assignedDigJobs = new NativeList<DigAssign>(10, Allocator.Persistent),
+                assignedDigJobs = new NativeParallelHashMap<int, Entity>(30, Allocator.Persistent),
 
-                assignedConstructionJobs = new NativeList<EntityAssign>(10, Allocator.Persistent),
+                assignedJobs = new NativeParallelMultiHashMap<Entity, HumanAssignment>(50, Allocator.Persistent),
                 constructionJobs = new NativeList<Entity>(20, Allocator.Persistent),
 
                 supplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
                 filledSupplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
                 impossibleSupplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
 
-                storagePlaces = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent)
+                SourceEntities = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent),
             };
 
             cancels = new()
             {
                 constructionsToCancel = new NativeList<Entity>(10, Allocator.Persistent),
                 supplyCancel = new NativeList<Entity>(10, Allocator.Persistent),
-                positionsToCancel = new NativeList<int>(10, Allocator.Persistent)
+                digsToCancel = new NativeList<int>(10, Allocator.Persistent),
+                cancelHuman = new NativeList<Entity>(10, Allocator.Persistent),
+                finishHuman = new NativeList<FinishHuman>(10, Allocator.Persistent),
+                
             };
 
             manager.AddComponentData(jobEntity, offers);
@@ -128,27 +123,21 @@ namespace JobFind
 
         public bool GetAssignedHuman(int globalPosition, out Entity assigned) 
         {
-            foreach (var item in offers.assignedDigJobs)
+            if(offers.assignedDigJobs.TryGetValue(globalPosition, out assigned))
             {
-                if(item.position == globalPosition)
-                {
-                    assigned = item.assignHuman;
-                    return true;
-                }
+                return true;
             }
-
-            assigned = default;
             return false;
         }
 
         public void AddStorage(byte type, Entity ent)
         {
-            offers.storagePlaces.Add(type, ent);
+            offers.SourceEntities.Add(type, ent);
         }
 
         public void RemoveStorage(byte type, Entity ent)
         {
-            offers.storagePlaces.Remove(type, ent);
+            offers.SourceEntities.Remove(type, ent);
         }
     }
 }

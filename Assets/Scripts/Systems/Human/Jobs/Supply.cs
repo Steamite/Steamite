@@ -7,16 +7,17 @@ namespace Assets.Scripts.Systems.Human.Jobs
 {
     public partial struct JobSystem : ISystem
     {
-        bool Store(
+        bool Supply(
             BufferLookup<ConstructionInventory> storageLookup,
             ref HumanInventory inventory,
             Entity destinationInterest,
-            RefRW<RemainingTime> time)
+            RefRW<RemainingTime> time, 
+            out bool finished)
         {
             byte invType = inventory.type;
 
             var storageComponent = storageLookup[destinationInterest];
-            bool finished = true;
+            finished = true;
 
             for (int i = 0; i < storageComponent.Length; i++)
             {
@@ -34,7 +35,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
             inventory.stored -= inventory.ordered;
 
-            return finished;
+            return true;
         }
     }
 }

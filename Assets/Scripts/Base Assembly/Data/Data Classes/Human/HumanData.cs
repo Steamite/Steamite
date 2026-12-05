@@ -54,7 +54,6 @@ namespace Humans
         public Entity destinationInterest;
 
         public JobType jobType;
-
         public void Clear()
         {
             targetLevel = -1;
@@ -71,43 +70,19 @@ namespace Humans
 
     }
 
-    public enum JobType
+    public enum JobType : short
     {
         Free,
         Dig,
         Construct,
         Pickup,
-        Supply
+        Supply,
+        Fulltime,
+
+        //////////////////////
+        
+        /*Const,
+        Prods,
+        Clean*/
     }
-    /*
-        [InternalBufferCapacity(3)]
-        public struct OrderedResources : IBufferElementData
-        {
-            public byte type;
-            public byte ammount;
-        }
-
-        [InternalBufferCapacity(3)]
-        public struct RequestedResources : IBufferElementData
-        {
-            public byte type;
-            public byte ammount;
-        }
-
-        [InternalBufferCapacity(3)]
-        public struct OrderedResource : IBufferElementData
-        {
-            // 2
-            /// <summary>
-            /// 0 - 3
-            /// 4 - 7
-            /// </summary>
-            public byte type;
-            public byte change;
-            public bool take;
-
-            // 8
-            public Entity Human;
-        }*/
-
 }

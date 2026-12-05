@@ -12,6 +12,7 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.LightTransport;
+using static UnityEngine.EventSystems.EventTrigger;
 
 namespace Assets.Scripts.Systems.Human.Jobs
 {
@@ -52,12 +53,12 @@ namespace Assets.Scripts.Systems.Human.Jobs
             var ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);
 
 
-            foreach ((var jobData, var pathing, var inventory, var time, var nodes) in SystemAPI.Query<
+            foreach ((var jobData, var pathing, var inventory, var time, var nodes, var humanEntity) in SystemAPI.Query<
                 RefRW<HumanJobData>,
                 RefRW<PathfindComponent>,
                 RefRW<HumanInventory>,
                 RefRW<RemainingTime>, 
-                DynamicBuffer<PositionNode>>())
+                DynamicBuffer<PositionNode>>().WithEntityAccess())
             {
                 if (jobData.ValueRO.jobType == JobType.Free)
                     continue;
@@ -66,59 +67,41 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
                 if (jobData.ValueRO.jobType == JobType.Dig)
                 {
-                    DoDig(ref worldComponent, levels, overlayBuffers, ref change.ValueRW, jobCancel, ref jobData.ValueRW, ref time.ValueRW);
+                    if(DoDig(ref worldComponent, levels, overlayBuffers, ref change.ValueRW, jobCancel, ref jobData.ValueRW, ref time.ValueRW))
+                    {
+                        /// cancel the position and get freed in the <see cref="JobCancelSystem.OnUpdate(ref SystemState)"/>
+                        jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
+                    }
                 }
                 else if (jobData.ValueRO.jobType == JobType.Construct)
                 {
-                    Constructing(ref jobCancel, ref constructionLookup, ref buildingLookup, ref ecb, jobData.ValueRO, time);
+                    if(DoConstruct(ref jobCancel, ref constructionLookup, ref buildingLookup, ref ecb, jobData.ValueRO, time))
+                    {
+                        jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
+                    }
                 }
                 else if (jobData.ValueRO.jobType == JobType.Pickup)
                 {
-                    Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.buildingInterest, time);
-                    
-
-                    var epBuffer = entryPointLookup[jobData.ValueRO.destinationInterest];
-                    NativeArray<int> entryPoints = new(epBuffer.Length, Allocator.TempJob);
-                    for (int i = 0; i < epBuffer.Length; i++)
+                    if(Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.buildingInterest, time))
                     {
-                        entryPoints[i] = epBuffer[i].position;
+                        HandleAfterPickup(worldComponent, ref levels, ref jobCancel, ref entryPointLookup, jobData, pathing, nodes, humanEntity);
                     }
-
-                    int found = Pathing.Pathfind.FindPath(ref pathing.ValueRW, nodes, entryPoints, worldComponent);
-                    if(found == -1)
-                    {
-                        entryPoints.Dispose();
-                        Debug.LogError("Problem!");
-                        Debug.LogError("Problem!");
-                        Debug.LogError("Problem!");
-                        Debug.LogError("Problem!");
-                        Debug.LogError("Problem!");
-                        Debug.LogError("Problem!");
-                        return;
-                    }
-
-
-                    jobData.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
-                        entryPoints[found], 
-                        levels.AsNativeArray(), 
-                        worldComponent.largestGridSize, 
-                        out jobData.ValueRW.targetLevel);
-                    jobData.ValueRW.jobType = JobType.Supply;
-                    entryPoints.Dispose();
                 }
                 else if(jobData.ValueRO.jobType == JobType.Supply)
                 {
-                    var ent = jobData.ValueRO.destinationInterest;
-                    if (Store(supplyLookup, ref inventory.ValueRW, ent, time))
+                    var ent = jobData.ValueRO.buildingInterest;
+                    if (Supply(supplyLookup, ref inventory.ValueRW, ent, time, out bool finished))
                     {
-                        ecb.RemoveComponent<ConstructionInventory>(ent);
-                        ecb.AddComponent<ConstructionProgressComponent>(ent);
-                        buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
-                        jobCancel.supplyCancel.Add(ent);
-                        jobOffers.ValueRO.constructionJobs.Add(ent);
-                    }
+                        if (finished)
+                        {
+                            ecb.RemoveComponent<ConstructionInventory>(ent);
+                            ecb.AddComponent<ConstructionProgressComponent>(ent);
+                            buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
 
-                    jobData.ValueRW.Clear();
+                            jobOffers.ValueRO.constructionJobs.Add(ent);
+                        }
+                        jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
+                    }
                 }
             }
         }

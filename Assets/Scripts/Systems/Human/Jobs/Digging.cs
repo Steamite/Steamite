@@ -10,7 +10,18 @@ namespace Assets.Scripts.Systems.Human.Jobs
 {
     public partial struct JobSystem : ISystem
     {
-        private static void DoDig(
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="worldComponent"></param>
+        /// <param name="levels"></param>
+        /// <param name="overlayBuffers"></param>
+        /// <param name="change"></param>
+        /// <param name="jobCancel"></param>
+        /// <param name="jobData"></param>
+        /// <param name="time"></param>
+        /// <returns>Is finished</returns>
+        private static bool DoDig(
             ref WorldComponent worldComponent, 
             DynamicBuffer<LevelComponent> levels, 
             DynamicBuffer<OverlayComponent> overlayBuffers, 
@@ -39,15 +50,13 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 overlay.markedTilesGrid.Set(world, false);
 
                 change.hasChange = true;
-
-                /// cancel the position and get freed in the <see cref="JobCancelSystem.OnUpdate(ref SystemState)"/>
-                jobCancel.positionsToCancel.Add(world + levelIndex * worldComponent.largestGridSize);
+                WorldChanges.SetTileRuntime(localIndex, levelIndex, tile, ref worldComponent, levels.AsNativeArray());
+                return true;
             }
-            else
-            {
-                time.remainingTime = 0;
-            }
+            
+            time.remainingTime = 0;
             WorldChanges.SetTileRuntime(localIndex, levelIndex, tile, ref worldComponent, levels.AsNativeArray());
+            return false;
         }
     }
 }

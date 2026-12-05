@@ -18,15 +18,16 @@ namespace Assets.Scripts.Systems.Human.JobFind
             if (foundIndex == -1)
                 return false;
 
+            int globalPos = offers.digJobs[foundIndex];
             job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
-                        offers.digJobs[foundIndex],
+                        globalPos,
                         levels.AsNativeArray(),
                         world.largestGridSize,
                         out job.ValueRW.targetLevel);
 
             job.ValueRW.jobType = JobType.Dig;
 
-            offers.assignedDigJobs.Add(new() { assignHuman = humanEntity, position = offers.digJobs[foundIndex] });
+            offers.assignedDigJobs.Add(globalPos, humanEntity);
             offers.digJobs.RemoveAt(foundIndex);
             offers.digRegions.RemoveAt(foundIndex);
             return true;

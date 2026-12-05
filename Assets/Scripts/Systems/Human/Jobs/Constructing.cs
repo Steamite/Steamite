@@ -15,7 +15,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 {
     public partial struct JobSystem : ISystem
     {
-        private static void Constructing(
+        private static bool DoConstruct(
             ref JobCancelComponent jobCancel, 
             ref ComponentLookup<ConstructionProgressComponent> constructionLookup, 
             ref ComponentLookup<BuildingComponent> buildingLookup, 
@@ -36,13 +36,11 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 ecb.RemoveComponent<ConstructionProgressComponent>(constructionEntity);
                 ecb.AddBuffer<StorageComponent>(constructionEntity);
                 buildingLookup.GetRefRW(constructionEntity).ValueRW.state = BuildingState.None;
+                return true;
+            }
 
-                jobCancel.constructionsToCancel.Add(jobData.buildingInterest);
-            }
-            else
-            {
-                time.ValueRW.remainingTime = 0;
-            }
+            time.ValueRW.remainingTime = 0;
+            return false;
         }
     }
 }

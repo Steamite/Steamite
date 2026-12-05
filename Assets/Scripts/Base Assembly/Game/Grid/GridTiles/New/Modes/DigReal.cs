@@ -114,7 +114,7 @@ public class DigReal : GridTilesModeNew
         var level = world.currentLevel;
         var overlay = world.currentOverlay;
         int levelNumber = world.CurrentLevelIndex;
-
+        ulong targetBit = (ulong)(removing ? 1 : 0);
         for (int y = minPos.y; y <= maxPos.y; y++)
         {
             position.y = y;
@@ -126,9 +126,12 @@ public class DigReal : GridTilesModeNew
             {
                 if (world.GetActiveTile(x, y).TType == TileType.Wall)
                 {
-                    jobLinker.MarkTile(globalIndex);
-                    overlay.markedTilesGrid.Set(worldIndex, !removing);
-                    overlay.overlayGrid[worldIndex] = overlay.overlayGrid[worldIndex].R((byte)(removing ? 0: 255));
+                    if (overlay.markedTilesGrid.GetBits(worldIndex) == targetBit)
+                    {
+                        jobLinker.MarkTile(globalIndex);
+                        overlay.markedTilesGrid.Set(worldIndex, !removing);
+                    }
+                    overlay.overlayGrid[worldIndex] = overlay.overlayGrid[worldIndex].R((byte)(removing ? 0 : 255));
                 }
                 else
                 {

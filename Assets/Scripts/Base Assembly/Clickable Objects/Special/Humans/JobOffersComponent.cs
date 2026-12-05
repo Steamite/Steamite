@@ -1,12 +1,26 @@
-﻿using System;
+﻿using Humans;
+using System;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Jobs;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
+    public struct HumanAssignment
+    {
+        public Entity human;
+        public JobType type;
+    }
+
+    public struct DigAssign
+    {
+        public int position;
+        public Entity assignHuman;
+    }
+
     public struct JobOffersComponent : IComponentData, IDisposable
     {
+        //--------------- DIGS --------------\\
         /// <summary>
         /// Absolute world positions of the rocks.
         /// </summary>
@@ -15,31 +29,55 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// Stores regions of reachable rocks, for faster pathfinding.
         /// </summary>
         public NativeList<uint> digRegions;
-
         public NativeList<int> impossibleToDig;
 
-        public NativeList<DigAssign> assignedDigJobs;
-        public NativeList<EntityAssign> assignedConstructionJobs;
+        /// <summary>
+        /// Key is position, entity is Human.
+        /// </summary>
+        public NativeParallelHashMap<int, Entity> assignedDigJobs;
+
+
+        //------------- STORAGE -----------\\
+        /// <summary>
+        /// Key is resource type. <br/>
+        /// Values is the entity that has space for the resources.
+        /// </summary>
+        public NativeParallelMultiHashMap<byte, Entity> StorageEntities;
 
         /// <summary>
-        /// Key is resource type <br/>
-        /// Values is the entity that has atleast some resources
+        /// Key is resource type. <br/>
+        /// Values is the entity that has atleast some resources.
         /// </summary>
-        public NativeParallelMultiHashMap<byte, Entity> storagePlaces;
-
-        /*
+        public NativeParallelMultiHashMap<byte, Entity> SourceEntities;
+        
+        
+        //------------- OTHERS -----------\\
         /// <summary>
-        /// Jobs that need resources for production, etc.
+        /// Key is the target, data is the human an the type of it's assignment.
+        /// Works for all but digging
         /// </summary>
-        public NativeList<Entity> supplyJobs;
-        */
+        public NativeParallelMultiHashMap<Entity, HumanAssignment> assignedJobs;
+
 
         /// <summary>
         /// Jobs that need resources for constructing.
         /// </summary>
         public NativeList<Entity> supplyJobs;
+        /*
+        public NativeList<Entity> inputSupplyJobs;
+        public NativeArray<Entity> cleanUpSupplyJobs;*/
+
+        
         public NativeList<Entity> filledSupplyJobs;
+        /*
+        public NativeList<Entity> filledInputSupplyJobs;
+        public NativeList<Entity> filledCleanSupplyJobs;*/
+
+
         public NativeList<Entity> impossibleSupplyJobs;
+        /*
+        public NativeList<Entity> impossibleInputSupplyJobs;
+        public NativeList<Entity> impossibleCleanSupplyJobs;*/
 
         /// <summary>
         /// Building to construct (final step)
@@ -65,43 +103,42 @@ namespace Assets.Scripts.Systems.Human.JobFind
             if (constructionJobs.IsCreated)
                 constructionJobs.Dispose();
 
-            if (storagePlaces.IsCreated)
-                storagePlaces.Dispose();
+            if (SourceEntities.IsCreated)
+                SourceEntities.Dispose();
 
             if (assignedDigJobs.IsCreated)
                 assignedDigJobs.Dispose();
 
-            if (assignedConstructionJobs.IsCreated)
-                assignedConstructionJobs.Dispose();
+            if (assignedJobs.IsCreated)
+                assignedJobs.Dispose();
         }
     }
-
-    public struct DigAssign
+    public struct FinishHuman
     {
-        public int position;
-        public Entity assignHuman;
-    }
+        public Entity human;
+        public bool clear;
 
-    public struct EntityAssign
-    {
-        public Entity building;
-        public Entity assignHuman;
+        public static FinishHuman Finish(Entity entity)         => new() { clear = true,  human = entity };
+        public static FinishHuman OnlyRemoveJob(Entity entity)  => new() { clear = false, human = entity };
     }
-
 
     public struct JobCancelComponent : IComponentData, IDisposable
     {
         /// <summary>
         /// Canceled by player
         /// </summary>
-        public NativeList<int> positionsToCancel;
+        public NativeList<int> digsToCancel;
         public NativeList<Entity> constructionsToCancel;
         public NativeList<Entity> supplyCancel;
 
+
+        public NativeList<FinishHuman> finishHuman;
+        public NativeList<Entity> cancelHuman;
+
         public void Dispose()
         {
-            if (positionsToCancel.IsCreated)
-                positionsToCancel.Dispose();
+            if (digsToCancel.IsCreated)
+                digsToCancel.Dispose();
 
 
             if (constructionsToCancel.IsCreated)
@@ -109,6 +146,15 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             if (supplyCancel.IsCreated)
                 supplyCancel.Dispose();
+
+            if (finishHuman.IsCreated)
+                finishHuman.Dispose();
+
+            if (cancelHuman.IsCreated)
+                cancelHuman.Dispose();
+/*
+            if (humansFinishedWithoutCancel.IsCreated)
+                humansFinishedWithoutCancel.Dispose();*/
         }
     }
 }

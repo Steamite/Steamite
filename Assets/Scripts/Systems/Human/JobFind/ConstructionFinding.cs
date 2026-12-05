@@ -61,7 +61,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
             job.ValueRW.buildingInterest = offers.constructionJobs[buildingIndex];
             job.ValueRW.jobType = JobType.Construct;
 
-            offers.assignedConstructionJobs.Add(new() { assignHuman = humanEntity, building = offers.constructionJobs[buildingIndex] });
+            //.Add(new() { assignHuman = humanEntity, building = offers.constructionJobs[buildingIndex] });
+
+            offers.assignedJobs.Add(offers.constructionJobs[buildingIndex], new() { human = humanEntity, type = JobType.Construct });
             offers.constructionJobs.RemoveAt(buildingIndex);
 
             entryPoints.Dispose();

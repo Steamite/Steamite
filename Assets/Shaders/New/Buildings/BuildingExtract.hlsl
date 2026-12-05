@@ -103,18 +103,12 @@ void UnpackBuilding2Bit_float(
     uint GridZ;
     
     #if defined(UNITY_ANY_INSTANCING_ENABLED)
-        #if defined(SHADER_API_D3D11) || defined(SHADER_API_D3D12)
-            instanceIDFixed = _Offset + (uint)instanceID;
-        #else
-            instanceIDFixed = _Offset + unity_InstanceID;
-        #endif
+        instanceIDFixed = _Offset + (uint)instanceID;
     #endif
     
 #if defined(SHADERGRAPH_PREVIEW)
     packedUint = 0;
 #else
-    
-    
     packedUint = _BuildingInstanceBuffer[(uint) instanceID].data;
 #endif
     

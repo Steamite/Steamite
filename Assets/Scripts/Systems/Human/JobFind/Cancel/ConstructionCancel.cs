@@ -31,17 +31,17 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 if (found)
                     continue;
 
-                for (int i = 0; i < offers.assignedConstructionJobs.Count; i++)
+                if(offers.assignedJobs.TryGetFirstValue(item, out HumanAssignment assignment, out var iterator))
                 {
-                    if (offers.assignedConstructionJobs[i].building == item)
+                    do
                     {
-                        FreeHuman(ref humans, ref times, ref pathfind, ref positionNodes, offers.assignedConstructionJobs[i].assignHuman);
+                        Clear(pathfind, positionNodes, humans, times, assignment.human);
+                        offers.assignedJobs.Remove(iterator);
 
-                        offers.assignedConstructionJobs.RemoveAt(i);
-                        break;
-                    }
+                    } while (offers.assignedJobs.TryGetNextValue(out assignment, ref iterator));
                 }
             }
+
             // clear supply
             cancels.constructionsToCancel.Clear();
         }

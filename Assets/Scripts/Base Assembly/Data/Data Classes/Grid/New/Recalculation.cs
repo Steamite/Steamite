@@ -138,6 +138,11 @@ public static class Recalculation
         return new int2((int)packedPos & 0x3FF, (int)((packedPos >> 10) & 0x3FF));
     }
 
+    public static int GlobalIndexFromGlobalPos(int3 roundPosition, int levelSize, int levelDim)
+    {
+        return roundPosition.x + (roundPosition.y * levelSize) + (roundPosition.z * levelDim);
+    }
+
 
     #endregion
 }

@@ -1,4 +1,5 @@
 ﻿using Humans;
+using NUnit;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,7 +11,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
     {
         private static void CancelDigs(JobOffersComponent offers, JobCancelComponent cancels, ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes)
         {
-            foreach (var position in cancels.positionsToCancel)
+            foreach (var position in cancels.digsToCancel)
             {
                 bool found = false;
                 for (int i = 0; i < offers.impossibleToDig.Count; i++)
@@ -39,20 +40,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     continue;
 
 
-                for (int i = 0; i < offers.assignedDigJobs.Count; i++)
+                if(offers.assignedDigJobs.TryGetValue(position, out Entity humanEnt))
                 {
-                    if (offers.assignedDigJobs[i].position == position)
-                    {
-                        var ent = offers.assignedDigJobs[i].assignHuman;
-                        FreeHuman(ref humans, ref times, ref pathfind, ref positionNodes, ent);
-
-                        offers.assignedDigJobs.RemoveAt(i);
-
-                        break;
-                    }
+                    Clear(pathfind, positionNodes, humans, times, humanEnt);
+                    offers.assignedDigJobs.Remove(position);
                 }
             }
-            cancels.positionsToCancel.Clear();
+            cancels.digsToCancel.Clear();
         }
     }
 }

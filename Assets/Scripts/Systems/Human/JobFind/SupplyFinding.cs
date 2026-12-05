@@ -7,6 +7,7 @@ using System.Text;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using UnityEngine;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
@@ -32,21 +33,38 @@ namespace Assets.Scripts.Systems.Human.JobFind
             if (offers.supplyJobs.Count == 0)
                 return false;
 
-            var construction = offers.supplyJobs[0];
+            var roundPosition = (int3)math.round(pathfind.ValueRO.position);
 
-            bool hasSources = false;
+            int supplyIndex = 0;
+
+            // Test availability
+            Entity destinationEntity;
+            do
+            {
+                if (supplyIndex == offers.supplyJobs.Count)
+                    return false;
+
+                destinationEntity = offers.supplyJobs[supplyIndex];
+                supplyIndex++;
+            } while (world.regions[entrypointLookup[destinationEntity][0].position] != world.regions[Recalculation.GlobalIndexFromGlobalPos(roundPosition, world.largestGridSize, world.LargestLevelDimensionScaled)]);
 
             /// possible to change order, eg. if I add priority :)
             /// right now it's ordered by time of addition (FIFO)
-            var destination = constructionLookup[construction];
+            var destination = constructionLookup[destinationEntity];
 
-            var storageEntity = FindBestStorage(ref offers, ref hasSources, destination, pathfind, entrypointLookup, world);
+
+            if (!FindBestStorage(ref offers, destination, roundPosition, entrypointLookup, world, out var storageEntity))
+            {
+                Debug.LogError("no storage, implement better search!");
+            }
+
+
             var entrance = entrypointLookup[storageEntity];
 
             NativeArray<int> entryPoints = new(entrance.Length, Allocator.TempJob);
-            for (int i = 0; i < entrance.Length; i++)
+            for (int pointI = 0; pointI < entrance.Length; pointI++)
             {
-                entryPoints[i] = entrance[i].position;
+                entryPoints[pointI] = entrance[pointI].position;
             }
 
             int entryPointIndex = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, entryPoints, world);
@@ -58,13 +76,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
 
             job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
-                        entryPoints[entryPointIndex],
-                        levels.AsNativeArray(),
-                        world.largestGridSize,
-                        out job.ValueRW.targetLevel);
+                entryPoints[entryPointIndex],
+                levels.AsNativeArray(),
+                world.largestGridSize,
+                out job.ValueRW.targetLevel);
 
             job.ValueRW.buildingInterest = storageEntity;
-            job.ValueRW.destinationInterest = offers.supplyJobs[0];
+            job.ValueRW.destinationInterest = destinationEntity;
             job.ValueRW.jobType = JobType.Pickup;
 
             var storage = storageLookups[storageEntity];
@@ -72,8 +90,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
             // TODO: more material types ?
             (byte type, byte amount) = GetBestMaterial(destination, storage);
             if (OrderMaterials(destination, storage, type, amount))
-                offers.storagePlaces.Remove(type, storageEntity);
-            
+                offers.SourceEntities.Remove(type, storageEntity);
+
+            offers.assignedJobs.Add(storageEntity, new() { human = humanEntity, type = JobType.Pickup });
+            offers.assignedJobs.Add(destinationEntity, new() { human = humanEntity, type = JobType.Supply });
+
             inventory.ValueRW.type = type;
             inventory.ValueRW.ordered = amount;
 
@@ -170,12 +191,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="points"></param>
         /// <param name="world"></param>
         /// <returns></returns>
-        private static Entity FindBestStorage(ref JobOffersComponent offers, ref bool hasSources, DynamicBuffer<ConstructionInventory> inventory, RefRW<PathfindComponent> pathfind, BufferLookup<EntryPoints> points, WorldComponent world)
+        private static bool FindBestStorage(ref JobOffersComponent offers, DynamicBuffer<ConstructionInventory> inventory, int3 pos, BufferLookup<EntryPoints> points, WorldComponent world, out Entity bestStorage)
         {
-            int3 pos = (int3)math.round(pathfind.ValueRO.position);
-
-            Entity bestStorage = default;
+            bestStorage = default;
             int bestDistance = int.MaxValue;
+            bool hasSources = false;
+
 
             foreach (ConstructionInventory invent in inventory)
             {
@@ -185,19 +206,19 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
                 if (done < invent.cost)
                 {
-                    if (offers.storagePlaces.TryGetFirstValue(resType, out Entity store, out var iterator))
+                    if (offers.SourceEntities.TryGetFirstValue(resType, out Entity store, out var iterator))
                     {
                         hasSources = true;
-                        CompareDistance(ref points, world, pos, ref bestStorage, ref bestDistance, store);
-
-                        while (offers.storagePlaces.TryGetNextValue(out store, ref iterator))
+                        do
                         {
                             CompareDistance(ref points, world, pos, ref bestStorage, ref bestDistance, store);
-                        }
+
+                        } while (offers.SourceEntities.TryGetNextValue(out store, ref iterator));
                     }
                 }
             }
-            return bestStorage;
+
+            return hasSources;
         }
 
         private static void CompareDistance(ref BufferLookup<EntryPoints> points, WorldComponent world, int3 pos, ref Entity bestStorage, ref int bestDistance, Entity store)

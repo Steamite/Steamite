@@ -20,6 +20,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             foreach (var item in cancels.supplyCancel)
             {
                 offers.constructionJobs.Add(item);
+                //offers.supplyJobs.RemoveAt()
             }
             cancels.supplyCancel.Clear();
         }
