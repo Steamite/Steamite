@@ -64,20 +64,20 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// </summary>
         public NativeList<Entity> supplyJobs;
         /*
-        public NativeList<Entity> inputSupplyJobs;
-        public NativeArray<Entity> cleanUpSupplyJobs;*/
+        public NativeList<Entity> inputSupplyJobs;*/
+        public NativeList<Entity> cleanpJobs;
 
         
         public NativeList<Entity> filledSupplyJobs;
         /*
-        public NativeList<Entity> filledInputSupplyJobs;
-        public NativeList<Entity> filledCleanSupplyJobs;*/
+        public NativeList<Entity> filledInputSupplyJobs;*/
+        public NativeList<Entity> filledCleanupJobs;
 
 
         public NativeList<Entity> impossibleSupplyJobs;
         /*
-        public NativeList<Entity> impossibleInputSupplyJobs;
-        public NativeList<Entity> impossibleCleanSupplyJobs;*/
+        public NativeList<Entity> impossibleInputSupplyJobs;*/
+        public NativeList<Entity> impossibleCleanupJobs;
 
         /// <summary>
         /// Building to construct (final step)
@@ -99,6 +99,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 filledSupplyJobs.Dispose();
             if (impossibleSupplyJobs.IsCreated)
                 impossibleSupplyJobs.Dispose();
+
+            if (cleanpJobs.IsCreated)
+                cleanpJobs.Dispose();
+            if (filledCleanupJobs.IsCreated)
+                filledCleanupJobs.Dispose();
+            if (impossibleCleanupJobs.IsCreated)
+                impossibleCleanupJobs.Dispose();
 
             if (constructionJobs.IsCreated)
                 constructionJobs.Dispose();
@@ -134,6 +141,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         public NativeList<Entity> constructionsToCancel;
         public NativeList<Entity> supplyCancel;
 
+        public NativeList<Entity> removedBuildigs;
 
         public NativeList<FinishHuman> finishHuman;
         public NativeList<Entity> cancelHuman;
@@ -146,6 +154,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             if (constructionsToCancel.IsCreated)
                 constructionsToCancel.Dispose();
+
+            if (removedBuildigs.IsCreated)
+                removedBuildigs.Dispose();
 
             if (supplyCancel.IsCreated)
                 supplyCancel.Dispose();

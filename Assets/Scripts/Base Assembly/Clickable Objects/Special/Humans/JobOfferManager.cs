@@ -19,6 +19,9 @@ namespace JobFind
 
         NativeList<int> toDigMarks;
 
+        public static JobOfferManager instance;
+
+
         private void OnDestroy()
         {
             if (toDigMarks.IsCreated)
@@ -102,6 +105,10 @@ namespace JobFind
                 filledSupplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
                 impossibleSupplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
 
+                cleanpJobs = new NativeList<Entity>(20, Allocator.Persistent),
+                filledCleanupJobs = new NativeList<Entity>(20, Allocator.Persistent),
+                impossibleCleanupJobs = new NativeList<Entity>(20, Allocator.Persistent),
+
                 SourceEntities = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent),
                 StorageEntities = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent),
             };
@@ -110,6 +117,7 @@ namespace JobFind
             {
                 constructionsToCancel = new NativeList<Entity>(10, Allocator.Persistent),
                 supplyCancel = new NativeList<Entity>(10, Allocator.Persistent),
+                removedBuildigs = new NativeList<Entity>(10, Allocator.Persistent),
                 digsToCancel = new NativeList<int>(10, Allocator.Persistent),
                 cancelHuman = new NativeList<Entity>(10, Allocator.Persistent),
                 finishHuman = new NativeList<FinishHuman>(10, Allocator.Persistent),
@@ -119,8 +127,6 @@ namespace JobFind
             manager.AddComponentData(jobEntity, offers);
             manager.AddComponentData(jobEntity, cancels);
         }
-
-        public static JobOfferManager instance;
 
         public bool GetAssignedHuman(int globalPosition, out Entity assigned) 
         {
@@ -140,6 +146,32 @@ namespace JobFind
         public void RemoveStorage(byte type, Entity ent)
         {
             offers.SourceEntities.Remove(type, ent);
+            offers.StorageEntities.Remove(type, ent);
+        }
+
+        public void RemoveStorageAll(Entity entity, DynamicBuffer<StorageComponent> storage)
+        {
+            foreach (var item in storage)
+            {
+                RemoveStorage(item.resourceType, entity);
+            }
+        }
+
+        public void RemoveBuilding(Entity buildEntity)
+        {
+            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+
+            if (manager.HasComponent<ConstructionProgressComponent>(buildEntity))
+            {
+                CancelConstructionJob(buildEntity);
+            }
+
+            if (manager.HasComponent<StorageComponent>(buildEntity))
+            {
+                RemoveStorageAll(buildEntity, manager.GetBuffer<StorageComponent>(buildEntity));
+            }
+
+            //cancels.
         }
     }
 }

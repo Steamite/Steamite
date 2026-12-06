@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Text;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.LightTransport;
 
@@ -28,6 +29,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
         static JobCancelComponent s_cancels;
         static WorldComponent s_world;
         static DynamicBuffer<LevelComponent> s_levelArray;
+        static EntityCommandBuffer s_ecb;
+        static ChunkPrefab chunkPrefab;
 
 
         public void OnCreate(ref SystemState state)
@@ -38,6 +41,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
         public void OnUpdate(ref SystemState state)
         {
+            chunkPrefab = SystemAPI.GetSingleton<ChunkPrefab>();
+
             s_offers = SystemAPI.GetSingleton<JobOffersComponent>();
             s_cancels = SystemAPI.GetSingleton<JobCancelComponent>();
             s_world = SystemAPI.GetSingleton<WorldComponent>();
@@ -53,6 +58,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
             s_inventories = SystemAPI.GetComponentLookup<HumanInventory>();
             s_entryPoints = SystemAPI.GetBufferLookup<EntryPoints>();
 
+            var ecbSingleton = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>();
+            s_ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);
+
             foreach (var item in s_cancels.finishHuman)
             {
                 FreeHuman(humanJobs, remainingTime, pathfind, positionNodes, item);
@@ -62,9 +70,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 Interrupt(humanJobs, remainingTime, pathfind, positionNodes, item);
             }
 
-
             CancelDigs(humanJobs, remainingTime, pathfind, positionNodes);
             CancelConstruction(humanJobs, remainingTime, pathfind, positionNodes);
+            CancelPickups(humanJobs, remainingTime, pathfind, positionNodes);
 
             s_cancels.finishHuman.Clear();
             s_cancels.cancelHuman.Clear();
@@ -152,6 +160,19 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 }
                 else
                 {
+                    int3 roundPos = (int3)math.round(pathfind.ValueRO.position);
+                    int globalPos = Recalculation.GlobalIndexFromGlobalPos(
+                        roundPos, 
+                        s_world.largestGridSize, 
+                        s_world.LargestLevelDimensionScaled);
+                    ChunkCreationUtil.CreateChunk(
+                        ref s_ecb, 
+                        s_offers, 
+                        chunkPrefab.entity, 
+                        inventory.ValueRO.type,
+                        inventory.ValueRO.stored,
+                        roundPos, 
+                        globalPos);
                     inventory.ValueRW.stored = 0;
                 }
             }

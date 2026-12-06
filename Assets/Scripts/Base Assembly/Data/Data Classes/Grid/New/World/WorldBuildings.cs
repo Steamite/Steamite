@@ -244,11 +244,11 @@ namespace Buildings
             buildings[index] = BuildingRenderData.Null;
 
             // destroy Entity
+            var buildEntity = buildingEntities[index];
+            jobOfferManager.RemoveBuilding(buildEntity);
+
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-            if (manager.HasComponent<ConstructionProgressComponent>(buildingEntities[index]))
-            {
-                jobOfferManager.CancelConstructionJob(buildingEntities[index]);
-            }
+            
             manager.DestroyEntity(buildingEntities[index]);
             buildingEntities[index] = Entity.Null;
         }
