@@ -72,6 +72,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
             
             DestroyBuilding(humanJobs, remainingTime, pathfind, s_inventories, positionNodes);
 
+            if (!s_ecb.IsEmpty)
+            {
+                s_ecb.Playback(state.EntityManager);
+            }
+            s_ecb.ShouldPlayback = false;
+            //s_ecb.Dispose();
+
             s_cancels.finishHuman.Clear();
             s_cancels.cancelHuman.Clear();
         }

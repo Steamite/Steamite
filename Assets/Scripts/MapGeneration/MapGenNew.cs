@@ -21,7 +21,7 @@ struct GridSizes
 }
 
 /// <summary>Class generating new maps.</summary>
-public class MapGenNew : MonoBehaviour
+public partial class MapGenNew : MonoBehaviour
 {
     #region Variables
     /// <summary>Determines the richness of the each node richness.</summary>
@@ -164,92 +164,7 @@ public class MapGenNew : MonoBehaviour
         }
     }
 
-    BuildsAndChunksSaveNew CreateBuildings(int chunkSize, ref WorldComponent worldComponent, NativeArray<LevelComponent> levelArray, ref NativeArray<OverlayComponent> overlays)
-    {
-        List<BuildingWrapper> wrappers = buildingData.FlatWrappers;
-
-        //ElevatorNew save = elevator;
-        //save.CreateMainElevator(centerPos);
-        
-        int _width = levelDimensions.sizes[0] * chunkSize;
-        int centerPos = (_width / 2) - 1;
-
-
-        List<ConstructionInventory> storageInventory = wrappers[2].FillCost(true).ToList();
-
-
-        List<BuildingSaveData> buildings = new List<BuildingSaveData>();
-        buildings.Add(TestBuilding(centerPos, 0, storageInventory));
-
-        int2 constructionPos = new(centerPos, centerPos - 10);
-        buildings.Add(TestConstruction(constructionPos, 0, 2, wrappers, true, 2));
-
-        constructionPos.x += 10;
-        buildings.Add(TestConstruction(constructionPos, 0, 2, wrappers, false, 2));
-
-
-        _width = levelDimensions.sizes[1] * chunkSize;
-        centerPos = (_width / 2) - 1;
-        buildings.Add(TestBuilding(centerPos, 1, storageInventory));
-
-        BuildsAndChunksSaveNew buildsAndChunksSaveNew = new()
-        {
-            buildings = buildings,
-            chunks = new ChunkSave[0]
-        };
-
-        for (int i = 0; i < buildings.Count; i++)
-        {
-            var b = buildings[i];
-            NativeList<int> points = new NativeList<int>(10, Allocator.TempJob);
-            BuildingChanges.MarkTiles(
-                wrappers[b.data.meshIndex].blueprint,
-                b.data.encodedLocalPosition,
-                i,
-                ref worldComponent,
-                in levelArray,
-                ref overlays,
-                ref points,
-                false);
-
-            b.entryPoints = new();
-            foreach (var item in points)
-            {
-                b.entryPoints.Add(item);
-            }
-
-            buildings[i] = b;
-
-            points.Dispose();
-        }
-
-        return buildsAndChunksSaveNew;
-    }
-
-    BuildingSaveData TestBuilding(int _centerPos, int level, List<ConstructionInventory> inventory, bool isInConstruction = false, int rot = 0)
-    {
-        return new BuildingSaveData(
-            new BuildingRenderData()
-            {
-                encodedLocalPosition = Recalculation.BuildingPosFromPos(_centerPos, level, rot),
-                meshIndex = 2,
-            },
-            inventory,
-            isInConstruction);
-    }
-
-    BuildingSaveData TestConstruction(int2 position, int level, short meshIndex, List<BuildingWrapper> wrappers, bool fill, int rot = 0)
-    {
-        return new BuildingSaveData(
-            new BuildingRenderData()
-            {
-                encodedLocalPosition = Recalculation.BuildingPosFromPos(position, level, rot),
-                meshIndex = meshIndex,
-            },
-            // test without searching for resources
-            wrappers[meshIndex].FillCost(fill).ToList(),
-            true);
-    }
+    
 
 
 
