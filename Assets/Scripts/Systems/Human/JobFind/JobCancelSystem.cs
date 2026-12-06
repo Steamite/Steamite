@@ -94,30 +94,33 @@ namespace Assets.Scripts.Systems.Human.JobFind
             if (finishHuman.clear)
                 Clear(pathfind, positionNodes, humans, times, humanEntity);
 
-            switch (data.jobType)
+            var jobType = data.jobType;
+            if (jobType == JobType.Free)
             {
-                case JobType.Free:
-                    Debug.LogError("Why - I'm already free!?");
-                    break;
-                case JobType.Dig:
-                    s_offers.assignedDigJobs.Remove(data.targetPosition);
-                    break;
-                case JobType.Fulltime:
-                    break;
-                case JobType.Construct:
-                case JobType.Supply:
-                    RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
-                    break;
-                case JobType.Pickup:
-                    RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
-                    if (finishHuman.clear == false)
-                    {
-                        var rw = humans.GetRefRW(humanEntity);
-                        rw.ValueRW.jobType = JobType.Supply;
-                        rw.ValueRW.buildingInterest = rw.ValueRO.destinationInterest;
-                        rw.ValueRW.destinationInterest = Entity.Null;
-                    }
-                    break;
+                Debug.LogError("Why - I'm already free!?");
+            }
+            else if(jobType == JobType.Dig)
+            {
+                s_offers.assignedDigJobs.Remove(data.targetPosition);
+            }
+            else if(jobType == JobType.Fulltime)
+            {
+                throw new NotImplementedException();
+            }
+            else if(jobType == JobType.Construct || jobType.HasFlag(JobType.Supply))
+            {
+                RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
+            }
+            else if (jobType.HasFlag(JobType.Pickup))
+            {
+                RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
+                if (finishHuman.clear == false)
+                {
+                    var rw = humans.GetRefRW(humanEntity);
+                    rw.ValueRW.jobType = JobType.Supply | (rw.ValueRO.jobType & ~JobType.Pickup);
+                    rw.ValueRW.buildingInterest = rw.ValueRO.destinationInterest;
+                    rw.ValueRW.destinationInterest = Entity.Null;
+                }
             }
         }
 
@@ -212,7 +215,6 @@ namespace Assets.Scripts.Systems.Human.JobFind
             {
                 if(ResourceClear(humanData, path, nodes, invent))
                 {
-
                     return;
                 }
             }

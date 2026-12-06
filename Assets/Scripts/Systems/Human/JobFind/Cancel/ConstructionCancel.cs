@@ -30,15 +30,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 if (found)
                     continue;
 
-                if(s_offers.assignedJobs.TryGetFirstValue(item, out HumanAssignment assignment, out var iterator))
+                foreach (var a in s_offers.assignedJobs.GetValuesForKey(item))
                 {
-                    do
-                    {
-                        Clear(pathfind, positionNodes, humans, times, assignment.human);
-                        s_offers.assignedJobs.Remove(iterator);
-
-                    } while (s_offers.assignedJobs.TryGetNextValue(out assignment, ref iterator));
+                    Clear(pathfind, positionNodes, humans, times, a.human);
                 }
+                s_offers.assignedJobs.Remove(item);
             }
 
             // clear supply

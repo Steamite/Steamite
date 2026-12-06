@@ -84,7 +84,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             job.ValueRW.buildingInterest = storageEntity;
             job.ValueRW.destinationInterest = destinationEntity;
-            job.ValueRW.jobType = JobType.Pickup;
+            job.ValueRW.jobType = JobType.Pickup | JobType.Construct;
 
             var storage = storageLookups[storageEntity];
 

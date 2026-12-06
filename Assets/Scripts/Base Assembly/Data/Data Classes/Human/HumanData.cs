@@ -53,6 +53,10 @@ namespace Humans
         public Entity buildingInterest;
         public Entity destinationInterest;
 
+        /// <summary>
+        /// Prefer <strong>if</strong> statements instead of <strong>switch</strong>,
+        /// since it's a flag and can have multiple states can be on at the same time.
+        /// </summary>
         public JobType jobType;
         public void Clear()
         {
@@ -70,19 +74,14 @@ namespace Humans
 
     }
 
-    public enum JobType : short
+    [Flags]
+    public enum JobType : byte
     {
-        Free,
-        Dig,
-        Construct,
-        Pickup,
-        Supply,
-        Fulltime,
-
-        //////////////////////
-        
-        /*Const,
-        Prods,
-        Clean*/
+        Free = 0,
+        Dig = 0x1 << 1,
+        Construct = 0x1 << 2,
+        Pickup = 0x1 << 3,
+        Supply = 0x1 << 4,
+        Fulltime = 0x1 << 5,
     }
 }

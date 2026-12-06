@@ -60,12 +60,15 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 RefRW<RemainingTime>, 
                 DynamicBuffer<PositionNode>>().WithEntityAccess())
             {
-                if (jobData.ValueRO.jobType == JobType.Free)
+                var jobType = jobData.ValueRO.jobType;
+                if (jobType == JobType.Free)
                     continue;
                 if (pathing.ValueRO.currentWaypoint != -1)
                     continue;
 
-                if (jobData.ValueRO.jobType == JobType.Dig)
+
+
+                if (jobType == JobType.Dig)
                 {
                     if(DoDig(ref worldComponent, levels, overlayBuffers, ref change.ValueRW, jobCancel, ref jobData.ValueRW, ref time.ValueRW))
                     {
@@ -73,34 +76,47 @@ namespace Assets.Scripts.Systems.Human.Jobs
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }
                 }
-                else if (jobData.ValueRO.jobType == JobType.Construct)
+                else if (jobType == JobType.Construct)
                 {
-                    if(DoConstruct(ref jobCancel, ref constructionLookup, ref buildingLookup, ref ecb, jobData.ValueRO, time))
+                    if (DoConstruct(ref jobCancel, ref constructionLookup, ref buildingLookup, ref ecb, jobData.ValueRO, time))
                     {
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }
                 }
-                else if (jobData.ValueRO.jobType == JobType.Pickup)
+                else if (jobType.HasFlag(JobType.Pickup))
                 {
                     if(Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.buildingInterest, time))
                     {
                         HandleAfterPickup(worldComponent, ref levels, ref jobCancel, ref entryPointLookup, jobData, pathing, nodes, humanEntity);
                     }
                 }
-                else if(jobData.ValueRO.jobType == JobType.Supply)
+                else if(jobType.HasFlag(JobType.Supply))
                 {
                     var ent = jobData.ValueRO.buildingInterest;
-                    if (Supply(supplyLookup, ref inventory.ValueRW, ent, time, out bool finished))
+                    if (jobType.HasFlag(JobType.Construct))
                     {
-                        if (finished)
+                        if (Supply(supplyLookup, ref inventory.ValueRW, ent, time, out bool finished))
                         {
-                            ecb.RemoveComponent<ConstructionInventory>(ent);
-                            ecb.AddComponent<ConstructionProgressComponent>(ent);
-                            buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
+                            if (finished)
+                            {
+                                ecb.RemoveComponent<ConstructionInventory>(ent);
+                                ecb.AddComponent<ConstructionProgressComponent>(ent);
+                                buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
 
-                            jobOffers.ValueRO.constructionJobs.Add(ent);
+                                jobOffers.ValueRO.constructionJobs.Add(ent);
+                            }
+                            jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                         }
-                        jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
+                    }
+                    else
+                    {
+                        if (Supply(storageLookup, ref inventory.ValueRW, ent, time, ref jobOffers.ValueRW.SourceEntities, out bool finished))
+                        {
+                            if (finished)
+                            {
+                                jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
+                            }
+                        }
                     }
                 }
             }

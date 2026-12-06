@@ -176,12 +176,12 @@ namespace Pathing
 
 
             // get the building index
-            int buildingIndex = indexes.Length - 1;
-            for (int j = 1; j < indexes.Length; j++)
+            int buildingIndex = 0;
+            for (int j = indexes.Length-1; j >= 0; j--)
             {
                 if (indexes[j] <= entryPointIndex)
                 {
-                    buildingIndex = j - 1;
+                    buildingIndex = j;
                     break;
                 }
             }
@@ -190,7 +190,7 @@ namespace Pathing
             globalPos = entryPoints[entryPointIndex];
             entryPoints.Dispose();
 
-            return -buildingIndex;
+            return buildingIndex;
         }
 
         /*
