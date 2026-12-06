@@ -77,7 +77,6 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 s_ecb.Playback(state.EntityManager);
             }
             s_ecb.ShouldPlayback = false;
-            //s_ecb.Dispose();
 
             s_cancels.finishHuman.Clear();
             s_cancels.cancelHuman.Clear();
@@ -281,42 +280,41 @@ namespace Assets.Scripts.Systems.Human.JobFind
             BufferLookup<PositionNode> positionNodes,
             Entity humanEntity)
         {
-            throw new NotImplementedException();
-
+            var data = humans[humanEntity];
             Clear(pathfind, positionNodes, humans, times, humanEntity);
 
-            var data = humans[humanEntity];
-            switch (data.jobType)
+            if(data.jobType == JobType.Free)
+                Debug.LogError("Why - I'm already free!?");
+            else if(data.jobType == JobType.Dig)
             {
-                case JobType.Free:
-                    Debug.LogError("Why - I'm already free!?");
-                    break;
-                case JobType.Dig:
-                    s_offers.assignedDigJobs.Remove(data.targetPosition);
-                    s_offers.impossibleToDig.Add(data.targetPosition);
-                    break;
-                case JobType.Construct:
-                    //MoveJob(humanEntity, )
-                    break;
-                case JobType.Pickup:
-                case JobType.Supply:
-                    //RemoveAssignedJob(humanEntity, offers.assignedJobs, data.buildingInterest);
-                    break;
+                s_offers.assignedDigJobs.Remove(data.targetPosition);
+                s_offers.impossibleToDig.Add(data.targetPosition);
             }
-
+            else if(data.jobType == JobType.Construct)
+            {
+                MoveJob(humanEntity, data.buildingInterest, JobType.Construct, ref s_offers.constructionJobs);
+            }
+            else if(data.jobType.HasFlag(JobType.Supply))
+            {
+                if (data.jobType.HasFlag(JobType.Construct))
+                {
+                    if(!s_offers.impossibleSupplyJobs.Contains(data.destinationInterest) && !s_offers.supplyJobs.Contains(data.destinationInterest))
+                        MoveJob(humanEntity, data.destinationInterest, JobType.Supply, ref s_offers.impossibleSupplyJobs);
+                }
+            }
         }
-        static void MoveJob(Entity humanEntity, NativeParallelMultiHashMap<Entity, HumanAssignment> assignedJobs, Entity targetEntity, JobType type, ref NativeList<Entity> jobArrs)
+        static void MoveJob(Entity humanEntity, Entity targetEntity, JobType type, ref NativeList<Entity> jobArrs)
         {
-            assignedJobs.TryGetFirstValue(targetEntity, out var assignment, out var it);
+            s_offers.assignedJobs.TryGetFirstValue(targetEntity, out var assignment, out var it);
             do
             {
                 if (assignment.human == humanEntity && assignment.type == type)
                 {
-                    assignedJobs.Remove(it);
+                    s_offers.assignedJobs.Remove(it);
                     jobArrs.Add(targetEntity);
                     break;
                 }
-            } while (assignedJobs.TryGetNextValue(out assignment, ref it));
+            } while (s_offers.assignedJobs.TryGetNextValue(out assignment, ref it));
         }
         #endregion 
     }

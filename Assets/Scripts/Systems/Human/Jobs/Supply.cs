@@ -28,7 +28,6 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 if (storage.resourceType == invType)
                 {
                     storage.stored += inventory.ordered;
-
                     storageComponent[i] = storage;
                 }
 
@@ -37,6 +36,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             }
 
             inventory.stored -= inventory.ordered;
+            inventory.ordered = 0;
 
             return true;
         }
@@ -71,6 +71,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             }
 
             inventory.stored -= inventory.ordered;
+            inventory.ordered = 0;
 
             return true;
         }

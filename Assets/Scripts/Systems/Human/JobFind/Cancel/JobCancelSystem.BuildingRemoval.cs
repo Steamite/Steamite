@@ -54,8 +54,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                                 chunk,
                                 ev.human))
                             {
-                                Debug.LogError("I don't want to handle this...");
-                                // INTERRUPT()?
+                                Interrupt(humanJobs, remainingTime, pathfind, positionNodes, ev.human);
                             }
                         }
                         else if(ev.type.HasFlag(JobType.Supply))

@@ -60,11 +60,11 @@ public static class ResourceOrderUtil
         else
         {
             if (constructions.TryGetBuffer(jobData.buildingInterest, out var dest))
-                ConstructionOrder(dest, type, (byte)(amount + ordered), false);
+                ConstructionOrder(dest, type, ordered, false);
         }
         return false;
     }
-
+/*
     public static bool UnOrderResourceOnCancel(
         DynamicBuffer<ConstructionInventory> construction,
         HumanInventory inventory)
@@ -76,7 +76,7 @@ public static class ResourceOrderUtil
         ConstructionOrder(construction, type, (byte)(amount + ordered), false);
         
         return false;
-    }
+    }*/
 
     private static int StorageOrder(
         DynamicBuffer<StorageComponent> source, 

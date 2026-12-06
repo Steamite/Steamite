@@ -18,23 +18,31 @@ public partial class MapGenNew : MonoBehaviour
         int _width = levelDimensions.sizes[0] * chunkSize;
         int centerPos = (_width / 2) - 1;
 
+        int2 constructionPos = new(centerPos, centerPos);
 
         List<ConstructionInventory> storageInventory = wrappers[2].FillCost(true).ToList();
 
 
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();
-        buildings.Add(TestBuilding(centerPos, 0, storageInventory));
-
-        int2 constructionPos = new(centerPos, centerPos - 10);
+        buildings.Add(TestBuilding(constructionPos, 0, storageInventory));
+        
+        constructionPos.y -= 10;
         buildings.Add(TestConstruction(constructionPos, 0, 2, wrappers, true, 2));
 
         constructionPos.x += 10;
         buildings.Add(TestConstruction(constructionPos, 0, 2, wrappers, false, 2));
 
+        constructionPos.x += 20;
+        buildings.Add(TestBuilding(constructionPos, 0, storageInventory));
+
 
         _width = levelDimensions.sizes[1] * chunkSize;
         centerPos = (_width / 2) - 1;
-        //buildings.Add(TestBuilding(centerPos, 1, storageInventory));
+        
+        constructionPos.x = centerPos;
+        constructionPos.y = centerPos;
+
+        buildings.Add(TestBuilding(constructionPos, 1, storageInventory));
 
         BuildsAndChunksSaveNew buildsAndChunksSaveNew = new()
         {
@@ -70,7 +78,7 @@ public partial class MapGenNew : MonoBehaviour
         return buildsAndChunksSaveNew;
     }
 
-    BuildingSaveData TestBuilding(int _centerPos, int level, List<ConstructionInventory> inventory, bool isInConstruction = false, int rot = 0)
+    BuildingSaveData TestBuilding(int2 _centerPos, int level, List<ConstructionInventory> inventory, bool isInConstruction = false, int rot = 0)
     {
         return new BuildingSaveData(
             new BuildingRenderData()
