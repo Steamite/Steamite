@@ -22,7 +22,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             for (int i = 0; i < storageComponent.Length; i++)
             {
                 var storage = storageComponent[i];
-                if (storage.type == invType)
+                if (storage.resourceType == invType)
                 {
                     storage.stored += inventory.ordered;
 

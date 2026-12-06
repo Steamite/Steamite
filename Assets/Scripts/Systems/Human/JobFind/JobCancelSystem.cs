@@ -15,6 +15,14 @@ namespace Assets.Scripts.Systems.Human.JobFind
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateBefore(typeof(JobCheckAvailabilitySystem))]
     public partial struct JobCancelSystem : ISystem
     {
+        static BufferLookup<ConstructionInventory> constructions;
+        static BufferLookup<StorageComponent> storages;
+        static ComponentLookup<HumanInventory> inventories;
+
+        static JobOffersComponent offers;
+        static JobCancelComponent cancels;
+
+
         public void OnCreate(ref SystemState state)
         {
             state.RequireForUpdate<JobOffersComponent>();
@@ -23,27 +31,31 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
         public void OnUpdate(ref SystemState state)
         {
-            var offers = SystemAPI.GetSingleton<JobOffersComponent>();
-            var cancels = SystemAPI.GetSingleton<JobCancelComponent>();
+            offers = SystemAPI.GetSingleton<JobOffersComponent>();
+            cancels = SystemAPI.GetSingleton<JobCancelComponent>();
 
             var humanJobs = SystemAPI.GetComponentLookup<HumanJobData>();
             var remainingTime = SystemAPI.GetComponentLookup<RemainingTime>();
             var pathfind = SystemAPI.GetComponentLookup<PathfindComponent>();
-            var inventory = SystemAPI.GetComponentLookup<HumanInventory>();
             var positionNodes = SystemAPI.GetBufferLookup<PositionNode>();
+
+            constructions = SystemAPI.GetBufferLookup<ConstructionInventory>();
+            storages = SystemAPI.GetBufferLookup<StorageComponent>();
+            inventories = SystemAPI.GetComponentLookup<HumanInventory>();
+
 
             foreach (var item in cancels.finishHuman)
             {
-                FreeHuman(humanJobs, remainingTime, pathfind, positionNodes, item, offers);
+                FreeHuman(humanJobs, remainingTime, pathfind, positionNodes, item);
             }
             foreach (var item in cancels.cancelHuman)
             {
-                Interrupt(humanJobs, remainingTime, pathfind, inventory, positionNodes, item, offers);
+                Interrupt(humanJobs, remainingTime, pathfind, positionNodes, item);
             }
 
 
-            CancelDigs(offers, cancels, humanJobs, remainingTime, pathfind, positionNodes);
-            CancelConstruction(offers, cancels, humanJobs, remainingTime, pathfind, positionNodes);
+            CancelDigs(humanJobs, remainingTime, pathfind, positionNodes);
+            CancelConstruction(humanJobs, remainingTime, pathfind, positionNodes);
 
             cancels.finishHuman.Clear();
             cancels.cancelHuman.Clear();
@@ -63,8 +75,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             ComponentLookup<RemainingTime> times,
             ComponentLookup<PathfindComponent> pathfind,
             BufferLookup<PositionNode> positionNodes,
-            FinishHuman finishHuman,
-            JobOffersComponent offers)
+            FinishHuman finishHuman)
         {
             Entity humanEntity = finishHuman.human;
 
@@ -100,12 +111,41 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
         }
 
-        static void Clear(ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes, ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, Entity humanEntity)
+        static void ResourceClear(HumanJobData job, RefRW<HumanInventory> inventory)
+        {
+            ResourceOrderUtil.UnOrderResource(
+                constructions,
+                storages,
+                offers.SourceEntities,
+                job,
+                inventory.ValueRO);
+
+            inventory.ValueRW.ordered = 0;
+            if (inventory.ValueRO.stored > 0)
+            {
+                inventory.ValueRW.stored = 0;
+                // Do as the log says
+                Debug.LogError("Handle cleaning up");
+            }
+        }
+
+        static void Clear(
+            ComponentLookup<PathfindComponent> pathfind,
+            BufferLookup<PositionNode> positionNodes,
+            ComponentLookup<HumanJobData> humans, 
+            ComponentLookup<RemainingTime> times,
+            Entity humanEntity)
         {
             RefRW<HumanJobData> humanData = humans.GetRefRW(humanEntity);
 
             times.SetComponentEnabled(humanEntity, false);
             humans.SetComponentEnabled(humanEntity, false);
+
+            var invent = inventories.GetRefRW(humanEntity);
+            if (invent.ValueRO.ordered > 0 || invent.ValueRO.stored > 0)
+            {
+                ResourceClear(humanData.ValueRO, invent);
+            }
 
             humanData.ValueRW.Clear();
 
@@ -142,10 +182,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
             ComponentLookup<HumanJobData> humans,
             ComponentLookup<RemainingTime> times,
             ComponentLookup<PathfindComponent> pathfind,
-            ComponentLookup<HumanInventory> inventory,
             BufferLookup<PositionNode> positionNodes,
-            Entity humanEntity,
-            JobOffersComponent offers)
+            Entity humanEntity)
         {
             throw new NotImplementedException();
 

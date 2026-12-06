@@ -3,14 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Unity.Entities;
+using UnityEngine;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
     public partial struct JobCancelSystem : ISystem
     {
         private static void CancelConstruction(
-            JobOffersComponent offers,
-            JobCancelComponent cancels,
             ComponentLookup<HumanJobData> humans,
             ComponentLookup<RemainingTime> times,
             ComponentLookup<PathfindComponent> pathfind,

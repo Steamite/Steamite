@@ -36,19 +36,19 @@ namespace Assets.Scripts.Systems.Buildings
         /// 0 - 3
         /// 4 - 7
         /// </summary>
-        public byte type;
+        public byte resourceType;
         public byte stored;
         public byte ordered;
         public byte cost;
 
         public readonly override string ToString()
         {
-            return $"type: {type} stored: {stored} / {cost}";
+            return $"type: {resourceType} stored: {stored} / {cost}";
         }
 
         public readonly string ToStringManaged()
         {
-            return $"type: {ResFluidTypes.GetResByIndex(type).Name}, stored: {stored} / {cost}";
+            return $"type: {ResFluidTypes.GetResByIndex(resourceType).Name}, stored: {stored} / {cost}";
         }
     }
 

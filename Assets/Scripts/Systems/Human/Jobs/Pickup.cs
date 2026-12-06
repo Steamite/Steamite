@@ -24,7 +24,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             var storageComponent = storageLookup[buildingInterest];
             for (int i = 0; i < storageComponent.Length; i++)
             {
-                if (storageComponent[i].resType == invType)
+                if (storageComponent[i].resourceType == invType)
                 {
                     var s = storageComponent[i];
                     s.amountReal -= inventory.ordered;

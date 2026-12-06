@@ -9,7 +9,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 {
     public partial struct JobCancelSystem : ISystem
     {
-        private static void CancelDigs(JobOffersComponent offers, JobCancelComponent cancels, ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes)
+        private static void CancelDigs(ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes)
         {
             foreach (var position in cancels.digsToCancel)
             {

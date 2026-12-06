@@ -35,17 +35,18 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             var roundPosition = (int3)math.round(pathfind.ValueRO.position);
 
-            int supplyIndex = 0;
+            int jobIndex = -1;
 
             // Test availability
             Entity destinationEntity;
             do
             {
-                if (supplyIndex == offers.supplyJobs.Count)
+                jobIndex++;
+                if (jobIndex == offers.supplyJobs.Count)
                     return false;
 
-                destinationEntity = offers.supplyJobs[supplyIndex];
-                supplyIndex++;
+                destinationEntity = offers.supplyJobs[jobIndex];
+                
             } while (world.regions[entrypointLookup[destinationEntity][0].position] != world.regions[Recalculation.GlobalIndexFromGlobalPos(roundPosition, world.largestGridSize, world.LargestLevelDimensionScaled)]);
 
             /// possible to change order, eg. if I add priority :)
@@ -88,9 +89,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var storage = storageLookups[storageEntity];
 
             // TODO: more material types ?
-            (byte type, byte amount) = GetBestMaterial(destination, storage);
-            if (OrderMaterials(destination, storage, type, amount))
-                offers.SourceEntities.Remove(type, storageEntity);
+            (byte type, byte amount) = GetBestResources(destination, storage);
+            ResourceOrderUtil.OrderResources(destination, storage, storageEntity, type, amount, offers.SourceEntities);
 
             offers.assignedJobs.Add(storageEntity, new() { human = humanEntity, type = JobType.Pickup });
             offers.assignedJobs.Add(destinationEntity, new() { human = humanEntity, type = JobType.Supply });
@@ -108,13 +108,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 }
             }
             if(finished)
-                offers.supplyJobs.RemoveAt(0);
+                offers.supplyJobs.RemoveAt(jobIndex);
 
             entryPoints.Dispose();
             return true;
         }
 
-        static (byte type, byte amount) GetBestMaterial(DynamicBuffer<ConstructionInventory> destination, DynamicBuffer<StorageComponent> storage)
+        static (byte type, byte amount) GetBestResources(DynamicBuffer<ConstructionInventory> destination, DynamicBuffer<StorageComponent> storage)
         {
             byte bestType = default;
             byte bestAm = 0;
@@ -126,16 +126,16 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     continue;
                 foreach (var storeAmount in storage)
                 {
-                    if (storeAmount.resType == destAmount.type)
+                    if (storeAmount.resourceType == destAmount.resourceType)
                     {
                         int available = storeAmount.amountAvailable;
                         if (available >= missing)
                         {
-                            return (destAmount.type, (byte)missing);
+                            return (destAmount.resourceType, (byte)missing);
                         }
                         else if (available > bestAm)
                         {
-                            bestType = destAmount.type;
+                            bestType = destAmount.resourceType;
                             bestAm = (byte)available;
                         }
                     }
@@ -143,55 +143,24 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
             return (bestType, bestAm);
         }
-        /// <summary>
-        /// Adds order to the destination, and storage.
-        /// </summary>
-        /// <param name="destination"></param>
-        /// <param name="storage"></param>
-        /// <param name="type"></param>
-        /// <param name="amount"></param>
-        /// <returns>Returns true if the storage no longer has any available resource of this type</returns>
-        static bool OrderMaterials(DynamicBuffer<ConstructionInventory> destination, DynamicBuffer<StorageComponent> storage, byte type, byte amount)
-        {
-            for (int i = 0; i < destination.Length; i++)
-            {
-                if (destination[i].type == type)
-                {
-                    var d = destination[i];
-                    d.ordered += amount;
-                    destination[i] = d;
-                    break;
-                }
-            }
+        
 
-            for (int i = 0; i < storage.Length; i++)
-            {
-                if (storage[i].resType == type)
-                {
-                    var s = storage[i];
-                    s.amountAvailable -= amount;
-                    storage[i] = s;
-                    if(s.amountAvailable == 0)
-                    {
-                        return true;
-                    }
-                    break;
-                }
-            }
-            return false;
-        }
 
         /// <summary>
         /// Returns closest storage, that has any needed resources.
         /// </summary>
         /// <param name="offers"></param>
-        /// <param name="hasSources"></param>
         /// <param name="inventory"></param>
-        /// <param name="pathfind"></param>
         /// <param name="points"></param>
         /// <param name="world"></param>
         /// <returns></returns>
-        private static bool FindBestStorage(ref JobOffersComponent offers, DynamicBuffer<ConstructionInventory> inventory, int3 pos, BufferLookup<EntryPoints> points, WorldComponent world, out Entity bestStorage)
+        private static bool FindBestStorage(
+            ref JobOffersComponent offers, 
+            DynamicBuffer<ConstructionInventory> inventory, 
+            int3 pos, 
+            BufferLookup<EntryPoints> points, 
+            WorldComponent world, 
+            out Entity bestStorage)
         {
             bestStorage = default;
             int bestDistance = int.MaxValue;
@@ -200,7 +169,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             foreach (ConstructionInventory invent in inventory)
             {
-                byte resType = invent.type;
+                byte resType = invent.resourceType;
                 int done = invent.ordered + invent.stored;
 
 

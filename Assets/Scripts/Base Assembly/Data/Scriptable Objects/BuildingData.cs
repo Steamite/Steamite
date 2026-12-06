@@ -66,7 +66,7 @@ public class BuildingWrapper : DataObject
 
             buildingInventories[i] = new()
             {
-                type = ResFluidTypes.GetRuntimeIndex(item.assign),
+                resourceType = ResFluidTypes.GetRuntimeIndex(item.assign),
                 cost = item.amount,
                 stored = fillStored ? item.amount : (byte)0
             };

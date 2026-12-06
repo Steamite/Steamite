@@ -7,13 +7,13 @@ namespace JobFind
     [InternalBufferCapacity(5)]
     public struct StorageComponent : IBufferElementData
     {
-        public byte resType;
+        public byte resourceType;
         public byte amountReal;
         public byte amountAvailable;
 
         public override string ToString()
         {
-            return $"type: {ResFluidTypes.GetResByIndex(resType).Name}, {amountReal} ({amountAvailable})";
+            return $"type: {ResFluidTypes.GetResByIndex(resourceType).Name}, {amountReal} ({amountAvailable})";
         }
     }
 }

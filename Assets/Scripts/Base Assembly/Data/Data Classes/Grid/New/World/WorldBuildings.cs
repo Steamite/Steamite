@@ -197,12 +197,12 @@ namespace Buildings
                 {
                     storage.Add(new() 
                     { 
-                        resType = res.type, 
+                        resourceType = res.resourceType, 
                         amountReal = res.stored, 
                         amountAvailable = res.cost
                     });
 
-                    jobOfferManager.AddStorage(res.type, ent);
+                    jobOfferManager.AddStorage(res.resourceType, ent);
                 }
             }
 
