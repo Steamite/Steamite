@@ -1,22 +1,18 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans;
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Humans;
+﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Humans;
 using Assets.Scripts.Systems.Buildings;
 using Humans;
 using JobFind;
-using Microsoft.Win32;
-using Pathing;
 using System;
-using System.Collections.Generic;
-using System.Text;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.LightTransport;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateBefore(typeof(JobCheckAvailabilitySystem))]
+    [BurstCompile]
     public partial struct JobCancelSystem : ISystem
     {
         static BufferLookup<ConstructionInventory> s_constructions;
@@ -39,6 +35,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             state.RequireForUpdate<JobCancelComponent>();
         }
 
+        [BurstCompile]
         public void OnUpdate(ref SystemState state)
         {
             chunkPrefab = SystemAPI.GetSingleton<ChunkPrefab>();
@@ -141,7 +138,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="nodes"></param>
         /// <param name="inventory"></param>
         /// <returns>True if a suitable storage is found.</returns>
-        static bool ResourceClear(RefRW<HumanJobData> job, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanInventory> inventory)
+        static bool ResourceClear(RefRW<HumanJobData> job, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanInventory> inventory, Entity human)
         {
             ResourceOrderUtil.UnOrderResource(
                 s_constructions,
@@ -153,10 +150,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
             inventory.ValueRW.ordered = 0;
             if (inventory.ValueRO.stored > 0)
             {
-                // HERE!!!
-                if(FindStorage(job, pathfind, nodes, inventory))
+                if(FindStorage(job, pathfind, nodes, inventory, human))
                 {
-                    Debug.Log("hello?");
                     return true;
                 }
                 else
@@ -180,7 +175,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             return false;
         }
 
-        static bool FindStorage(RefRW<HumanJobData> job, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanInventory> inventory)
+        static bool FindStorage(RefRW<HumanJobData> job, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanInventory> inventory, Entity human)
         {
             var storageMap = s_offers.StorageEntities;
 
@@ -204,6 +199,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
             job.ValueRW.jobType = JobType.Supply;
 
             inventory.ValueRW.ordered = inventory.ValueRO.stored;
+
+            s_offers.assignedJobs.Add(storage, new() { human = human, type = JobType.Supply });
+
             return true;
         }
 
@@ -231,7 +229,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var invent = s_inventories.GetRefRW(humanEntity);
             if (invent.ValueRO.ordered > 0 || invent.ValueRO.stored > 0)
             {
-                if(ResourceClear(humanData, path, nodes, invent))
+                if(ResourceClear(humanData, path, nodes, invent, humanEntity))
                 {
                     return;
                 }

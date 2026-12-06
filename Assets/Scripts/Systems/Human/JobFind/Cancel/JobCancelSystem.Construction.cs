@@ -1,8 +1,10 @@
-﻿using Humans;
+﻿using Assets.Scripts.Systems.Buildings;
+using Humans;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using Unity.Entities;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Assets.Scripts.Systems.Human.JobFind
@@ -17,6 +19,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         {
             foreach (var item in s_cancels.constructionsToCancel)
             {
+
                 bool found = false;
                 for (int i = 0; i < s_offers.constructionJobs.Count; i++)
                 {

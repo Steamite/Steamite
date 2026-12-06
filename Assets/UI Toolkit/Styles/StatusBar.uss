@@ -116,6 +116,7 @@
 #Buttons > CustomRadioButton {
     margin-left: 10px;
     margin-right: 0;
+    -unity-text-auto-size: best-fit 10px 100px;
 }
 
 #LevelButtons > CustomRadioButton {

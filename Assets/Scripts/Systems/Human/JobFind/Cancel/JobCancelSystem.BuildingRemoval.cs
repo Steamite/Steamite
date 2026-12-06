@@ -4,6 +4,7 @@ using Humans;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEditor.SceneManagement;
@@ -29,7 +30,14 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     int globalPos = s_entryPoints[item][0].position;
                     NativeArray<int> posArray = new NativeArray<int>(1, Allocator.TempJob);
                     posArray[0] = globalPos;
-                    var chunk = ChunkCreationUtil.CreateDumpChunk(s_ecb, s_offers, item, chunkPrefab.entity, storage, globalPos, s_world);
+                    var chunk = ChunkCreationUtil.CreateDumpChunk(
+                        s_ecb, 
+                        s_offers, 
+                        item, 
+                        chunkPrefab.entity, 
+                        storage.AsNativeArray(), 
+                        globalPos, 
+                        s_world);
 
 
                     /// TODO need to add it the construction back to the job list, if the constrction data is not full.
@@ -50,10 +58,27 @@ namespace Assets.Scripts.Systems.Human.JobFind
                                 // INTERRUPT()?
                             }
                         }
+                        else if(ev.type.HasFlag(JobType.Supply))
+                        {
+                            Clear(pathfind, positionNodes, humanJobs, remainingTime, ev.human);
+                        }
                     }
 
                     posArray.Dispose();
                 }
+                else if (s_constructions.TryGetBuffer(item, out var constructionInventory))
+                {
+                    int globalPos = s_entryPoints[item][0].position;
+                    ChunkCreationUtil.CreateDumpChunk(
+                        s_ecb,
+                        s_offers, 
+                        item, 
+                        chunkPrefab.entity, 
+                        constructionInventory, 
+                        globalPos, 
+                        s_world);
+                }
+
                 s_offers.assignedJobs.Remove(item);
             }
             s_cancels.removedBuildigs.Clear();
@@ -68,9 +93,14 @@ namespace Assets.Scripts.Systems.Human.JobFind
             Entity chunk,
             Entity human)
         {
+            if (chunk.Equals(Entity.Null))
+                Debug.LogError("Chunk doesn't exist");
+
             int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, des, s_world);
             if (i == -1)
             {
+                /// TODO
+                // find another storage, not implemented now
                 Debug.Log("DAMN, what now ?! Kernel Panic :D");
                 return true;
             }

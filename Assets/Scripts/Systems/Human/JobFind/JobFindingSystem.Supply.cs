@@ -53,14 +53,6 @@ namespace Assets.Scripts.Systems.Human.JobFind
             /// right now it's ordered by time of addition (FIFO)
             var destination = constructionLookup[destinationEntity];
 
-
-
-
-            /*if (!FindClosestStorage(offers.SourceEntities, destination, roundPosition, entrypointLookup, world, out var storageEntity))
-            {
-                Debug.LogError("no storage, implement better search!");
-            }*/
-
             NativeList<Entity> entities = StoragesWithResource(destination, offers.SourceEntities);
 
             Entity storageEntity = Pathing.Pathfind.PathToBuildings(world, pathfind, nodes, entrypointLookup, ref entities, out int pos, out _);

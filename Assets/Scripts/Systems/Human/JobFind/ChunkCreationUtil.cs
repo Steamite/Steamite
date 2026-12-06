@@ -1,15 +1,19 @@
-﻿using JobFind;
+﻿using Assets.Scripts.Systems.Buildings;
+using JobFind;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
+    [BurstCompile]
     public static class ChunkCreationUtil
     {
         public static Entity CreateChunk(ref EntityCommandBuffer ecb, JobOffersComponent jobOffers, Entity chunkPrefab, byte type, byte amount, float3 position, int globalPos)
@@ -35,10 +39,23 @@ namespace Assets.Scripts.Systems.Human.JobFind
             JobOffersComponent jobOffers,
             Entity prevBuilding,
             Entity chunkPrefab,
-            DynamicBuffer<StorageComponent> storageOld,
+            NativeArray<StorageComponent> storageOld,
             int globalPos,
             WorldComponent world)
         {
+            bool hasResources = false;
+            foreach (var item in storageOld)
+            {
+                if(item.amountReal > 0)
+                {
+                    hasResources = true;
+                    break;
+                }
+            }
+
+            if (!hasResources)
+                return Entity.Null;
+
             Entity chunk = ecb.Instantiate(chunkPrefab);
 
 
@@ -62,6 +79,30 @@ namespace Assets.Scripts.Systems.Human.JobFind
             entryPoints.Add(new() { position = globalPos });
             jobOffers.cleanpJobs.Add(chunk);
             return chunk;
+        }
+
+        public static void CreateDumpChunk(
+            EntityCommandBuffer ecb,
+            JobOffersComponent jobOffers,
+            Entity prevBuilding,
+            Entity chunkPrefab,
+            DynamicBuffer<ConstructionInventory> storageOld,
+            int globalPos,
+            WorldComponent world)
+        {
+            NativeArray<StorageComponent> storages = new(storageOld.Length, Allocator.TempJob);
+            for (int i = 0; i < storageOld.Length; i++)
+            {
+                storages[i] = (new()
+                {
+                    resourceType =      storageOld[i].resourceType,
+                    amountReal =        storageOld[i].stored,
+                    amountAvailable =   storageOld[i].stored,
+                });
+            }
+
+            CreateDumpChunk(ecb, jobOffers, prevBuilding, chunkPrefab, storages, globalPos, world);
+            storages.Dispose();
         }
     }
 }

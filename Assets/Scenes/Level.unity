@@ -3193,7 +3193,7 @@ MonoBehaviour:
   _dayTime: 6
   _nightTime: 21
   lastTick: 0
-  speeds: 00000000010000000300000005000000i
+  speeds: 0000000001000000050000000a000000i
   speedIndex: 0
   prevSpeedIndex: 0
 --- !u!114 &8150810313726245685

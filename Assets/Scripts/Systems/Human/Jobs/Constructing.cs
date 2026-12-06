@@ -4,6 +4,7 @@ using Assets.Scripts.Systems.Human.JobFind;
 using Grid.New;
 using Humans;
 using JobFind;
+using NUnit;
 using Pathing;
 using Rendering;
 using System;
@@ -33,6 +34,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             {
                 time.ValueRW.remainingTime = construction.ValueRO.currentProgress - construction.ValueRO.maxProgress;
 
+                ecb.RemoveComponent<ConstructionInventory>(constructionEntity);
                 ecb.RemoveComponent<ConstructionProgressComponent>(constructionEntity);
                 ecb.AddBuffer<StorageComponent>(constructionEntity);
                 buildingLookup.GetRefRW(constructionEntity).ValueRW.state = BuildingState.None;

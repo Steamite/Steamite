@@ -17,7 +17,16 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             NativeList<Entity> possibleTargets = offers.constructionJobs;
             
-            Entity construction = Pathing.Pathfind.PathToBuildings(world, pathfind, nodes, bufferLookup, ref possibleTargets, out int globalPos, out int buildingIndex);
+            Entity construction = Pathing.Pathfind.PathToBuildings(
+                world, 
+                pathfind, 
+                nodes, 
+                bufferLookup,
+                ref possibleTargets, 
+                out int globalPos, 
+                out int buildingIndex,
+                false);
+
             if (construction.Equals(Entity.Null))
                 return false;
 

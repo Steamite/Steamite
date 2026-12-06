@@ -149,13 +149,14 @@ namespace Pathing
 
 
         public static Entity PathToBuildings(
-            WorldComponent world, 
-            RefRW<PathfindComponent> pathfind, 
-            DynamicBuffer<PositionNode> nodes, 
-            BufferLookup<EntryPoints> bufferLookup, 
-            ref NativeList<Entity> possibleTargets, 
+            WorldComponent world,
+            RefRW<PathfindComponent> pathfind,
+            DynamicBuffer<PositionNode> nodes,
+            BufferLookup<EntryPoints> bufferLookup,
+            ref NativeList<Entity> possibleTargets,
             out int globalPos,
-            out int targetIndex)
+            out int targetIndex,
+            bool disposeTargets = true)
         {
             NativeList<int> entryPoints = new(possibleTargets.Count * 3, Allocator.TempJob);
             NativeArray<int> indexes = new(possibleTargets.Count, Allocator.TempJob);
@@ -200,7 +201,11 @@ namespace Pathing
             globalPos = entryPoints[entryPointIndex];
             entryPoints.Dispose();
 
-            return possibleTargets[targetIndex];
+            Entity target = possibleTargets[targetIndex];
+            if(disposeTargets)
+                possibleTargets.Dispose();
+            
+            return target;
         }
 
         /*
