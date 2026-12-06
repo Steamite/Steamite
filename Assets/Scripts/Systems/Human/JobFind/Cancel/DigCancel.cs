@@ -11,28 +11,28 @@ namespace Assets.Scripts.Systems.Human.JobFind
     {
         private static void CancelDigs(ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes)
         {
-            foreach (var position in cancels.digsToCancel)
+            foreach (var position in s_cancels.digsToCancel)
             {
                 bool found = false;
-                for (int i = 0; i < offers.impossibleToDig.Count; i++)
+                for (int i = 0; i < s_offers.impossibleToDig.Count; i++)
                 {
-                    if (offers.impossibleToDig[i] == position)
+                    if (s_offers.impossibleToDig[i] == position)
                     {
                         found = true;
-                        offers.impossibleToDig.RemoveAt(i);
+                        s_offers.impossibleToDig.RemoveAt(i);
                         break;
                     }
                 }
                 if (found)
                     continue;
 
-                for (int i = 0; i < offers.digJobs.Count; i++)
+                for (int i = 0; i < s_offers.digJobs.Count; i++)
                 {
-                    if (offers.digJobs[i] == position)
+                    if (s_offers.digJobs[i] == position)
                     {
                         found = true;
-                        offers.digJobs.RemoveAt(i);
-                        offers.digRegions.RemoveAt(i);
+                        s_offers.digJobs.RemoveAt(i);
+                        s_offers.digRegions.RemoveAt(i);
                         break;
                     }
                 }
@@ -40,13 +40,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     continue;
 
 
-                if(offers.assignedDigJobs.TryGetValue(position, out Entity humanEnt))
+                if(s_offers.assignedDigJobs.TryGetValue(position, out Entity humanEnt))
                 {
                     Clear(pathfind, positionNodes, humans, times, humanEnt);
-                    offers.assignedDigJobs.Remove(position);
+                    s_offers.assignedDigJobs.Remove(position);
                 }
             }
-            cancels.digsToCancel.Clear();
+            s_cancels.digsToCancel.Clear();
         }
     }
 }

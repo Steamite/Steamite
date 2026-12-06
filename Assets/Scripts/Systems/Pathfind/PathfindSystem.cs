@@ -146,42 +146,89 @@ namespace Pathing
             k_FinishMarker.End();
             return val;
         }
-/*
-        public static int FindPath(
-            ref PathfindComponent humanPosition,
-            in DynamicBuffer<PositionNode> nodes,
-            in NativeArray<int> destinations,
-            in WorldComponent worldData, 
-            NativeList<uint> digRegions)
+
+
+        public static int PathToBuildings(WorldComponent world, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, BufferLookup<EntryPoints> bufferLookup, ref NativeList<Entity> possibleTargets, out int globalPos)
         {
-            k_InitMarker.Begin();
-            NativeList<int> positions = new NativeList<int>(20, Allocator.Temp);
-            int yPos = ((int)math.floor(humanPosition.position.y));
-
-            NativeReference<int> foundDestination = new NativeReference<int>(Allocator.TempJob);
-
-            PathfindingNew pathfindingNew = new()
+            NativeList<int> entryPoints = new(possibleTargets.Count * 3, Allocator.TempJob);
+            NativeArray<int> indexes = new(possibleTargets.Count, Allocator.TempJob);
+            int start = 0;
+            for (int x = 0; x < possibleTargets.Count; x++)// var construction in offers.constructionJobs)
             {
-                destination = yPos * worldData.largestGridSize +
-                    ((int)math.floor(humanPosition.position.z)) * worldData.LargestLevelDimensionScaled +
-                    ((int)math.floor(humanPosition.position.x)),
+                var construction = possibleTargets[x];
+                indexes[x] = start;
 
-                startingPositions = destinations,
-                startingPositionsRegions = digRegions,
-                path = worldData.path,
-                regions = worldData.regions,
-                gridWidth = worldData.LargestLevelDimensionScaled,
-                gridSize = worldData.largestGridSize,
-                offsetTable = worldData.offsets,
-                positions = positions,
-                closestDestination = foundDestination
-            };
-            k_InitMarker.End();
+                foreach (var point in bufferLookup[construction])
+                {
+                    entryPoints.Add(point.position);
+                    start++;
+                }
+            }
 
-            pathfindingNew.Execute();
+            int entryPointIndex = FindPath(ref pathfind.ValueRW, nodes, entryPoints.AsArray(), world);
+            if (entryPointIndex == -1)
+            {
+                indexes.Dispose();
+                entryPoints.Dispose();
+                globalPos = -1;
+                return -1;
+            }
 
-            return EndSearch(ref humanPosition, nodes, worldData, positions, foundDestination);
-        }*/
+
+            // get the building index
+            int buildingIndex = indexes.Length - 1;
+            for (int j = 1; j < indexes.Length; j++)
+            {
+                if (indexes[j] <= entryPointIndex)
+                {
+                    buildingIndex = j - 1;
+                    break;
+                }
+            }
+            indexes.Dispose();
+
+            globalPos = entryPoints[entryPointIndex];
+            entryPoints.Dispose();
+
+            return -buildingIndex;
+        }
+
+        /*
+                public static int FindPath(
+                    ref PathfindComponent humanPosition,
+                    in DynamicBuffer<PositionNode> nodes,
+                    in NativeArray<int> destinations,
+                    in WorldComponent worldData, 
+                    NativeList<uint> digRegions)
+                {
+                    k_InitMarker.Begin();
+                    NativeList<int> positions = new NativeList<int>(20, Allocator.Temp);
+                    int yPos = ((int)math.floor(humanPosition.position.y));
+
+                    NativeReference<int> foundDestination = new NativeReference<int>(Allocator.TempJob);
+
+                    PathfindingNew pathfindingNew = new()
+                    {
+                        destination = yPos * worldData.largestGridSize +
+                            ((int)math.floor(humanPosition.position.z)) * worldData.LargestLevelDimensionScaled +
+                            ((int)math.floor(humanPosition.position.x)),
+
+                        startingPositions = destinations,
+                        startingPositionsRegions = digRegions,
+                        path = worldData.path,
+                        regions = worldData.regions,
+                        gridWidth = worldData.LargestLevelDimensionScaled,
+                        gridSize = worldData.largestGridSize,
+                        offsetTable = worldData.offsets,
+                        positions = positions,
+                        closestDestination = foundDestination
+                    };
+                    k_InitMarker.End();
+
+                    pathfindingNew.Execute();
+
+                    return EndSearch(ref humanPosition, nodes, worldData, positions, foundDestination);
+                }*/
 
     }
 

@@ -15,34 +15,34 @@ namespace Assets.Scripts.Systems.Human.JobFind
             ComponentLookup<PathfindComponent> pathfind,
             BufferLookup<PositionNode> positionNodes)
         {
-            foreach (var item in cancels.constructionsToCancel)
+            foreach (var item in s_cancels.constructionsToCancel)
             {
                 bool found = false;
-                for (int i = 0; i < offers.constructionJobs.Count; i++)
+                for (int i = 0; i < s_offers.constructionJobs.Count; i++)
                 {
-                    if (offers.constructionJobs[i] == item)
+                    if (s_offers.constructionJobs[i] == item)
                     {
                         found = true;
-                        offers.constructionJobs.RemoveAt(i);
+                        s_offers.constructionJobs.RemoveAt(i);
                         break;
                     }
                 }
                 if (found)
                     continue;
 
-                if(offers.assignedJobs.TryGetFirstValue(item, out HumanAssignment assignment, out var iterator))
+                if(s_offers.assignedJobs.TryGetFirstValue(item, out HumanAssignment assignment, out var iterator))
                 {
                     do
                     {
                         Clear(pathfind, positionNodes, humans, times, assignment.human);
-                        offers.assignedJobs.Remove(iterator);
+                        s_offers.assignedJobs.Remove(iterator);
 
-                    } while (offers.assignedJobs.TryGetNextValue(out assignment, ref iterator));
+                    } while (s_offers.assignedJobs.TryGetNextValue(out assignment, ref iterator));
                 }
             }
 
             // clear supply
-            cancels.constructionsToCancel.Clear();
+            s_cancels.constructionsToCancel.Clear();
         }
     }
 }

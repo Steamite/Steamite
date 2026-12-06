@@ -54,7 +54,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var destination = constructionLookup[destinationEntity];
 
 
-            if (!FindBestStorage(ref offers, destination, roundPosition, entrypointLookup, world, out var storageEntity))
+            if (!FindClosestStorage(ref offers, destination, roundPosition, entrypointLookup, world, out var storageEntity))
             {
                 Debug.LogError("no storage, implement better search!");
             }
@@ -154,7 +154,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="points"></param>
         /// <param name="world"></param>
         /// <returns></returns>
-        private static bool FindBestStorage(
+        static bool FindClosestStorage(
             ref JobOffersComponent offers, 
             DynamicBuffer<ConstructionInventory> inventory, 
             int3 pos, 
@@ -164,7 +164,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         {
             bestStorage = default;
             int bestDistance = int.MaxValue;
-            bool hasSources = false;
+            bool found = false;
 
 
             foreach (ConstructionInventory invent in inventory)
@@ -172,25 +172,31 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 byte resType = invent.resourceType;
                 int done = invent.ordered + invent.stored;
 
+                if (done == invent.cost)
+                    continue;
 
-                if (done < invent.cost)
+                if (offers.SourceEntities.TryGetFirstValue(resType, out Entity store, out var iterator))
                 {
-                    if (offers.SourceEntities.TryGetFirstValue(resType, out Entity store, out var iterator))
+                    found = true;
+                    do
                     {
-                        hasSources = true;
-                        do
-                        {
-                            CompareDistance(ref points, world, pos, ref bestStorage, ref bestDistance, store);
+                        CompareDistance(ref points, world, pos, ref bestStorage, ref bestDistance, store);
 
-                        } while (offers.SourceEntities.TryGetNextValue(out store, ref iterator));
-                    }
+                    } while (offers.SourceEntities.TryGetNextValue(out store, ref iterator));
                 }
+                
             }
 
-            return hasSources;
+            return found;
         }
 
-        private static void CompareDistance(ref BufferLookup<EntryPoints> points, WorldComponent world, int3 pos, ref Entity bestStorage, ref int bestDistance, Entity store)
+        public static void CompareDistance(
+            ref BufferLookup<EntryPoints> points, 
+            WorldComponent world, 
+            int3 pos, 
+            ref Entity bestStorage, 
+            ref int bestDistance, 
+            Entity store)
         {
             int3 storagePos = Recalculation.GlobalPosFromGlobalIndex(
                 points[store][0].position,

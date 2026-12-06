@@ -1,26 +1,33 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Humans;
+﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans;
+using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Humans;
 using Assets.Scripts.Systems.Buildings;
 using Humans;
 using JobFind;
 using Microsoft.Win32;
+using Pathing;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
+using UnityEngine.LightTransport;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateBefore(typeof(JobCheckAvailabilitySystem))]
     public partial struct JobCancelSystem : ISystem
     {
-        static BufferLookup<ConstructionInventory> constructions;
-        static BufferLookup<StorageComponent> storages;
-        static ComponentLookup<HumanInventory> inventories;
+        static BufferLookup<ConstructionInventory> s_constructions;
+        static BufferLookup<StorageComponent> s_storages;
+        static BufferLookup<EntryPoints> s_entryPoints;
 
-        static JobOffersComponent offers;
-        static JobCancelComponent cancels;
+        static ComponentLookup<HumanInventory> s_inventories;
+
+        static JobOffersComponent s_offers;
+        static JobCancelComponent s_cancels;
+        static WorldComponent s_world;
+        static DynamicBuffer<LevelComponent> s_levelArray;
 
 
         public void OnCreate(ref SystemState state)
@@ -31,24 +38,26 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
         public void OnUpdate(ref SystemState state)
         {
-            offers = SystemAPI.GetSingleton<JobOffersComponent>();
-            cancels = SystemAPI.GetSingleton<JobCancelComponent>();
+            s_offers = SystemAPI.GetSingleton<JobOffersComponent>();
+            s_cancels = SystemAPI.GetSingleton<JobCancelComponent>();
+            s_world = SystemAPI.GetSingleton<WorldComponent>();
+            s_levelArray = SystemAPI.GetSingletonBuffer<LevelComponent>();
 
             var humanJobs = SystemAPI.GetComponentLookup<HumanJobData>();
             var remainingTime = SystemAPI.GetComponentLookup<RemainingTime>();
             var pathfind = SystemAPI.GetComponentLookup<PathfindComponent>();
             var positionNodes = SystemAPI.GetBufferLookup<PositionNode>();
 
-            constructions = SystemAPI.GetBufferLookup<ConstructionInventory>();
-            storages = SystemAPI.GetBufferLookup<StorageComponent>();
-            inventories = SystemAPI.GetComponentLookup<HumanInventory>();
+            s_constructions = SystemAPI.GetBufferLookup<ConstructionInventory>();
+            s_storages = SystemAPI.GetBufferLookup<StorageComponent>();
+            s_inventories = SystemAPI.GetComponentLookup<HumanInventory>();
+            s_entryPoints = SystemAPI.GetBufferLookup<EntryPoints>();
 
-
-            foreach (var item in cancels.finishHuman)
+            foreach (var item in s_cancels.finishHuman)
             {
                 FreeHuman(humanJobs, remainingTime, pathfind, positionNodes, item);
             }
-            foreach (var item in cancels.cancelHuman)
+            foreach (var item in s_cancels.cancelHuman)
             {
                 Interrupt(humanJobs, remainingTime, pathfind, positionNodes, item);
             }
@@ -57,12 +66,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
             CancelDigs(humanJobs, remainingTime, pathfind, positionNodes);
             CancelConstruction(humanJobs, remainingTime, pathfind, positionNodes);
 
-            cancels.finishHuman.Clear();
-            cancels.cancelHuman.Clear();
+            s_cancels.finishHuman.Clear();
+            s_cancels.cancelHuman.Clear();
         }
 
         /// <summary>
         /// Human completed the job normally, if clear is false the human already has a new job that doesn't need cleaning.
+        /// Also removes the job from assignemts.
         /// </summary>
         /// <param name="humans"></param>
         /// <param name="times"></param>
@@ -90,16 +100,16 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     Debug.LogError("Why - I'm already free!?");
                     break;
                 case JobType.Dig:
-                    offers.assignedDigJobs.Remove(data.targetPosition);
+                    s_offers.assignedDigJobs.Remove(data.targetPosition);
                     break;
                 case JobType.Fulltime:
                     break;
                 case JobType.Construct:
                 case JobType.Supply:
-                    RemoveAssignedJob(humanEntity, offers.assignedJobs, data.buildingInterest);
+                    RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
                     break;
                 case JobType.Pickup:
-                    RemoveAssignedJob(humanEntity, offers.assignedJobs, data.buildingInterest);
+                    RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
                     if (finishHuman.clear == false)
                     {
                         var rw = humans.GetRefRW(humanEntity);
@@ -111,24 +121,80 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
         }
 
-        static void ResourceClear(HumanJobData job, RefRW<HumanInventory> inventory)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="job"></param>
+        /// <param name="pathfind"></param>
+        /// <param name="nodes"></param>
+        /// <param name="inventory"></param>
+        /// <returns>True if a suitable storage is found.</returns>
+        static bool ResourceClear(RefRW<HumanJobData> job, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanInventory> inventory)
         {
             ResourceOrderUtil.UnOrderResource(
-                constructions,
-                storages,
-                offers.SourceEntities,
-                job,
+                s_constructions,
+                s_storages,
+                s_offers.SourceEntities,
+                job.ValueRO,
                 inventory.ValueRO);
 
             inventory.ValueRW.ordered = 0;
             if (inventory.ValueRO.stored > 0)
             {
-                inventory.ValueRW.stored = 0;
-                // Do as the log says
-                Debug.LogError("Handle cleaning up");
+                // HERE!!!
+                if(FindStorage(job, pathfind, nodes, inventory))
+                {
+                    Debug.Log("hello?");
+                    return true;
+                }
+                else
+                {
+                    inventory.ValueRW.stored = 0;
+                }
             }
+            return false;
         }
 
+        static bool FindStorage(RefRW<HumanJobData> job, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanInventory> inventory)
+        {
+            var storageMap = s_offers.StorageEntities;
+
+            NativeList <Entity> storages = new(20, Allocator.TempJob);
+            foreach (var item in storageMap.GetValuesForKey(inventory.ValueRO.type))
+                storages.Add(item);
+            
+            int storageIndex = Pathing.Pathfind.PathToBuildings(s_world, pathfind, nodes, s_entryPoints, ref storages, out int globalPos);
+            if(storageIndex == -1)
+            {
+                storages.Dispose();
+                return false;
+            }
+
+            Entity storage = storages[storageIndex];
+            storages.Dispose();
+
+            job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
+                globalPos,
+                s_levelArray.AsNativeArray(),
+                s_world.largestGridSize,
+                out job.ValueRW.targetLevel);
+
+            job.ValueRW.buildingInterest = storage;
+            job.ValueRW.jobType = JobType.Supply;
+
+            inventory.ValueRW.ordered = inventory.ValueRO.stored;
+            return true;
+        }
+
+        /// <summary>
+        /// Clears the human to the default free state.
+        /// Unregisters ordered resources, and if the human is carrying any, it instead tries to store them somewhere.
+        /// </summary>
+        /// <param name="pathfind"></param>
+        /// <param name="positionNodes"></param>
+        /// <param name="humans"></param>
+        /// <param name="times"></param>
+        /// <param name="humanEntity"></param>
         static void Clear(
             ComponentLookup<PathfindComponent> pathfind,
             BufferLookup<PositionNode> positionNodes,
@@ -138,19 +204,24 @@ namespace Assets.Scripts.Systems.Human.JobFind
         {
             RefRW<HumanJobData> humanData = humans.GetRefRW(humanEntity);
 
-            times.SetComponentEnabled(humanEntity, false);
-            humans.SetComponentEnabled(humanEntity, false);
-
-            var invent = inventories.GetRefRW(humanEntity);
-            if (invent.ValueRO.ordered > 0 || invent.ValueRO.stored > 0)
-            {
-                ResourceClear(humanData.ValueRO, invent);
-            }
-
-            humanData.ValueRW.Clear();
 
             var path = pathfind.GetRefRW(humanEntity);
             var nodes = positionNodes[humanEntity];
+            var invent = s_inventories.GetRefRW(humanEntity);
+            if (invent.ValueRO.ordered > 0 || invent.ValueRO.stored > 0)
+            {
+                if(ResourceClear(humanData, path, nodes, invent))
+                {
+
+                    return;
+                }
+            }
+
+            times.SetComponentEnabled(humanEntity, false);
+            humans.SetComponentEnabled(humanEntity, false);
+
+            humanData.ValueRW.Clear();
+
 
             if (path.ValueRO.currentWaypoint > -1)
             {
@@ -196,8 +267,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     Debug.LogError("Why - I'm already free!?");
                     break;
                 case JobType.Dig:
-                    offers.assignedDigJobs.Remove(data.targetPosition);
-                    offers.impossibleToDig.Add(data.targetPosition);
+                    s_offers.assignedDigJobs.Remove(data.targetPosition);
+                    s_offers.impossibleToDig.Add(data.targetPosition);
                     break;
                 case JobType.Construct:
                     //MoveJob(humanEntity, )

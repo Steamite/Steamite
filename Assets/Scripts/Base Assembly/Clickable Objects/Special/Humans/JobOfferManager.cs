@@ -103,6 +103,7 @@ namespace JobFind
                 impossibleSupplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
 
                 SourceEntities = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent),
+                StorageEntities = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent),
             };
 
             cancels = new()
@@ -133,6 +134,7 @@ namespace JobFind
         public void AddStorage(byte type, Entity ent)
         {
             offers.SourceEntities.Add(type, ent);
+            offers.StorageEntities.Add(type, ent);
         }
 
         public void RemoveStorage(byte type, Entity ent)

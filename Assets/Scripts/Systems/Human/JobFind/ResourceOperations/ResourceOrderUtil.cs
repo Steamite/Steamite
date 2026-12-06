@@ -123,4 +123,9 @@ public static class ResourceOrderUtil
         }
         return -1;
     }
+
+    internal static void OrderStorage()
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -40,7 +40,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         //------------- STORAGE -----------\\
         /// <summary>
         /// Key is resource type. <br/>
-        /// Values is the entity that has space for the resources.
+        /// Values is the entity that has space for the resources, can also be .
         /// </summary>
         public NativeParallelMultiHashMap<byte, Entity> StorageEntities;
 
@@ -105,6 +105,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             if (SourceEntities.IsCreated)
                 SourceEntities.Dispose();
+
+            if (StorageEntities.IsCreated)
+                StorageEntities.Dispose();
 
             if (assignedDigJobs.IsCreated)
                 assignedDigJobs.Dispose();
