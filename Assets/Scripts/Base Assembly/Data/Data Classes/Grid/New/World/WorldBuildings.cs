@@ -246,10 +246,8 @@ namespace Buildings
             // destroy Entity
             var buildEntity = buildingEntities[index];
             jobOfferManager.RemoveBuilding(buildEntity);
-
-            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-            
-            manager.DestroyEntity(buildingEntities[index]);
+                        
+            //manager.DestroyEntity(buildingEntities[index]);
             buildingEntities[index] = Entity.Null;
         }
         #endregion

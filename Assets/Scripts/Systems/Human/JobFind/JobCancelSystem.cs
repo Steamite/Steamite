@@ -72,7 +72,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             CancelDigs(humanJobs, remainingTime, pathfind, positionNodes);
             CancelConstruction(humanJobs, remainingTime, pathfind, positionNodes);
-            CancelPickups(humanJobs, remainingTime, pathfind, positionNodes);
+            
+            DestroyBuilding(humanJobs, remainingTime, pathfind, s_inventories, positionNodes);
 
             s_cancels.finishHuman.Clear();
             s_cancels.cancelHuman.Clear();
@@ -186,16 +187,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
             NativeList <Entity> storages = new(20, Allocator.TempJob);
             foreach (var item in storageMap.GetValuesForKey(inventory.ValueRO.type))
                 storages.Add(item);
-            
-            int storageIndex = Pathing.Pathfind.PathToBuildings(s_world, pathfind, nodes, s_entryPoints, ref storages, out int globalPos);
-            if(storageIndex == -1)
+
+            Entity storage = Pathing.Pathfind.PathToBuildings(s_world, pathfind, nodes, s_entryPoints, ref storages, out int globalPos, out _);
+            if(storage.Equals(Entity.Null))
             {
-                storages.Dispose();
                 return false;
             }
-
-            Entity storage = storages[storageIndex];
-            storages.Dispose();
 
             job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
                 globalPos,

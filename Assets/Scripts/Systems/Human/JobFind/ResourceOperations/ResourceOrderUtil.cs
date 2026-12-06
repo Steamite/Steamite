@@ -49,7 +49,7 @@ public static class ResourceOrderUtil
         byte amount = inventory.stored;
         byte ordered = inventory.ordered;
 
-        if(jobData.jobType == JobType.Pickup)
+        if(jobData.jobType.HasFlag(JobType.Pickup))
         {
             if (storages.TryGetBuffer(jobData.buildingInterest, out var source))
                 StorageOrder(source, jobData.buildingInterest, type, ordered, sourceEntities, false);
@@ -62,6 +62,19 @@ public static class ResourceOrderUtil
             if (constructions.TryGetBuffer(jobData.buildingInterest, out var dest))
                 ConstructionOrder(dest, type, (byte)(amount + ordered), false);
         }
+        return false;
+    }
+
+    public static bool UnOrderResourceOnCancel(
+        DynamicBuffer<ConstructionInventory> construction,
+        HumanInventory inventory)
+    {
+        byte type = inventory.type;
+        byte amount = inventory.stored;
+        byte ordered = inventory.ordered;
+
+        ConstructionOrder(construction, type, (byte)(amount + ordered), false);
+        
         return false;
     }
 

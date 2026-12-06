@@ -16,8 +16,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 return false;
 
             NativeList<Entity> possibleTargets = offers.constructionJobs;
-            int buildingIndex = Pathing.Pathfind.PathToBuildings(world, pathfind, nodes, bufferLookup, ref possibleTargets, out int globalPos);
-            if (buildingIndex == -1)
+            
+            Entity construction = Pathing.Pathfind.PathToBuildings(world, pathfind, nodes, bufferLookup, ref possibleTargets, out int globalPos, out int buildingIndex);
+            if (construction.Equals(Entity.Null))
                 return false;
 
             job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
@@ -26,7 +27,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 world.largestGridSize,
                 out job.ValueRW.targetLevel);
 
-            job.ValueRW.buildingInterest = possibleTargets[buildingIndex];
+            job.ValueRW.buildingInterest = construction;
             job.ValueRW.jobType = JobType.Construct;
 
             offers.assignedJobs.Add(job.ValueRO.buildingInterest, new() { human = humanEntity, type = JobType.Construct });

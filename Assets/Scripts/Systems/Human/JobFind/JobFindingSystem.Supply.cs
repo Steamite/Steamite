@@ -54,30 +54,23 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var destination = constructionLookup[destinationEntity];
 
 
-            if (!FindClosestStorage(ref offers, destination, roundPosition, entrypointLookup, world, out var storageEntity))
+
+
+            /*if (!FindClosestStorage(offers.SourceEntities, destination, roundPosition, entrypointLookup, world, out var storageEntity))
             {
                 Debug.LogError("no storage, implement better search!");
-            }
+            }*/
 
+            NativeList<Entity> entities = StoragesWithResource(destination, offers.SourceEntities);
 
-            var entrance = entrypointLookup[storageEntity];
-
-            NativeArray<int> entryPoints = new(entrance.Length, Allocator.TempJob);
-            for (int pointI = 0; pointI < entrance.Length; pointI++)
-            {
-                entryPoints[pointI] = entrance[pointI].position;
-            }
-
-            int entryPointIndex = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, entryPoints, world);
-            if (entryPointIndex == -1)
-            {
-                entryPoints.Dispose();
+            Entity storageEntity = Pathing.Pathfind.PathToBuildings(world, pathfind, nodes, entrypointLookup, ref entities, out int pos, out _);
+            
+            if (storageEntity.Equals(Entity.Null))
                 return false;
-            }
 
 
             job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
-                entryPoints[entryPointIndex],
+                pos,
                 levels.AsNativeArray(),
                 world.largestGridSize,
                 out job.ValueRW.targetLevel);
@@ -109,8 +102,6 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
             if(finished)
                 offers.supplyJobs.RemoveAt(jobIndex);
-
-            entryPoints.Dispose();
             return true;
         }
 
@@ -154,8 +145,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="points"></param>
         /// <param name="world"></param>
         /// <returns></returns>
-        static bool FindClosestStorage(
-            ref JobOffersComponent offers, 
+        public static bool FindClosestStorage(
+            NativeParallelMultiHashMap<byte, Entity> sourceEntities, 
             DynamicBuffer<ConstructionInventory> inventory, 
             int3 pos, 
             BufferLookup<EntryPoints> points, 
@@ -175,19 +166,41 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 if (done == invent.cost)
                     continue;
 
-                if (offers.SourceEntities.TryGetFirstValue(resType, out Entity store, out var iterator))
+                if (sourceEntities.TryGetFirstValue(resType, out Entity store, out var iterator))
                 {
                     found = true;
                     do
                     {
                         CompareDistance(ref points, world, pos, ref bestStorage, ref bestDistance, store);
 
-                    } while (offers.SourceEntities.TryGetNextValue(out store, ref iterator));
+                    } while (sourceEntities.TryGetNextValue(out store, ref iterator));
                 }
                 
             }
 
             return found;
+        }
+
+        public static NativeList<Entity> StoragesWithResource(
+            DynamicBuffer<ConstructionInventory> construction, 
+            NativeParallelMultiHashMap<byte, Entity> sourceEntities)
+        {
+            NativeList<Entity> entities = new(10, Allocator.TempJob);
+            foreach (var invent in construction)
+            {
+                byte resType = invent.resourceType;
+                int done = invent.ordered + invent.stored;
+
+                if (done == invent.cost)
+                    continue;
+
+                foreach (var item in sourceEntities.GetValuesForKey(resType))
+                {
+                    if(!entities.Contains(item))
+                        entities.Add(item);
+                }
+            }
+            return entities;
         }
 
         public static void CompareDistance(

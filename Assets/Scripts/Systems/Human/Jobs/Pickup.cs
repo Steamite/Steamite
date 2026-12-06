@@ -38,7 +38,15 @@ namespace Assets.Scripts.Systems.Human.Jobs
             return true;
         }
 
-        private static void HandleAfterPickup(WorldComponent worldComponent, ref DynamicBuffer<LevelComponent> levels, ref JobCancelComponent jobCancel, ref BufferLookup<EntryPoints> entryPointLookup, RefRW<HumanJobData> jobData, RefRW<PathfindComponent> pathing, DynamicBuffer<PositionNode> nodes, Entity humanEntity)
+        private static void HandleAfterPickup(
+            WorldComponent worldComponent, 
+            ref DynamicBuffer<LevelComponent> levels, 
+            ref JobCancelComponent jobCancel, 
+            ref BufferLookup<EntryPoints> entryPointLookup, 
+            RefRW<HumanJobData> jobData, 
+            RefRW<PathfindComponent> pathing, 
+            DynamicBuffer<PositionNode> nodes, 
+            Entity humanEntity)
         {
             var epBuffer = entryPointLookup[jobData.ValueRO.destinationInterest];
             NativeArray<int> entryPoints = new(epBuffer.Length, Allocator.TempJob);

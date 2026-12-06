@@ -170,6 +170,7 @@ namespace JobFind
             {
                 RemoveStorageAll(buildEntity, manager.GetBuffer<StorageComponent>(buildEntity));
             }
+            cancels.removedBuildigs.Add(buildEntity);
 
             //cancels.
         }
