@@ -32,10 +32,10 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 world.largestGridSize,
                 out job.ValueRW.targetLevel);
 
-            job.ValueRW.buildingInterest = construction;
+            job.ValueRW.currentInterest = construction;
             job.ValueRW.jobType = JobType.Construct;
 
-            offers.assignedJobs.Add(job.ValueRO.buildingInterest, new() { human = humanEntity, type = JobType.Construct });
+            offers.assignedJobs.Add(job.ValueRO.currentInterest, new() { human = humanEntity, type = JobType.Construct });
 
             offers.constructionJobs.RemoveAt(buildingIndex);
 

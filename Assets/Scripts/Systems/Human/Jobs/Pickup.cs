@@ -60,7 +60,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 jobCancel.cancelHuman.Add(humanEntity);
                 entryPoints.Dispose();
                 // TODO: think about this next week :(
-                jobData.ValueRW.buildingInterest = jobData.ValueRO.destinationInterest;
+                jobData.ValueRW.currentInterest = jobData.ValueRO.destinationInterest;
                 jobData.ValueRW.jobType = JobType.Supply | (jobData.ValueRO.jobType & ~JobType.Pickup);
                 //Debug.LogError("Problem!");
                 return;

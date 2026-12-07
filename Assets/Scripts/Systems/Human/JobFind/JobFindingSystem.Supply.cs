@@ -64,7 +64,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 world.largestGridSize,
                 out job.ValueRW.targetLevel);
 
-            job.ValueRW.buildingInterest = storageEntity;
+            job.ValueRW.currentInterest = storageEntity;
             job.ValueRW.destinationInterest = destinationEntity;
             job.ValueRW.jobType = JobType.Pickup | JobType.Construct;
 

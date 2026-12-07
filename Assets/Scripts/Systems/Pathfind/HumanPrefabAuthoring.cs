@@ -22,7 +22,7 @@ namespace Pathing
 
                 AddComponent<PathfindComponent>(ent, new() { position = 6008 });
 
-                AddComponent<HumanJobData>(ent, new() { jobType = JobType.Free, buildingInterest = Entity.Null, targetPosition = -1, destinationInterest = Entity.Null, targetLevel = -1 });
+                AddComponent<HumanJobData>(ent, new() { jobType = JobType.Free, currentInterest = Entity.Null, targetPosition = -1, destinationInterest = Entity.Null, targetLevel = -1 });
                 AddComponent<RemainingTime>(ent, new() { remainingTime = 0 });
                 SetComponentEnabled<RemainingTime>(ent, false);
                 SetComponentEnabled<HumanJobData>(ent, false);

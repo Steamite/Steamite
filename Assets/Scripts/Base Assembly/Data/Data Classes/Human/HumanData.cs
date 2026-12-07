@@ -48,7 +48,7 @@ namespace Humans
     {
         public int targetLevel;
         public int targetPosition;
-        public Entity buildingInterest;
+        public Entity currentInterest;
         public Entity destinationInterest;
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace Humans
         {
             targetLevel = -1;
             targetPosition = -1;
-            buildingInterest = Entity.Null;
+            currentInterest = Entity.Null;
             destinationInterest = Entity.Null;
             jobType = JobType.Free;
         }

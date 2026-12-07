@@ -146,7 +146,7 @@ public class OverlayController : MonoBehaviour, IAfterLoad
             if (CheckBindings(overlay, i, paths))
                 continue;
 
-            overlay.input.performed += ChangeOverlayAction;
+            //overlay.input.performed += ChangeOverlayAction;
         }
     }
 
@@ -157,7 +157,7 @@ public class OverlayController : MonoBehaviour, IAfterLoad
         for (int i = 0; i < overlayModes.Count; i++)
         {
             BaseOverlay overlay = overlayModes[i];
-            overlay.input.performed -= ChangeOverlayAction;
+            //overlay.input.performed -= ChangeOverlayAction;
         }
     }
 

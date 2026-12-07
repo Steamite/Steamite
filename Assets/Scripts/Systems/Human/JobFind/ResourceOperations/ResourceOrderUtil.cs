@@ -48,15 +48,15 @@ public static class ResourceOrderUtil
 
         if (jobData.jobType.HasFlag(JobType.Pickup))
         {
-            if (storages.TryGetBuffer(jobData.buildingInterest, out var source))
-                StorageOrder(source, jobData.buildingInterest, type, ordered, sourceEntities, false);
+            if (storages.TryGetBuffer(jobData.currentInterest, out var source))
+                StorageOrder(source, jobData.currentInterest, type, ordered, sourceEntities, false);
 
             if (constructions.TryGetBuffer(jobData.destinationInterest, out var dest))
                 ConstructionOrder(dest, type, (byte)(amount + ordered), false);
         }
         else
         {
-            if (constructions.TryGetBuffer(jobData.buildingInterest, out var dest))
+            if (constructions.TryGetBuffer(jobData.currentInterest, out var dest))
                 ConstructionOrder(dest, type, ordered, false);
         }
         return false;

@@ -17,7 +17,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             HumanJobData jobData,
             RefRW<RemainingTime> time)
         {
-            var constructionEntity = jobData.buildingInterest;
+            var constructionEntity = jobData.currentInterest;
             var construction = constructionLookup.GetRefRW(constructionEntity);
             construction.ValueRW.currentProgress += time.ValueRO.remainingTime;
 

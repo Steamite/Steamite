@@ -43,7 +43,6 @@ namespace Assets.Scripts.Systems.Human.Jobs
             var ecbSingleton = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>();
             var ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);
 
-
             foreach ((var jobData, var pathing, var inventory, var time, var nodes, var humanEntity) in SystemAPI.Query<
                 RefRW<HumanJobData>,
                 RefRW<PathfindComponent>,
@@ -76,14 +75,17 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 }
                 else if (jobType.HasFlag(JobType.Pickup))
                 {
-                    if (Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.buildingInterest, time))
+                    if (Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.currentInterest, time))
                     {
+                        if (SystemAPI.HasComponent<ChunkTag>(jobData.ValueRO.currentInterest))
+                            ChunkCreationUtil.DestroyChunk(ecb, jobData.ValueRO.currentInterest);
+
                         HandleAfterPickup(worldComponent, ref levels, ref jobCancel, ref entryPointLookup, jobData, pathing, nodes, humanEntity);
                     }
                 }
                 else if (jobType.HasFlag(JobType.Supply))
                 {
-                    var ent = jobData.ValueRO.buildingInterest;
+                    var ent = jobData.ValueRO.currentInterest;
                     if (jobType.HasFlag(JobType.Construct))
                     {
                         if (Supply(supplyLookup, ref inventory.ValueRW, ent, time, out bool finished))

@@ -119,16 +119,16 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
             else if (jobType == JobType.Construct || jobType.HasFlag(JobType.Supply))
             {
-                RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
+                RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.currentInterest);
             }
             else if (jobType.HasFlag(JobType.Pickup))
             {
-                RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
+                RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.currentInterest);
                 if (finishHuman.clear == false)
                 {
                     var rw = humans.GetRefRW(humanEntity);
                     rw.ValueRW.jobType = JobType.Supply | (rw.ValueRO.jobType & ~JobType.Pickup);
-                    rw.ValueRW.buildingInterest = rw.ValueRO.destinationInterest;
+                    rw.ValueRW.currentInterest = rw.ValueRO.destinationInterest;
                     rw.ValueRW.destinationInterest = Entity.Null;
                 }
             }
@@ -199,7 +199,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 s_world.largestGridSize,
                 out job.ValueRW.targetLevel);
 
-            job.ValueRW.buildingInterest = storage;
+            job.ValueRW.currentInterest = storage;
             job.ValueRW.jobType = JobType.Supply;
 
             inventory.ValueRW.ordered = inventory.ValueRO.stored;
@@ -290,7 +290,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
             else if (data.jobType == JobType.Construct)
             {
-                MoveJob(humanEntity, data.buildingInterest, JobType.Construct, ref s_offers.constructionJobs);
+                MoveJob(humanEntity, data.currentInterest, JobType.Construct, ref s_offers.constructionJobs);
             }
             else if (data.jobType.HasFlag(JobType.Supply))
             {

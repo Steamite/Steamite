@@ -97,7 +97,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 return true;
             }
 
-            job.ValueRW.buildingInterest = chunk;
+            job.ValueRW.currentInterest = chunk;
             job.ValueRW.targetPosition = des[0];
             job.ValueRW.targetLevel = des[0] / s_world.largestGridSize;
             return false;

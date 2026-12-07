@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Systems.Buildings;
 using JobFind;
+using System;
 using System.Collections.Generic;
 using Unity.Burst;
 using Unity.Collections;
@@ -100,6 +101,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             CreateDumpChunk(ecb, jobOffers, prevBuilding, chunkPrefab, storages, globalPos, world);
             storages.Dispose();
+        }
+
+        public static void DestroyChunk(EntityCommandBuffer ecb, Entity currentInterest)
+        {
+            // chunk destroyed
+            ecb.DestroyEntity(currentInterest);
         }
     }
 }
