@@ -1,10 +1,5 @@
-using Outposts;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using TradeData.Locations;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Trading))]

@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -32,7 +31,7 @@ public class EfficencyEditor : Editor
             {
                 if (enumNames[i] != mods[i].name)
                     GUI.backgroundColor = Color.red;
-                if(mods[i].modType != (ModType)i)
+                if (mods[i].modType != (ModType)i)
                 {
                     mods[i].modType = (ModType)i;
                     EditorUtility.SetDirty(target);

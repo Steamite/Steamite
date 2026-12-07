@@ -1,6 +1,5 @@
 using JobFind;
 using Unity.Entities;
-using Unity.Mathematics;
 using UnityEngine;
 
 public struct ChunkPrefab : IComponentData
@@ -23,7 +22,7 @@ public class ChunkPrefabAuthoring : MonoBehaviour
 
 
             var prefHandle = CreateAdditionalEntity(TransformUsageFlags.None);
-            AddComponent<ChunkPrefab>(prefHandle, new() {entity = chunkPrefab });
+            AddComponent<ChunkPrefab>(prefHandle, new() { entity = chunkPrefab });
         }
     }
 }

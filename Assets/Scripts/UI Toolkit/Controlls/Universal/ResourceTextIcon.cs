@@ -1,6 +1,4 @@
-﻿using LocalMenuUtility;
-using Outposts;
-using System;
+﻿using Outposts;
 using UnityEngine;
 using UnityEngine.UIElements;
 

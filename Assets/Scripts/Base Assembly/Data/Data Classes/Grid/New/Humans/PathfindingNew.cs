@@ -1,15 +1,8 @@
-﻿using NUnit.Framework;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
-using Unity.AI.Navigation.LowLevel;
-using Unity.Burst;
+﻿using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Profiling;
-using UnityEngine;
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
 {
@@ -44,7 +37,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
         private static readonly ProfilerMarker k_Region = new ProfilerMarker("Pathfind.1_RegionSearch");
         private static readonly ProfilerMarker k_QueueStart = new ProfilerMarker("Pathfind.2_QueueInit");
         private static readonly ProfilerMarker k_Search = new ProfilerMarker("Pathfind.5_Search");
-        
+
 
         public NativeList<PathNode> TestRegions(int3 destinationPosition)
         {
@@ -81,7 +74,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
                 uint region = startingPositionsRegions[i];
                 for (int j = 0; j < 4; j++)
                 {
-                    if((region & 0xF3) == reg)
+                    if ((region & 0xF3) == reg)
                     {
                         int startPos = startingPositions[i];
                         int3 worldPos = new(startPos % gridWidth, startPos / gridSize, startPos / gridWidth);
@@ -150,7 +143,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
             while ((node = queue.Dequeue()).position != -1)
             {
                 int pos = node.position;
-                
+
                 if (pos == destination)
                 {
                     found = true;
@@ -181,11 +174,11 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
                     }
                     mapNode >>= 0x1;
                 }
-                
+
                 int iters = math.select(0, 2, (mapNode & 0x3) > 0);
                 for (int i = 0; i < iters; i++)
                 {
-                    if((mapNode & 0x1) == 1) 
+                    if ((mapNode & 0x1) == 1)
                     {
                         PathNode newNode = new()
                         {
@@ -202,7 +195,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
             }
             k_Search.End();
 
-            if(found == true)
+            if (found == true)
             {
                 closestDestination.Value = node.destinationIndex;
 

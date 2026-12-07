@@ -1,8 +1,4 @@
-﻿
-
-using UnityEngine;
-
-public interface IWorldMenu
+﻿public interface IWorldMenu
 {
 
 }

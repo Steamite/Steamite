@@ -1,9 +1,5 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Mathematics;
 
@@ -13,7 +9,7 @@ public static class BuildingChanges
     readonly static int[] sinTable = { 0, 1, 0, -1 };
 
     public static void MarkTiles(
-        BuildingGrid blueprint, 
+        BuildingGrid blueprint,
         uint encodedLocalPosition,
         int arrayIndex,
         ref WorldComponent worldComponent,
@@ -64,7 +60,7 @@ public static class BuildingChanges
                         continue;
                 }
 
-                if(runtime)
+                if (runtime)
                     WorldChanges.SetTileRuntime(
                         locaIndex,
                         levelIndex,
@@ -87,17 +83,17 @@ public static class BuildingChanges
     }
 
     public static void UnMarkTiles(
-        BuildingGrid blueprint, 
-        in uint encodedLocalPosition, 
-        ref WorldComponent worldComponent, 
+        BuildingGrid blueprint,
+        in uint encodedLocalPosition,
+        ref WorldComponent worldComponent,
         in NativeArray<LevelComponent> levelArray,
         ref NativeArray<OverlayComponent> overlays)
     {
         int2 worldPos = Recalculation.WorldPosFromBuildingPos(
-            encodedLocalPosition, 
-            out int levelIndex, 
+            encodedLocalPosition,
+            out int levelIndex,
             out int rot) + levelArray[levelIndex].offsetsScaled;
-        
+
         int2 size = blueprint.size;
         int2 worldTemp;
         int tileIndex = 0;
@@ -139,9 +135,9 @@ public static class BuildingChanges
         LevelComponent levelComponent)
     {
         int2 worldPos = Recalculation.WorldPosFromBuildingPos(
-            encodedLocalPosition, 
-            out int _, 
-            out int rot) 
+            encodedLocalPosition,
+            out int _,
+            out int rot)
             + levelComponent.offsetsScaled;
 
         int2 size = blueprint.size;
@@ -150,7 +146,7 @@ public static class BuildingChanges
 
         int entryPointCount = 0;
 
-        for (int i = -1; i < size.y-1; i++)
+        for (int i = -1; i < size.y - 1; i++)
         {
             for (int j = 0; j < size.x; j++)
             {
@@ -177,6 +173,6 @@ public static class BuildingChanges
             }
         }
         return entryPointCount > 0;
-            
+
     }
 }

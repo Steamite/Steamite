@@ -1,6 +1,3 @@
-
-
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -16,7 +13,7 @@ public class PanelRendererRoot : MonoBehaviour
 
 
 
-    public void RegisterReload(VersionedUIReloadCallback callback) 
+    public void RegisterReload(VersionedUIReloadCallback callback)
     {
         Renderer.RegisterUIReloadCallback(callback);
         callbacks.Add(callback);

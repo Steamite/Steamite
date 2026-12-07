@@ -1,7 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -16,7 +13,7 @@ namespace StartMenu
         [SerializeReference] public List<MonoBehaviour> toolkitControllers;
         int lastMove;
         VisualElement menu;
-        int2[] moves = 
+        int2[] moves =
         {
             new(-105, 0),
             new(0, -105),
@@ -34,7 +31,7 @@ namespace StartMenu
             windows.Clear();
             foreach (var item in elements.Children())
             {
-                if(item.ClassListContains("window"))
+                if (item.ClassListContains("window"))
                     windows.Add(item);
             }
             lastMove = -1;
@@ -60,12 +57,12 @@ namespace StartMenu
             button.RegisterCallback<ClickEvent>((_) => Application.Quit());
 
             menu.RegisterCallback<TransitionEndEvent>(
-                (eve) => 
-                { 
+                (eve) =>
+                {
                     if (eve.target == menu)
                     {
                         blocker.pickingMode = PickingMode.Ignore;// .display = DisplayStyle.None;
-                        if(prevWindow > -1)
+                        if (prevWindow > -1)
                         {
                             windows[prevWindow].visible = false;//.display = DisplayStyle.None;
                             prevWindow = -1;

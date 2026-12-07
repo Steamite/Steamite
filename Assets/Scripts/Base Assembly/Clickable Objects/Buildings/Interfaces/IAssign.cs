@@ -1,8 +1,6 @@
-using Assets.Scripts.Editor.Buildings.LevelList;
 using System;
 using System.Collections.Generic;
 using Unity.Properties;
-using UnityEngine;
 
 [Serializable]
 public class AssignData

@@ -1,13 +1,10 @@
 ﻿using Assets.Scripts.Systems.Buildings;
 using Humans;
 using JobFind;
-using Mono.Cecil.Cil;
 using System;
 using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Entities;
-using UnityEditor.SceneManagement;
 
 public static class ResourceOrderUtil
 {
@@ -20,10 +17,10 @@ public static class ResourceOrderUtil
     /// <param name="amount"></param>
     /// <returns>Returns true if the storage no longer has any available resource of this type</returns>
     public static void OrderResources(
-        DynamicBuffer<ConstructionInventory> destination, 
-        DynamicBuffer<StorageComponent> storage, 
+        DynamicBuffer<ConstructionInventory> destination,
+        DynamicBuffer<StorageComponent> storage,
         Entity sourceEntity,
-        byte type, 
+        byte type,
         byte amount,
         NativeParallelMultiHashMap<byte, Entity> sourceEntities)
     {
@@ -39,17 +36,17 @@ public static class ResourceOrderUtil
     /// <param name="inventory"></param>
     /// <returns></returns>
     public static bool UnOrderResource(
-        BufferLookup<ConstructionInventory> constructions, 
-        BufferLookup<StorageComponent> storages, 
+        BufferLookup<ConstructionInventory> constructions,
+        BufferLookup<StorageComponent> storages,
         NativeParallelMultiHashMap<byte, Entity> sourceEntities,
-        HumanJobData jobData, 
+        HumanJobData jobData,
         HumanInventory inventory)
     {
         byte type = inventory.type;
         byte amount = inventory.stored;
         byte ordered = inventory.ordered;
 
-        if(jobData.jobType.HasFlag(JobType.Pickup))
+        if (jobData.jobType.HasFlag(JobType.Pickup))
         {
             if (storages.TryGetBuffer(jobData.buildingInterest, out var source))
                 StorageOrder(source, jobData.buildingInterest, type, ordered, sourceEntities, false);
@@ -64,26 +61,26 @@ public static class ResourceOrderUtil
         }
         return false;
     }
-/*
-    public static bool UnOrderResourceOnCancel(
-        DynamicBuffer<ConstructionInventory> construction,
-        HumanInventory inventory)
-    {
-        byte type = inventory.type;
-        byte amount = inventory.stored;
-        byte ordered = inventory.ordered;
+    /*
+        public static bool UnOrderResourceOnCancel(
+            DynamicBuffer<ConstructionInventory> construction,
+            HumanInventory inventory)
+        {
+            byte type = inventory.type;
+            byte amount = inventory.stored;
+            byte ordered = inventory.ordered;
 
-        ConstructionOrder(construction, type, (byte)(amount + ordered), false);
-        
-        return false;
-    }*/
+            ConstructionOrder(construction, type, (byte)(amount + ordered), false);
+
+            return false;
+        }*/
 
     private static int StorageOrder(
-        DynamicBuffer<StorageComponent> source, 
-        Entity sourceEntity, 
-        byte type, 
-        byte ordered, 
-        NativeParallelMultiHashMap<byte, Entity> sourceEntities, 
+        DynamicBuffer<StorageComponent> source,
+        Entity sourceEntity,
+        byte type,
+        byte ordered,
+        NativeParallelMultiHashMap<byte, Entity> sourceEntities,
         bool add = true)
     {
         for (int i = 0; i < source.Length; i++)
@@ -102,13 +99,13 @@ public static class ResourceOrderUtil
                 }
                 else
                 {
-                    if(d.amountAvailable == 0 && ordered > 0)
+                    if (d.amountAvailable == 0 && ordered > 0)
                         sourceEntities.Add(type, sourceEntity);
                     d.amountAvailable += ordered;
                 }
 
                 source[i] = d;
-                
+
 
                 return d.amountAvailable;
             }
@@ -123,7 +120,7 @@ public static class ResourceOrderUtil
             if (construction[i].resourceType == type)
             {
                 var d = construction[i];
-                
+
                 if (add)
                     d.ordered += amount;
                 else

@@ -16,7 +16,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
 
 
 
-        public Sprite GetPrefabPreview( string prefabPath)
+        public Sprite GetPrefabPreview(string prefabPath)
         {
             string folder = Path.GetDirectoryName(prefabPath);
 
@@ -60,9 +60,9 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
         {
             int i = ev.target.GetRowIndex();
             var wrapperProperty = register.GetWrapperAt(i);
-            
+
             // Is there a building?
-            if(((BuildingWrapper)wrapperProperty.boxedValue).Building == null)
+            if (((BuildingWrapper)wrapperProperty.boxedValue).Building == null)
             {
                 wrapperProperty.FindPropertyRelative(nameof(BuildingWrapper.Building)).boxedValue = new BuildingNew();
                 wrapperProperty.serializedObject.ApplyModifiedPropertiesWithoutUndo();

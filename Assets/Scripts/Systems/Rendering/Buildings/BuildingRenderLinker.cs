@@ -1,11 +1,9 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Buildings;
-using System;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
-using static UnityEngine.Analytics.IAnalytic;
 using static UnityEngine.GraphicsBuffer;
 
 namespace Assets.Scripts.Systems.Rendering.Buildings
@@ -29,8 +27,8 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
         public BuildingRenderSystem UploadBuildingData(InitialRenderData data, NativeArray<LevelComponent> levels)
         {
             InitBatches(data.buildingGroups, out RenderBatch[] renderBatches);
-            
-            
+
+
             SetupArgBuffer(renderBatches.Length, out IndirectDrawIndexedArgs[] args, out GraphicsBuffer argsBuffer);
 
 
@@ -42,8 +40,8 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
             buildingRenderSystem.batches = renderBatches;
             buildingRenderSystem.args = args;
             buildingRenderSystem.argBuffer = argsBuffer;
-            
-            
+
+
             buildingRenderSystem.Enabled = true;
             return buildingRenderSystem;
 
@@ -87,7 +85,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
                 args[i].instanceCount = (uint)batch.numberOfItems;
                 args[i].startIndex = batch.mesh.GetIndexStart(0);
                 args[i].baseVertexIndex = batch.mesh.GetBaseVertex(0);
-                
+
             }
             argBuffer.SetData(args);
         }
@@ -103,8 +101,8 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
                 if (!build.IsValid)
                     continue;
 
-                int batchIndex =    build.meshIndex + 1;
-                uint position =     build.encodedLocalPosition;
+                int batchIndex = build.meshIndex + 1;
+                uint position = build.encodedLocalPosition;
                 int y = (int)((position >> 20) & 0x7);
 
 

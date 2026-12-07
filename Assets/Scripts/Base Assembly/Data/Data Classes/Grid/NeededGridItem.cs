@@ -1,9 +1,3 @@
-
-
-using System;
-using Unity.Mathematics;
-using UnityEngine;
-
 /// <summary>Types of building tiles.</summary>
 public enum GridItemType
 {

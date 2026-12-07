@@ -1,7 +1,4 @@
 ﻿using Assets.Scripts.Systems.Buildings;
-using Pathing;
-using System;
-using System.Linq;
 using Unity.Burst;
 using Unity.Entities;
 using UnityEngine;
@@ -22,7 +19,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             var offers = SystemAPI.GetSingleton<JobOffersComponent>();
             var world = SystemAPI.GetSingleton<WorldComponent>();
-            
+
             TestDigs(offers, world);
 
             TestSupplies(offers, SystemAPI.GetBufferLookup<ConstructionInventory>());
@@ -40,7 +37,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
                 foreach (var item in invent)
                 {
-                    if(offers.SourceEntities.TryGetFirstValue(item.resourceType, out var _, out var _))
+                    if (offers.SourceEntities.TryGetFirstValue(item.resourceType, out var _, out var _))
                     {
                         offers.supplyJobs.Add(supply);
                         offers.impossibleSupplyJobs.RemoveAt(i);

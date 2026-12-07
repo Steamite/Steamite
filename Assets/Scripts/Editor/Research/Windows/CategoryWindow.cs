@@ -1,11 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Object = UnityEngine.Object;
 
 namespace Assets.Scripts.Editor.Research.Windows
 {
@@ -150,7 +148,7 @@ namespace Assets.Scripts.Editor.Research.Windows
             var categs = serializedHolder.FindProperty(nameof(DataHolder<CATEG_TYPE, DATA_TYPE>.Categories));
             int size = categs.arraySize;
             categs.InsertArrayElementAtIndex(size);
-            
+
             var cat = categs.GetArrayElementAtIndex(size);
             string name = categoryNameField.value;
 
@@ -162,7 +160,7 @@ namespace Assets.Scripts.Editor.Research.Windows
 
             categorySelector.choices.Insert(size, name);
             categorySelector.SetValueWithoutNotify(name);
-            
+
             LoadCategData(size);
         }
 
@@ -176,7 +174,7 @@ namespace Assets.Scripts.Editor.Research.Windows
                 int index = categorySelector.index;
                 var categoriesProp = serializedHolder.FindProperty(nameof(DataHolder<CATEG_TYPE, DATA_TYPE>.Categories));
                 categoriesProp.DeleteArrayElementAtIndex(index);
-                
+
                 serializedHolder.ApplyModifiedProperties();
 
                 categorySelector.choices.RemoveAt(index);

@@ -1,6 +1,3 @@
-
-
-using System.Collections;
 using System.Collections.Generic;
 using Unity.Properties;
 using UnityEngine;
@@ -110,7 +107,7 @@ public class ResourceProductionBuilding : Building, IAssign, IResourceProduction
             ((IResourceProduction)this).CancelPickup(false);
     }
 
-    
+
 
     /// <inheritdoc/>
     public override void RequestRes(Resource request, Human human, StorageRequestType mod)
@@ -118,7 +115,7 @@ public class ResourceProductionBuilding : Building, IAssign, IResourceProduction
         StorageResource storage = null;
         if (!IsWorking)
             storage = LocalRes;
-        else if(mod == StorageRequestType.Store)
+        else if (mod == StorageRequestType.Store)
             storage = InputResource;
         else
             storage = ProductionStorage;
@@ -193,7 +190,7 @@ public class ResourceProductionBuilding : Building, IAssign, IResourceProduction
     {
         ((IResourceProduction)this).CancelPickup(false); //cleared by base class
         ((IResourceProduction)this).CancelSupply(true);
-        
+
         base.StartUpgrade();
     }
     #endregion

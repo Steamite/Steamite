@@ -65,7 +65,7 @@ public class CapacityResource : Resource
 
         foreach (var item in resource.types)
         {
-            if(types.Contains(item) == false)
+            if (types.Contains(item) == false)
                 return false;
         }
         return true;
@@ -93,7 +93,7 @@ public class CapacityResource : Resource
             if (ammounts[i] > 0)
             {
                 int x = tempTypes.IndexOf(types[i]);
-                if(x == -1)
+                if (x == -1)
                 {
                     tempTypes.Add(types[i]);
                     tempAmmounts.Add(ammounts[i]);

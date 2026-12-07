@@ -1,9 +1,7 @@
 using InfoWindowElements;
-using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
@@ -174,7 +172,7 @@ public partial class ResourceCell : ResourceList
         {
             showAddRemoveFooter = true;
             capacityField.visible = true;
-            
+
             if (_resource is MoneyResource _moneyRes)
             {
                 moneyResource = _moneyRes;

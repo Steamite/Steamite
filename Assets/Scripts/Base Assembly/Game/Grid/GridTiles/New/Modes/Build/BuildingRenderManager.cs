@@ -1,11 +1,6 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World;
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
+﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Systems.Rendering.Buildings;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
@@ -37,7 +32,7 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes
 
             // get batch
             var b = renderBatches[batchIndex];
-            
+
 
             int start = index - b.startIndex;
             int end = b.numberOfItems;

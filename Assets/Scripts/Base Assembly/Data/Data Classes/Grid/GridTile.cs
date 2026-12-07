@@ -1,9 +1,4 @@
-﻿
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-public struct GridTile
+﻿public struct GridTile
 {
     int stability;
     public int Stability => stability;

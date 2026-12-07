@@ -1,6 +1,5 @@
 using BottomBar.Building;
 using System;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace BottomBar
@@ -43,7 +42,7 @@ namespace BottomBar
         }
         void SetImage(Button button, VectorImage image, Action action = null)
         {
-            if(action != null)
+            if (action != null)
                 button.clicked += action;
             button[0].style.backgroundImage = Background.FromVectorImage(image);
         }

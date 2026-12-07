@@ -1,17 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
-using Unity.Mathematics;
 using Unity.Profiling;
-using UnityEngine.VFX;
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
 {
     public struct PathNode
     {
         public int position;
-        
+
         public int totalCost;
         public int costToReach;
 
@@ -107,7 +103,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
         public void Enqueue(PathNode pN, int prevPos)
         {
             k_Enque.Begin();
-            
+
             if (visitedGrid.GetBits(pN.position) == 1)
             {
                 k_Enque.End();
@@ -116,10 +112,10 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
 
             visitedGrid.Set(pN.position, true);
 
-            tiles[pN.position] = new() { cost = pN.totalCost, prevVisited = prevPos};
-            
+            tiles[pN.position] = new() { cost = pN.totalCost, prevVisited = prevPos };
+
             queue.Add(pN);
-            
+
             BubbleUp(queue.Count - 1);
             k_Enque.End();
         }
@@ -138,8 +134,8 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
                 return p;
             }
             k_Pop.End();
-            return new PathNode() { position = -1};
+            return new PathNode() { position = -1 };
         }
-        
+
     }
 }

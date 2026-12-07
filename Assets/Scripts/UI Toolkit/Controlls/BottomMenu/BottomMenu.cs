@@ -1,10 +1,4 @@
-﻿using BottomBar;
-using BottomBar.Building;
-using ResearchUI;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine.InputSystem.XR;
+﻿using BottomBar.Building;
 using UnityEngine.UIElements;
 
 namespace BottomBar

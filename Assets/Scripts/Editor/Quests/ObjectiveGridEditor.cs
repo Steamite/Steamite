@@ -1,6 +1,5 @@
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Editor.New.Resources;
-using Assets.Scripts.Editor.Shortcuts;
 using Objectives;
 using System;
 using System.Collections.Generic;

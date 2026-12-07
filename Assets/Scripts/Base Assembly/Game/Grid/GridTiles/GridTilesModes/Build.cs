@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Build : GridTilesMode
 {
@@ -27,7 +24,7 @@ public class Build : GridTilesMode
             gridTiles.ActivePos.z + grid.z);
         c = blueprintInstance.CanPlace() ? Color.blue : Color.red;
         blueprintInstance.Highlight(c);*/
-    }    
+    }
 
     public override void UpObject()
     {
@@ -104,11 +101,11 @@ public class Build : GridTilesMode
     public override bool EnterMod()
     {
         base.EnterMod();
-/*
-        if (gridTiles.BlueprintPrefab is Pipe)
-            SceneRefs.CameraSceneMover.SetRaycastMask(gridTiles.pipeMask);
-        else
-            SceneRefs.CameraSceneMover.SetRaycastMask(gridTiles.buildingMask);*/
+        /*
+                if (gridTiles.BlueprintPrefab is Pipe)
+                    SceneRefs.CameraSceneMover.SetRaycastMask(gridTiles.pipeMask);
+                else
+                    SceneRefs.CameraSceneMover.SetRaycastMask(gridTiles.buildingMask);*/
         gridTiles.Blueprint();
         gridTiles.shiftKey.Enable();
 

@@ -1,6 +1,6 @@
+using System.Linq;
 using UnityEditor;
 using UnityEditor.TestTools;
-using System.Linq;
 
 // Register this class so the Test Runner knows to use it
 [assembly: TestPlayerBuildModifier(typeof(IncludeProjectScenesInTestBuild))]

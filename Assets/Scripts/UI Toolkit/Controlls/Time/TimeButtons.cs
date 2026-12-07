@@ -1,7 +1,4 @@
 using AbstractControls;
-using System;
-using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -10,7 +7,7 @@ public partial class TimeButtons : ShortcutRadioButtonGroup, IInitiableUI
 {
     public TimeButtons() : base()
     {
-        
+
     }
 
     public void Init()

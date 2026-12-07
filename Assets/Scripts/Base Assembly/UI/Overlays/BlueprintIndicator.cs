@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class BlueprintIndicator : MonoBehaviour
@@ -26,10 +23,10 @@ public class BlueprintIndicator : MonoBehaviour
             blueprintEntryPoints.anchoredPosition3D = new(
                 blueprintEntryPoints.anchoredPosition.x,
                 blueprintEntryPoints.anchoredPosition.y,
-                -(pos.y*2) - 0.501f);
+                -(pos.y * 2) - 0.501f);
             blueprintEntryPoints.gameObject.layer = LayerMask.NameToLayer("Entry Points");
 
-            
+
             foreach (GridItemType item in building.blueprint.itemArray)
             {
                 /*GridPos itemPos = item.pos;

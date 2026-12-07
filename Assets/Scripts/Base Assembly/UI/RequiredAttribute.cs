@@ -1,7 +1,7 @@
 
 
-using UnityEngine;
 using System;
+using UnityEngine;
 
 // This allows it to be used on fields only, and prevents stacking multiple [Required] tags
 [AttributeUsage(AttributeTargets.Field, Inherited = true, AllowMultiple = false)]

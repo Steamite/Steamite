@@ -8,14 +8,15 @@ using UnityEngine;
 [Serializable]
 public class ModifiableInteger : IModifiable
 {
-    [JsonIgnore] public int BaseValue 
-    { 
-        get => baseValue; 
-        set 
-        { 
+    [JsonIgnore]
+    public int BaseValue
+    {
+        get => baseValue;
+        set
+        {
             baseValue = value;
             RecalculateMod();
-        } 
+        }
     }
     [SerializeField, JsonProperty] protected int baseValue;
 

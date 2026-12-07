@@ -1,4 +1,3 @@
-using UnityEngine;
 using UnityEngine.UIElements;
 
 
@@ -8,8 +7,8 @@ public class Help : FullscreenWindow
     protected override void OnUIReload()
     {
         controls = Root.Q<VisualElement>("Controlls");
-        
-        
+
+
         Root.Q<Button>("help-button").clicked += OpenWindow;
         controls.Q<Button>("Save-Close-Button").clicked += CloseWindow;
     }

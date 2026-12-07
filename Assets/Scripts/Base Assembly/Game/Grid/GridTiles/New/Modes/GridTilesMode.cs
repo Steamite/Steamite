@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using ModesNew;
+﻿using ModesNew;
 using UnityEngine;
 
 public abstract partial class GridTilesModeNew : MonoBehaviour

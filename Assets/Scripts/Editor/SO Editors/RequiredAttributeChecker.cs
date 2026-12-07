@@ -1,8 +1,8 @@
 #if UNITY_EDITOR
+using System.Linq;
+using System.Reflection;
 using UnityEditor;
 using UnityEngine;
-using System.Reflection;
-using System.Linq;
 
 [InitializeOnLoad]
 public static class RequiredAttributeChecker

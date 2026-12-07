@@ -72,7 +72,7 @@ public class TradeConvoy
     {
         string s = (firstPhase ? "Going there" : "Returning") + "\n";
 
-        if(buying.types.Count > 0)
+        if (buying.types.Count > 0)
             s += $"buying:\n{buying}\n\n";
         if (reward > 0)
             s += $"reward:\n{reward} £";

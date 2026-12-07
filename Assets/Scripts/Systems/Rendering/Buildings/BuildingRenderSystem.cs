@@ -34,7 +34,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
                 RenderBatch batch = batches[i];
                 if (batch.numberOfItems == 0)
                     continue;
-                
+
                 Graphics.RenderMeshIndirect(batch.renderParams, batch.mesh, argBuffer, startCommand: i);
             }
         }

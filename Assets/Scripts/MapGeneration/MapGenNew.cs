@@ -1,12 +1,10 @@
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
-using Assets.Scripts.Systems.Buildings;
 using Grid.New;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
@@ -164,7 +162,7 @@ public partial class MapGenNew : MonoBehaviour
         }
     }
 
-    
+
 
 
 
@@ -245,8 +243,8 @@ public partial class MapGenNew : MonoBehaviour
     const int SCAN_RANGE = 2;
     /// <summary>Generates topology of a level.</summary>
     void CreateGrid(
-        ref WorldComponent worldComponent, 
-        in NativeArray<LevelComponent> levelArray, 
+        ref WorldComponent worldComponent,
+        in NativeArray<LevelComponent> levelArray,
         int levelIndex)
     {
         LevelComponent level = levelArray[levelIndex];
@@ -340,11 +338,11 @@ public partial class MapGenNew : MonoBehaviour
             if (SpiralRow(ref x, ref z, maxY, ref rockChance, ref numberOfTiles, false, -1, minable, levelIndex, ref worldComponent, in levelArray))
                 break;
             maxX++;
-            if (SpiralRow(ref x, ref z, maxX, ref rockChance, ref numberOfTiles, true, 1,   minable, levelIndex, ref worldComponent, in levelArray))
+            if (SpiralRow(ref x, ref z, maxX, ref rockChance, ref numberOfTiles, true, 1, minable, levelIndex, ref worldComponent, in levelArray))
                 break;
-            if (SpiralRow(ref x, ref z, maxY, ref rockChance, ref numberOfTiles, false, 1,  minable, levelIndex, ref worldComponent, in levelArray))
+            if (SpiralRow(ref x, ref z, maxY, ref rockChance, ref numberOfTiles, false, 1, minable, levelIndex, ref worldComponent, in levelArray))
                 break;
-            if (SpiralRow(ref x, ref z, maxX, ref rockChance, ref numberOfTiles, true, -1,  minable, levelIndex, ref worldComponent, in levelArray))
+            if (SpiralRow(ref x, ref z, maxX, ref rockChance, ref numberOfTiles, true, -1, minable, levelIndex, ref worldComponent, in levelArray))
                 break;
             if (lastnum == numberOfTiles)
                 numberOfTiles = 0;
@@ -364,13 +362,13 @@ public partial class MapGenNew : MonoBehaviour
     /// <param name="minable"><inheritdoc cref="AddTiles(ref int, MinableRes, int, int)"  path="/param[@name='minable']"/></param>
     /// <returns></returns>
     bool SpiralRow(
-        ref int x, 
-        ref int y, 
-        int maxCord, 
-        ref int rockChance, 
-        ref int numberOfTiles, 
-        bool changeX, 
-        int mod, 
+        ref int x,
+        ref int y,
+        int maxCord,
+        ref int rockChance,
+        ref int numberOfTiles,
+        bool changeX,
+        int mod,
         MinableRes minable,
         int levelIndex,
         ref WorldComponent worldComponent,
@@ -390,7 +388,7 @@ public partial class MapGenNew : MonoBehaviour
                 if (InBounds(x, y, dimScaled))
                 {
                     int pos = y * dimScaled + x;
-                    WorldChanges.SetTileCreate(pos, levelIndex, 
+                    WorldChanges.SetTileCreate(pos, levelIndex,
                         LevelGridTile.Wall(
                             (minable.resource.id & 0x1F) << 5,
                             minable.richness[levelIndex].Value(veinRichness, ref random),

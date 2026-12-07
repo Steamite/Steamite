@@ -1,10 +1,6 @@
-
-
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using TMPro;
 using Unity.Properties;
 using UnityEditor;
 using UnityEngine;
@@ -116,7 +112,7 @@ public class Human : ClickableObject
     public bool SetWorkplace(IAssign workplace)
     {
         JobData job = PathFinder.FindPath(
-                new List<ClickableObject>() {(ClickableObject)workplace},
+                new List<ClickableObject>() { (ClickableObject)workplace },
                 this);
         /*if (!job.interest)
         {
@@ -155,14 +151,14 @@ public class Human : ClickableObject
     /// <param name="interest">New interest.</param>
     /// <param name="path">New path.</param>
     public void SetJob(
-        JobState state, 
-        ClickableObject interest = null, 
-        List<GridPos> path = null, 
-        bool shouldDecide = true, 
+        JobState state,
+        ClickableObject interest = null,
+        List<GridPos> path = null,
+        bool shouldDecide = true,
         bool canInterrupt = true)
     {
-        if(canInterrupt && 
-            state != jData.job && 
+        if (canInterrupt &&
+            state != jData.job &&
             InterruptHuman(state))
         {
             return;
@@ -181,7 +177,7 @@ public class Human : ClickableObject
             jData.path.Clear();
 
         UIUpdate(nameof(Job));
-        
+
         if (shouldDecide)
             Decide();
 
@@ -257,7 +253,7 @@ public class Human : ClickableObject
             //return true;
         }
         SetJob(JobState.Free, canInterrupt: false);
-//        return false;
+        //        return false;
     }
     #endregion
 
@@ -375,7 +371,7 @@ public class Human : ClickableObject
             repetableAction(this);
             return;
         }
-        
+
         if (!nightTime)
         {
             HumanActions.LookForNew(this);
@@ -500,7 +496,7 @@ public class Human : ClickableObject
                 }
             }
         }
-        else if(Workplace is IBuilderHut builder)
+        else if (Workplace is IBuilderHut builder)
         {
 
             if (!HumanActions.FindBuildingsToConstruct(this) && !HumanActions.FindBuildingsToDeconstruct(this))

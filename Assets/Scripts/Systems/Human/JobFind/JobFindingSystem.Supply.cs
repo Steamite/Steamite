@@ -2,28 +2,25 @@
 using Humans;
 using JobFind;
 using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
-using UnityEngine;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
     public partial struct JobFindingSystem : ISystem
     {
         private static bool FindSupplyJob(
-            JobOffersComponent offers, 
-            WorldComponent world, 
-            DynamicBuffer<LevelComponent> levels, 
-            RefRW<PathfindComponent> pathfind, 
-            DynamicBuffer<PositionNode> nodes, 
+            JobOffersComponent offers,
+            WorldComponent world,
+            DynamicBuffer<LevelComponent> levels,
+            RefRW<PathfindComponent> pathfind,
+            DynamicBuffer<PositionNode> nodes,
 
             RefRW<HumanJobData> job,
 
-            BufferLookup<EntryPoints> entrypointLookup, 
-            BufferLookup<ConstructionInventory> constructionLookup, 
+            BufferLookup<EntryPoints> entrypointLookup,
+            BufferLookup<ConstructionInventory> constructionLookup,
             BufferLookup<StorageComponent> storageLookups,
 
             RefRW<HumanInventory> inventory,
@@ -46,7 +43,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     return false;
 
                 destinationEntity = offers.supplyJobs[jobIndex];
-                
+
             } while (world.regions[entrypointLookup[destinationEntity][0].position] != world.regions[Recalculation.GlobalIndexFromGlobalPos(roundPosition, world.largestGridSize, world.LargestLevelDimensionScaled)]);
 
             /// possible to change order, eg. if I add priority :)
@@ -56,7 +53,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             NativeList<Entity> entities = StoragesWithResource(destination, offers.SourceEntities);
 
             Entity storageEntity = Pathing.Pathfind.PathToBuildings(world, pathfind, nodes, entrypointLookup, ref entities, out int pos, out _);
-            
+
             if (storageEntity.Equals(Entity.Null))
                 return false;
 
@@ -86,13 +83,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
             bool finished = true;
             foreach (var item in destination)
             {
-                if(item.cost > (item.stored + item.ordered))
+                if (item.cost > (item.stored + item.ordered))
                 {
                     finished = false;
                     break;
                 }
             }
-            if(finished)
+            if (finished)
                 offers.supplyJobs.RemoveAt(jobIndex);
             return true;
         }
@@ -126,7 +123,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             }
             return (bestType, bestAm);
         }
-        
+
 
 
         /// <summary>
@@ -138,11 +135,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="world"></param>
         /// <returns></returns>
         public static bool FindClosestStorage(
-            NativeParallelMultiHashMap<byte, Entity> sourceEntities, 
-            DynamicBuffer<ConstructionInventory> inventory, 
-            int3 pos, 
-            BufferLookup<EntryPoints> points, 
-            WorldComponent world, 
+            NativeParallelMultiHashMap<byte, Entity> sourceEntities,
+            DynamicBuffer<ConstructionInventory> inventory,
+            int3 pos,
+            BufferLookup<EntryPoints> points,
+            WorldComponent world,
             out Entity bestStorage)
         {
             bestStorage = default;
@@ -167,14 +164,14 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
                     } while (sourceEntities.TryGetNextValue(out store, ref iterator));
                 }
-                
+
             }
 
             return found;
         }
 
         public static NativeList<Entity> StoragesWithResource(
-            DynamicBuffer<ConstructionInventory> construction, 
+            DynamicBuffer<ConstructionInventory> construction,
             NativeParallelMultiHashMap<byte, Entity> sourceEntities)
         {
             NativeList<Entity> entities = new(10, Allocator.TempJob);
@@ -188,7 +185,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
                 foreach (var item in sourceEntities.GetValuesForKey(resType))
                 {
-                    if(!entities.Contains(item))
+                    if (!entities.Contains(item))
                         entities.Add(item);
                 }
             }
@@ -196,11 +193,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
         }
 
         public static void CompareDistance(
-            ref BufferLookup<EntryPoints> points, 
-            WorldComponent world, 
-            int3 pos, 
-            ref Entity bestStorage, 
-            ref int bestDistance, 
+            ref BufferLookup<EntryPoints> points,
+            WorldComponent world,
+            int3 pos,
+            ref Entity bestStorage,
+            ref int bestDistance,
             Entity store)
         {
             int3 storagePos = Recalculation.GlobalPosFromGlobalIndex(

@@ -1,8 +1,4 @@
 ﻿using Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -32,7 +28,7 @@ public static class OverlayChanges
             if (entranceCount == 0)
             {
                 overlay.overlayGrid[worldIndex] = overlay.overlayGrid[worldIndex].G((byte)(add ? 255 : 0));
-                
+
                 Debug.Log($"Place Entrance on {world}");
             }
         }

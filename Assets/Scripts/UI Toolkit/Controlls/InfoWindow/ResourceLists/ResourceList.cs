@@ -1,5 +1,3 @@
-using Assets.Scripts.UI_Toolkit.Controlls.Universal;
-using LocalMenuUtility;
 using Outposts;
 using System;
 using System.Collections.Generic;
@@ -133,7 +131,7 @@ namespace InfoWindowElements
         {
 
             el.RemoveFromClassList("unity-collection-view__item");
-            
+
             (el as ResourceTextIcon).SetTextIcon(ConvertString((UIResource)itemsSource[i]), ((UIResource)itemsSource[i]).type);
         }
 

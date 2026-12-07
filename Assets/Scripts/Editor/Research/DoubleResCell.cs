@@ -1,19 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEditor;
-using UnityEngine.UIElements;
+﻿using UnityEngine.UIElements;
 
 [UxmlElement]
 public partial class DoubleResCell : VisualElement
 {
     readonly ResourceCell resourceCell;
     readonly ResourceCell fluidCell;
-    public DoubleResCell() 
+    public DoubleResCell()
     {
-        Add(resourceCell = new ResourceCell() { allowedCategories = new() { 1,2,3,4,5,6,7 } });   
+        Add(resourceCell = new ResourceCell() { allowedCategories = new() { 1, 2, 3, 4, 5, 6, 7 } });
         Add(fluidCell = new ResourceCell() { allowedCategories = new() { 8 } });
     }
     public void Open(object data, UnityEngine.Object holder, bool cost)
@@ -45,7 +39,7 @@ public partial class DoubleResCell : VisualElement
                 }
                 fluidCell.style.display = DisplayStyle.None;
                 break;
-            
+
         }
     }
 }

@@ -1,11 +1,6 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World;
-using Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Grid.New;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.UIElements;
 public class DeconstructNew : GridTilesModeNew
 {
     protected override bool CheckTopObstruction(int2 pos, int index, LevelGridTile tile)

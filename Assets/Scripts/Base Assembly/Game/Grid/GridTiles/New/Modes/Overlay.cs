@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Linq;
 
 public class OverlayNew : GridTilesMode
 {
@@ -22,7 +19,7 @@ public class OverlayNew : GridTilesMode
             RadiusScanUtil util = new(MousePos, stability.SupportValue);
             SceneRefs.Overlays.overlay.SetSelectedTiles(util.DoRadius());
         }
-        else if(tile is IEffectObject effect)
+        else if (tile is IEffectObject effect)
         {
             SceneRefs.Overlays.overlay.SetSelectedTiles(
                 effect.EffectRoads.Select(q => q.GetPos().ToVecInt()).ToList());

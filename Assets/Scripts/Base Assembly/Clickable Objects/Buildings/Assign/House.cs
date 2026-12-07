@@ -1,6 +1,3 @@
-
-
-using Assets.Scripts.Editor.Buildings.LevelList;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Properties;
@@ -9,20 +6,20 @@ using UnityEngine;
 public class House : Building, IAssign
 {
     bool hasPub;
-    public bool HasPub 
-    { 
-        get => hasPub; 
-        set 
-        { 
+    public bool HasPub
+    {
+        get => hasPub;
+        set
+        {
             hasPub = value;
             foreach (Human human in assignData.Assign)
             {
-                if(hasPub)
+                if (hasPub)
                     human.SetEfficiencyState(ModType.Pub, 1);
                 else
                     human.SetEfficiencyState(ModType.Pub, -1);
             }
-        } 
+        }
     }
 
     [CreateProperty] public AssignData AssignData { get => assignData; set => assignData = value; }
@@ -77,7 +74,7 @@ public class House : Building, IAssign
                 return false;
 
             human.home = this;
-            if(hasPub)
+            if (hasPub)
                 human.SetEfficiencyState(ModType.Pub, 1);
         }
         else

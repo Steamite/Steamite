@@ -2,8 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -44,24 +42,24 @@ public class GridTiles : MonoBehaviour
     public int activeControl = 0;
 
     public InputAction shiftKey;
-        
+
     public Action DeselectBuildingButton;
 
     #endregion
 
     #region Building
     ///<inheritdoc cref="BuildingActions.BlueprintPrefab"/>
-    public Building BlueprintPrefab 
-    { 
-        get => buildingActions.BlueprintPrefab; 
-        set => buildingActions.BlueprintPrefab = value; 
+    public Building BlueprintPrefab
+    {
+        get => buildingActions.BlueprintPrefab;
+        set => buildingActions.BlueprintPrefab = value;
     }
 
     ///<inheritdoc cref="BuildingActions.BlueprintInstance"/>
     public Building BlueprintInstance
-    { 
-        get => buildingActions.BlueprintInstance; 
-        set => buildingActions.BlueprintInstance = value; 
+    {
+        get => buildingActions.BlueprintInstance;
+        set => buildingActions.BlueprintInstance = value;
     }
 
     ///<inheritdoc cref="BuildingActions.Blueprint()"/>
@@ -76,15 +74,15 @@ public class GridTiles : MonoBehaviour
     public GridPos ActivePos => mouseEvents.activePos;
     ///<inheritdoc cref="MouseEvents.drag"/>
     public bool Drag
-    { 
+    {
         get => mouseEvents.drag;
-        set => mouseEvents.drag = value; 
+        set => mouseEvents.drag = value;
     }
     ///<inheritdoc cref="MouseEvents.activeObject"/>
     public ClickableObject ActiveObject
-    { 
-        get => mouseEvents.activeObject; 
-        set => mouseEvents.activeObject = value; 
+    {
+        get => mouseEvents.activeObject;
+        set => mouseEvents.activeObject = value;
     }
 
     public ClickableObject SelectedObject
@@ -98,7 +96,7 @@ public class GridTiles : MonoBehaviour
 
     ///<inheritdoc cref="MouseEvents.Exit(ClickableObject)"/>
     public void Exit(ClickableObject clickableObject) => mouseEvents.Exit(clickableObject);
-    
+
 
 
     ///<inheritdoc cref="MouseEvents.Enter()"/>
@@ -134,13 +132,13 @@ public class GridTiles : MonoBehaviour
 
     ///<inheritdoc cref="MultiSelect.InitPipes(GridPos, Pipe)"/>
     public void InitPipes(GridPos pos, Pipe pipe) => multiSelect.InitPipes(pos, pipe);
-    
+
     ///<inheritdoc cref="MultiSelect.CalcPipes(GridPos, Pipe)"/>
     public void CalcPipes(GridPos pos, Pipe pipe) => multiSelect.CalcPipes(pos, pipe);
-    
+
     ///<inheritdoc cref="MultiSelect.ClickPipes(GridPos)"/>
     public bool ClickPipes(GridPos pos) => multiSelect.ClickPipes(pos);
-    
+
     ///<inheritdoc cref="MultiSelect.ClearPipes"/>
     public void ClearPipes() => multiSelect.ClearPipes();
 
@@ -252,5 +250,5 @@ public class GridTiles : MonoBehaviour
         }
     }
 
-    
+
 }

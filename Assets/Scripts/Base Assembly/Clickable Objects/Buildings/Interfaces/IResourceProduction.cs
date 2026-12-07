@@ -1,9 +1,7 @@
 
 
 using System.Collections.Generic;
-using System.Linq;
 using Unity.Properties;
-using UnityEngine;
 
 public interface IResourceProduction : IProduction
 {
@@ -72,7 +70,7 @@ public interface IResourceProduction : IProduction
         {
             if (ProdStates.running || ManageInputRes())
             {
-                if(CurrentTime < ProdTime)
+                if (CurrentTime < ProdTime)
                 {
                     CurrentTime += ProdSpeed * progress;
                     ((Building)this).UIUpdate(nameof(CurrentTime));
@@ -174,7 +172,7 @@ public interface IResourceProduction : IProduction
     /// <summary>Adds a <see cref="JobState.Pickup"/> job order.</summary>
     void RequestPickup(bool force = false)
     {
-        if ((ProdStates.requestedPickup == false || force)&& ProductionStorage.Sum() > 0)
+        if ((ProdStates.requestedPickup == false || force) && ProductionStorage.Sum() > 0)
         {
             ProdStates.requestedPickup = true;
             SceneRefs.JobQueue.AddJob(JobState.Pickup, (ClickableObject)this);
@@ -187,7 +185,7 @@ public interface IResourceProduction : IProduction
         foreach (var itemRecipe in RecipeAsssigment)
         {
             ProductionRecipe recipe = holder.GetObjectBySaveIndex(itemRecipe);
-            if(recipe != null)
+            if (recipe != null)
                 Recipes.Add(recipe);
         }
         if (constructed)
@@ -205,13 +203,13 @@ public interface IResourceProduction : IProduction
         SelectedRecipe = index;
         ProductionRecipe recipe = Recipes[index];
         bool changeYeild = true;
-        if(this is NeedSourceProduction sourceProduction)
+        if (this is NeedSourceProduction sourceProduction)
             changeYeild = false;
         if (recipe is FluidProductionRecipe fluid)
         {
             FluidResProductionBuilding fluidBuild = this as FluidResProductionBuilding;
             fluidBuild.FluidCost = new(fluid.fluidCost);
-            
+
             if (changeYeild)
                 fluidBuild.FluidYeild = new(fluid.fluidYield);
 
@@ -225,10 +223,10 @@ public interface IResourceProduction : IProduction
         if (ResourceCost.Sum() > 0)
             RequestRestock(true);
 
-        if(changeYeild)
+        if (changeYeild)
             ResourceYield = recipe.resourceYield;
         ProdTime = recipe.timeInTicks;
-        if(voidProd)
+        if (voidProd)
             CurrentTime = 0;
         if (voidProd)
         {

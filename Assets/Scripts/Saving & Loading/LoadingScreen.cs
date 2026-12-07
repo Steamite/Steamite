@@ -3,7 +3,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Threading.Tasks;
 using Unity.Mathematics;
 using Unity.Properties;
 using UnityEngine;
@@ -61,13 +60,13 @@ public class LoadingScreen : MonoBehaviour, IUpdatable
     public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
     #endregion
 
-    
+
     #region Scene Managment
     /// <summary>Loads the Main Menu scene.</summary>
     public async Awaitable OpenMainMenu(bool v)
     {
         await SceneManager.LoadSceneAsync("Main Menu", LoadSceneMode.Additive);
-        if(!v)
+        if (!v)
             (GameObject.FindGameObjectWithTag("GameController").GetComponentAtIndex(2) as IInitiableUI).Init();
     }
 
@@ -138,7 +137,8 @@ public class LoadingScreen : MonoBehaviour, IUpdatable
         await Load(save, element);*/
     }
 
-    async Awaitable Load(Save save, VisualElement root) {
+    async Awaitable Load(Save save, VisualElement root)
+    {
 
         root[0].style.display = DisplayStyle.Flex;
         Label actionText = root.Q<Label>("Title");

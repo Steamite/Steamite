@@ -1,4 +1,3 @@
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using System;
 using Unity.Mathematics;
 using UnityEditor;
@@ -127,7 +126,7 @@ class BuildEditor : EditorWindow
     {
         size = (int2)ev.boxedValue;
         int newSize = size.x * size.y;
-        
+
         var itemArray = blueprint.FindPropertyRelative(nameof(BuildingGrid.itemArray));
         int length = itemArray.arraySize;
         itemArray.arraySize = newSize;
@@ -144,7 +143,7 @@ class BuildEditor : EditorWindow
         {
             gridItemTypes[i] = (GridItemType)itemArray.GetArrayElementAtIndex(i).enumValueIndex;
         }
-        
+
 
         RenderGrid();
     }
@@ -188,7 +187,7 @@ class BuildEditor : EditorWindow
         Label label = (Label)ev.target;
         int i = (int)label.userData;
 
-        if(ev.button == 0)
+        if (ev.button == 0)
         {
             if ((int)gridItemTypes[i] == maxItem)
                 gridItemTypes[i] = 0;
@@ -196,7 +195,7 @@ class BuildEditor : EditorWindow
                 gridItemTypes[i]++;
 
         }
-        else if(ev.button == 1) 
+        else if (ev.button == 1)
         {
             if (gridItemTypes[i] == 0)
                 gridItemTypes[i] = (GridItemType)maxItem;

@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
-using InfoWindowElements;
+﻿using InfoWindowElements;
 using Outposts;
 using ResearchUI;
 using System.Collections.Generic;
@@ -20,7 +19,7 @@ namespace LocalMenuUtility
         protected Label secondHeader;
         protected DoubleResList costList;
         protected Label description;
-        
+
         public bool isOpen;
 
         protected int width = 300;
@@ -36,7 +35,7 @@ namespace LocalMenuUtility
             description = menu.ElementAt(3) as Label;
         }
 
-        
+
 
         protected virtual void HandleData()
         {

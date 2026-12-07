@@ -45,7 +45,7 @@ public abstract class DataCategory<T> where T : DataObject
     {
         List<string> objectNames = new();
         ICollection<T> collection = onlyAvailable ? availableObjects : Objects;
-        
+
         objectNames.Add("None");
         objectNames.AddRange(collection.Select(q => q.Name).ToList());
 

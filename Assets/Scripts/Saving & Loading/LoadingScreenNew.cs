@@ -1,10 +1,8 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Newtonsoft.Json;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using Unity.Properties;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -89,13 +87,13 @@ namespace Assets.Scripts.Saving___Loading
                     return;
                 }
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 Debug.LogError(e);
                 Debug.DebugBreak();
                 return;
             }
-            
+
             /*else
             {
                 size = testLevels[0].height;
@@ -108,7 +106,7 @@ namespace Assets.Scripts.Saving___Loading
                 trade = await newGameInit.InitTrade(0),
                 research = await newGameInit.InitResearch(),
                 //TODO right position (get scaled center with offset)
-                humans = newGameInit.InitHumans(LevelComponent.CHUNK_DIMENSIONS * (worldSave.world.LargestLevelDimensionScaled/ (2 * LevelComponent.CHUNK_DIMENSIONS))),
+                humans = newGameInit.InitHumans(LevelComponent.CHUNK_DIMENSIONS * (worldSave.world.LargestLevelDimensionScaled / (2 * LevelComponent.CHUNK_DIMENSIONS))),
                 quests = await newGameInit.InitQuests(randomMap),
                 world = worldSave
             };

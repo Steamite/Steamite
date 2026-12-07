@@ -1,15 +1,7 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
-using Assets.Scripts.Systems.Buildings;
+﻿using Assets.Scripts.Systems.Buildings;
 using Assets.Scripts.Systems.Human.JobFind;
-using Grid.New;
 using Humans;
 using JobFind;
-using NUnit;
-using Pathing;
-using Rendering;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Entities;
 
 namespace Assets.Scripts.Systems.Human.Jobs
@@ -17,12 +9,12 @@ namespace Assets.Scripts.Systems.Human.Jobs
     public partial struct JobSystem : ISystem
     {
         private static bool DoConstruct(
-            ref JobCancelComponent jobCancel, 
-            ref ComponentLookup<ConstructionProgressComponent> constructionLookup, 
-            ref ComponentLookup<BuildingComponent> buildingLookup, 
-            ref EntityCommandBuffer ecb, 
+            ref JobCancelComponent jobCancel,
+            ref ComponentLookup<ConstructionProgressComponent> constructionLookup,
+            ref ComponentLookup<BuildingComponent> buildingLookup,
+            ref EntityCommandBuffer ecb,
 
-            HumanJobData jobData, 
+            HumanJobData jobData,
             RefRW<RemainingTime> time)
         {
             var constructionEntity = jobData.buildingInterest;

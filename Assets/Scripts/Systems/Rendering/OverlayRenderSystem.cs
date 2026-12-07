@@ -1,7 +1,4 @@
-﻿using Pathing;
-using Rendering;
-using System;
-using Unity.Collections;
+﻿using Rendering;
 using Unity.Entities;
 using UnityEngine;
 
@@ -24,7 +21,7 @@ namespace Assets.Scripts.Systems.Rendering
             var change = SystemAPI.GetSingletonRW<OverlayChangeComponent>();
             if (!change.ValueRO.hasChange)
                 return;
-            
+
             change.ValueRW.hasChange = false;
             var level = SystemAPI.GetSingletonBuffer<OverlayComponent>()[levelNumber];
 

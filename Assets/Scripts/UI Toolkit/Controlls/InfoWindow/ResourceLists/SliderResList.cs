@@ -54,8 +54,8 @@ public partial class SliderResList : DoubleResList, IUpdatable
             val.text = ((UIResource)itemsSource[i]).ammount.ToString();
         }
 
-            //base.BindItem(el, i);
-            SliderInt slider = el.Q<SliderInt>("Slider");
+        //base.BindItem(el, i);
+        SliderInt slider = el.Q<SliderInt>("Slider");
         slider.Q<TextField>().maxLength = 3;
         slider.Q("unity-tracker").style.top = 18;
         slider.Q("unity-dragger").style.top = 27;

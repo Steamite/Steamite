@@ -42,7 +42,7 @@ public interface IStorage
         {
             Debug.LogWarning($"mask out of range({exception})");
         }
-        
+
     }
 
     public void FinishStorageConstruction()

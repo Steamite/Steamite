@@ -1,4 +1,3 @@
-using System;
 using UnityEditor;
 using UnityEngine;
 /// <summary> Sets a background color for game objects in the Hierarchy tab</summary>
@@ -16,7 +15,7 @@ public class HierarchyObjectColor
         icon = EditorGUIUtility.IconContent("GameObject Icon").image as Texture2D;//EditorGUIUtility.FindTexture("GameObject On Icon");
     }
 
-    static void EntityDraw(EntityId entityId, Rect selectionRect) 
+    static void EntityDraw(EntityId entityId, Rect selectionRect)
     {
         var obj = EditorUtility.EntityIdToObject(entityId);
         if (obj != null)

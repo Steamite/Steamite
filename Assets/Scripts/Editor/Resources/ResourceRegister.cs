@@ -1,11 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Security.AccessControl;
 using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UIElements;
 public class ResourceRegister : DataGridWindow<ResourceTypeCategory, ResourceType>
 {
@@ -42,7 +36,7 @@ public class ResourceRegister : DataGridWindow<ResourceTypeCategory, ResourceTyp
                     a = true;
                 }
             }
-            if(a)
+            if (a)
                 EditorUtility.SetDirty(holder);
         }
         else

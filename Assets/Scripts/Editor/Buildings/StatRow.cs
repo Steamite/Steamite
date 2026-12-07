@@ -1,10 +1,6 @@
 ﻿using BuildingStats;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Editor.Buildings
@@ -23,7 +19,7 @@ namespace Assets.Scripts.Editor.Buildings
             enumField.style.flexGrow = 1;
             Add(enumField);
 
-             floatField = new FloatField();
+            floatField = new FloatField();
             floatField.style.width = 50;
             Add(floatField);
 

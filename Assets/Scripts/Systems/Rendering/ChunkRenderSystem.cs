@@ -1,12 +1,6 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using Assets.Scripts.Systems.Rendering;
-using Pathing;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Assets.Scripts.Systems.Rendering;
 using Unity.Entities;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace Rendering
 {

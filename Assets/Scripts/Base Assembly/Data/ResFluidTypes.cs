@@ -1,15 +1,8 @@
-﻿
-
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Security.Permissions;
-using System.Threading.Tasks;
-using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-using static UnityEngine.Analytics.IAnalytic;
 
 public static class ResFluidTypes
 {
@@ -62,7 +55,7 @@ public static class ResFluidTypes
         fluids = fullRes[^1].Objects.ToList();
         none = fullRes[0].Objects[0];//.FirstOrDefault(q => q?.Name == "None");
         Money = fullRes[0].Objects[1];//.FirstOrDefault(q => q?.Name == "Money");
-        
+
         EditAssignsToRuntimeIndexes = new();
         RuntimeAllignedIndexes = new();
         byte i = 0;
@@ -121,12 +114,12 @@ public static class ResFluidTypes
     {
         return resources[i];
     }
-    
+
     public static int GetResMax() => resources.Count;
-    
+
 
     public static ResourceType GetFluidByIndex(int index) => fluids[index];
-    
+
     public static List<string> GetOutpostTypes = new()
         {
             "None",

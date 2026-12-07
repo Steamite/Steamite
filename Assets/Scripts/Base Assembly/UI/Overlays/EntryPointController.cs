@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class EntryPointController : MonoBehaviour, IBeforeLoad
@@ -41,14 +37,14 @@ public class EntryPointController : MonoBehaviour, IBeforeLoad
     public void AddNew(GridPos localPosition, RectTransform overlay, bool road = true)
     {
         Image image = OverlayUtils.CreateTile(
-            localPosition, 
-            overlay, 
+            localPosition,
+            overlay,
             localPosition.ToString());
 
-        image.color = road 
-            ? new(0.5f, 0.5f, 0.5f, 0.25f) 
+        image.color = road
+            ? new(0.5f, 0.5f, 0.5f, 0.25f)
             : new(0.1f, 0.1f, 0.1f, 0.25f);
-        
+
         Add(overlay, image.rectTransform);
     }
 
@@ -117,12 +113,12 @@ public class EntryPointController : MonoBehaviour, IBeforeLoad
         for (int i = 0; i < MyGrid.NUMBER_OF_LEVELS; i++)
         {
             RectTransform level = new GameObject(
-                i.ToString(), 
+                i.ToString(),
                 typeof(RectTransform))
                 .GetComponent<RectTransform>();
             level.SetParent(transform, false);
 
-            level.anchoredPosition3D = new(0, 0, -(i*ClickableObjectFactory.LEVEL_HEIGHT) -0.501f);
+            level.anchoredPosition3D = new(0, 0, -(i * ClickableObjectFactory.LEVEL_HEIGHT) - 0.501f);
             level.anchorMin = new(0, 0);
             level.anchorMax = new(0, 0);
             level.sizeDelta = new(0, 0);

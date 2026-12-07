@@ -1,13 +1,6 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Humans;
-using Assets.Scripts.Systems.Buildings;
-using Humans;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Burst;
+﻿using Humans;
 using Unity.Collections;
 using Unity.Entities;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Assets.Scripts.Systems.Human.JobFind
@@ -15,8 +8,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
     public partial struct JobCancelSystem : ISystem
     {
         private void DestroyBuilding(
-            ComponentLookup<HumanJobData> humanJobs, 
-            ComponentLookup<RemainingTime> remainingTime, 
+            ComponentLookup<HumanJobData> humanJobs,
+            ComponentLookup<RemainingTime> remainingTime,
             ComponentLookup<PathfindComponent> pathfind,
             ComponentLookup<HumanInventory> inventory,
             BufferLookup<PositionNode> positionNodes)
@@ -31,12 +24,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     NativeArray<int> posArray = new NativeArray<int>(1, Allocator.TempJob);
                     posArray[0] = globalPos;
                     var chunk = ChunkCreationUtil.CreateDumpChunk(
-                        s_ecb, 
-                        s_offers, 
-                        item, 
-                        chunkPrefab.entity, 
-                        storage.AsNativeArray(), 
-                        globalPos, 
+                        s_ecb,
+                        s_offers,
+                        item,
+                        chunkPrefab.entity,
+                        storage.AsNativeArray(),
+                        globalPos,
                         s_world);
 
 
@@ -57,7 +50,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                                 Interrupt(humanJobs, remainingTime, pathfind, positionNodes, ev.human);
                             }
                         }
-                        else if(ev.type.HasFlag(JobType.Supply))
+                        else if (ev.type.HasFlag(JobType.Supply))
                         {
                             Clear(pathfind, positionNodes, humanJobs, remainingTime, ev.human);
                         }
@@ -70,11 +63,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     int globalPos = s_entryPoints[item][0].position;
                     ChunkCreationUtil.CreateDumpChunk(
                         s_ecb,
-                        s_offers, 
-                        item, 
-                        chunkPrefab.entity, 
-                        constructionInventory, 
-                        globalPos, 
+                        s_offers,
+                        item,
+                        chunkPrefab.entity,
+                        constructionInventory,
+                        globalPos,
                         s_world);
                 }
 
@@ -84,10 +77,10 @@ namespace Assets.Scripts.Systems.Human.JobFind
         }
 
         static bool FindSource(
-            RefRW<HumanJobData> job, 
-            RefRW<PathfindComponent> pathfind, 
-            DynamicBuffer<PositionNode> nodes, 
-            RefRW<HumanInventory> inventory, 
+            RefRW<HumanJobData> job,
+            RefRW<PathfindComponent> pathfind,
+            DynamicBuffer<PositionNode> nodes,
+            RefRW<HumanInventory> inventory,
             NativeArray<int> des,
             Entity chunk,
             Entity human)

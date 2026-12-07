@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-//using UnityEditor;
-using UnityEngine;
-using UnityEngine.Rendering;
-
+﻿//using UnityEditor;
 namespace Assets.Scripts.Editor.Shaders
 {
     /*public class ShaderCapture : MonoBehaviour

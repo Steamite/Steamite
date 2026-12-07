@@ -1,8 +1,5 @@
 using Assets.Scripts.UI.Refs___Shortcuts;
-using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-using Unity.XR.Oculus.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

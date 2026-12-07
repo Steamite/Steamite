@@ -1,16 +1,8 @@
-﻿using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using Settings.Sound;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using Unity.Collections;
-using UnityEditor;
 using UnityEngine;
-using static UnityEngine.Analytics.IAnalytic;
 
 namespace Settings
 {
@@ -23,7 +15,7 @@ namespace Settings
         const string SETTINGS_PATH = "settings.json";
         MusicPlayer player;
 
-        
+
         static Settings instance;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
@@ -41,12 +33,12 @@ namespace Settings
             }
             instance = this;
             player = transform.GetChild(0).GetComponent<MusicPlayer>();
-            
+
             DontDestroyOnLoad(gameObject);
         }
 
         void Start()
-        {            
+        {
             if (!File.Exists(Path))
             {
                 DoReset();
@@ -54,7 +46,7 @@ namespace Settings
             }
 
             JsonSerializer jsonSerializer = SaveController.PrepSerializer();
-            using(StreamReader reader = new StreamReader(Path))
+            using (StreamReader reader = new StreamReader(Path))
             {
                 using JsonTextReader jsonReader = new(reader);
                 settings = jsonSerializer.Deserialize<SettingsData>(jsonReader);
@@ -75,7 +67,7 @@ namespace Settings
         void FixMaxResolution()
         {
             var res = Screen.resolutions[^1];
-            if(settings.Height > res.height)
+            if (settings.Height > res.height)
             {
                 settings.Height = res.height;
                 settings.Width = res.width;
@@ -98,7 +90,7 @@ namespace Settings
             QualitySettings.vSyncCount = settings.VSync ? 1 : 0;
             if (settings.VSync == false)
             {
-                if(settings.LimitedFPS)
+                if (settings.LimitedFPS)
                     Application.targetFrameRate = settings.MaxFPS;
                 else
                     Application.targetFrameRate = -1;

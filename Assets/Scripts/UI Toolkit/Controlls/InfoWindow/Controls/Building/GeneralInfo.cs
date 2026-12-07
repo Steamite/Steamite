@@ -1,8 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Systems.Buildings;
 using JobFind;
-using System;
-using System.Collections.Generic;
 using System.Text;
 using Unity.Collections;
 using Unity.Entities;
@@ -10,22 +8,22 @@ using UnityEngine.UIElements;
 
 namespace InfoWindowViews
 {
-    [UxmlElement] 
+    [UxmlElement]
     public partial class GeneralInfo : InfoWindowControl
     {
         Label title;
         Label secText;
 
-        public GeneralInfo() 
+        public GeneralInfo()
         {
-            Add(title = new() { name = "title"});
-            Add(secText = new() { name = "secText"});
+            Add(title = new() { name = "title" });
+            Add(secText = new() { name = "secText" });
         }
 
 
         public override void Open(object data)
         {
-            switch(data)
+            switch (data)
             {
                 case Pub pub:
                     title.text = "Increses happines of workers who live in the range.";

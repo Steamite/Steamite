@@ -1,10 +1,6 @@
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Unity.Collections;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.LightTransport;
 using Random = UnityEngine.Random;
 
 /// <summary>Class generating new maps.</summary>

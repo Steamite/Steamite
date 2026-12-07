@@ -1,12 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Rendering;
-using Pathing;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Collections;
 using Unity.Entities;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace Rendering
@@ -42,7 +36,7 @@ namespace Rendering
                         new(
                             index % level.dimensions,
                             index / level.dimensions),
-                        level.dimensionsScaled, 
+                        level.dimensionsScaled,
                         level.renderGrid);
                 }
             }

@@ -2,7 +2,6 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Unity.Properties;
 using UnityEngine;
 
@@ -25,7 +24,7 @@ public class FluidResProductionBuilding : ResourceProductionBuilding, IInputFlui
     {
         ProdStates = new FluidProdStates();
         StoredFluids.InitCapacity();// = new(storedFluids.capacity.getBaseVal);
-        InputFluid = new(fluidCost.ammounts.Sum()*2);
+        InputFluid = new(fluidCost.ammounts.Sum() * 2);
         base.FinishBuild();
     }
 

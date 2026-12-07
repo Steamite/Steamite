@@ -1,8 +1,4 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using Pathing;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
@@ -22,5 +18,5 @@ namespace Assets.Scripts.Systems.Pathfind.DestinationSetter
             buffer.AddRange(levelArray);
         }
     }
-    
+
 }

@@ -38,9 +38,9 @@ namespace Buildings
 
 
         public void LoadState(
-            List<BuildingSaveData> buildingsToLoad, 
-            WorldComponent worldComponent, 
-            NativeArray<LevelComponent> levelArray, 
+            List<BuildingSaveData> buildingsToLoad,
+            WorldComponent worldComponent,
+            NativeArray<LevelComponent> levelArray,
             NativeArray<OverlayComponent> overlays,
             LevelRenderer levelRenderer)
         {
@@ -55,7 +55,7 @@ namespace Buildings
 
             for (int i = 0; i < buildings.Length; i++)
             {
-                if(i >= buildingsToLoad.Count)
+                if (i >= buildingsToLoad.Count)
                 {
                     if (firstRemovedSpace == int.MaxValue)
                         firstRemovedSpace = lastIndex;
@@ -74,7 +74,7 @@ namespace Buildings
         WorldComponent worldComponent;
         NativeArray<LevelComponent> levelArray;
         NativeArray<OverlayComponent> overlays;
-        
+
 
         public InitialRenderData GetInitialRenderData()
         {
@@ -113,7 +113,7 @@ namespace Buildings
         int AddBuildingToArray(BuildingRenderData data)
         {
             int index;
-            if(firstRemovedSpace <= lastIndex)
+            if (firstRemovedSpace <= lastIndex)
             {
                 index = firstRemovedSpace;
 
@@ -123,7 +123,7 @@ namespace Buildings
             else
             {
                 index = lastIndex;
-                if(lastIndex == buildings.Length)
+                if (lastIndex == buildings.Length)
                 {
                     NativeArray<BuildingRenderData> posTemp = new NativeArray<BuildingRenderData>(buildings.Length * 2, Allocator.Persistent);
                     posTemp.CopyFrom(buildings);
@@ -195,10 +195,10 @@ namespace Buildings
                 var storage = manager.AddBuffer<StorageComponent>(ent);
                 foreach (var res in resource)
                 {
-                    storage.Add(new() 
-                    { 
-                        resourceType = res.resourceType, 
-                        amountReal = res.stored, 
+                    storage.Add(new()
+                    {
+                        resourceType = res.resourceType,
+                        amountReal = res.stored,
                         amountAvailable = res.cost
                     });
 
@@ -218,7 +218,7 @@ namespace Buildings
 
             foreach (var item in entrypoints)
             {
-                buffer.Add(new() { position = item});
+                buffer.Add(new() { position = item });
             }
         }
 
@@ -246,7 +246,7 @@ namespace Buildings
             // destroy Entity
             var buildEntity = buildingEntities[index];
             jobOfferManager.RemoveBuilding(buildEntity);
-                        
+
             //manager.DestroyEntity(buildingEntities[index]);
             buildingEntities[index] = Entity.Null;
         }
@@ -259,12 +259,12 @@ namespace Buildings
             RemoveBuildingFromArray(index);
             BuildingWrapper wrapper = buildingPrefabs.GetBuilding(building.meshIndex);
             BuildingChanges.UnMarkTiles(
-                wrapper.blueprint, 
-                building.encodedLocalPosition, 
-                ref worldComponent, 
+                wrapper.blueprint,
+                building.encodedLocalPosition,
+                ref worldComponent,
                 in levelArray,
                 ref overlays);
-            
+
             levelRenderer.UpdateOverlayTexture();
         }
 
@@ -284,13 +284,13 @@ namespace Buildings
         public void PlaceBuilding(BuildingWrapper blueprint, BuildingRenderData buildingData)
         {
             int arrayIndex = AddBuildingToArray(buildingData);
-            
+
 
             NativeList<int> points = new NativeList<int>(10, Allocator.Temp);
             BuildingChanges.MarkTiles(
-                blueprint.blueprint, 
-                buildingData.encodedLocalPosition, 
-                arrayIndex, 
+                blueprint.blueprint,
+                buildingData.encodedLocalPosition,
+                arrayIndex,
                 ref worldComponent,
                 in levelArray,
                 ref overlays,
@@ -326,8 +326,8 @@ namespace Buildings
         private void OnDestroy()
         {
             buildingRenderer.Dispose();
-            
-            if(buildings.IsCreated) 
+
+            if (buildings.IsCreated)
                 buildings.Dispose();
 
             if (buildingEntities.IsCreated)

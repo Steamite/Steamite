@@ -1,12 +1,4 @@
-﻿
-
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using UnityEditor;
-using UnityEngine;
-using UnityEngine.UIElements;
+﻿using UnityEngine;
 
 public class MouseEvents : MonoBehaviour
 {
@@ -55,7 +47,7 @@ public class MouseEvents : MonoBehaviour
         activePos = enterObject.GetPos();
 
         ActiveControl.EnterObject(enterObject);
-        
+
         //enterObject.Highlight(c);
     }
 

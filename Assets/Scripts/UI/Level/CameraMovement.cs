@@ -1,8 +1,6 @@
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using ModesNew;
-using Pathing;
 using Rendering;
-using System;
 using Unity.Entities;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -112,7 +110,7 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
         if (reset.triggered)
             Reset();
 
-        
+
         if (hasMoved && levelRender)
         {
             mouseListener.isForcedUpdate = true;
@@ -120,24 +118,24 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
             manager.SetComponentData(
                 linker.cameraEntity,
                 new CameraPosition()
-            {
-                CameraMoved = true,
-                cameraPosition = new(transform.position.x, transform.position.z),
-                cameraSize = new(4,4),
+                {
+                    CameraMoved = true,
+                    cameraPosition = new(transform.position.x, transform.position.z),
+                    cameraSize = new(4, 4),
                 });
         }
-        
+
         hasMoved = false;
     }
 
     void Reset()
-    {        
+    {
         transform.SetPositionAndRotation(
             new(
                 SceneRefs.World.CenterScaled,
                 0,
                 SceneRefs.World.CenterScaled
-                ), 
+                ),
             Quaternion.Euler(0, 0, 0)
         );
         currentMovementX = 0;
@@ -150,7 +148,7 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
         childCamera.Translate(0, 0, initZoom);
 
         hasMoved = true;
-        
+
     }
 
     void Move()
@@ -188,7 +186,7 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
                             Screen.height),
                         vec.y)));
 
-            if(toMove.magnitude > 0)
+            if (toMove.magnitude > 0)
             {
                 hasMoved = true;
 
@@ -255,7 +253,7 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
 
 
         Rot(rot);
-        if(CanZoom)
+        if (CanZoom)
             Zoom(zoomVal);
         Pan();
     }
@@ -309,8 +307,8 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
             return;
 
         float nextZoom = Mathf.Lerp(
-            currentZoom, 
-            targetZoom, 
+            currentZoom,
+            targetZoom,
             zoomSpeed * Time.deltaTime) - currentZoom;
         currentZoom += nextZoom;
 
@@ -359,7 +357,7 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
                 {
                     case < 0:
                         currentMovement = Mathf.Clamp(currentMovement + remove * f, currentMovement, 0);
-                        
+
                         break;
                     case > 0:
                         currentMovement = Mathf.Clamp(currentMovement - remove * f, 0, currentMovement);

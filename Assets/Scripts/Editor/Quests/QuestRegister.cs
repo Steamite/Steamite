@@ -30,10 +30,10 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
     /// <summary>Fills the button style and recalculates head placement</summary>
     protected override void CreateGUI()
     {
-        questTypes =        TypeCache.GetTypesDerivedFrom<Quest>().ToList();
-        objectiveTypes =    TypeCache.GetTypesDerivedFrom<Objective>().ToList();
-        rewardTypes =       TypeCache.GetTypesDerivedFrom<QuestReward>().ToList();
-        penaltyTypes =      TypeCache.GetTypesDerivedFrom<QuestPenalty>().ToList();
+        questTypes = TypeCache.GetTypesDerivedFrom<Quest>().ToList();
+        objectiveTypes = TypeCache.GetTypesDerivedFrom<Objective>().ToList();
+        rewardTypes = TypeCache.GetTypesDerivedFrom<QuestReward>().ToList();
+        penaltyTypes = TypeCache.GetTypesDerivedFrom<QuestPenalty>().ToList();
 
         Holder = AssetDatabase.LoadAssetAtPath<QuestHolder>(QuestHolder.EDITOR_PATH);
         RecalculateAvailableObjects();

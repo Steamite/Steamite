@@ -27,8 +27,8 @@ public class DestinationManager : MonoBehaviour, IMousePosSetter
         positions.Clear();
 
         positions.Add(
-            world.GridSizeScaled * world.CurrentLevelIndex 
-            + offsetStart.y * world.LargestLevelDimensionScaled 
+            world.GridSizeScaled * world.CurrentLevelIndex
+            + offsetStart.y * world.LargestLevelDimensionScaled
             + offsetStart.x);
 
         manager.SetComponentData<DestinationComponent>(entity, new()
@@ -67,7 +67,7 @@ public class DestinationManager : MonoBehaviour, IMousePosSetter
 
     private void OnDestroy()
     {
-        if(positions.IsCreated)
+        if (positions.IsCreated)
             positions.Dispose();
     }
 

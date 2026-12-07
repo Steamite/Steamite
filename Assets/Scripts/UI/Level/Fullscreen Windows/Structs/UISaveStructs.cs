@@ -15,7 +15,7 @@ public class TradeSave
     public List<OutpostSave> outposts;
     public int money;
 
-    
+
     public TradeSave()
     {
 

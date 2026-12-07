@@ -1,14 +1,9 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New;
 using Grid.New;
 using JobFind;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class DigReal : GridTilesModeNew
 {
@@ -95,7 +90,7 @@ public class DigReal : GridTilesModeNew
         var world = SceneRefs.World;
         int worldIndex = world.GetWorldIndex(startDragWorldPos);
         removing = world.currentOverlay.markedTilesGrid.GetBits(worldIndex) == 1;
-        if(removing)
+        if (removing)
             Debug.Log("removing");
     }
 
@@ -188,7 +183,7 @@ public class DigReal : GridTilesModeNew
                 {
                     if (isUnSet)
                         overlayGrid[worldIndex] = overlayGrid[worldIndex].R((byte)(removing ? 90 : 200));
-                    else if(removing)
+                    else if (removing)
                     {
                         overlayGrid[worldIndex] = overlayGrid[worldIndex].R(115);
                     }

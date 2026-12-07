@@ -1,13 +1,10 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Buildings;
 using Assets.Scripts.Systems.Human.JobFind;
-using System;
 using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace JobFind
 {
@@ -121,16 +118,16 @@ namespace JobFind
                 digsToCancel = new NativeList<int>(10, Allocator.Persistent),
                 cancelHuman = new NativeList<Entity>(10, Allocator.Persistent),
                 finishHuman = new NativeList<FinishHuman>(10, Allocator.Persistent),
-                
+
             };
 
             manager.AddComponentData(jobEntity, offers);
             manager.AddComponentData(jobEntity, cancels);
         }
 
-        public bool GetAssignedHuman(int globalPosition, out Entity assigned) 
+        public bool GetAssignedHuman(int globalPosition, out Entity assigned)
         {
-            if(offers.assignedDigJobs.TryGetValue(globalPosition, out assigned))
+            if (offers.assignedDigJobs.TryGetValue(globalPosition, out assigned))
             {
                 return true;
             }

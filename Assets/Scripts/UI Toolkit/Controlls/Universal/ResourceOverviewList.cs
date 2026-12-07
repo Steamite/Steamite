@@ -35,7 +35,7 @@ namespace Assets.Scripts.UI_Toolkit.Controlls.Universal
                     unityTextAlign = TextAnchor.MiddleCenter,
                     fontSize = 22,
                     alignSelf = Align.Center,
-                    minWidth = new Length(110, LengthUnit.Percent), 
+                    minWidth = new Length(110, LengthUnit.Percent),
                     whiteSpace = WhiteSpace.Normal
                 }
             });
@@ -83,7 +83,7 @@ namespace Assets.Scripts.UI_Toolkit.Controlls.Universal
             return el2;
         }
 
-        void InitToUI(Resource storage, out int count) 
+        void InitToUI(Resource storage, out int count)
         {
             count = 0;
             icons = new();

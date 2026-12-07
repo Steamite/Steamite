@@ -1,21 +1,16 @@
 ﻿using Grid.New;
 using Humans;
-using JetBrains.Annotations;
 using Pathing;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
-using UnityEngine.Rendering.VirtualTexturing;
 
 namespace Assets.Scripts.Systems
 {
     public partial class HumanSpawner : SystemBase
     {
-        
+
         protected override void OnCreate()
         {
             RequireForUpdate<HumanPrefab>();
@@ -33,7 +28,7 @@ namespace Assets.Scripts.Systems
             rand = new Unity.Mathematics.Random(1); // Provide seed
 
             HumanPrefab pref = SystemAPI.GetSingleton<HumanPrefab>();
-            if(pref.count == 1)
+            if (pref.count == 1)
             {
                 CreateHuman(ref buffer, ref pref, pref.pos);
             }
@@ -54,8 +49,8 @@ namespace Assets.Scripts.Systems
                             new(spawnRange.y, spawnRange.y));
                     } while (levels[yPos]
                         .renderGrid[Recalculation.LocalIndexFromWorldPos(
-                            pos, 
-                            levels[yPos].offsetsScaled, 
+                            pos,
+                            levels[yPos].offsetsScaled,
                             levels[yPos].dimensionsScaled)]
                         .TType != TileType.Road);
 

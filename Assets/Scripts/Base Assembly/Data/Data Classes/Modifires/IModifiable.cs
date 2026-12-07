@@ -10,11 +10,11 @@ public class ModValue
     public float percentMod { get; private set; }
     public int absoluteMod { get; private set; }
 
-  /*  ModValue(int percent, int absolute)
-    {
-        percentMod = percent;
-        absoluteMod = absolute;
-    }*/
+    /*  ModValue(int percent, int absolute)
+      {
+          percentMod = percent;
+          absoluteMod = absolute;
+      }*/
 
     public ModValue()
     {

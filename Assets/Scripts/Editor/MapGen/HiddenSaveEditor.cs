@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UnityEditor;
-using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -49,12 +46,12 @@ public class HiddenSaveEditor //: PropertyDrawer
     void ChangeType(ChangeEvent<string> ev)
     {
         Type t = types[choices.IndexOf(ev.newValue)];
-        
+
         HiddenSave save = Activator.CreateInstance(t) as HiddenSave;
         Rock r = inspectedObject as Rock;
         r.GetComponent<Rock>().HiddenSave = save;
         EditorUtility.SetDirty(r.gameObject);
-        
+
         RebuildBody(save);
     }
 

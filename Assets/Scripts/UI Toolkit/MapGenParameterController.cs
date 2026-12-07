@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using Unity.Properties;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.UIElements;
 
 namespace StartMenu
@@ -20,7 +18,7 @@ namespace StartMenu
         string seed = "";
         public string Seed => seed;
         List<int> parameterValues;
-        
+
         /// <summary>List of all available parameter controls.</summary>
         List<DropdownField> parameters;
         #endregion
@@ -72,7 +70,7 @@ namespace StartMenu
 
             mapParamsElem = _root.Q<VisualElement>("MapParams");
             mapParamsElem.Add(seedParam = new TextField("Seed") { value = seed });
-            
+
             seedParam.AddToClassList("param");
             seedParam.pickingMode = PickingMode.Ignore;
             seedParam[0].pickingMode = PickingMode.Ignore;
@@ -114,7 +112,7 @@ namespace StartMenu
             {
                 UpdateSeed(i, field.index);
             });
-                
+
         }
 
         /// <summary>

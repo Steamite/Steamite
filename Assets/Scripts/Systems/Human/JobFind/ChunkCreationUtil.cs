@@ -1,15 +1,12 @@
 ﻿using Assets.Scripts.Systems.Buildings;
 using JobFind;
-using System;
 using System.Collections.Generic;
-using System.Text;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
 using UnityEngine;
-using static UnityEditor.Progress;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
@@ -24,7 +21,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             var storage = ecb.SetBuffer<StorageComponent>(chunk);
             storage.Add(new() { resourceType = type, amountReal = amount, amountAvailable = amount });
-            
+
             var entryPoints = ecb.SetBuffer<EntryPoints>(chunk);
             entryPoints.Add(new() { position = globalPos });
 
@@ -46,7 +43,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             bool hasResources = false;
             foreach (var item in storageOld)
             {
-                if(item.amountReal > 0)
+                if (item.amountReal > 0)
                 {
                     hasResources = true;
                     break;
@@ -95,9 +92,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
             {
                 storages[i] = (new()
                 {
-                    resourceType =      storageOld[i].resourceType,
-                    amountReal =        storageOld[i].stored,
-                    amountAvailable =   storageOld[i].stored,
+                    resourceType = storageOld[i].resourceType,
+                    amountReal = storageOld[i].stored,
+                    amountAvailable = storageOld[i].stored,
                 });
             }
 

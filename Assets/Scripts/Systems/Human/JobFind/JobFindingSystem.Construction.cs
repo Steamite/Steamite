@@ -1,10 +1,6 @@
 ﻿using Humans;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Collections;
 using Unity.Entities;
-using Unity.Mathematics;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
@@ -16,14 +12,14 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 return false;
 
             NativeList<Entity> possibleTargets = offers.constructionJobs;
-            
+
             Entity construction = Pathing.Pathfind.PathToBuildings(
-                world, 
-                pathfind, 
-                nodes, 
+                world,
+                pathfind,
+                nodes,
                 bufferLookup,
-                ref possibleTargets, 
-                out int globalPos, 
+                ref possibleTargets,
+                out int globalPos,
                 out int buildingIndex,
                 false);
 

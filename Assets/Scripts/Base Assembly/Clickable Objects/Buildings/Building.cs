@@ -1,15 +1,10 @@
-
-
-using Assets.Scripts.Editor.Buildings.LevelList;
 using BuildingStats;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Mathematics;
 using Unity.Properties;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public enum BuildingCategType
 {
@@ -48,8 +43,8 @@ public class Building : StorageObject
 
     /// <summary>Building layout(entry points, anchor, ...).</summary>
     public BuildingGrid blueprint;
-    
-    
+
+
     /// <summary>Construction cost in resources.</summary>
     [SerializeField] MoneyResource cost;
     [CreateProperty] public MoneyResource Cost => cost;
@@ -80,7 +75,7 @@ public class Building : StorageObject
     List<StatValue> appliedModifiers;
 
 
-    [Header("Prefab info"), SerializeField] 
+    [Header("Prefab info"), SerializeField]
     DataAssign prefabConnection;
     public DataAssign PrefabConnection { get => prefabConnection; set => prefabConnection = value; }
 
@@ -173,7 +168,7 @@ public class Building : StorageObject
         save.deconstructing = Deconstructing;
         save.upgrading = IsUpgrading;
         save.constructionProgress = constructionProgress;
-        
+
         //save.level = level;
 
         save.prefabConnection = prefabConnection;
@@ -191,7 +186,7 @@ public class Building : StorageObject
         IsUpgrading = (save as BuildingSave).upgrading;
         constructionProgress = (save as BuildingSave).constructionProgress;
         maximalProgress = CalculateMaxProgress();
-        
+
         localRes.Load((save as BuildingSave).resSave);
         GetRenderComponents();
 
@@ -200,7 +195,7 @@ public class Building : StorageObject
         gameObject.layer = 6;
         for (int i = 0; i < transform.childCount; i++)
             transform.GetChild(i).gameObject.layer = 6;
-        
+
 
         if (InConstruction)
         {
@@ -497,7 +492,7 @@ public class Building : StorageObject
         {
             Color highlight = _renderer.material.GetColor("_EmissionColor");
             Material mat = new(material);
-            if(highlight != new Color())
+            if (highlight != new Color())
             {
                 mat.SetColor("_EmissionColor", highlight);
                 mat.EnableKeyword("_Emmision");
@@ -677,11 +672,11 @@ public class Building : StorageObject
 #endif
     #endregion
 
-/*
-    public override void Highlight(Color color, bool onlyAdd = true)
-    {
-        base.Highlight(color, onlyAdd);
-    }*/
+    /*
+        public override void Highlight(Color color, bool onlyAdd = true)
+        {
+            base.Highlight(color, onlyAdd);
+        }*/
     protected override Color HighlightColor()
     {
         Color c = base.HighlightColor();

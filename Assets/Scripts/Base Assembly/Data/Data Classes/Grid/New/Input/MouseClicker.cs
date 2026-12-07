@@ -1,11 +1,6 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using ModesNew;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using ModesNew;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.LightTransport;
 
 public class MouseClicker : MonoBehaviour
 {

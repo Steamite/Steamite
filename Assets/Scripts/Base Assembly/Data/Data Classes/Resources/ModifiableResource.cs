@@ -27,7 +27,7 @@ public class ModifiableResource : Resource, IModifiable
 
     public ModifiableResource() : base() { }
     public ModifiableResource(ResourceSave save) : base(save) { }
-    public ModifiableResource(Resource resAmmount) 
+    public ModifiableResource(Resource resAmmount)
     {
         baseResource.types = resAmmount.types.ToList();
         baseResource.ammounts = resAmmount.ammounts.ToList();

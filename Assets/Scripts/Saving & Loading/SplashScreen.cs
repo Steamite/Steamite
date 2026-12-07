@@ -22,7 +22,7 @@ public class SplashScreen : MonoBehaviour
 
     public const string SEED = "DA4131C9";
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEV
     public LoadActions loadAction = LoadActions.NewGameGen;
 #endif
     private async Awaitable Start()
@@ -32,7 +32,7 @@ public class SplashScreen : MonoBehaviour
         await ResFluidTypes.Init();
         LoadingScreen screen = GameObject.Find("Loading Screen").GetComponent<LoadingScreen>();
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEV
         switch (loadAction)
         {
             case LoadActions.NewGame:

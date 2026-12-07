@@ -32,7 +32,7 @@ public class Stability : MonoBehaviour
     public bool ChangeStability(int x, int y, int size, bool add)
     {
         RadiusUtil radiusUtil = new(
-            new(x, y), 
+            new(x, y),
             size,
             (x, y, am) => ChangeGrid(x, y, am, add));
         radiusUtil.DoRadius();

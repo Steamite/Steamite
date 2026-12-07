@@ -6,7 +6,7 @@ using System.Collections.Generic;
 /// https://github.com/delta-cs/lectures/blob/master/12_binarni_halda/12_binarni_halda.pdf
 class Queue
 {
-    
+
     List<PathNode> queue;
     List<PathNode> visited;
     public Queue(GridPos startGp)

@@ -2,7 +2,6 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Mathematics;
 public interface IFluidWork
 {
     List<BuildPipe> AttachedPipes { get; set; }
@@ -56,9 +55,9 @@ public interface IFluidWork
 
     void Empty()
     {
-        StoreInNetwork(StoredFluids, out _,false);
+        StoreInNetwork(StoredFluids, out _, false);
     }
-    
+
     public static IFluidWork GetBuildingWith(IEnumerable<IFluidWork> buildings, Resource toStore)
     {
         return buildings.FirstOrDefault(q => (q is IInputFluidWork input) ? input.InputFluid.HasSpace(toStore, true) : q.StoredFluids.HasSpace(toStore, true));
@@ -81,7 +80,7 @@ public interface IFluidWork
         IFluidWork build = GetBuildingWith(buildings, fluid);
         if (build != null)
         {
-            if(build is IInputFluidWork input)
+            if (build is IInputFluidWork input)
             {
                 input.InputFluid.Manage(fluid, true);
                 ((IUpdatable)input).UIUpdate(nameof(IInputFluidWork.InputFluid));
@@ -97,7 +96,7 @@ public interface IFluidWork
                     return true;
             }
 
-            if(GetBuildingWith(buildings, fluid) != null)
+            if (GetBuildingWith(buildings, fluid) != null)
                 return true;
             return false;
         }

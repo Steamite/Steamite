@@ -1,5 +1,4 @@
 ﻿using Levels;
-using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine.UIElements;
@@ -26,7 +25,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
             controll = new();
             Add(controll);
 
-            deleteButton = new(Delete) { text = "Delete"};
+            deleteButton = new(Delete) { text = "Delete" };
             Add(deleteButton);
         }
 

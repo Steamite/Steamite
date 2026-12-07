@@ -1,5 +1,4 @@
 using InfoWindowElements;
-using Objectives;
 using UnityEngine.UIElements;
 
 [UxmlElement]

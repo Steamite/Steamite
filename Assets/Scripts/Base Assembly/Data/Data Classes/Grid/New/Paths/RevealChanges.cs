@@ -1,7 +1,4 @@
 ﻿using Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Mathematics;
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths

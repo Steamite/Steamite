@@ -1,7 +1,4 @@
-﻿
-
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "ResourceData", menuName = "Resources/ResourceData")]
 public class ResourceData : DataHolder<ResourceTypeCategory, ResourceType>

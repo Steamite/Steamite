@@ -1,7 +1,6 @@
 using Unity.Burst;
-using UnityEngine;
 
-public abstract class GameTime 
+public abstract class GameTime
 {
     private class DeltaKey { };
     private class ScaleKey { };

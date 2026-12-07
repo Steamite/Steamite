@@ -1,9 +1,4 @@
-﻿using Assets.Scripts.Editor.Buildings.CommonColumns;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
+﻿using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;

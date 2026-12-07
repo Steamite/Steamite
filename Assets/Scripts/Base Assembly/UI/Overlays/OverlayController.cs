@@ -1,10 +1,7 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -45,7 +42,7 @@ public class OverlayController : MonoBehaviour, IAfterLoad
     public void AddOverlayChanged(Action<int, BaseOverlay> action)
     {
         OverlayChanged += action;
-        if(activeOverlayIndex > -1)
+        if (activeOverlayIndex > -1)
             action(activeOverlayIndex, overlayModes[activeOverlayIndex]);
     }
 
@@ -111,8 +108,8 @@ public class OverlayController : MonoBehaviour, IAfterLoad
         };
         //map = tex.GetRawTextureData<float>();
         material.SetTexture(name, tex);
-        
-        
+
+
         return tex;
     }
 
@@ -199,7 +196,7 @@ public class OverlayController : MonoBehaviour, IAfterLoad
             for (int x = 0; x < gridSize; x++)
             {
                 int index = (y * gridSize) + x;
-                selectedValueMap[index] = test.Any(q => q.x == x && q.y == y) ? 1 : 0; 
+                selectedValueMap[index] = test.Any(q => q.x == x && q.y == y) ? 1 : 0;
             }
         }
 
@@ -228,7 +225,7 @@ public class OverlayController : MonoBehaviour, IAfterLoad
         map.gameObject.SetActive(true);
     }
 
-   
+
     void BakeGradient(Gradient gradient)
     {
         int resolution = 256; // 256 pixels is plenty for a smooth color ramp

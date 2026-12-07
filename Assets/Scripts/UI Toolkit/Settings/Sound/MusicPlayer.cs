@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
 
 namespace Settings.Sound
@@ -35,13 +34,13 @@ namespace Settings.Sound
 
         private void Awake()
         {
-            if(instance != null)
+            if (instance != null)
             {
                 Destroy(gameObject);
                 return;
             }
             instance = this;
-            
+
             source = GetComponent<AudioSource>();
             listener = GetComponent<AudioListener>();
 
@@ -106,7 +105,7 @@ namespace Settings.Sound
         void Play()
         {
             currentTime = 0;
-            if(playNext != null)
+            if (playNext != null)
             {
                 StopCoroutine(playNext);
                 playNext = null;
@@ -155,7 +154,7 @@ namespace Settings.Sound
             float masterVolume = _masterVolume / 100f;
             effectVolume = (_effectVolume * masterVolume) / 100f;
             source.volume = (_musicVolume * masterVolume) / 100f;
-            
+
             if (enabled == false)
             {
                 enabled = true;

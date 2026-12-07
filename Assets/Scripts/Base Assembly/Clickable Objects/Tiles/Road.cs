@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 /// <summary>Provides paths for <see cref="Human"/>s.</summary>
 public class Road : ClickableObject

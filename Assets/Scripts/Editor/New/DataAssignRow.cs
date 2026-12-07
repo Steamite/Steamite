@@ -1,5 +1,4 @@
-﻿using Unity.Mathematics;
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -7,7 +6,7 @@ namespace Assets.Scripts.Editor.New
 {
     public class DataAssignRow<T_HOLDER, T_CATEG, T_WRAPPER> : VisualElement
         where T_HOLDER : DataHolder<T_CATEG, T_WRAPPER>
-        where T_CATEG : DataCategory<T_WRAPPER> 
+        where T_CATEG : DataCategory<T_WRAPPER>
         where T_WRAPPER : DataObject
     {
         [UxmlAttribute] public bool onlyAvailable = false;
@@ -24,7 +23,7 @@ namespace Assets.Scripts.Editor.New
 
             Add(objectSelect = new()
             {
-                
+
             });
         }
 
@@ -50,7 +49,7 @@ namespace Assets.Scripts.Editor.New
             {
                 MarkEmpty(categorySelect, categoryId);
                 MarkEmpty(objectSelect, objectId);
-             
+
                 objectSelect.choices = new();
                 objectSelect.enabledSelf = false;
             }
@@ -58,12 +57,12 @@ namespace Assets.Scripts.Editor.New
             {
                 categorySelect.SetValueWithoutNotify(category.Name);
 
-                
+
                 objectSelect.choices = category.ObjectChoices(onlyAvailable);
                 objectSelect.enabledSelf = true;
 
                 var dataObject = category.GetObjectByID(objectId);
-                if(dataObject == null)
+                if (dataObject == null)
                 {
                     MarkEmpty(objectSelect, objectId);
                 }

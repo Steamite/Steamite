@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine.Experimental.AI;
 using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Editor.New.Resources
@@ -12,7 +8,7 @@ namespace Assets.Scripts.Editor.New.Resources
     {
         DataAssignRow<ResourceData, ResourceTypeCategory, ResourceType> assignField;
         IntegerField integerField;
-        
+
         public ResourceRow()
         {
             style.flexDirection = FlexDirection.Row;

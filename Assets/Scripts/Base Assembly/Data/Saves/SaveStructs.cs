@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TradeData.Locations;
-using Unity.Mathematics;
 using UnityEngine;
 
 public class JobSave
@@ -156,10 +155,10 @@ public class WaterSave : ClickableObjectSave
 
     public WaterSave(int i)
     {
-        fluid = new() 
+        fluid = new()
         {
-            ammounts = { i}, 
-            types = { ResFluidTypes.GetSaveIndex(ResFluidTypes.GetFluidByName("Water"))}
+            ammounts = { i },
+            types = { ResFluidTypes.GetSaveIndex(ResFluidTypes.GetFluidByName("Water")) }
         };
     }
 }
@@ -353,7 +352,7 @@ public class ResourceSave
 
     public ResourceSave(Resource res)
     {
-        if(res != null)
+        if (res != null)
         {
             types = res.types.Select(q => ResFluidTypes.GetSaveIndex(q)).ToList();
             ammounts = res.ammounts.ToList();

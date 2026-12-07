@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Humans;
-using Assets.Scripts.Systems.Buildings;
+﻿using Assets.Scripts.Systems.Buildings;
 using Humans;
 using JobFind;
 using System;
@@ -12,7 +11,6 @@ using UnityEngine;
 namespace Assets.Scripts.Systems.Human.JobFind
 {
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateBefore(typeof(JobCheckAvailabilitySystem))]
-    [BurstCompile]
     public partial struct JobCancelSystem : ISystem
     {
         static BufferLookup<ConstructionInventory> s_constructions;
@@ -33,9 +31,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
         {
             state.RequireForUpdate<JobOffersComponent>();
             state.RequireForUpdate<JobCancelComponent>();
+            state.RequireForUpdate<ChunkPrefab>();
         }
 
-        [BurstCompile]
         public void OnUpdate(ref SystemState state)
         {
             chunkPrefab = SystemAPI.GetSingleton<ChunkPrefab>();
@@ -69,7 +67,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             CancelDigs(humanJobs, remainingTime, pathfind, positionNodes);
             CancelConstruction(humanJobs, remainingTime, pathfind, positionNodes);
-            
+
             DestroyBuilding(humanJobs, remainingTime, pathfind, s_inventories, positionNodes);
 
             if (!s_ecb.IsEmpty)
@@ -111,15 +109,15 @@ namespace Assets.Scripts.Systems.Human.JobFind
             {
                 Debug.LogError("Why - I'm already free!?");
             }
-            else if(jobType == JobType.Dig)
+            else if (jobType == JobType.Dig)
             {
                 s_offers.assignedDigJobs.Remove(data.targetPosition);
             }
-            else if(jobType == JobType.Fulltime)
+            else if (jobType == JobType.Fulltime)
             {
                 throw new NotImplementedException();
             }
-            else if(jobType == JobType.Construct || jobType.HasFlag(JobType.Supply))
+            else if (jobType == JobType.Construct || jobType.HasFlag(JobType.Supply))
             {
                 RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.buildingInterest);
             }
@@ -156,7 +154,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             inventory.ValueRW.ordered = 0;
             if (inventory.ValueRO.stored > 0)
             {
-                if(FindStorage(job, pathfind, nodes, inventory, human))
+                if (FindStorage(job, pathfind, nodes, inventory, human))
                 {
                     return true;
                 }
@@ -164,16 +162,16 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 {
                     int3 roundPos = (int3)math.round(pathfind.ValueRO.position);
                     int globalPos = Recalculation.GlobalIndexFromGlobalPos(
-                        roundPos, 
-                        s_world.largestGridSize, 
+                        roundPos,
+                        s_world.largestGridSize,
                         s_world.LargestLevelDimensionScaled);
                     ChunkCreationUtil.CreateChunk(
-                        ref s_ecb, 
-                        s_offers, 
-                        chunkPrefab.entity, 
+                        ref s_ecb,
+                        s_offers,
+                        chunkPrefab.entity,
                         inventory.ValueRO.type,
                         inventory.ValueRO.stored,
-                        roundPos, 
+                        roundPos,
                         globalPos);
                     inventory.ValueRW.stored = 0;
                 }
@@ -185,12 +183,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
         {
             var storageMap = s_offers.StorageEntities;
 
-            NativeList <Entity> storages = new(20, Allocator.TempJob);
+            NativeList<Entity> storages = new(20, Allocator.TempJob);
             foreach (var item in storageMap.GetValuesForKey(inventory.ValueRO.type))
                 storages.Add(item);
 
             Entity storage = Pathing.Pathfind.PathToBuildings(s_world, pathfind, nodes, s_entryPoints, ref storages, out int globalPos, out _);
-            if(storage.Equals(Entity.Null))
+            if (storage.Equals(Entity.Null))
             {
                 return false;
             }
@@ -223,7 +221,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         static void Clear(
             ComponentLookup<PathfindComponent> pathfind,
             BufferLookup<PositionNode> positionNodes,
-            ComponentLookup<HumanJobData> humans, 
+            ComponentLookup<HumanJobData> humans,
             ComponentLookup<RemainingTime> times,
             Entity humanEntity)
         {
@@ -235,7 +233,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var invent = s_inventories.GetRefRW(humanEntity);
             if (invent.ValueRO.ordered > 0 || invent.ValueRO.stored > 0)
             {
-                if(ResourceClear(humanData, path, nodes, invent, humanEntity))
+                if (ResourceClear(humanData, path, nodes, invent, humanEntity))
                 {
                     return;
                 }
@@ -283,22 +281,22 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var data = humans[humanEntity];
             Clear(pathfind, positionNodes, humans, times, humanEntity);
 
-            if(data.jobType == JobType.Free)
+            if (data.jobType == JobType.Free)
                 Debug.LogError("Why - I'm already free!?");
-            else if(data.jobType == JobType.Dig)
+            else if (data.jobType == JobType.Dig)
             {
                 s_offers.assignedDigJobs.Remove(data.targetPosition);
                 s_offers.impossibleToDig.Add(data.targetPosition);
             }
-            else if(data.jobType == JobType.Construct)
+            else if (data.jobType == JobType.Construct)
             {
                 MoveJob(humanEntity, data.buildingInterest, JobType.Construct, ref s_offers.constructionJobs);
             }
-            else if(data.jobType.HasFlag(JobType.Supply))
+            else if (data.jobType.HasFlag(JobType.Supply))
             {
                 if (data.jobType.HasFlag(JobType.Construct))
                 {
-                    if(!s_offers.impossibleSupplyJobs.Contains(data.destinationInterest) && !s_offers.supplyJobs.Contains(data.destinationInterest))
+                    if (!s_offers.impossibleSupplyJobs.Contains(data.destinationInterest) && !s_offers.supplyJobs.Contains(data.destinationInterest))
                         MoveJob(humanEntity, data.destinationInterest, JobType.Supply, ref s_offers.impossibleSupplyJobs);
                 }
             }

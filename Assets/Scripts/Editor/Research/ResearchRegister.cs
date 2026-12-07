@@ -17,7 +17,7 @@ namespace EditorWindows.Research
 
         public ScrollView Tree => tree;
         ScrollView tree;
-        
+
         bool showCreateButtons;
 
         public BuildingData buildingData;
@@ -322,7 +322,7 @@ namespace EditorWindows.Research
             {
                 return new List<string>() { "Error" };
             }
-            
+
             return str;
         }
 

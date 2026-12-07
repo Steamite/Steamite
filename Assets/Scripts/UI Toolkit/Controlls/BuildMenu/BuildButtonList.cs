@@ -1,9 +1,7 @@
 using AbstractControls;
-using LocalMenuUtility;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -38,15 +36,15 @@ namespace BottomBar.Building
             SetItemSource(null, -1);
 
             unbindItem = DefaultUnBindItem;
-            SceneRefs.MouseController.buildMode.AttachToWrapperChange((wrapper) => 
-            { 
-                if (wrapper == null) 
+            SceneRefs.MouseController.buildMode.AttachToWrapperChange((wrapper) =>
+            {
+                if (wrapper == null)
                 {
                     doNotRemoveFast = true;
                     RefreshItem(_selID);
                     doNotRemoveFast = false;
                     _selID = -1;
-                } 
+                }
             });
         }
         bool doNotRemoveFast;
@@ -116,14 +114,14 @@ namespace BottomBar.Building
 
         protected override void DefaultBindItem(VisualElement element, int index)
         {
-            base.DefaultBindItem(element, index); 
+            base.DefaultBindItem(element, index);
             //element.RemoveFromClassList($"{BUILD_BUTTON_CLASS}-selected");
             if (((RadioBuildButtonData)itemsSource[index]).unlocked)
             {
                 // hide locked blocker
                 element[0][0].style.display = DisplayStyle.None;
                 // USE INDEXES CREATE INIT FUNCTION
-                if (categoryIndex == SceneRefs.MouseController.buildMode.categoryIndex && 
+                if (categoryIndex == SceneRefs.MouseController.buildMode.categoryIndex &&
                     index == SceneRefs.MouseController.buildMode.wrapperIndex)
                 {
                     element.ChangeClassWithoutTransition(BUILD_BUTTON_CLASS, $"{BUILD_BUTTON_CLASS}-selected");
@@ -161,12 +159,12 @@ namespace BottomBar.Building
 
         protected void DefaultUnBindItem(VisualElement element, int index)
         {
-            if (doNotRemoveFast) 
-            { 
+            if (doNotRemoveFast)
+            {
                 doNotRemoveFast = false;
                 element.RemoveFromClassList($"{BUILD_BUTTON_CLASS}-selected");
             }
-            else if (categoryIndex != SceneRefs.MouseController.buildMode.categoryIndex||
+            else if (categoryIndex != SceneRefs.MouseController.buildMode.categoryIndex ||
                     index != SceneRefs.MouseController.buildMode.wrapperIndex)
             {
                 element.ChangeClassWithoutTransition($"{BUILD_BUTTON_CLASS}-selected", BUILD_BUTTON_CLASS);

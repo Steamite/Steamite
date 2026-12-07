@@ -1,17 +1,11 @@
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Editor.Buildings.CommonColumns;
 using Assets.Scripts.Editor.Buildings.SpecialColumns;
-using ResearchUI;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.AddressableAssets;
-using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.UIElements;
-using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 
 namespace EditorWindows.Windows
@@ -25,12 +19,12 @@ namespace EditorWindows.Windows
         Button rebindButton;
 
         List<Type> buildingTypes;
-        
+
 
         bool changedType;
-/*
-        AddressableAssetSettings settings;
-        AddressableAssetGroup group;*/
+        /*
+                AddressableAssetSettings settings;
+                AddressableAssetGroup group;*/
 
         SpecialColumns specialColumns;
         CommonColumns commonColumns;

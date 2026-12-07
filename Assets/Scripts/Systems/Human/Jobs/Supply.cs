@@ -1,8 +1,6 @@
 ﻿using Assets.Scripts.Systems.Buildings;
-using Assets.Scripts.Systems.Human.JobFind;
 using Humans;
 using JobFind;
-using Mono.Cecil.Cil;
 using Unity.Collections;
 using Unity.Entities;
 
@@ -14,7 +12,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             BufferLookup<ConstructionInventory> storageLookup,
             ref HumanInventory inventory,
             Entity destinationInterest,
-            RefRW<RemainingTime> time, 
+            RefRW<RemainingTime> time,
             out bool finished)
         {
             byte invType = inventory.type;

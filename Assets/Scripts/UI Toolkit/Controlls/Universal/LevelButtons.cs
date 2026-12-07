@@ -1,6 +1,5 @@
 using AbstractControls;
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using System.Collections.Generic;
 using UnityEngine.UIElements;
 
 [UxmlElement]
@@ -8,7 +7,7 @@ public partial class LevelButtons : ShortcutRadioButtonGroup, IInitiableUI
 {
     public LevelButtons() : base()
     {
-        
+
     }
 
     public void Init()

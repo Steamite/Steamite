@@ -1,7 +1,3 @@
-
-
-using ClickableObjects;
-using NUnit.Framework.Internal;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -102,7 +98,7 @@ public static class MyGrid
     }
     public static void PrepGridLists()
     {
-        Buildings= new List<Building>();
+        Buildings = new List<Building>();
         EffectBuildings = new List<IEffectObject>();
         chunks = new List<Chunk>();
         veins = new List<Vein>();
@@ -138,10 +134,10 @@ public static class MyGrid
             for (int z = Mathf.FloorToInt(startPos.z); z <= Mathf.FloorToInt(endPos.z); z++)
             {
                 checkPos.z = z;
-                if(types != null)
+                if (types != null)
                 {
                     ClickableObject clickable = GetGridItem(checkPos);
-                    if(!types.Any(q => q == clickable.GetType()))
+                    if (!types.Any(q => q == clickable.GetType()))
                         continue;
                 }
                 objects.Add(new GridPos(checkPos.x, pos.y, checkPos.z));

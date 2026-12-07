@@ -1,5 +1,4 @@
 ﻿using StartMenu;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -22,7 +21,7 @@ namespace Settings
         Button resetSettings;
         Button saveSettings;
         Button revertSettings;
-        
+
         SettingsData data;
         Toggle musicToggle;
         SliderInt masterVolumeSlider;
@@ -36,46 +35,46 @@ namespace Settings
         Toggle fpsToggle;
         SliderInt fpsSlider;
         DropdownField resolutionDropdown;
-    
+
         public override void Init(VisualElement root)
         {
             base.Init(root);
             menu = root.Q<VisualElement>("Settings");
             menu.Q<Button>("Close-Button").RegisterCallback<ClickEvent>(CloseWindow);
-            
+
             musicToggle = menu.Q<Toggle>("Music-Toggle");
-            musicToggle.RegisterValueChangedCallback((q) => 
-            { 
-                data.Mute = q.newValue; 
-                UpdateButtonState(); 
+            musicToggle.RegisterValueChangedCallback((q) =>
+            {
+                data.Mute = q.newValue;
+                UpdateButtonState();
             });
 
             masterVolumeSlider = menu.Q<SliderInt>("Master-Volume-Slider");
-            masterVolumeSlider.RegisterValueChangedCallback((q) => 
-            { 
-                data.MasterVolume = q.newValue; 
-                UpdateButtonState(); 
+            masterVolumeSlider.RegisterValueChangedCallback((q) =>
+            {
+                data.MasterVolume = q.newValue;
+                UpdateButtonState();
             });
 
             musicVolumeSlider = menu.Q<SliderInt>("Music-Volume-Slider");
-            musicVolumeSlider.RegisterValueChangedCallback((q) => 
-            { 
-                data.MusicVolume = q.newValue; 
-                UpdateButtonState(); 
+            musicVolumeSlider.RegisterValueChangedCallback((q) =>
+            {
+                data.MusicVolume = q.newValue;
+                UpdateButtonState();
             });
 
             effectVolumeSlider = menu.Q<SliderInt>("Effect-Volume-Slider");
-            effectVolumeSlider.RegisterValueChangedCallback((q) => 
-            { 
-                data.EffectVolume = q.newValue; 
-                UpdateButtonState(); 
+            effectVolumeSlider.RegisterValueChangedCallback((q) =>
+            {
+                data.EffectVolume = q.newValue;
+                UpdateButtonState();
             });
 
             fpsGroup = menu.Q<VisualElement>("FPS-Group");
             vsyncToggle = menu.Q<Toggle>("VSync-Toggle");
-            vsyncToggle.RegisterValueChangedCallback((q) => 
-            { 
-                data.VSync = q.newValue; 
+            vsyncToggle.RegisterValueChangedCallback((q) =>
+            {
+                data.VSync = q.newValue;
                 UpdateButtonState();
                 fpsGroup.enabledSelf = !data.VSync;
                 fpsSlider.enabledSelf = data.LimitedFPS && !data.VSync;
@@ -117,7 +116,7 @@ namespace Settings
             resolutionDropdown = menu.Q<DropdownField>("Resolution-Dropdown");
             resolutions = Screen.resolutions;
             resolutionDropdown.choices = resolutions.Select(q => $"{q.width}x{q.height}").ToList(); ;// .ConvertAll(res => $"{res.x}x{res.y}");
-            resolutionDropdown.RegisterValueChangedCallback((q) => 
+            resolutionDropdown.RegisterValueChangedCallback((q) =>
             {
                 int i = ((DropdownField)q.target).index;
                 Resolution res = resolutions[i];
@@ -189,7 +188,7 @@ namespace Settings
             vsyncToggle.SetValueWithoutNotify(data.VSync);
 
             int i = (int)data.fullScreenMode;
-            if(i == 3)
+            if (i == 3)
                 i = 2;
 
             screenDropdown.SetValueWithoutNotify(screenSettings[i]);
@@ -231,10 +230,10 @@ namespace Settings
         void ResetSettings()
         {
             ConfirmWindow.window.Open(
-                () => 
+                () =>
                 {
                     Settings.ResetSettings();
-                    LoadFromSettings(Settings.GetData()); 
+                    LoadFromSettings(Settings.GetData());
                 },
                 "Reset settings?",
                 "Are you sure you want to reset ALL changes to the game settings?",

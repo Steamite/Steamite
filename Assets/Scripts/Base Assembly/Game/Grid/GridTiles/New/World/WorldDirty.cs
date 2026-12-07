@@ -1,7 +1,4 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Burst;
 
 public abstract class WorldDirty

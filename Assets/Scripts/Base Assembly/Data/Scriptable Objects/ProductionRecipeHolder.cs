@@ -9,7 +9,7 @@ public class ProductionRecipeHolder : InitializableHolder<ProductionRecipeCatego
     public new const string PATH = "ProductionRecipeHolder";
 
 #if UNITY_EDITOR
-    
+
     public new const string EDITOR_PATH = "Assets/Game Data/ProductionRecipeHolder.asset";
 
 #endif

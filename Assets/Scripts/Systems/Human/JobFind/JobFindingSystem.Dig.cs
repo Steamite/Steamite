@@ -1,9 +1,5 @@
 ﻿using Humans;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Entities;
-using Unity.Mathematics;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {

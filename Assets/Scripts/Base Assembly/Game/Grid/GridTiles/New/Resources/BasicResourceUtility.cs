@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Mathematics;
-using UnityEngine;
+﻿using Unity.Mathematics;
 
 namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Resources
 {
@@ -37,8 +33,8 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Resources
                 for (int j = 0; j < destinationTypes.Length; j++)
                 {
                     short change = (short)math.select(
-                        0, 
-                        toAddValues[i], 
+                        0,
+                        toAddValues[i],
                         destinationTypes[j] == toAddTypes[i]);
 
                     destinationValues[j] += change;

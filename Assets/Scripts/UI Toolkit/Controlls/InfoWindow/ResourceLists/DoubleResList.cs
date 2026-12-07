@@ -1,4 +1,3 @@
-using Objectives;
 using System;
 using UnityEngine.UIElements;
 namespace InfoWindowElements
@@ -33,7 +32,7 @@ namespace InfoWindowElements
                     }
                     else if (data is IResourceProduction prod)
                     {
-                        if(cost && data is NeedSourceProduction source && source.ResourceYield.Sum() > 0)
+                        if (cost && data is NeedSourceProduction source && source.ResourceYield.Sum() > 0)
                         {
                             mainBinding = SetupResTypes(source.ResourceYield, nameof(NeedSourceProduction.Source) + "." + nameof(NeedSourceProduction.Source.Storing));
                             mainBinding.sourceToUiConverters.AddConverter((ref Resource res) => ToUIRes(res));

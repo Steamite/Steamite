@@ -1,8 +1,4 @@
-﻿
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -75,7 +71,7 @@ namespace LocalMenuUtility
                     return;
                 }
                 menu = GetMenuByElement(element);
-                if(menu != null)
+                if (menu != null)
                 {
                     menu.UpdateContent(data, element, onlyUpdate);
                     return;
@@ -113,7 +109,7 @@ namespace LocalMenuUtility
         }
 
 
-        
+
         void EventOpen(MouseEnterEvent evt)
         {
             VisualElement element = evt.target as VisualElement;
@@ -134,7 +130,7 @@ namespace LocalMenuUtility
         {
             for (int i = 0; i < MENU_COUNT; i++)
             {
-                if (uiMenus[i].isOpen && uiMenus[i].ActiveObject.Equals(obj)) 
+                if (uiMenus[i].isOpen && uiMenus[i].ActiveObject.Equals(obj))
                 {
                     return uiMenus[i];
                 }
@@ -156,7 +152,7 @@ namespace LocalMenuUtility
 
         public static void Close(VisualElement element)
             => instance.GetMenuByElement(element).Close();
-        
+
         void UnregiterEvents(VisualElement element)
         {
             registeredEvents.Remove(element);

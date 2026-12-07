@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Collections;
-using Unity.Jobs;
-using Unity.Mathematics;
+﻿using Unity.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
 {
     public class PathfindingTest : MonoBehaviour
     {
-        [SerializeField]Vector3 offset = new(0.5f, 0, 0.5f);
+        [SerializeField] Vector3 offset = new(0.5f, 0, 0.5f);
         private void OnDrawGizmos()
         {
             Gizmos.DrawSphere(start + offset, 0.5f);
@@ -87,7 +82,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans
 
         private void OnDestroy()
         {
-            if(positions.IsCreated)
+            if (positions.IsCreated)
                 positions.Dispose();
         }
     }

@@ -1,6 +1,5 @@
 using InfoWindowElements;
 using System;
-using Unity.Entities;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -40,7 +39,7 @@ public partial class ConstructionInfo : InfoWindowControl
         selectedIndex = data.localPosition;
         int buildingIndex = SceneRefs.World.currentLevel.renderGrid[selectedIndex].Amount;
         var buildings = SceneRefs.World.WorldBuildings;
-        
+
 
     }
 

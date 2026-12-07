@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Editor.Buildings.LevelList
@@ -13,7 +10,7 @@ namespace Assets.Scripts.Editor.Buildings.LevelList
 
         public FieldLevelList(params string[] _path) : base(_path)
         {
-            
+
         }
 
         protected override void Init()

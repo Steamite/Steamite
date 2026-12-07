@@ -1,14 +1,8 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.Analytics;
 using UnityEngine.InputSystem;
-using UnityEngine.Tilemaps;
 
 namespace ModesNew
 {
@@ -29,7 +23,7 @@ namespace ModesNew
         Overlay
     }
 
-    public enum MaterialType 
+    public enum MaterialType
     {
         All,
         Grid,
@@ -155,8 +149,8 @@ namespace ModesNew
             gridMaterial.SetVector("_HoverRange", new(0.5f + mod, 0.5f + mod));
             gridMaterial.SetVector("_HoverPosition", new Vector3(pos.x + 0.5f, 0, pos.y + 0.5f));
             gridMaterial.SetColor("_HoverColor", c);
-            
-            
+
+
             hoverWorldPosition = pos;
             hoverObjectType = hoverType;
             hoverObjectIndex = hoverIndex;
@@ -184,7 +178,7 @@ namespace ModesNew
                 ClearSelectMaterial(MaterialType.Grid);
                 Shader.SetGlobalFloat("_SelectedIndex", renderIndex);
                 Shader.SetGlobalColor("_SelectedColor", color);
-                
+
                 hoverWorldPosition = pos;
             }
         }
@@ -208,10 +202,10 @@ namespace ModesNew
 
         public void ClearHoverMaterial(MaterialType typeToClear = MaterialType.All)
         {
-            if(typeToClear == MaterialType.All || typeToClear == MaterialType.Grid)
+            if (typeToClear == MaterialType.All || typeToClear == MaterialType.Grid)
                 materials[0].SetVector("_HoverRange", default);
 
-            if(typeToClear == MaterialType.All || typeToClear == MaterialType.Buildings)
+            if (typeToClear == MaterialType.All || typeToClear == MaterialType.Buildings)
                 Shader.SetGlobalFloat("_HoverIndex", -1);
         }
 
@@ -243,9 +237,9 @@ namespace ModesNew
 
             /*if (multiSelect.Break())
             {*/
-                ChangeSelMode(ControlMode.Nothing);
-                //activeMode.EnterObject(hoverTileType, hoverMousePosition);
-                
+            ChangeSelMode(ControlMode.Nothing);
+            //activeMode.EnterObject(hoverTileType, hoverMousePosition);
+
             //Drag = false;
             //}
         }
@@ -280,13 +274,13 @@ namespace ModesNew
             else
             {
                 activeMode.ExitMod();
-                
+
                 DeselectObjects();
                 activeModeIndex = i;
                 activeMode = modes[i];
 
                 activeMode.EnterMod();
-                
+
                 RefreshHover();
             }
             inChange = false;
@@ -328,7 +322,7 @@ namespace ModesNew
         [ContextMenu("DamageRock")]
         public void DamageClickedRock(TileType type, int localIndex)
         {
-            if(type == TileType.Wall)
+            if (type == TileType.Wall)
                 world.DamageRock(localIndex, damageAmmount, world.CurrentLevelIndex);
             else if (type == TileType.Road)
                 world.CreateWall(localIndex, world.CurrentLevelIndex);
@@ -339,8 +333,8 @@ namespace ModesNew
         public void UpdateTileUI(int pos, int level)
         {
             // only mode one can select elements
-            if (activeModeIndex != 0 
-                || level != SceneRefs.World.CurrentLevelIndex 
+            if (activeModeIndex != 0
+                || level != SceneRefs.World.CurrentLevelIndex
                 || pos != clickedIndex)
                 return;
 

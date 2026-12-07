@@ -1,21 +1,14 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Buildings;
 using Grid.New;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Unity.Collections;
-using Unity.Entities;
 using Unity.Mathematics;
-using Unity.Mathematics.Geometry;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 {
-[RequireComponent(typeof(LevelRenderer))]
+    [RequireComponent(typeof(LevelRenderer))]
     [RequireComponent(typeof(WorldBuildings))]
     public class GridWorld : MonoBehaviour
     {
@@ -48,8 +41,8 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
         [NonSerialized] public NativeArray<short> path;
         [NonSerialized] public NativeArray<byte> pathRegions;
 
-        readonly Vector3[] offset = new Vector3[] { new(-0.5f,0,0), new(0,0, -0.5f), new(0.5f, 0, 0), new(0, 0, 0.5f) };
-        readonly Vector3[] verticalOffset = new Vector3[] { new(0, -0.5f,0), new(0, 0.5f, 0) };
+        readonly Vector3[] offset = new Vector3[] { new(-0.5f, 0, 0), new(0, 0, -0.5f), new(0.5f, 0, 0), new(0, 0, 0.5f) };
+        readonly Vector3[] verticalOffset = new Vector3[] { new(0, -0.5f, 0), new(0, 0.5f, 0) };
 
         private void OnDrawGizmos()
         {
@@ -183,7 +176,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
             GetComponent<IWorldInit>().Init(ref world, ref levelArray);
 
-            foreach(IRenderInit tempRender in GetComponents<IRenderInit>())
+            foreach (IRenderInit tempRender in GetComponents<IRenderInit>())
                 tempRender.Init(this);
 
             renderer.Init(this);
@@ -201,7 +194,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             worldX -= currentLevel.offsetsScaled;
             worldY -= currentLevel.offsetsScaled;
             //Debug.Log($"{x}, {y}, {currentLevel.levelOffsetScaled}");
-            
+
             int index = currentLevel.dimensionsScaled * worldY + worldX;
             if (index < 0 || index >= currentLevel.renderGrid.Length)
                 return LevelGridTile.OutsideWall;
@@ -290,7 +283,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             LevelComponent level = levelArray[levelIndex];
             LevelGridTile tile = level.renderGrid[localIndex];
             tile.otherData -= ammount;
-            
+
             if (tile.otherData <= 0)
             {
                 WorldChanges.SetTileRuntime(localIndex, levelIndex, LevelGridTile.Road, ref world, in levelArray);

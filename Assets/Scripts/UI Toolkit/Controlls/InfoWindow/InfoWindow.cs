@@ -4,7 +4,6 @@ using InfoWindowViews;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 /// <summary>
@@ -161,7 +160,7 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
                 break;
             case InfoMode.Rock:
                 activeControl = windowBody.Q<RockInfo>();
-                activeControl.Select(new() { localPosition = (int)dataSource});
+                activeControl.Select(new() { localPosition = (int)dataSource });
                 break;
 
 
@@ -180,7 +179,7 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
         if (activeControl != null)
         {
             deltaTime += Time.deltaTime;
-            if(deltaTime >= updateInterval)
+            if (deltaTime >= updateInterval)
             {
                 deltaTime = 0;
                 if (!activeControl.Update())

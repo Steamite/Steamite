@@ -1,8 +1,3 @@
-
-
-using Unity.Properties;
-using UnityEngine;
-
 public class Water : TileSource
 {
     public override GridPos GetPos()
@@ -18,7 +13,7 @@ public class Water : TileSource
     {
         Resource change = new();
         Storing.GetResOfAmmount(change, ammount, remove);
-        if(remove)
+        if (remove)
             UIUpdate(nameof(Storing));
         if (Storing.Sum() == 0)
             HasResources = false;

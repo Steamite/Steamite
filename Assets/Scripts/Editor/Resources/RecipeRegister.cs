@@ -1,9 +1,7 @@
-﻿using InfoWindowElements;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 public class RecipeRegister : DataGridWindow<ProductionRecipeCategory, ProductionRecipe>
@@ -90,9 +88,9 @@ public class RecipeRegister : DataGridWindow<ProductionRecipeCategory, Productio
             {
                 DoubleResCell cell = (DoubleResCell)el;
                 cell.Open(SelectedCategory.Objects[i], Holder, false);
-/*
-                ResourceCell cell = (ResourceCell)el;
-                cell.Open(selectedCategory.Objects[i].resourceYield, holder, false);*/
+                /*
+                                ResourceCell cell = (ResourceCell)el;
+                                cell.Open(selectedCategory.Objects[i].resourceYield, holder, false);*/
             }
         });
     }
@@ -101,7 +99,7 @@ public class RecipeRegister : DataGridWindow<ProductionRecipeCategory, Productio
         int row = ev.target.GetRowIndex();
         int newTypeIndex = choices.IndexOf(ev.newValue);
         SelectedCategory.Objects[row] = Activator.CreateInstance(types[newTypeIndex], SelectedCategory.Objects[row]) as ProductionRecipe;
-        
+
         EditorUtility.SetDirty(Holder);
         dataGrid.RefreshItem(row);
     }

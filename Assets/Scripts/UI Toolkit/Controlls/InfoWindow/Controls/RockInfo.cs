@@ -1,10 +1,7 @@
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Grid.New;
 using InfoWindowElements;
 using JobFind;
 using Unity.Entities;
-using Unity.Mathematics;
-using UnityEngine.LightTransport;
 using UnityEngine.UIElements;
 
 [UxmlElement]
@@ -34,17 +31,17 @@ public partial class RockInfo : InfoWindowControl
             return false;
 
         float newDurability = tile.Durability;
-        if(newDurability != prevData.durability)
+        if (newDurability != prevData.durability)
         {
             prevData.durability = newDurability;
             durability.text = $"{newDurability:0.##}";
         }
 
-        
 
-        if(JobOfferManager.instance.GetAssignedHuman(globalPosition, out Entity assignedHuman))
+
+        if (JobOfferManager.instance.GetAssignedHuman(globalPosition, out Entity assignedHuman))
         {
-            if(prevData.assigned == Entity.Null || assignedHuman.Index != prevData.assigned.Index)
+            if (prevData.assigned == Entity.Null || assignedHuman.Index != prevData.assigned.Index)
             {
                 prevData.assigned = assignedHuman;
                 assigned.text = assignedHuman.ToString();
@@ -52,7 +49,7 @@ public partial class RockInfo : InfoWindowControl
         }
         else
         {
-            if(prevData.assigned != Entity.Null)
+            if (prevData.assigned != Entity.Null)
             {
                 prevData.assigned = Entity.Null;
                 assigned.text = "Empty";
@@ -78,7 +75,7 @@ public partial class RockInfo : InfoWindowControl
             world.GridSizeScaled, 
             out levelIndex);*/
 
-        prevData = new() { durability = float.MinValue, assigned = Entity.Null};
+        prevData = new() { durability = float.MinValue, assigned = Entity.Null };
         assigned.text = "Empty";
 
         Update();
@@ -89,7 +86,7 @@ public partial class RockInfo : InfoWindowControl
         /*
         LevelGridTile gridTiles = (LevelGridTile)data;
         integrity.text = $"{gridTiles.Durability:0.##}";
-     */   
+     */
 
         /*
         // Assigned Binding

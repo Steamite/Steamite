@@ -156,7 +156,7 @@ public abstract class ClickableObject : MonoBehaviour,
             .Union(GetComponentsInChildren<SkinnedMeshRenderer>()
             .Where(q => q).SelectMany(q => q.materials)))
         {
-            if(onlyAdd)
+            if (onlyAdd)
                 color += HighlightColor();
             material.SetColor("_EmissionColor", color);
         }

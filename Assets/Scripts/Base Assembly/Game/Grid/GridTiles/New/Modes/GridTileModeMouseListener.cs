@@ -1,7 +1,4 @@
 ﻿using Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Mathematics;
 using UnityEngine;
 

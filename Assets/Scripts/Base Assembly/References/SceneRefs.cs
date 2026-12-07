@@ -3,14 +3,9 @@
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using ModesNew;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-using TMPro;
 using UnityEngine;
-using UnityEngine.LightTransport;
-using UnityEngine.UIElements;
 
 /// <summary>Holds references to the most important and frequented classes.</summary>
 public class SceneRefs : MonoBehaviour
@@ -29,7 +24,7 @@ public class SceneRefs : MonoBehaviour
     [Header("Canvas")]
     [SerializeField] Transform _stats;
     //[SerializeField] NotificationController _miscellaneous;
-    
+
     [SerializeField] InfoWindowAdapter _infoWindow;
     [SerializeField] CameraSceneMovement _cameraSceneMover;
 

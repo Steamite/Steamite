@@ -152,10 +152,10 @@ public class MultiSelect : MonoBehaviour
     /// <param name="prefab"></param>
     void AddPipe(GridPos pos, Transform pipes, Pipe prefab)
     {
-        if(MyGrid.GetGridItem(pos, true) != null)
+        if (MyGrid.GetGridItem(pos, true) != null)
         {
             return;
-        } 
+        }
         Pipe pipe = Instantiate(prefab, pos.ToVec(ClickableObjectFactory.PIPE_OFFSET), Quaternion.identity, pipes);
         pipe.gameObject.layer = 2;
         pipe.maximalProgress = pipe.CalculateMaxProgress();
@@ -242,10 +242,10 @@ public class MultiSelect : MonoBehaviour
     /// <returns></returns>
     public bool Break()
     {
-        if(markedTiles.Count == 0)
+        if (markedTiles.Count == 0)
             return true;
 
-        for (int i = tempMarkedTiles.Count-1; i > -1; i--)
+        for (int i = tempMarkedTiles.Count - 1; i > -1; i--)
         {
             (tempMarkedTiles[i] as Pipe).DestoyBuilding();
         }
@@ -294,7 +294,7 @@ public class MultiSelect : MonoBehaviour
     public void RemoveFromMarked(ClickableObject cO)
     {
         int i = tempMarkedTiles.IndexOf(cO);
-        if(i > -1)
+        if (i > -1)
         {
             tempMarkedTiles.RemoveAt(i);
             if (tempMarkedTilePos.Count > i)

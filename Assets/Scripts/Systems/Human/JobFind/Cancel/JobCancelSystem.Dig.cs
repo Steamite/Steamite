@@ -1,8 +1,4 @@
 ﻿using Humans;
-using NUnit;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Entities;
 
 namespace Assets.Scripts.Systems.Human.JobFind
@@ -40,7 +36,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     continue;
 
 
-                if(s_offers.assignedDigJobs.TryGetValue(position, out Entity humanEnt))
+                if (s_offers.assignedDigJobs.TryGetValue(position, out Entity humanEnt))
                 {
                     Clear(pathfind, positionNodes, humans, times, humanEnt);
                     s_offers.assignedDigJobs.Remove(position);

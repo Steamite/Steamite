@@ -34,16 +34,16 @@ public class SceneLoadingShortucts : MonoBehaviour
             //Debug.Log("Go to level");
         }
     }
-/*
-    [MenuItem("Custom Editors/Load/Toggle loading _1")]
-    static void ToggleLoading()
-    {
-        if(data == null)
-            data = AssetDatabase.LoadAssetAtPath<SceneLoadingData>(dataPath);
-        data.load = !data.load;
-        EditorUtility.SetDirty(data);
-        EditorUtility.DisplayDialog("Load mode changed", $"Continue is set to: {data.load}", "ok");
-    }*/
+    /*
+        [MenuItem("Custom Editors/Load/Toggle loading _1")]
+        static void ToggleLoading()
+        {
+            if(data == null)
+                data = AssetDatabase.LoadAssetAtPath<SceneLoadingData>(dataPath);
+            data.load = !data.load;
+            EditorUtility.SetDirty(data);
+            EditorUtility.DisplayDialog("Load mode changed", $"Continue is set to: {data.load}", "ok");
+        }*/
 
     /// <summary>
     /// If the scene is played from "Level" scene, then initializes all previus parts.

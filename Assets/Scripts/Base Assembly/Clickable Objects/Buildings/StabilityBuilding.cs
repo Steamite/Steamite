@@ -1,16 +1,12 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class StabilityBuilding : Building, IStabilitySupport
 {
     [SerializeField] int supportValue;
-    public int SupportValue 
-    { 
-        get => supportValue; 
-        set => supportValue = value; 
+    public int SupportValue
+    {
+        get => supportValue;
+        set => supportValue = value;
     }
 
     protected override void FinishBuild()

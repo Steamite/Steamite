@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.Editor.New.Resources;
-using Objectives;
 using System;
 using System.Collections.Generic;
 using UnityEditor;

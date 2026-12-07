@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
 
 /// <summary>Handles the game clock.</summary>
 public class Tick : MonoBehaviour
@@ -32,14 +30,14 @@ public class Tick : MonoBehaviour
     /// <summary>Progresses time</summary>
     [SerializeField] private int minutesPerTick = 5;
     static int MinutesPerTick;
-    
+
     /// <summary>Current time of the dat in real world seconds.</summary>
     public float timeElapsed = 4;
 
     /// <summary>Current time of the day in minutes.</summary>
     public int timeInMinutes = 4;
-    
-    
+
+
     /// <summary>Current number of days, increased each new day.<summary>
     public int numberOfDays = 5;
 
@@ -67,8 +65,8 @@ public class Tick : MonoBehaviour
 
     [SerializeField] int _nightTime = 21;
     [NonSerialized] public int nightTime;
-    
-    
+
+
     /// <summary>The tick counter, resets if it reaches uint capacity.</summary>
     [HideInInspector] public uint lastTick = 0;
 
@@ -180,14 +178,14 @@ public class Tick : MonoBehaviour
     {
         MinutesPerTick = minutesPerTick;
 
-        
+
         TicksInDay = 1440 / minutesPerTick;
         timeInMinutes = Mathf.FloorToInt(timeElapsed * minutesPerTick);
 
         dayTime = _dayTime * 60;
         nightTime = _nightTime * 60;
 
-        if (timeInMinutes < dayTime) 
+        if (timeInMinutes < dayTime)
         {
             wasNightStart = false;
             wasDayStart = false;
@@ -280,7 +278,7 @@ public class Tick : MonoBehaviour
     {
         if (Application.runInBackground)
             return;
-        
+
         if (focus)
         {
             enabled = true;
@@ -293,20 +291,20 @@ public class Tick : MonoBehaviour
     void UpdateTime()
     {
         timeInMinutes = Mathf.FloorToInt(timeElapsed * minutesPerTick);
-        if(!wasDayStart && timeInMinutes > 360)
+        if (!wasDayStart && timeInMinutes > 360)
         {
             wasDayStart = true;
             dayStart?.Invoke();
         }
-        else if(!wasNightStart && timeInMinutes > 1320)
+        else if (!wasNightStart && timeInMinutes > 1320)
         {
             wasNightStart = true;
         }
-        else if(timeInMinutes > 1440)
+        else if (timeInMinutes > 1440)
         {
             numberOfDays++;
             day?.Invoke();
-            
+
             wasDayStart = false;
             wasNightStart = false;
 

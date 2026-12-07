@@ -1,10 +1,4 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Mathematics;
-using UnityEditor;
-using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Editor.Buildings.LevelList
@@ -24,7 +18,7 @@ namespace Assets.Scripts.Editor.Buildings.LevelList
         }
         public LevelCell(MultiColumnListView view)
         {
-            Add(intSlider = new SliderInt(1, Building.MAX_LEVEL) { showInputField = true});
+            Add(intSlider = new SliderInt(1, Building.MAX_LEVEL) { showInputField = true });
             //Add(dropdownField = new DropdownField());
             Add(group = new RadioButtonGroup());
             listView = view;

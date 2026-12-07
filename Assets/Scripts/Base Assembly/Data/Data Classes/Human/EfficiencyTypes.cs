@@ -4,8 +4,8 @@
 ///<summary>All types of efficiency modifiers.<summary/>
 public enum ModType
 {
-	Food,
-	House,
-	Lazy,
-	Pub,
+    Food,
+    House,
+    Lazy,
+    Pub,
 }

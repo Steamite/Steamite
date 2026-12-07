@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine.UIElements;
+﻿using UnityEngine.UIElements;
 
 [UxmlElement]
 public partial class OverlayElem : VisualElement, IInitiableUI

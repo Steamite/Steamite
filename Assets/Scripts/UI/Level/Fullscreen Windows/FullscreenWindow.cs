@@ -1,5 +1,3 @@
-using System;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 public abstract class FullscreenWindow : InitilizablePanelRenderer
@@ -37,7 +35,7 @@ public abstract class FullscreenWindow : InitilizablePanelRenderer
         InfoWindowAdapter.Window.Close();
         Root.style.display = DisplayStyle.Flex;
         SceneRefs.Tick.UIWindowToggle(false);
-        
+
     }
 
     /// <summary>Closing the window, enables shortcuts.</summary>

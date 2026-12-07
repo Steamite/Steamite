@@ -57,7 +57,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
         }
 
-        
+
         [BurstCompile]
         static void OpenPath(
             int globalPosition,

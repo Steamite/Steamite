@@ -245,7 +245,7 @@ public static class HumanActions
                     if (FindInterests(
                         jobQueue.pickupNeeded
                             .Where(q => ((IResourceProduction)q).ProductionStorage.Future().Sum() > 0),
-                        h, 
+                        h,
                         j))
                     {
 
@@ -347,7 +347,7 @@ public static class HumanActions
             else if (building.LocalRes.HasNoCarriers())
                 missingProgress.Add(building);
         }
-         
+
         // builds that are only missing progress not resources
         if (FindInterests(missingProgress, h, JobState.Constructing))
         {
@@ -359,7 +359,7 @@ public static class HumanActions
         if (FilterBuilds(missingResoucerces, h, JobState.Constructing))
             return true;
 
-        
+
 
         return false;
     }
@@ -395,8 +395,8 @@ public static class HumanActions
                 foreach (var item in interests)
                 {
                     Resource resource;
-                    if(item is IResourceProduction resProd)
-                        resource =  resProd.ProductionStorage.Future();
+                    if (item is IResourceProduction resProd)
+                        resource = resProd.ProductionStorage.Future();
                     else
                         resource = (item as StorageObject).LocalRes.Future();
 

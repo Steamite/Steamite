@@ -2,10 +2,8 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.UI;
 
 
 public static class PathFinder
@@ -76,7 +74,7 @@ public static class PathFinder
             ClickableObject interest = objects[plan.index];
             if (interest is Building b && interest is not Pipe)
             {
-                if(b.entryPoints.Count > 0)
+                if (b.entryPoints.Count > 0)
                 {
                     // creates last building step(uses start pos if there are no path nodes)
                     if (MyGrid.GetGridItem(_start) != b && plan.foundNormaly)
@@ -107,7 +105,7 @@ public static class PathFinder
     /// <returns>Path to the object and index of the object.</returns>
     async static Task<Plan> Prep(GridPos _start, List<ClickableObject> objects, int maxLength)
     {
-        
+
         SearchCoords coordinates = new();
 
         Building part = MyGrid.GetGridItem(_start) as Building; // gets tile build reference if standing on it
@@ -125,17 +123,17 @@ public static class PathFinder
                     continue;
                 }
 
-                if(building.entryPoints.Count == 0)
+                if (building.entryPoints.Count == 0)
                 {
                     GridPos pos = building.GetPos();
                     foreach (var item in building.blueprint.itemArray)
                     {
                         // TODO FIX!!!
-                       /* GridPos p = pos += item.pos.Rotate(
-                            building.transform.rotation.eulerAngles.y, 
-                            true);
+                        /* GridPos p = pos += item.pos.Rotate(
+                             building.transform.rotation.eulerAngles.y, 
+                             true);
 
-                        coordinates.AddPoint(p, i);*/
+                         coordinates.AddPoint(p, i);*/
                     }
 
                     continue;
@@ -201,7 +199,7 @@ public static class PathFinder
             {
                 plan.path.RemoveAt(i);
             }
-                
+
         }
         return plan;
     }
@@ -249,7 +247,7 @@ public static class PathFinder
     {
 
         Queue queue = new();
-        
+
         // Move if starting inside a building
         if (buildingTile != null)
             _start = BuildingStep(_start, buildingTile.gameObject, -1);
@@ -261,7 +259,7 @@ public static class PathFinder
             return Task.CompletedTask;
         }
 
-        
+
 
 
 
@@ -374,8 +372,8 @@ public static class PathFinder
 
                     GridPos elevatorPos = new GridPos(gp.x, level, gp.z);
                     PathNode outElevatorNode = new(
-                        elevatorPos, 
-                        inElevatorNode.minCost, 
+                        elevatorPos,
+                        inElevatorNode.minCost,
                         inElevatorNode);
 
                     ClickableObject el = MyGrid.GetGridItem(elevatorPos);
@@ -383,8 +381,8 @@ public static class PathFinder
                     foreach (GridPos pos in (el as Building).entryPoints.EnabledTiles)
                     {
                         PathNode finishMove = new(
-                            pos, 
-                            outElevatorNode.minCost + 1, 
+                            pos,
+                            outElevatorNode.minCost + 1,
                             outElevatorNode);
                         if (Check(finishMove, searchCoords, plan, queue, false))
                         {

@@ -1,4 +1,3 @@
-using System.Net.Sockets;
 using UnityEngine.UIElements;
 
 namespace InfoWindowElements
@@ -19,9 +18,9 @@ namespace InfoWindowElements
                 case FluidResProductionBuilding fluidRes:
                     if (cost)
                     {
-                        if(fluidRes is NeedSourceProduction source && source.Source is Water)
+                        if (fluidRes is NeedSourceProduction source && source.Source is Water)
                         {
-                            mainBinding = SetupResTypes(source.FluidYeild, nameof(NeedSourceProduction.Source) + "."+ nameof(NeedSourceProduction.Source.Storing));
+                            mainBinding = SetupResTypes(source.FluidYeild, nameof(NeedSourceProduction.Source) + "." + nameof(NeedSourceProduction.Source.Storing));
                             mainBinding.sourceToUiConverters.AddConverter((ref Resource fluid) => ToUIRes(fluid));
                             InfoWindow.Window.RegisterTempBinding(new(this, nameof(resources)), mainBinding, data);
                             return;
@@ -37,7 +36,7 @@ namespace InfoWindowElements
                     }
                     else
                     {
-                        if(fluidRes.FluidYeild.Sum() > 0)
+                        if (fluidRes.FluidYeild.Sum() > 0)
                         {
                             mainBinding = SetupResTypes(
                                 fluidRes.FluidYeild,

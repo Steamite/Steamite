@@ -3,8 +3,6 @@ using Humans;
 using JobFind;
 using Unity.Collections;
 using Unity.Entities;
-using UnityEditorInternal;
-using UnityEngine;
 
 namespace Assets.Scripts.Systems.Human.Jobs
 {
@@ -28,7 +26,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 {
                     var s = storageComponent[i];
                     s.amountReal -= inventory.ordered;
-                    
+
                     storageComponent[i] = s;
                     break;
                 }
@@ -39,13 +37,13 @@ namespace Assets.Scripts.Systems.Human.Jobs
         }
 
         private static void HandleAfterPickup(
-            WorldComponent worldComponent, 
-            ref DynamicBuffer<LevelComponent> levels, 
-            ref JobCancelComponent jobCancel, 
-            ref BufferLookup<EntryPoints> entryPointLookup, 
-            RefRW<HumanJobData> jobData, 
-            RefRW<PathfindComponent> pathing, 
-            DynamicBuffer<PositionNode> nodes, 
+            WorldComponent worldComponent,
+            ref DynamicBuffer<LevelComponent> levels,
+            ref JobCancelComponent jobCancel,
+            ref BufferLookup<EntryPoints> entryPointLookup,
+            RefRW<HumanJobData> jobData,
+            RefRW<PathfindComponent> pathing,
+            DynamicBuffer<PositionNode> nodes,
             Entity humanEntity)
         {
             var epBuffer = entryPointLookup[jobData.ValueRO.destinationInterest];
@@ -63,12 +61,12 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 entryPoints.Dispose();
                 // TODO: think about this next week :(
                 jobData.ValueRW.buildingInterest = jobData.ValueRO.destinationInterest;
-                jobData.ValueRW.jobType = JobType.Supply | (jobData.ValueRO.jobType & ~JobType.Pickup); 
+                jobData.ValueRW.jobType = JobType.Supply | (jobData.ValueRO.jobType & ~JobType.Pickup);
                 //Debug.LogError("Problem!");
                 return;
             }
-            
-            
+
+
             jobData.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
                 entryPoints[found],
                 levels.AsNativeArray(),

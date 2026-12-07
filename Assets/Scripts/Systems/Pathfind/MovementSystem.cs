@@ -1,7 +1,4 @@
 ﻿using Humans;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Burst;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -18,10 +15,10 @@ namespace Pathing
 
         [BurstCompile]
         public void Execute(
-            ref PathfindComponent path, 
-            ref LocalTransform transform, 
-            ref RemainingTime time, 
-            in DynamicBuffer<PositionNode> nodes, 
+            ref PathfindComponent path,
+            ref LocalTransform transform,
+            ref RemainingTime time,
+            in DynamicBuffer<PositionNode> nodes,
             EnabledRefRW<RemainingTime> timeEnabled,
             EnabledRefRO<HumanJobData> jobData)
         {
@@ -38,7 +35,7 @@ namespace Pathing
 
             float dist = /*math.sqrt(*/(dir.x * dir.x) + (dir.y * dir.y);//);
 
-            if(dist < maxDistance)
+            if (dist < maxDistance)
             {
                 // keep rest for the next movement
                 time.remainingTime -= (dist / path.speed);
@@ -49,7 +46,7 @@ namespace Pathing
                 if (path.currentWaypoint == nodes.Length)
                 {
                     path.currentWaypoint = -1;
-                    if(!jobData.ValueRO)
+                    if (!jobData.ValueRO)
                         timeEnabled.ValueRW = false;
                 }
             }
@@ -62,7 +59,7 @@ namespace Pathing
         }
     }
 
-    [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(PathfindSystem))] 
+    [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(PathfindSystem))]
     [BurstCompile]
     public partial struct MovementSystem : ISystem
     {

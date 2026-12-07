@@ -1,10 +1,6 @@
-
-
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -34,7 +30,7 @@ public class ClickableObjectFactory : MonoBehaviour, IBeforeLoadAwaitable
     #endregion
     Material pipeMaterial;
 
-    
+
 
     #region Tiles
     /// <summary>
@@ -100,16 +96,16 @@ public class ClickableObjectFactory : MonoBehaviour, IBeforeLoadAwaitable
     public Elevator CreateElevator(GridPos gp, int rotation = 0)
     {
         throw new NotImplementedException();
-            /*
-        Elevator el = Instantiate(
-            buildPrefabs.GetBuilding("Elevator"),
-            gp.ToVec(BUILD_OFFSET),
-            Quaternion.Euler(0, rotation, 0),
-            MyGrid.FindLevelBuildings(gp.y)).GetComponent<Elevator>();
-        el.Name = el.Name.Replace("(Clone)", "");
-        MyGrid.SetBuilding(el, true);
-        el.ForcedFinishBuild();
-        return el;*/
+        /*
+    Elevator el = Instantiate(
+        buildPrefabs.GetBuilding("Elevator"),
+        gp.ToVec(BUILD_OFFSET),
+        Quaternion.Euler(0, rotation, 0),
+        MyGrid.FindLevelBuildings(gp.y)).GetComponent<Elevator>();
+    el.Name = el.Name.Replace("(Clone)", "");
+    MyGrid.SetBuilding(el, true);
+    el.ForcedFinishBuild();
+    return el;*/
     }
 
     /// <summary>
@@ -191,7 +187,7 @@ public class ClickableObjectFactory : MonoBehaviour, IBeforeLoadAwaitable
     public Rock CreateSavedRock(RockSave save, GridPos gp, List<MinableRes> resData, Material dirtMat)
     {
         string prefName = "Dirt";
-        if(save.yeild.types.Count > 0)
+        if (save.yeild.types.Count > 0)
             prefName = "Ore";
 
         Rock rock = Instantiate(
@@ -268,13 +264,13 @@ public class ClickableObjectFactory : MonoBehaviour, IBeforeLoadAwaitable
     {
         if (save == null)
             return;
-/*
-        Pipe pipe = Instantiate(
-            buildPrefabs.GetPipe(),
-            pos.ToVec(PIPE_OFFSET),
-            Quaternion.identity,
-            MyGrid.FindLevelPipes(pos.y));
-        pipe.Load(save);*/
+        /*
+                Pipe pipe = Instantiate(
+                    buildPrefabs.GetPipe(),
+                    pos.ToVec(PIPE_OFFSET),
+                    Quaternion.identity,
+                    MyGrid.FindLevelPipes(pos.y));
+                pipe.Load(save);*/
     }
 
     public BuildPipe CreateBuildingPipe(GridPos localPos, IFluidWork building)
@@ -301,18 +297,18 @@ public class ClickableObjectFactory : MonoBehaviour, IBeforeLoadAwaitable
         recipeData.Init();
         //pipeMaterial = buildPrefabs.GetBuilding(BuildPipe.BUILD_PIPE_PREF_NAME).GetComponent<Renderer>().sharedMaterial;
     }
-/*
-    public List<Material> GetModelMaterials(Building building)
-    {
-        var a = buildPrefabs.GetCategByID(building.PrefabConnection.categoryId).Objects;
-        var b = a.FirstOrDefault(q => q.id == building.PrefabConnection.objectId);
-        return b.materials;
-    }
+    /*
+        public List<Material> GetModelMaterials(Building building)
+        {
+            var a = buildPrefabs.GetCategByID(building.PrefabConnection.categoryId).Objects;
+            var b = a.FirstOrDefault(q => q.id == building.PrefabConnection.objectId);
+            return b.materials;
+        }
 
-    public Material GetPipeMaterial()
-    {
-        return pipeMaterial;
-    }*/
+        public Material GetPipeMaterial()
+        {
+            return pipeMaterial;
+        }*/
 
     public void CreateObjectUnderRock(Rock rock)
     {
@@ -333,6 +329,6 @@ public class ClickableObjectFactory : MonoBehaviour, IBeforeLoadAwaitable
                     break;
             }
         }
-          
+
     }
 }

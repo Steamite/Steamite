@@ -39,7 +39,7 @@ public struct JobData
                 break;
             case JobSave.InterestType.R:
                 interest = SceneRefs.JobQueue.toBeDug.FirstOrDefault(q => q.id == jobSave.interestID);
-                if(interest == null)
+                if (interest == null)
                 {
                     human.Idle();
                 }

@@ -1,9 +1,4 @@
 ﻿using Assets.Scripts.Editor.Columns;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEditor;
-using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Editor.Buildings.SpecialColumns
 {

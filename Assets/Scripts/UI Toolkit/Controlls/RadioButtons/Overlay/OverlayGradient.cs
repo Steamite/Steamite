@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -56,18 +54,18 @@ public partial class OverlayGradient : VisualElement
     private void Move(PointerMoveEvent evt)
     {
         var x = evt.localPosition.x / resolvedStyle.width;
-        
+
         Debug.Log($"{resolvedStyle.width}; ({evt.localPosition.x}); ({x})");
 
         if (SceneRefs.Overlays.overlay.ActiveOverlay is StabilityOverlay stability)
         {
             var val = Mathf.RoundToInt(Mathf.Lerp(
-                0, 
-                stability.MaxIntegrity, 
+                0,
+                stability.MaxIntegrity,
                 x));
 
             LocalMenuUtility.LocalMenuController.OpenUI(
-                new GradientMouseData(val), 
+                new GradientMouseData(val),
                 this,
                 true);
         }
@@ -77,14 +75,14 @@ public partial class OverlayGradient : VisualElement
     {
         Label l;
         labelContainer.Add(l = new());
-        
+
         labels.Add(l);
     }
 
 
     public void Change(BaseOverlay overlay)
     {
-        if(overlay is StabilityOverlay stability)
+        if (overlay is StabilityOverlay stability)
         {
             style.display = DisplayStyle.Flex;
 

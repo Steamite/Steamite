@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
@@ -23,7 +22,7 @@ public class Menu : InitilizablePanelRenderer
     protected override void OnUIReload()
     {
         MenuContainer = Root.Q<VisualElement>("Container");
-        if(!IsOpen)
+        if (!IsOpen)
             MenuContainer.style.display = DisplayStyle.None;
 
         close = MenuContainer.Q<Button>("Close");
@@ -56,7 +55,7 @@ public class Menu : InitilizablePanelRenderer
             bool _isOpen = IsOpen;
             if (_isOpen)
             {
-                if(((IGridMenu)settings).IsOpen())
+                if (((IGridMenu)settings).IsOpen())
                 {
                     ((IGridMenu)settings).CloseWindow();
                     return;
@@ -71,7 +70,7 @@ public class Menu : InitilizablePanelRenderer
             }
             UIRefs.LevelCamera.enabled = _isOpen;
             MenuContainer.style.display = _isOpen ? DisplayStyle.None : DisplayStyle.Flex;
-            
+
             IsOpen = !_isOpen;
         }
     }

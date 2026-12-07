@@ -2,7 +2,6 @@
 using System;
 using Unity.Collections;
 using Unity.Entities;
-using Unity.Jobs;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
@@ -49,8 +48,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// Values is the entity that has atleast some resources.
         /// </summary>
         public NativeParallelMultiHashMap<byte, Entity> SourceEntities;
-        
-        
+
+
         //------------- OTHERS -----------\\
         /// <summary>
         /// Key is the target, data is the human an the type of it's assignment.
@@ -67,7 +66,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         public NativeList<Entity> inputSupplyJobs;*/
         public NativeList<Entity> cleanpJobs;
 
-        
+
         public NativeList<Entity> filledSupplyJobs;
         /*
         public NativeList<Entity> filledInputSupplyJobs;*/
@@ -128,8 +127,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
         public Entity human;
         public bool clear;
 
-        public static FinishHuman Finish(Entity entity)         => new() { clear = true,  human = entity };
-        public static FinishHuman OnlyRemoveJob(Entity entity)  => new() { clear = false, human = entity };
+        public static FinishHuman Finish(Entity entity) => new() { clear = true, human = entity };
+        public static FinishHuman OnlyRemoveJob(Entity entity) => new() { clear = false, human = entity };
     }
 
     public struct JobCancelComponent : IComponentData, IDisposable
@@ -166,9 +165,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             if (cancelHuman.IsCreated)
                 cancelHuman.Dispose();
-/*
-            if (humansFinishedWithoutCancel.IsCreated)
-                humansFinishedWithoutCancel.Dispose();*/
+            /*
+                        if (humansFinishedWithoutCancel.IsCreated)
+                            humansFinishedWithoutCancel.Dispose();*/
         }
     }
 }

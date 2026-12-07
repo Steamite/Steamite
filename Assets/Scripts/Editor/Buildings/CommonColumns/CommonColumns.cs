@@ -1,17 +1,9 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
-using Assets.Scripts.Editor.Buildings.LevelList;
-using Assets.Scripts.Editor.Columns;
+﻿using Assets.Scripts.Editor.Columns;
 using Assets.Scripts.Editor.New.Resources;
 using EditorWindows.Windows;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using UnityEditor;
-using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UIElements;
-using static UnityEngine.Analytics.IAnalytic;
 
 namespace Assets.Scripts.Editor.Buildings.CommonColumns
 {
@@ -82,7 +74,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
                     b.style.justifyContent = Justify.Center;
                     return b;
                 };
-            
+
             view.columns["blueprint"].bindCell =
                 (el, i) =>
                 {
@@ -130,10 +122,10 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
                 bindCell = (el, i) =>
                 {
                     //el.RegisterCallback<ClickEvent>(actions.PreviewClick);
-/*
-                    el.style.backgroundImage =
-                        new StyleBackground((Sprite)register.GetBuildingWrapperAt(i).FindPropertyRelative(nameof(BuildingWrapper.preview)).boxedValue);
-*/
+                    /*
+                                        el.style.backgroundImage =
+                                            new StyleBackground((Sprite)register.GetBuildingWrapperAt(i).FindPropertyRelative(nameof(BuildingWrapper.preview)).boxedValue);
+                    */
                     el.style.width = 50;
                     el.style.height = 50;
                 },
@@ -151,7 +143,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
             {
                 title = "Modifications",
                 name = "modifications",
-                makeCell = 
+                makeCell =
                     () => new ModificationCell(),
                 bindCell =
                     (el, i) =>
@@ -162,8 +154,8 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
                         cell.Open(wrapper);
                     },
                 stretchable = true,
-                
-                    
+
+
             });
             #endregion
         }

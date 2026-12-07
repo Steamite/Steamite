@@ -1,6 +1,3 @@
-
-
-using Assets.Scripts.Editor.Buildings.LevelList;
 using System.Collections.Generic;
 using Unity.Properties;
 using UnityEngine;
@@ -16,7 +13,7 @@ public class Elevator : Building, IStorage, IBuilderHut
     public StorageResource LocalResources => localRes;
 
     public ulong CanStoreMask { get => canStoreInt; set => canStoreInt = value; }
-    
+
     [CreateProperty] public List<Human> Assigned { get; set; } = new();
 
 
@@ -95,7 +92,7 @@ public class Elevator : Building, IStorage, IBuilderHut
             for (int i = 0; i < request.types.Count && spaceToStore > 0; i++)
             {
                 int x = LocalResources.types.IndexOf(request.types[i]);
-                if(x > -1 && CanStore[x])
+                if (x > -1 && CanStore[x])
                 {
                     transferRes.types.Add(request.types[i]);
                     if (spaceToStore > request.ammounts[i])

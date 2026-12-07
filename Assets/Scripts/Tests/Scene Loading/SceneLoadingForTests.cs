@@ -1,8 +1,4 @@
 ﻿using NUnit.Framework;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Text;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -37,7 +33,7 @@ namespace Tests
                 Debug.LogError("Scene missing. Check Build Settings or ITestPlayerBuildModifier.");
                 return;
             }
-            if(!loadOp.isDone)
+            if (!loadOp.isDone)
                 await loadOp;
 
 
@@ -50,7 +46,7 @@ namespace Tests
             }
 
             splash.afterLoad += () => loaded = true;
-            
+
             while (!loaded)
             {
                 await Awaitable.WaitForSecondsAsync(0.5f);

@@ -1,10 +1,8 @@
-using System;
 using System.Data;
 using System.Linq;
 using Unity.Properties;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UIElements;
 
 /// <summary>
 /// Makes up most of the map, holds valuable resources. <br/>
@@ -60,10 +58,10 @@ public class Rock : ClickableObject, IStabilitySupport
         }
     }
 
-    public int SupportValue 
-    { 
-        get => Mathf.RoundToInt(originalIntegrity); 
-        set => originalIntegrity = value; 
+    public int SupportValue
+    {
+        get => Mathf.RoundToInt(originalIntegrity);
+        set => originalIntegrity = value;
     }
 
     #endregion
@@ -98,7 +96,7 @@ public class Rock : ClickableObject, IStabilitySupport
     public override void Highlight(Color color, bool onlyAdd = true)
     {
         MeshRenderer meshRenderer = GetComponent<MeshRenderer>();
-        if(onlyAdd)
+        if (onlyAdd)
             color += HighlightColor();
 
 

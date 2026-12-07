@@ -68,12 +68,12 @@ namespace ResearchUI
                 preview.AddToClassList("research-button-background");
                 BuildCategWrapper cat = SceneRefs.ObjectFactory.buildPrefabs
                     .GetCategByID(node.objectConnection.categoryId);
-                if(cat == null)
+                if (cat == null)
                 {
                     Debug.LogError(
                         $"Cat: {node.objectConnection.categoryId}, not found" +
                         $"{node.Name}");
-                    return;   
+                    return;
                 }
                 building = cat.Objects.FindIndex(q => q.id == node.objectConnection.objectId);
                 if (building > -1)

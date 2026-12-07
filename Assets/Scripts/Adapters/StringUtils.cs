@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Text;
-
-public static class StringUtils
+﻿public static class StringUtils
 {
     public static string LowerCamelCase(this string text)
     {

@@ -1,13 +1,9 @@
-using Assets.Scripts;
 using Grid.New;
-using NUnit.Framework.Internal;
 using System;
 using System.Runtime.InteropServices;
-using System.Threading;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
-using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -42,7 +38,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
         int2 worldSize;
         int2 levelDimensions;
         int2 chunkDimensions;
-        
+
         readonly int chunkSize;
         readonly int chunkSizeWithPadding;
 
@@ -58,7 +54,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
             chunkSize = chunkDimension.x * chunkDimension.y;
             chunkSizeWithPadding = (chunkDimension.x + 2) * (chunkDimension.y + 2);
-            
+
             ClearArrays();
 
             _chunkData = new NativeArray<LevelGridTile>(chunkSizeWithPadding, Allocator.Persistent);
@@ -241,7 +237,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
                 {
                     meshJob.Run(chunkSize);
                 }
-                catch(Exception e)
+                catch (Exception e)
                 {
                     Debug.Log(e);
                 }
@@ -257,7 +253,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             {
                 meshData.subMeshCount = 1;
                 meshData.SetSubMesh(0, new UnityEngine.Rendering.SubMeshDescriptor(0, sums.y));
-                            
+
                 Mesh.ApplyAndDisposeWritableMeshData(meshDataArray, mesh,
                     MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontNotifyMeshUsers);
             }
@@ -265,7 +261,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             {
                 Debug.LogError(e);
             }
-            
+
 
             mesh.bounds = new Bounds
             (

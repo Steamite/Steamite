@@ -1,5 +1,3 @@
-using AbstractControls;
-using LocalMenuUtility;
 using System;
 using System.Collections.Generic;
 using Unity.Properties;
@@ -143,7 +141,7 @@ namespace InfoWindowElements
         void ToggleCanStore(bool b, int i)
         {
             storage.CanStore[i] = b;
-            if(b == false)
+            if (b == false)
             {
                 foreach (var request in storage.LocalResources.Requests)
                 {

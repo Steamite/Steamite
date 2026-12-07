@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -231,7 +228,7 @@ public static class PlacementChecks
             {
                 // if not pressent already add it
                 buildings.TryAdd(build, build.entryPoints.Enabled);
-                
+
                 buildings[build]--;
 
                 if (buildings[build] == 0)

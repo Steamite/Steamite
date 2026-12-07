@@ -1,10 +1,6 @@
 ﻿using Humans;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Burst;
 using Unity.Entities;
-using Unity.Mathematics;
 using Unity.Transforms;
 
 namespace Assets.Scripts.Systems.HumanHiding
@@ -24,7 +20,7 @@ namespace Assets.Scripts.Systems.HumanHiding
         {
             SphereHiderComponent component = SystemAPI.GetSingleton<SphereHiderComponent>();
 
-            foreach((var pos, var trans) in SystemAPI.Query<RefRO<PathfindComponent>, RefRW<LocalTransform>>())
+            foreach ((var pos, var trans) in SystemAPI.Query<RefRO<PathfindComponent>, RefRW<LocalTransform>>())
             {
                 int y = (int)pos.ValueRO.position.y;
                 if (y != component.currentLevel)

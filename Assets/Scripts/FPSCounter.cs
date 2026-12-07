@@ -1,7 +1,4 @@
 using System;
-using System.IO;
-using System.Linq;
-using TMPro;
 using Unity.Profiling;
 using UnityEngine;
 public class FPSCounter : MonoBehaviour
@@ -30,7 +27,7 @@ public class FPSCounter : MonoBehaviour
 
     private void Awake()
     {
-        if(lockFPS)
+        if (lockFPS)
         {
             QualitySettings.vSyncCount = -1;
             Application.targetFrameRate = FrameRate;
@@ -77,7 +74,7 @@ public class FPSCounter : MonoBehaviour
         }
     }
 
-    
+
 
     void OnDisable()
     {

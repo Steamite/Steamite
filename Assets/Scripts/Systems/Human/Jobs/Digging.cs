@@ -1,9 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
 using Assets.Scripts.Systems.Human.JobFind;
 using Humans;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Entities;
 
 namespace Assets.Scripts.Systems.Human.Jobs
@@ -22,12 +19,12 @@ namespace Assets.Scripts.Systems.Human.Jobs
         /// <param name="time"></param>
         /// <returns>Is finished</returns>
         private static bool DoDig(
-            ref WorldComponent worldComponent, 
-            DynamicBuffer<LevelComponent> levels, 
-            DynamicBuffer<OverlayComponent> overlayBuffers, 
-            ref OverlayChangeComponent change, 
-            JobCancelComponent jobCancel, 
-            ref HumanJobData jobData, 
+            ref WorldComponent worldComponent,
+            DynamicBuffer<LevelComponent> levels,
+            DynamicBuffer<OverlayComponent> overlayBuffers,
+            ref OverlayChangeComponent change,
+            JobCancelComponent jobCancel,
+            ref HumanJobData jobData,
             ref RemainingTime time)
         {
             int levelIndex = jobData.targetLevel;
@@ -53,7 +50,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 WorldChanges.SetTileRuntime(localIndex, levelIndex, tile, ref worldComponent, levels.AsNativeArray());
                 return true;
             }
-            
+
             time.remainingTime = 0;
             WorldChanges.SetTileRuntime(localIndex, levelIndex, tile, ref worldComponent, levels.AsNativeArray());
             return false;

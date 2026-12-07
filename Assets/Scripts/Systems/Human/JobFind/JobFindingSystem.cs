@@ -1,60 +1,49 @@
 ﻿using Assets.Scripts.Systems.Buildings;
 using Humans;
 using JobFind;
-using Pathing;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Permissions;
-using System.Text;
 using Unity.Burst;
-using Unity.Collections;
 using Unity.Entities;
-using Unity.Jobs;
-using Unity.Mathematics;
-using UnityEditor;
-using UnityEngine.LightTransport;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
-/*
-    [BurstCompile]
-    public partial struct FindJob : IJob
-    {
-        public EntityQuery query;
-
-        public void Execute()
+    /*
+        [BurstCompile]
+        public partial struct FindJob : IJob
         {
-            //query;
-        }
-        public void Execute(ref PathfindComponent path, ref DynamicBuffer<PositionNode> nodes, ref HumanJobData job, HumanIsFree _)
-        {
-            if (job.jobType != JobType.Free)
+            public EntityQuery query;
+
+            public void Execute()
+            {
+                //query;
+            }
+            public void Execute(ref PathfindComponent path, ref DynamicBuffer<PositionNode> nodes, ref HumanJobData job, HumanIsFree _)
+            {
+                if (job.jobType != JobType.Free)
+                    return;
+
+                if (offers.digJobs.Count == 0)
+                    break;
+
                 return;
+                int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, offers.digJobs.AsArray(), world);
+                if (i == -1)
+                    return;
 
-            if (offers.digJobs.Count == 0)
-                break;
+                nodes.RemoveAt(nodes.Length - 1);
+                int levelNumber = offers.digJobs[i] / world.largestGridSize;
+                int onLevel = offers.digJobs[i] % world.largestGridSize;
 
-            return;
-            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, offers.digJobs.AsArray(), world);
-            if (i == -1)
-                return;
+                int2 levelPosition = new int2(
+                    onLevel % world.LargestLevelDimensionScaled,
+                    onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].levelOffsetScaled;
 
-            nodes.RemoveAt(nodes.Length - 1);
-            int levelNumber = offers.digJobs[i] / world.largestGridSize;
-            int onLevel = offers.digJobs[i] % world.largestGridSize;
-
-            int2 levelPosition = new int2(
-                onLevel % world.LargestLevelDimensionScaled,
-                onLevel / world.LargestLevelDimensionScaled) - levels[levelNumber].levelOffsetScaled;
-
-            job.ValueRW.targetLevel = levelNumber;
-            job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].levelDimensionsScaled);
-            job.ValueRW.jobType = JobType.Dig;
-            offers.digJobs.RemoveAt(i);
+                job.ValueRW.targetLevel = levelNumber;
+                job.ValueRW.targetPosition = levelPosition.x + (levelPosition.y * levels[levelNumber].levelDimensionsScaled);
+                job.ValueRW.jobType = JobType.Dig;
+                offers.digJobs.RemoveAt(i);
+            }
         }
-    }
-*/
+    */
 
     /// <summary>
     /// Only the header of the system.
@@ -89,7 +78,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             BufferLookup<StorageComponent> storageLookups = default;
             BufferLookup<ConstructionInventory> constructionLookups = default;
-            if(offers.supplyJobs.Count > 0)
+            if (offers.supplyJobs.Count > 0)
             {
                 storageLookups = SystemAPI.GetBufferLookup<StorageComponent>();
                 constructionLookups = SystemAPI.GetBufferLookup<ConstructionInventory>();
@@ -109,11 +98,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 if (AreThereJobs(offers))
                     break;
 
-                bool found = 
-                    FindDigJobs(offers, world, levels, pathfind, nodes, job, humanEntity) || 
-                    
+                bool found =
+                    FindDigJobs(offers, world, levels, pathfind, nodes, job, humanEntity) ||
+
                     FindConstructionJob(offers, world, levels, pathfind, nodes, job, entryPoints, humanEntity) ||
-                    
+
                     FindSupplyJob(offers, world, levels, pathfind, nodes, job, entryPoints, constructionLookups, storageLookups, inventory, humanEntity);
 
                 if (found)

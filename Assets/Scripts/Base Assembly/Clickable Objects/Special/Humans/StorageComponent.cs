@@ -1,6 +1,4 @@
 ﻿using Unity.Entities;
-using UnityEngine.Rendering;
-using UnityEngine.SocialPlatforms.Impl;
 
 namespace JobFind
 {

@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Entities;
+﻿using Unity.Entities;
 using UnityEngine;
 
 namespace Assets.Scripts.Systems.HumanHiding
@@ -19,9 +16,9 @@ namespace Assets.Scripts.Systems.HumanHiding
                 prevLevel = oldLevel,
                 currentLevel = newLevel
             });
-/*
-            ref var state = ref World.DefaultGameObjectInjectionWorld.Unmanaged.GetExistingSystemState<SphereHiderSystem>();
-            state.Enabled = true;*/
+            /*
+                        ref var state = ref World.DefaultGameObjectInjectionWorld.Unmanaged.GetExistingSystemState<SphereHiderSystem>();
+                        state.Enabled = true;*/
         }
 
         public void AfterLoad()
@@ -33,6 +30,6 @@ namespace Assets.Scripts.Systems.HumanHiding
 
             SceneRefs.World.AttachChange(OnLevelChange);
         }
-    
+
     }
 }

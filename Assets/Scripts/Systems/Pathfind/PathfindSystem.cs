@@ -1,16 +1,11 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans;
 using Assets.Scripts.Systems.Human.JobFind;
 using Humans;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
-using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Profiling;
-using UnityEngine;
 
 namespace Pathing
 {
@@ -28,7 +23,7 @@ namespace Pathing
         public void Execute(ref PathfindComponent humanPosition, ref DynamicBuffer<PositionNode> nodes, ref RemainingTime remainingTime, EnabledRefRW<RemainingTime> time)
         {
             int found = Pathfind.FindPath(ref humanPosition, nodes, destination.positions, worldData);
-            
+
             if (found != -1)
             {
                 remainingTime.remainingTime = GameTime.DeltaTime;
@@ -59,8 +54,8 @@ namespace Pathing
         [BurstCompile]
         public static int FindPath(
             ref PathfindComponent humanPosition,
-            in DynamicBuffer<PositionNode> nodes, 
-            in NativeArray<int> destinations, 
+            in DynamicBuffer<PositionNode> nodes,
+            in NativeArray<int> destinations,
             in WorldComponent worldData,
             in bool removeLast = false,
             in NativeList<uint> digRegions = default)
@@ -78,7 +73,7 @@ namespace Pathing
                     ((int)math.floor(humanPosition.position.x)),
 
                 startingPositions = destinations,
-                startingPositionsRegions = digRegions,                
+                startingPositionsRegions = digRegions,
                 path = worldData.path,
                 regions = worldData.regions,
                 gridWidth = worldData.LargestLevelDimensionScaled,
@@ -96,10 +91,10 @@ namespace Pathing
         }
 
         static int EndSearch(
-            ref PathfindComponent humanPosition, 
-            in DynamicBuffer<PositionNode> nodes, 
-            WorldComponent worldData, 
-            NativeList<int> positions, 
+            ref PathfindComponent humanPosition,
+            in DynamicBuffer<PositionNode> nodes,
+            WorldComponent worldData,
+            NativeList<int> positions,
             NativeReference<int> foundDestination,
             bool removeLast)
         {
@@ -114,8 +109,8 @@ namespace Pathing
 
                 return -1;
             }
-            int len = removeLast ? positions.Length - 1 : positions.Length; 
-            
+            int len = removeLast ? positions.Length - 1 : positions.Length;
+
             // doesn't count the first node
             if (len <= 1)
                 humanPosition.currentWaypoint = -1;
@@ -188,7 +183,7 @@ namespace Pathing
 
             // get the building index
             targetIndex = 0;
-            for (int j = indexes.Length-1; j >= 0; j--)
+            for (int j = indexes.Length - 1; j >= 0; j--)
             {
                 if (indexes[j] <= entryPointIndex)
                 {
@@ -202,9 +197,9 @@ namespace Pathing
             entryPoints.Dispose();
 
             Entity target = possibleTargets[targetIndex];
-            if(disposeTargets)
+            if (disposeTargets)
                 possibleTargets.Dispose();
-            
+
             return target;
         }
 

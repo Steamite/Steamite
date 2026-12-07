@@ -1,11 +1,10 @@
 ﻿using Grid.New;
-using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 {
-   // [BurstCompile]
+    // [BurstCompile]
     public struct CountJob : IJobFor
     {
         [ReadOnly] public NativeArray<LevelGridTile> gridData;
@@ -20,14 +19,14 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             LevelGridTile b = gridData[dataIndex];
 
             int type = b.Type;
-/*
+            /*
 
-            if (type == (int)TileType.Building)
-            {
-                vertexes[index] = 0;
-                triangles[index] = 0;
-                return;
-            }*/
+                        if (type == (int)TileType.Building)
+                        {
+                            vertexes[index] = 0;
+                            triangles[index] = 0;
+                            return;
+                        }*/
 
             CreateTile(index);
 
@@ -66,7 +65,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
                 return;
 
             TreeOre(index);
-            
+
             //SizeOre(index, style);
         }
 

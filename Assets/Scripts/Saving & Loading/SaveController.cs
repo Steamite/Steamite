@@ -166,7 +166,7 @@ public class SaveController : MonoBehaviour, IAfterLoad
                 {
                     await Save(saveName, autoSave);
                 },
-                () => 
+                () =>
                 {
                 },
                 "Override save",

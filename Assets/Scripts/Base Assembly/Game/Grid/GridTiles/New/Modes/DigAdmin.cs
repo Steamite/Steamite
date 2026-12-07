@@ -1,7 +1,4 @@
 ﻿using Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -20,7 +17,7 @@ public class DigAdmin : GridTilesModeNew
 
         base.MouseTrack(distance, lowHeight, low, _ray);
 
-        if(drag == true && !lastPos.Equals(controller.hoverWorldPosition))
+        if (drag == true && !lastPos.Equals(controller.hoverWorldPosition))
         {
             DownObject();
         }
@@ -63,7 +60,7 @@ public class DigAdmin : GridTilesModeNew
             controller.hoverWorldPosition.y,
             out int index);
         HandleSelectionTypes(tile, index, controller.hoverWorldPosition);
-        
+
         drag = true;
     }
 

@@ -1,12 +1,11 @@
-﻿using NUnit.Framework;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
 [Serializable]
-public struct EntryTile 
+public struct EntryTile
 {
     public GridPos pos;
     public bool isActive;
@@ -16,7 +15,7 @@ public struct EntryTile
         this.pos = pos;
         this.isActive = isActive;
     }
-} 
+}
 
 [Serializable]
 public class BuildingEntryPoints
@@ -27,11 +26,11 @@ public class BuildingEntryPoints
     readonly RectTransform group;
 
 
-    public IEnumerable<GridPos> AllTiles 
+    public IEnumerable<GridPos> AllTiles
         => entryTiles.Select(q => q.pos);
     public IEnumerable<GridPos> EnabledTiles
         => entryTiles.Where(q => q.isActive).Select(q => q.pos);
-    
+
     public int Enabled => entryTiles.Count(q => q.isActive);
     public int Disabled => entryTiles.Count(q => !q.isActive);
 

@@ -30,7 +30,7 @@ public class PerformanceSaver : MonoBehaviour
     }
 
     private void Save_performed(InputAction.CallbackContext obj) => SaveToFile();
-    
+
 
     private void OnDisable()
     {

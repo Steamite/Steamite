@@ -1,10 +1,6 @@
 ﻿using Grid.New;
 using ModesNew;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Mathematics;
-using UnityEditor;
 using UnityEngine;
 
 public class NothingNew : GridTilesModeNew
@@ -32,8 +28,8 @@ public class NothingNew : GridTilesModeNew
     public override void DownObject()
     {
         var tile = controller.world.GetActiveTile(
-            controller.hoverWorldPosition.x, 
-            controller.hoverWorldPosition.y, 
+            controller.hoverWorldPosition.x,
+            controller.hoverWorldPosition.y,
             out int index);
         HandleSelectionTypes(tile, index, controller.hoverWorldPosition);
     }

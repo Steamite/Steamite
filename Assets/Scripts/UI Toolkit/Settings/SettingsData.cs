@@ -16,7 +16,7 @@ namespace Settings
         public bool LimitedFPS;// { get; set; }
         public int MaxFPS;// { get; set; }
         public FullScreenMode fullScreenMode;// { get; set; }
-        
+
         public int Width;// { get; set; }
         public int Height;// { get; set; }
 

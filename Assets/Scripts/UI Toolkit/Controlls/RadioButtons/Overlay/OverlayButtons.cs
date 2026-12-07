@@ -1,7 +1,4 @@
 ﻿using AbstractControls;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using UnityEngine.UIElements;
 
 [UxmlElement]

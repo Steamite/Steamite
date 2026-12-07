@@ -1,10 +1,4 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
-
-public class StabilityOverlay : GridTileOverlay, IAfterLoad 
+﻿public class StabilityOverlay : GridTileOverlay, IAfterLoad
 {
     public float MaxIntegrity { private set; get; }
 

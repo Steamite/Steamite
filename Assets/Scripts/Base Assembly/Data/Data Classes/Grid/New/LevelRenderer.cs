@@ -1,8 +1,5 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World;
-using System;
 using System.Collections.Generic;
-using Unity.Collections;
-using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -43,13 +40,13 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
         [SerializeField] int2 cameraChunkSize;
 
         [SerializeField] MonoBehaviour linker;
-        
+
 
         public void Awake()
         {
             enabled = false;
         }
-        
+
         public ICustomRenderer GetCustomRenderer(int index) => customRenderers[index];
 
         public void Init(GridWorld world)
@@ -74,13 +71,13 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             }
         }
 
-/*        private void Update()
-        {
-            foreach (var item in customRenderers)
-            {
-                item.Render(cameraPosition, cameraChunkSize);
-            }
-        }*/
+        /*        private void Update()
+                {
+                    foreach (var item in customRenderers)
+                    {
+                        item.Render(cameraPosition, cameraChunkSize);
+                    }
+                }*/
 
         readonly List<ICustomRenderer> customRenderers = new();
         /*public void AddRenderer(ICustomRenderer renderer)

@@ -4,15 +4,13 @@ using System.Linq;
 using Unity.Properties;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.SocialPlatforms;
-using UnityEngine.UI;
 /// <summary>Util class for managment of each different level.</summary>
 [RequireComponent(typeof(Stability))]
 public class GroundLevel : MonoBehaviour, IUpdatable
 {
     #region Variables
     /// <summary>grid witdth(x)</summary>
-    [Header("Grid")] 
+    [Header("Grid")]
     public int width = 21;
     /// <summary>grid height(y)</summary>
     public int height = 21;
@@ -78,7 +76,7 @@ public class GroundLevel : MonoBehaviour, IUpdatable
 
     void SetGridColor(Vector3Int vec)
     {
-        
+
         switch (grid[vec.x, vec.z].TileBase)
         {
             case Rock:
@@ -158,7 +156,7 @@ public class GroundLevel : MonoBehaviour, IUpdatable
         if (!CheckBounds(x, y))
         {
             Debug.LogError($"(Set)Index outside of grid bounds, x: {x}, y :{y}.");
-            return; 
+            return;
         }
 
         if (isPipe)
@@ -174,14 +172,14 @@ public class GroundLevel : MonoBehaviour, IUpdatable
                     Destroy(prevRoad.gameObject);
                 stability.ChangeStability(rock, true);
                 break;
-/*
-            case Road road:
-                ClickableObject prev = grid[x, y].TileBase;
-                if (prev is Rock)
-                {
-                    UpdateEffects();
-                }
-                break;*/
+                /*
+                            case Road road:
+                                ClickableObject prev = grid[x, y].TileBase;
+                                if (prev is Rock)
+                                {
+                                    UpdateEffects();
+                                }
+                                break;*/
         }
 
         grid[x, y].TileBase = clickable;
@@ -202,7 +200,7 @@ public class GroundLevel : MonoBehaviour, IUpdatable
 
     public bool ChangeGridStability(int x, int y, int change, bool add)
     {
-        if(CheckBounds(x, y))
+        if (CheckBounds(x, y))
         {
             if (add)
                 grid[x, y].IncreaseStability(change);
@@ -214,7 +212,7 @@ public class GroundLevel : MonoBehaviour, IUpdatable
         return false;
     }
 
-    
+
 
     void UpdateEffects()
     {
@@ -226,7 +224,7 @@ public class GroundLevel : MonoBehaviour, IUpdatable
 
 
 
-    
+
 
 
     /// <summary>

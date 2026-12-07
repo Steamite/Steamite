@@ -1,8 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
-using System;
 using Unity.Collections;
 using Unity.Mathematics;
-using UnityEngine.UIElements;
 
 
 /// <summary>
@@ -78,7 +76,7 @@ public static class Recalculation
         levelIndex = global / levelGrid;
 
         return LocalIndexFromWorldIndex(
-            global % levelGrid, 
+            global % levelGrid,
             levelArray[levelIndex].offsetsScaled,
             levelArray[levelIndex].dimensionsScaled);
     }
@@ -121,20 +119,20 @@ public static class Recalculation
     /// <param name="level">dsa</param>
     /// <param name="rot"></param>
     /// <returns></returns>
-    public static uint BuildingPosFromPos(int pos, int level, int rot) 
+    public static uint BuildingPosFromPos(int pos, int level, int rot)
         => BuildingPosFromPos(new int2(pos, pos), level, rot);
-    
+
     /// <inheritdoc cref="BuildingPosFromPos(int, int, int)"/>
     public static uint BuildingPosFromPos(int2 pos, int level, int rot) => (uint)(
         (pos.x & 0x3FF) |
         ((pos.y & 0x3FF) << 10) |
         ((level & 0x7) << 20) |
         ((rot & 0x3) << 23));
-    
+
     public static int2 WorldPosFromBuildingPos(uint packedPos, out int level, out int rot)
     {
         level = (int)(packedPos >> 20) & 0x7;
-        rot =   (int)(packedPos >> 23) & 0x3;
+        rot = (int)(packedPos >> 23) & 0x3;
         return new int2((int)packedPos & 0x3FF, (int)((packedPos >> 10) & 0x3FF));
     }
 

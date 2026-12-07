@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
-using static UnityEngine.Analytics.IAnalytic;
 
 namespace Assets.Scripts.Editor.New.Resources
 {
@@ -32,11 +28,11 @@ namespace Assets.Scripts.Editor.New.Resources
                 //bindingPath = nameof(MoneyNew.resource)
             });
 
-            Add(cost = new() 
-            { 
-              //  bindingPath = nameof(MoneyNew.moneyCost)
+            Add(cost = new()
+            {
+                //  bindingPath = nameof(MoneyNew.moneyCost)
             });
-            
+
         }
 
         SerializedProperty resourceProp;

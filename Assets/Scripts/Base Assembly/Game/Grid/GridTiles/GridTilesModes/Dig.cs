@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Dig : GridTilesMode
 {
@@ -47,7 +44,7 @@ public class Dig : GridTilesMode
 
     public override void UpObject()
     {
-        if(gridTiles.ActiveObject is Rock rock)
+        if (gridTiles.ActiveObject is Rock rock)
         {
             gridTiles.DigMark(rock);
             gridTiles.Drag = false;

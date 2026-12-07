@@ -1,6 +1,5 @@
 using InfoWindowElements;
 using Outposts;
-using System.Linq;
 using TradeWindowElements;
 using UnityEngine;
 using UnityEngine.UIElements;

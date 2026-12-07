@@ -1,10 +1,8 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Systems.Buildings;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
@@ -25,7 +23,7 @@ public partial class MapGenNew : MonoBehaviour
 
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();
         buildings.Add(TestBuilding(constructionPos, 0, storageInventory));
-        
+
         constructionPos.y -= 10;
         buildings.Add(TestConstruction(constructionPos, 0, 2, wrappers, true, 2));
 
@@ -38,7 +36,7 @@ public partial class MapGenNew : MonoBehaviour
 
         _width = levelDimensions.sizes[1] * chunkSize;
         centerPos = (_width / 2) - 1;
-        
+
         constructionPos.x = centerPos;
         constructionPos.y = centerPos;
 
@@ -102,4 +100,4 @@ public partial class MapGenNew : MonoBehaviour
             wrappers[meshIndex].FillCost(fill).ToList(),
             true);
     }
-    }
+}

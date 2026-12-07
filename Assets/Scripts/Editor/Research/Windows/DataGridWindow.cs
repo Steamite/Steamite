@@ -1,8 +1,6 @@
 using Assets.Scripts.Editor.Research.Windows;
 using System;
-using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 public class DataGridWindow<CATEG_TYPE, DATA_TYPE> : CategoryWindow<CATEG_TYPE, DATA_TYPE>
@@ -110,7 +108,7 @@ public class DataGridWindow<CATEG_TYPE, DATA_TYPE> : CategoryWindow<CATEG_TYPE, 
             name = "description",
             title = "Descr",
             width = 200,
-            makeCell = () => new TextField() { multiline = true},
+            makeCell = () => new TextField() { multiline = true },
             bindCell = (el, i) =>
             {
                 TextField field = (TextField)el;

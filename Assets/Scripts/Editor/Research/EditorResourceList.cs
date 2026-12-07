@@ -1,11 +1,7 @@
-﻿using InfoWindowElements;
-using System;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Editor.Research
@@ -32,7 +28,7 @@ namespace Assets.Scripts.Editor.Research
         {
             SerializedProperty types = property.FindPropertyRelative(nameof(Resource.types));
             types.InsertArrayElementAtIndex(types.arraySize);
-            types.GetArrayElementAtIndex(types.arraySize-1).managedReferenceValue = ResFluidTypes.None;
+            types.GetArrayElementAtIndex(types.arraySize - 1).managedReferenceValue = ResFluidTypes.None;
 
             SerializedProperty ammounts = property.FindPropertyRelative(nameof(Resource.ammounts));
             ammounts.InsertArrayElementAtIndex(ammounts.arraySize);
@@ -78,13 +74,13 @@ namespace Assets.Scripts.Editor.Research
                 },
                 choices = ResFluidTypes.GetResNamesList()
             };
-           
 
-            IntegerField integerField = new() 
+
+            IntegerField integerField = new()
             {
-                style = 
-                { 
-                    flexGrow = 1 
+                style =
+                {
+                    flexGrow = 1
                 }
             };
             visualElement.Add(dropField);

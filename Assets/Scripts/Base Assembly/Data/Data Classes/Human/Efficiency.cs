@@ -59,7 +59,7 @@ public class Efficiency
         EfficiencyMod mod = modifiers.FirstOrDefault(q => q.modType == _modType);
         if (mod != null)
         {
-            if(state == 0)
+            if (state == 0)
             {
                 modifiers.Remove(mod);
                 CalculateEfficiecy();

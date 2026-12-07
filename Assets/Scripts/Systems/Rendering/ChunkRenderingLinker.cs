@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Rendering;
-using Pathing;
 using System;
 using Unity.Collections;
 using Unity.Entities;
@@ -39,7 +38,7 @@ namespace Rendering
 
             int maxSize = world.LargestLevelDimension * LevelComponent.CHUNK_DIMENSIONS;
             CreateTextures(maxSize, levelCount, entityWorld, world);
-            
+
             var renderParams = new RenderParams(worldMaterial)
             {
                 shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On,
@@ -75,7 +74,7 @@ namespace Rendering
 
             world.AttachChange((oldI, newI) =>
             {
-                manager.SetComponentData(cameraEntity, new CameraLevelComponent() { level = newI});
+                manager.SetComponentData(cameraEntity, new CameraLevelComponent() { level = newI });
                 var camPos = manager.GetComponentDataRW<CameraPosition>(cameraEntity);// cameraEntity, new () { level = newI});
                 camPos.ValueRW.CameraMoved = true;
             });
@@ -108,7 +107,7 @@ namespace Rendering
             var manager = entityWorld.EntityManager;
 
             cameraEntity = manager.CreateEntity();
-            manager.AddComponentData<OverlayChangeComponent>(cameraEntity, new() { hasChange = true});
+            manager.AddComponentData<OverlayChangeComponent>(cameraEntity, new() { hasChange = true });
             DynamicBuffer<OverlayComponent> buffer = manager.AddBuffer<OverlayComponent>(cameraEntity);
 
             for (int i = 0; i < levelCount; i++)

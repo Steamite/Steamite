@@ -1,7 +1,5 @@
 ﻿using Levels;
 using System;
-using System.Collections.Generic;
-using System.Text;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
@@ -19,7 +17,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
         SerializedProperty serializedProperty;
         public ModificationControll()
         {
-            nameField = new() { label = "Name"};
+            nameField = new() { label = "Name" };
             Add(nameField);
 
             sizeField = new() { label = "Size" };
@@ -33,7 +31,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
             {
                 headerTitle = "Stats",
                 makeItem = () => new StatRow(),
-                bindItem = (el, i)=>
+                bindItem = (el, i) =>
                 {
                     ((StatRow)el).Open(
                         serializedProperty
@@ -44,7 +42,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
                 allowRemove = true,
                 showAddRemoveFooter = true,
                 showBoundCollectionSize = false,
-                
+
             };
             Add(statList);
 
@@ -63,7 +61,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
                 return;
             }
             style.display = DisplayStyle.Flex;
-            
+
             nameField.BindProperty(serializedProperty.FindPropertyRelative(nameof(BuildingModifications.name)));
             nameField.TrackPropertyValue(serializedProperty, a);
 

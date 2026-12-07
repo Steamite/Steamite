@@ -1,11 +1,6 @@
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans;
 using Grid.New;
-using System.Drawing;
 using Unity.Burst;
 using Unity.Collections;
-using Unity.Entities;
-using UnityEngine;
-using UnityEngine.Rendering;
 
 [BurstCompile]
 public static class RegionChanges
@@ -37,9 +32,9 @@ public static class RegionChanges
 
         int off = level.offsetsScaled;
         int iJump = level.offsetsScaled * 2;
-        int worldIndex = 
-            (levelIndex * size) + 
-            (off * level.dimensionsScaled) + (off * off) * 2 + off; 
+        int worldIndex =
+            (levelIndex * size) +
+            (off * level.dimensionsScaled) + (off * off) * 2 + off;
         //(level.offsetsScaled*level.offsetsScaled) + (level.offsetsScaled * level.offsetsScaled) + level.offsetsScaled;
 
         for (int i = 0; i < len; i++)
@@ -49,7 +44,7 @@ public static class RegionChanges
                 var t = levels[levelIndex].renderGrid[i].TType;
                 bool accessible = t == TileType.Road || t == TileType.PassableBuilding || t == TileType.Elevator;
 
-                if (accessible) 
+                if (accessible)
                 {
                     Join(worldIndex, path, ref pathRegions, worldComponent.offsets, GetNewRegionId(regions));
                 }
@@ -127,8 +122,8 @@ public static class RegionChanges
     }
 
     static void Join(
-        int startPosition, 
-        in NativeArray<short> path, 
+        int startPosition,
+        in NativeArray<short> path,
         ref NativeArray<byte> regions,
         in NativeArray<int> offsets,
         byte regionId)
@@ -139,15 +134,15 @@ public static class RegionChanges
         };
 
         regions[startPosition] = regionId;
-        while(queue.Length > 0)
+        while (queue.Length > 0)
         {
             int worldIndex = queue[0];
-            
+
             queue.RemoveAt(0);
             int p = path[worldIndex];
             for (int i = 0; i < offsets.Length; i++)
             {
-                if((p & 0x1) == 1)
+                if ((p & 0x1) == 1)
                 {
                     int index = worldIndex + offsets[i];
                     if (regions[index] != regionId)

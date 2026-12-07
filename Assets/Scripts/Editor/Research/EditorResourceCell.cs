@@ -1,13 +1,8 @@
 using Assets.Scripts.Editor.Research;
-using InfoWindowElements;
-using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.UIElements;
-using Object = UnityEngine.Object;
 
 [UxmlElement]
 public partial class EditorResourceCell : VisualElement
@@ -24,14 +19,14 @@ public partial class EditorResourceCell : VisualElement
         resourceList = new();
         Add(resourceList);
         focusable = true;
-/*
-        showEmpty = true;
-        unbindItem = UnbindItem;
-        onAdd = Add;
-        onRemove = Remove;
-        allowAdd = true;
-        allowRemove = false;
-        selectionType = SelectionType.Single;*/
+        /*
+                showEmpty = true;
+                unbindItem = UnbindItem;
+                onAdd = Add;
+                onRemove = Remove;
+                allowAdd = true;
+                allowRemove = false;
+                selectionType = SelectionType.Single;*/
 
         #region Capacity Field
         capacityField = new IntegerField("Capacity");
@@ -129,42 +124,42 @@ public partial class EditorResourceCell : VisualElement
     }
     #endregion
     */
-/*
-    #region Value Updates
-    /// <summary>
-    /// Changes the ammount of a given type (<paramref name="evt"/>).
-    /// </summary>
-    /// <param name="evt">Event with the new value and changed element.</param>
-    protected virtual void ChangeType(ChangeEvent<string> evt)
-    {
-        int i = evt.target.GetRowIndex(false);
-        ResourceTypeNew t = ResFluidTypes.GetTypeByName(evt.newValue);
-        int j = resource.types.IndexOf(t);
-        if (j > -1 && i != j)
+    /*
+        #region Value Updates
+        /// <summary>
+        /// Changes the ammount of a given type (<paramref name="evt"/>).
+        /// </summary>
+        /// <param name="evt">Event with the new value and changed element.</param>
+        protected virtual void ChangeType(ChangeEvent<string> evt)
         {
-            resource.ammounts[j] += resource.ammounts[i];
-            resource.types.RemoveAt(i);
-            resource.ammounts.RemoveAt(i);
-            itemsSource = ToUIRes(resource);
+            int i = evt.target.GetRowIndex(false);
+            ResourceTypeNew t = ResFluidTypes.GetTypeByName(evt.newValue);
+            int j = resource.types.IndexOf(t);
+            if (j > -1 && i != j)
+            {
+                resource.ammounts[j] += resource.ammounts[i];
+                resource.types.RemoveAt(i);
+                resource.ammounts.RemoveAt(i);
+                itemsSource = ToUIRes(resource);
+            }
+            else
+                resource.types[i] = t;
+            EditorUtility.SetDirty(whatToSave);
         }
-        else
-            resource.types[i] = t;
-        EditorUtility.SetDirty(whatToSave);
-    }
 
 
-    /// <summary>
-    /// Changes the ammount of a given type (<paramref name="evt"/>).
-    /// </summary>
-    /// <param name="evt">Event with the new value and changed element.</param>
-    protected virtual void ChangeVal(ChangeEvent<int> evt)
-    {
-        int i = evt.target.GetRowIndex(false);
-        resource.ammounts[i] = evt.newValue;
-        EditorUtility.SetDirty(whatToSave);
-    }
-    #endregion
-*/
+        /// <summary>
+        /// Changes the ammount of a given type (<paramref name="evt"/>).
+        /// </summary>
+        /// <param name="evt">Event with the new value and changed element.</param>
+        protected virtual void ChangeVal(ChangeEvent<int> evt)
+        {
+            int i = evt.target.GetRowIndex(false);
+            resource.ammounts[i] = evt.newValue;
+            EditorUtility.SetDirty(whatToSave);
+        }
+        #endregion
+    */
 
     public void Unbind()
     {

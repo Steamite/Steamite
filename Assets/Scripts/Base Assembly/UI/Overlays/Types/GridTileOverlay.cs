@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
-using Unity.Collections;
-using UnityEngine;
+﻿using Unity.Collections;
 
 public abstract class GridTileOverlay : BaseOverlay
 {

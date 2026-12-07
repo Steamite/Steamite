@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Burst;
+﻿using Unity.Burst;
 using Unity.Entities;
 
 namespace Assets.Scripts.Systems.Human.JobFind

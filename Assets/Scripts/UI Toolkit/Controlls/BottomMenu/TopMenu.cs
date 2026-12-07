@@ -1,10 +1,4 @@
-﻿
-
-using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
-using UnityEngine.UIElements;
+﻿using UnityEngine.UIElements;
 [UnityEngine.RequireComponent(typeof(TimeDisplay))]
 
 [UnityEngine.RequireComponent(typeof(ResourceDisplay))]

@@ -56,7 +56,7 @@ namespace InfoWindowViews
 
         IProduction building;
         #endregion
-        
+
         #region Constructors
         public ProductionInfo() : base()
         {
@@ -199,9 +199,9 @@ namespace InfoWindowViews
         /// <inheritdoc/>
         public override void Open(object data)
         {
-            if(data is NeedSourceProduction needSource)
+            if (data is NeedSourceProduction needSource)
             {
-                if(needSource.ResourceCost.Sum() + needSource.FluidCost.Sum() == 0)
+                if (needSource.ResourceCost.Sum() + needSource.FluidCost.Sum() == 0)
                 {
                     ToggleElems(false);
                     storageList.Open(needSource);
@@ -216,9 +216,9 @@ namespace InfoWindowViews
             enable = building.Stoped;
             radialElement.Open(data);
 
-            if(data is IResourceProduction production)
+            if (data is IResourceProduction production)
             {
-                if(production.Recipes.Count <= 1)
+                if (production.Recipes.Count <= 1)
                     changeRecipe.style.visibility = Visibility.Hidden;
             }
             else
@@ -228,7 +228,7 @@ namespace InfoWindowViews
 
             DataBinding binding;
 
-            if((building is NeedSourceProduction source && source.Source is Vein) || building is not FluidResProductionBuilding)
+            if ((building is NeedSourceProduction source && source.Source is Vein) || building is not FluidResProductionBuilding)
             {
                 binding = BindingUtil.CreateBinding(nameof(IResourceProduction.ProductionStorage));
                 binding.sourceToUiConverters.AddConverter((ref StorageResource resource) => $"Space\n{resource.ammounts.Sum()}/{resource.capacity}");

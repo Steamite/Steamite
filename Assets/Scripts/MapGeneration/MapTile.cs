@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>Generated data for each map tile.</summary>

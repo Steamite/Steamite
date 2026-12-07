@@ -1,8 +1,5 @@
 ﻿using Grid.New;
 using Rendering;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Burst;
 using Unity.Collections;
 
@@ -23,10 +20,10 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths
         /// <param name="levels"></param>
         [BurstCompile]
         public static void SetTileCreate(
-            int localIndex, 
-            int levelIndex, 
-            in LevelGridTile tile, 
-            ref WorldComponent worldData, 
+            int localIndex,
+            int levelIndex,
+            in LevelGridTile tile,
+            ref WorldComponent worldData,
             in NativeArray<LevelComponent> levels)
         {
             // Affected level

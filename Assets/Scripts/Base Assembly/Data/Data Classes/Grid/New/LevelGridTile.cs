@@ -1,8 +1,4 @@
 ﻿using Buildings;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Burst;
 using Unity.Mathematics;
 
@@ -40,23 +36,23 @@ namespace Grid.New
         public uint otherData;
         public static readonly LevelGridTile OutsideWall = new LevelGridTile((int)TileType.Border, int.MaxValue);
 
-        public static LevelGridTile Wall(half durability, bool hidden = true) => 
+        public static LevelGridTile Wall(half durability, bool hidden = true) =>
             new LevelGridTile(
-                (hidden ? 1 : 0) | (int)TileType.Wall << 1, 
+                (hidden ? 1 : 0) | (int)TileType.Wall << 1,
                 (uint)((durability.value << 16) | durability.value));
-        
-        public static LevelGridTile Wall(int style, int ammount, half durability, bool hidden = true) 
+
+        public static LevelGridTile Wall(int style, int ammount, half durability, bool hidden = true)
             => new LevelGridTile(
                 (hidden ? 1 : 0) | (((int)TileType.Wall & 0xF) << 1) | ((style & 0x7F) << 5) | ((ammount & 0xFFFFF) << 12),
                 (uint)((durability.value << 16) | durability.value));
-        
+
         public static readonly LevelGridTile Road = new LevelGridTile((int)TileType.Road << 1, 0);
 
         public readonly bool Hidden => (hiddenTypeStyleAmount & 1) == 1; // one bit
 
         public readonly int Type => (hiddenTypeStyleAmount >> 1) & 0xF; // 4 bits => 16 types
         public readonly TileType TType => (TileType)((hiddenTypeStyleAmount >> 1) & 0xF); // 4 bits => 16 types
-        
+
         public readonly int Style => (hiddenTypeStyleAmount >> 5) & 0xFF; // 8 bits => 256 styles 
         /// <summary>
         /// points to a building index in the <see cref="WorldBuildings"/>
@@ -94,7 +90,7 @@ namespace Grid.New
         public static LevelGridTile Elevator(int index)
         {
             LevelGridTile tile = new(
-                0 | (((int)TileType.Elevator & 0xF) << 1) | ((index & 0xFFFFF) << 13), 
+                0 | (((int)TileType.Elevator & 0xF) << 1) | ((index & 0xFFFFF) << 13),
                 0);
             return tile;
         }

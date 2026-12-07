@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -91,12 +90,12 @@ public class Cavein
 
         int size = stabilityChanceKeys[index].Size;
         int integrity = stabilityChanceKeys[index].IntegrityGain;
-/*
-        int x = position.x;
-        int y = position.y;*/
+        /*
+                int x = position.x;
+                int y = position.y;*/
 
         RadiusUtil util = new(
-            position, 
+            position,
             size,
             CaveinModifier);
         util.DoRadius();

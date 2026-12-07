@@ -3,8 +3,6 @@ using Assets.Scripts.Systems.Buildings;
 using Levels;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -39,7 +37,7 @@ public class BuildingWrapper : DataObject
     public int selectedLevel;
 #endif
     public Sprite preview;
-    
+
     public BuildingGrid blueprint;
 
     [NonSerialized] public bool unlocked = true;
@@ -97,9 +95,9 @@ public class BuildCategWrapper : DataCategory<BuildingWrapper>
 public class BuildingData : InitializableHolder<BuildCategWrapper, BuildingWrapper>
 {
     [NonSerialized] List<BuildingWrapper> flatWrappers;
-    public List<BuildingWrapper> FlatWrappers 
-    { 
-        get 
+    public List<BuildingWrapper> FlatWrappers
+    {
+        get
         {
             if (flatWrappers == null || flatWrappers.Count == 0)
                 Init();
@@ -112,15 +110,15 @@ public class BuildingData : InitializableHolder<BuildCategWrapper, BuildingWrapp
 #if UNITY_EDITOR
     public new const string EDITOR_PATH = "Assets/Game Data/Research and Building/Build Data.asset";
 #endif
-#endregion
-    
+    #endregion
+
     public override void Init()
     {
         for (int i = 0; i < Categories.Count; i++)
         {
             for (int j = 0; j < Categories[i].Objects.Count; j++)
             {
-                if(Categories[i].Objects[j].blueprint.mesh == null)
+                if (Categories[i].Objects[j].blueprint.mesh == null)
                     Categories[i].Objects[j].blueprint.mesh = defaultMesh;
             }
         }

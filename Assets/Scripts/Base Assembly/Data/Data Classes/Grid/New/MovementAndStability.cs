@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
+﻿namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 {
     public struct MovementAndStabilityData
     {

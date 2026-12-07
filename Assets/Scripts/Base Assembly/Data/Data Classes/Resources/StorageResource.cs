@@ -65,7 +65,7 @@ public class StorageResource : CapacityResource
     public StorageRequest GetRequestByHuman(Human human)
     {
         int index = IndexByHuman(human);
-        if(index == -1)
+        if (index == -1)
         {
             Debug.LogError("No request for this human");
             Debug.DebugBreak();
@@ -189,7 +189,7 @@ public class StorageResource : CapacityResource
         ammounts = resSave.ammounts;
 
         requests = resSave.Requests.Select(q => new StorageRequest(q)).ToList();
-        carrierIDs = resSave.Requests.Select(q=> q.humanId).ToList();
+        carrierIDs = resSave.Requests.Select(q => q.humanId).ToList();
     }
 
     public void Dump()

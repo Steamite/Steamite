@@ -1,9 +1,4 @@
 ﻿using Grid.New;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Text;
-using Unity.Burst;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Jobs;
@@ -12,30 +7,30 @@ using UnityEngine;
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 {
-   
+
     public struct CreateMeshJob : IJobFor
     {
-        static readonly float[] TILE_HEIGHT = 
-        { 
-            1, 
-            1, 
-            0, 
-            1.2f, 
-
-            0.2f, 
-            0, 
-            0, 
+        static readonly float[] TILE_HEIGHT =
+        {
+            1,
+            1,
             0,
-            0, 
-            0, 
-            0 
+            1.2f,
+
+            0.2f,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
         };
 
-        static readonly float2[] UV_MAPPING = 
-        { 
-            new(0.1f, 0.4f), 
-            new(0.1f, 0.6f), 
-            new(0.6f, 0.1f), 
+        static readonly float2[] UV_MAPPING =
+        {
+            new(0.1f, 0.4f),
+            new(0.1f, 0.6f),
+            new(0.6f, 0.1f),
             new(1, 1),
 
             new(1, 1),
@@ -44,7 +39,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             new(0.6f, 0.1f),
             new(0.6f, 0.1f),
             new(0.6f, 0.1f),
-            new(0.6f, 0.1f),  
+            new(0.6f, 0.1f),
             new(0.6f, 0.1f),
             new(0.6f, 0.1f),
         };
@@ -54,10 +49,10 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
 
         [NativeDisableContainerSafetyRestriction]
-        [NativeDisableParallelForRestriction] 
+        [NativeDisableParallelForRestriction]
         internal NativeArray<Vertex> vertexes;
         [NativeDisableContainerSafetyRestriction]
-        [NativeDisableParallelForRestriction] 
+        [NativeDisableParallelForRestriction]
         public NativeArray<int> triangles;
 
         [ReadOnly] public NativeArray<int> vertexOffsets;
@@ -81,14 +76,14 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             LevelGridTile tile = gridData[dataIndex];
             int type = tile.Type;
 
-           /* if (type == (int)TileType.Building)
-                return;*/
+            /* if (type == (int)TileType.Building)
+                 return;*/
 
             int sVertexIndex = vertexOffsets[index];
             int sTriangleIndex = triangleOffsets[index];
 
             if (tile.Hidden)
-                CreateHiddenTile(sVertexIndex, sTriangleIndex, x,y);
+                CreateHiddenTile(sVertexIndex, sTriangleIndex, x, y);
             else
                 CreateTile(dataIndex, sVertexIndex, sTriangleIndex, x, y, type);
             sVertexIndex += 4;
@@ -127,18 +122,18 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
             float2 uvPoint = UV_MAPPING[tileType];
 
-            vertexes[vertexIndex]   = new(new(x,     yHeight, y),       upNormal, uvPoint);
-            vertexes[vertexIndex+1] = new(new(x + 1, yHeight, y),       upNormal, uvPoint);
-            vertexes[vertexIndex+2] = new(new(x,     yHeight, y + 1),   upNormal, uvPoint);
-            vertexes[vertexIndex+3] = new(new(x + 1, yHeight, y + 1),   upNormal, uvPoint);
+            vertexes[vertexIndex] = new(new(x, yHeight, y), upNormal, uvPoint);
+            vertexes[vertexIndex + 1] = new(new(x + 1, yHeight, y), upNormal, uvPoint);
+            vertexes[vertexIndex + 2] = new(new(x, yHeight, y + 1), upNormal, uvPoint);
+            vertexes[vertexIndex + 3] = new(new(x + 1, yHeight, y + 1), upNormal, uvPoint);
 
-            triangles[sTriangleIndex]   = vertexIndex;
-            triangles[sTriangleIndex+1] = vertexIndex + 2;
-            triangles[sTriangleIndex+2] = vertexIndex + 3;
+            triangles[sTriangleIndex] = vertexIndex;
+            triangles[sTriangleIndex + 1] = vertexIndex + 2;
+            triangles[sTriangleIndex + 2] = vertexIndex + 3;
 
-            triangles[sTriangleIndex+3] = vertexIndex;
-            triangles[sTriangleIndex+4] = vertexIndex + 3;
-            triangles[sTriangleIndex+5] = vertexIndex + 1;
+            triangles[sTriangleIndex + 3] = vertexIndex;
+            triangles[sTriangleIndex + 4] = vertexIndex + 3;
+            triangles[sTriangleIndex + 5] = vertexIndex + 1;
         }
 
         #region Walls
@@ -181,11 +176,11 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
         /// <param name="x"></param>
         /// <param name="y"></param>
         void CreateWalls(int index, int dataIndex, int sVertexIndex, int sTriangleIndex, int x, int y)
-        { 
+        {
             for (int i = 0; i < 4; i++)
             {
 
-                if (CheckWall(index, dataIndex, sVertexIndex, sTriangleIndex, x, y, i)) 
+                if (CheckWall(index, dataIndex, sVertexIndex, sTriangleIndex, x, y, i))
                 {
                     sVertexIndex += 4;
                     sTriangleIndex += 6;
@@ -210,7 +205,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
                 vertexes[sVertexIndex + 1] = new Vertex(
                     new(x + offset.c1.x, 0, z + offset.c1.y),
-                    NORMALS[i], 
+                    NORMALS[i],
                     UV_MAPPING[neighbourType]);
 
                 vertexes[sVertexIndex + 2] = new Vertex(
@@ -224,13 +219,13 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
                     UV_MAPPING[neighbourType]);
 
                 // create wall
-                triangles[sTriangleIndex]       = sVertexIndex  + wallTriangle.x;
-                triangles[sTriangleIndex + 1]   = sVertexIndex  + wallTriangle.y;
-                triangles[sTriangleIndex + 2]   = sVertexIndex  + wallTriangle.z;
+                triangles[sTriangleIndex] = sVertexIndex + wallTriangle.x;
+                triangles[sTriangleIndex + 1] = sVertexIndex + wallTriangle.y;
+                triangles[sTriangleIndex + 2] = sVertexIndex + wallTriangle.z;
 
-                triangles[sTriangleIndex + 3]   = sVertexIndex  + wallTriangle.z;
-                triangles[sTriangleIndex + 4]   = sVertexIndex  + wallTriangle.y;
-                triangles[sTriangleIndex + 5]   = sVertexIndex  + wallTriangle.w;
+                triangles[sTriangleIndex + 3] = sVertexIndex + wallTriangle.z;
+                triangles[sTriangleIndex + 4] = sVertexIndex + wallTriangle.y;
+                triangles[sTriangleIndex + 5] = sVertexIndex + wallTriangle.w;
                 return true;
             }
             return false;
@@ -248,7 +243,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
                 return;
 
             CreateThreeOre(sVertexIndex, sTriangleIndex, x, y);
-            
+
             //else
             //CreateRequalOre(style, sVertexIndex, sTriangleIndex, x, y);
         }
@@ -286,7 +281,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
                     new(0.9f, 0));
 
 
-                triangles[triangleIndex]     = vertexIndex;
+                triangles[triangleIndex] = vertexIndex;
                 triangles[triangleIndex + 1] = vertexIndex + 1;
                 triangles[triangleIndex + 2] = vertexIndex + 2;
 
@@ -323,13 +318,13 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             {
                 vertexes[vert++] = new Vertex()
                 {
-                    position = { x = cX + x, y = 1, z = cZ + z},
+                    position = { x = cX + x, y = 1, z = cZ + z },
                     uv = { x = 0.9f, y = 0.1f }
                 };
 
                 vertexes[vert++] = new Vertex()
                 {
-                    position = { x = cX + x, y = 1 + Height, z = cZ + z},
+                    position = { x = cX + x, y = 1 + Height, z = cZ + z },
                     uv = { x = 0.9f, y = 0.1f }
                 };
 
@@ -337,7 +332,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
                 z = x * sin + z * cos;
                 x = tempX;
 
-                if(i < type - 1)
+                if (i < type - 1)
                 {
                     triangles[sTriangleIndex++] = vert - 2;
                     triangles[sTriangleIndex++] = vert - 1;

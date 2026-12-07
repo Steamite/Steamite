@@ -1,18 +1,9 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans;
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
-using Assets.Scripts.Systems.Buildings;
+﻿using Assets.Scripts.Systems.Buildings;
 using Assets.Scripts.Systems.Human.JobFind;
-using Grid.New;
 using Humans;
 using JobFind;
 using Pathing;
-using Unity.Collections;
 using Unity.Entities;
-using Unity.Jobs;
-using Unity.Mathematics;
-using UnityEngine;
-using UnityEngine.LightTransport;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace Assets.Scripts.Systems.Human.Jobs
 {
@@ -57,7 +48,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 RefRW<HumanJobData>,
                 RefRW<PathfindComponent>,
                 RefRW<HumanInventory>,
-                RefRW<RemainingTime>, 
+                RefRW<RemainingTime>,
                 DynamicBuffer<PositionNode>>().WithEntityAccess())
             {
                 var jobType = jobData.ValueRO.jobType;
@@ -70,7 +61,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
                 if (jobType == JobType.Dig)
                 {
-                    if(DoDig(ref worldComponent, levels, overlayBuffers, ref change.ValueRW, jobCancel, ref jobData.ValueRW, ref time.ValueRW))
+                    if (DoDig(ref worldComponent, levels, overlayBuffers, ref change.ValueRW, jobCancel, ref jobData.ValueRW, ref time.ValueRW))
                     {
                         /// cancel the position and get freed in the <see cref="JobCancelSystem.OnUpdate(ref SystemState)"/>
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
@@ -85,12 +76,12 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 }
                 else if (jobType.HasFlag(JobType.Pickup))
                 {
-                    if(Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.buildingInterest, time))
+                    if (Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.buildingInterest, time))
                     {
                         HandleAfterPickup(worldComponent, ref levels, ref jobCancel, ref entryPointLookup, jobData, pathing, nodes, humanEntity);
                     }
                 }
-                else if(jobType.HasFlag(JobType.Supply))
+                else if (jobType.HasFlag(JobType.Supply))
                 {
                     var ent = jobData.ValueRO.buildingInterest;
                     if (jobType.HasFlag(JobType.Construct))

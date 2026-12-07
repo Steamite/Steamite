@@ -1,12 +1,7 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
-using Assets.Scripts.Editor.Columns;
+﻿using Assets.Scripts.Editor.Columns;
 using Assets.Scripts.Editor.Shortcuts;
 using EditorWindows.Windows;
-using NUnit.Framework.Internal;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
@@ -226,7 +221,7 @@ namespace Assets.Scripts.Editor.Buildings.SpecialColumns
                 title = "Range",
                 resizable = true,
                 width = 75,
-                makeCell = () =>  new IntegerField(),
+                makeCell = () => new IntegerField(),
                 bindCell = (el, i) =>
                 {
                     IntegerField field = el as IntegerField;
@@ -270,7 +265,7 @@ namespace Assets.Scripts.Editor.Buildings.SpecialColumns
                     }
                     intField.enabledSelf = true;
 
-                    SerializedProperty prop = 
+                    SerializedProperty prop =
                         building.FindPropertyRelative(
                         nameof(IStabilitySupport.SupportValue)
                         .LowerCamelCase());

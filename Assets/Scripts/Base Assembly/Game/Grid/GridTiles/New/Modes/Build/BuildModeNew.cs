@@ -1,13 +1,10 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World;
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
+﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes;
 using Grid.New;
 using ModesNew;
 using System;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class BuildModeNew : GridTilesModeNew
 {
@@ -26,7 +23,7 @@ public class BuildModeNew : GridTilesModeNew
     {
         base.InitMode(_mouseController);
         buildingRenderer = SceneRefs.World.WorldBuildings.buildingRenderer;
-        
+
         SceneRefs.World.AttachChange(OnLevelChange);
     }
 
@@ -51,7 +48,7 @@ public class BuildModeNew : GridTilesModeNew
         if (tileType < TileType.Road)
         {
             controller.hoverWorldPosition = pos;
-            
+
             return true;
         }
         return false;
@@ -72,7 +69,7 @@ public class BuildModeNew : GridTilesModeNew
             BuildPositionUpdate(controller.hoverWorldPosition);
 
             buildingRenderer.MoveBlueprint(buildingPos);
-            
+
             UpdateEmmissionColor();
         }
     }
@@ -92,7 +89,7 @@ public class BuildModeNew : GridTilesModeNew
 
         if (!BuildingChanges.TestPlacement(wrapper.blueprint, buildingPos, SceneRefs.World.currentLevel))// TestPlacement(size, world))
             return;
-        
+
 
         buildingBlueprint.encodedLocalPosition = buildingPos;
 
@@ -104,8 +101,8 @@ public class BuildModeNew : GridTilesModeNew
             buildingBlueprint);
 
 
-        
-        if(clearBlueprint)
+
+        if (clearBlueprint)
             controller.ChangeSelMode(ControlMode.Nothing);
         else
         {
@@ -113,24 +110,24 @@ public class BuildModeNew : GridTilesModeNew
         }
     }
 
-/*    public bool TestPlacement(int2 size, int2 world)
-    {
-        int originalX = world.x;
-        for (int j = 0; j < size.y; j++)
+    /*    public bool TestPlacement(int2 size, int2 world)
         {
-            for (int i = 0; i < size.x; i++)
+            int originalX = world.x;
+            for (int j = 0; j < size.y; j++)
             {
-                var a = SceneRefs.World.GetActiveTile(world).TType;
-                if (a != TileType.Empty && a != TileType.Road)
-                    return false;
+                for (int i = 0; i < size.x; i++)
+                {
+                    var a = SceneRefs.World.GetActiveTile(world).TType;
+                    if (a != TileType.Empty && a != TileType.Road)
+                        return false;
 
-                world.x++;
+                    world.x++;
+                }
+                world.x = originalX;
+                world.y++;
             }
-            world.x = originalX;
-            world.y++;
-        }
-        return true;
-    }*/
+            return true;
+        }*/
 
     public override void ExitMod()
     {
@@ -157,7 +154,7 @@ public class BuildModeNew : GridTilesModeNew
 
     public void SetBlueprint(short wrapperIndex, int catIndex, int objIndex, BuildingWrapper wrapper)
     {
-        if(wrapperIndex == -1 || wrapperIndex == this.wrapperIndex)
+        if (wrapperIndex == -1 || wrapperIndex == this.wrapperIndex)
         {
             controller.ChangeSelMode(ControlMode.Nothing);
             return;

@@ -1,11 +1,5 @@
-﻿using Assets.Scripts.Systems.Buildings;
-using Humans;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Humans;
 using Unity.Entities;
-using UnityEditor.SceneManagement;
-using UnityEngine;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {

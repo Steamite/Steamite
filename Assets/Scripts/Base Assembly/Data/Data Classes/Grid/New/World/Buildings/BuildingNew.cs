@@ -1,8 +1,6 @@
 ﻿using Assets.Scripts.Systems.Buildings;
 using System;
 using System.Collections.Generic;
-using System.Text;
-using Unity.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings
