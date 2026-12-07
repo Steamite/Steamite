@@ -36,8 +36,10 @@ I wanted to make the game bigger so I'm currently working on a transition to an 
     - production buildings
     - elevators connect only after construction not after
 - [ ] Chunks
-    - remove them after emptying
-    - selection
+    - remove them after emptying - **use a tag to detect the chunk, in after pickup**
+    - selection 
+        - keep a hash map of chunks by position 
+        - test if there is any on the mouse position
 
 - [ ] Trade
 - [ ] Research
@@ -55,13 +57,19 @@ I wanted to make the game bigger so I'm currently working on a transition to an 
 ### Planned additions
 - path interruptions
 - temperature and humidity overlays
-
+- nicer shaders
 
 ![alt text](ReadMeImages/image.png)
 
 ![alt text](<ReadMeImages/Screenshot 2026-10-30 084235.png>)
 
 ![alt text](ReadMeImages/image-1.png)
+
+
+### Tech stack
+- Unity Engine
+- C#
+- ECS
 
 ### Terra
 - Visit the ? button in game for help and testing changes
