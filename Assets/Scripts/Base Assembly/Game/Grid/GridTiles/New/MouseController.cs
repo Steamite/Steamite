@@ -2,6 +2,7 @@
 using Grid.New;
 using JobFind;
 using System.CodeDom;
+using Unity.Hierarchy;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -54,8 +55,7 @@ namespace ModesNew
         public int2 hoverWorldPosition;
         public int hoverLocalIndex;
         public TileType hoverTileType;
-
-        Plane low;
+        
         Plane top;
         public bool isForcedUpdate = true;
 
@@ -96,7 +96,6 @@ namespace ModesNew
             mouseClicker = GetComponent<MouseClicker>();
             mouseClicker.Init(this);
 
-            low = new(Vector3.up, new Vector3(0, lowHeight, 0));
             top = new(Vector3.up, new Vector3(0, topHeight, 0));
 
             ClearHoverMaterial();
@@ -142,11 +141,7 @@ namespace ModesNew
         {
             ray = Camera.main.ScreenPointToRay((Vector2)lastPos);
 
-            if (!top.Raycast(ray, out distance))
-                return;
-
-            activeMode.MouseTrack(distance, lowHeight, low, ray);
-            Debug.Log($"{hoverWorldPosition}");
+            activeMode.MouseTrack(lowHeight, topHeight, ray);
         }
 
 

@@ -1898,7 +1898,6 @@ MonoBehaviour:
   - {fileID: 2100000, guid: dd3fed6aec66e76439d58f3a9573a37a, type: 2}
   - {fileID: 2100000, guid: 166e19725f4ea4c46af762dc0e251d0b, type: 2}
   gridMaterial: {fileID: 2100000, guid: d734ed55235db8044b2f15779ca6e0b6, type: 2}
-  clickedType: 0
   clickedIndex: 0
   obscured: 0
   damageAmmount: 10
@@ -3022,6 +3021,10 @@ PrefabInstance:
     - target: {fileID: 4252037607378417808, guid: f2f6c298de98ee341bc6155977d42d24, type: 3}
       propertyPath: Lens.NearClipPlane
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4319378460532599062, guid: f2f6c298de98ee341bc6155977d42d24, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4319378460532599062, guid: f2f6c298de98ee341bc6155977d42d24, type: 3}
       propertyPath: m_Intensity

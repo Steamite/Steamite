@@ -1,14 +1,24 @@
-﻿using Grid.New;
+﻿using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculations;
+using Grid.New;
+using JobFind;
+using System;
+using System.Net.NetworkInformation;
+using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
 
 public abstract partial class GridTilesModeNew : MonoBehaviour
 {
     [SerializeField] protected Color hoverColor = new(1, 1, 1);
-    Vector3 topPoint;
-    Vector3 endPoint;
-    Ray ray;
+    float3 topPoint;
+    float3 currentFloat;
+    float3 origin;
+    float3 directionNormalized;
 
+    [SerializeField] protected float chunkRadius = 0.4f;
+    float ChunkRadiusSqr => chunkRadius * chunkRadius;
+
+    float3 offsetVal = new(0.5f, 0.3f, 0.5f);
 
     private void OnDrawGizmos()
     {
@@ -16,89 +26,91 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         c.a = 0.5f;
         Gizmos.color = c;
         //Gizmos.DrawCube(new(0, low.distance, 0), new(1000, 0.1f, 1000));
-        Gizmos.DrawLine(ray.origin, topPoint);
+        Gizmos.DrawLine(origin, topPoint);
 
         c = Color.blue;
         c.a = 0.5f;
         Gizmos.color = c;
 
         //Gizmos.DrawCube(new(0, low.distance, 0), new(1000, 0.1f, 1000));
-        Gizmos.DrawLine(topPoint, endPoint);
+        Gizmos.DrawLine(topPoint, currentFloat);
+
+        //Gizmos.DrawWireSphere(offsetVal, chunkRadius);
     }
 
-    public virtual void MouseTrack(float distance, float lowHeight, Plane low, Ray _ray)
+    public virtual void MouseTrack(float highHeight, float lowHeight, Ray ray)
     {
-        int2 pos = new();
+        int2 tileGridPosition = new();
 
-        ray = _ray;
-        topPoint = ray.GetPoint(distance);
-        endPoint = topPoint;
+        origin = ray.origin;
 
-        pos.x = Mathf.FloorToInt(endPoint.x);
-        pos.y = Mathf.FloorToInt(endPoint.z);
+        directionNormalized = ray.direction.normalized;
 
-        var tile = controller.world.GetActiveTile(pos.x, pos.y, out int index);
-        if (CheckTopObstruction(pos, index, tile))
-            return;
+        float mod = (origin.y - lowHeight) / directionNormalized.y;
+        topPoint = origin - directionNormalized * mod;
+        currentFloat = topPoint;
 
-        float3 dir = ray.direction;
+        tileGridPosition.x = Mathf.FloorToInt(currentFloat.x);
+        tileGridPosition.y = Mathf.FloorToInt(currentFloat.z);
 
         int2 step = new(
-            dir.x < 0 ? -1 : 1,
-            dir.z < 0 ? -1 : 1);
+            directionNormalized.x < 0 ? -1 : 1,
+            directionNormalized.z < 0 ? -1 : 1);
         float2 modDir = new(
-            dir.x < 0 ? 0 : 1,
-            dir.z < 0 ? 0 : 1);
+            directionNormalized.x < 0 ? 0 : 1,
+            directionNormalized.z < 0 ? 0 : 1);
 
-        //float step;
-        int2 prevPos;
-        while (true)
+        LevelGridTile tile;
+        int tileLocalIndex;
+
+        int2 prevTileGridPosition;
+        do
         {
-            prevPos = pos;
-            pos = MovePosition(pos, modDir, ref endPoint, dir, step);
-            if (endPoint.y < lowHeight)
-                break;
+            tile = controller.world.GetActiveTile(tileGridPosition.x, tileGridPosition.y, out tileLocalIndex);
 
-            tile = controller.world.GetActiveTile(pos.x, pos.y, out index);
-
-            if (CheckTopObstruction(pos, index, tile))
+            if (CheckTopObstruction(tileGridPosition, tileLocalIndex, tile))
                 return;
 
-            if (CheckMidObstruction(pos, index, tile))
+            if (CheckMidObstruction(tileGridPosition, tileLocalIndex, tile))
                 return;
-        }
+
+            prevTileGridPosition = tileGridPosition;
+            tileGridPosition = MovePosition(tileGridPosition, modDir, ref currentFloat, directionNormalized, step);
+        } while (currentFloat.y > highHeight);
 
         // mark road
         // NewMethod(tile, index, prevPos);
-        FallbackColor(tile, index, prevPos);
+        FallbackColor(tile, tileLocalIndex, prevTileGridPosition);
     }
-    int2 MovePosition(int2 pos, float2 modDir, ref Vector3 endPoint, float3 dir, int2 step)
+    int2 MovePosition(int2 currentTilePos, float2 modDir, ref float3 currentFloat, float3 dir, int2 moveVector)
     {
-        float2 diff;
-        diff.x = pos.x + modDir.x - endPoint.x;
-        diff.y = pos.y + modDir.y - endPoint.z;
+        // distance to the next whole number
+        float2 diff = new(
+            currentTilePos.x + modDir.x - currentFloat.x,
+            currentTilePos.y + modDir.y - currentFloat.z);
 
-        float2 min;
-        min.x = diff.x / dir.x;
-        min.y = diff.y / dir.z;
+        // minimum magnitude needed to reach next tile
+        float2 min = new(
+           diff.x / dir.x,
+           diff.y / dir.z);
 
         if (min.x < min.y)
         {
-            endPoint.x = pos.x + modDir.x;
-            endPoint.y += min.x * dir.y;
-            endPoint.z += min.x * dir.z;
+            currentFloat.x = currentTilePos.x + modDir.x;
+            currentFloat.y += min.x * dir.y;
+            currentFloat.z += min.x * dir.z;
 
-            pos.x += step.x;
+            currentTilePos.x += moveVector.x;
         }
         else
         {
-            endPoint.x += min.y * dir.x;
-            endPoint.y += min.y * dir.y;
-            endPoint.z = pos.y + modDir.y;
+            currentFloat.x += min.y * dir.x;
+            currentFloat.y += min.y * dir.y;
+            currentFloat.z = currentTilePos.y + modDir.y;
 
-            pos.y += step.y;
+            currentTilePos.y += moveVector.y;
         }
-        return pos;
+        return currentTilePos;
     }
 
     protected virtual void FallbackColor(LevelGridTile tile, int index, int2 prevPos)
@@ -122,16 +134,43 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         return false;
     }
 
-    protected virtual bool CheckMidObstruction(int2 pos, int index, LevelGridTile tileType)
+    protected virtual bool CheckMidObstruction(int2 pos, int index, LevelGridTile tile)
     {
-        TileType tile = (TileType)tileType.Type;
-        if (tile == TileType.Road || tile == TileType.Empty)
+        TileType tType = (TileType)tile.Type;
+        if (tType == TileType.Road || tType == TileType.Empty)
         {
-
-            // querry a human/chunk spatial hash table
-
-            //SetMaterial()
+            if(ChunkDetector.ChunkIntersect(origin, directionNormalized, new float3(pos.x, 0, pos.y) + offsetVal, ChunkRadiusSqr))
+            {
+                if (CheckChunk(pos, tile))
+                    return true;
+            }
         }
+        return false;
+    }
+
+
+
+    protected bool CheckChunk(int2 pos, LevelGridTile tile, bool hover = true)
+    {
+        TileType tileType = (TileType)tile.Type;
+        if (tileType == TileType.Road || tileType == TileType.Empty)
+        {
+            int globalPos = Recalculation.GlobalIndexFromGlobalPos(
+                new(pos.x,
+                    controller.world.CurrentLevelIndex,
+                    pos.y),
+                controller.world.GridSizeScaled,
+                controller.world.LargestLevelDimensionScaled);
+
+            if (JobOfferManager.instance.GetChunkAtPosition(globalPos, out float index, out Entity entity))
+            {
+                controller.SetChunkHighlight((int)index, hover, pos);
+                if (!hover)
+                    InfoWindowAdapter.Window.Open(entity, InfoMode.Chunk);
+                return true;
+            }
+        }
+
         return false;
     }
 }

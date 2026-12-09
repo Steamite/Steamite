@@ -9,7 +9,7 @@ namespace Pathing
 
     [BurstCompile]
     [WithPresent(typeof(HumanJobData))]
-    public partial struct PathfindMovingJob : IJobEntity
+    public partial struct MovementJob : IJobEntity
     {
         static readonly float3 offset = new float3(0.5f, 0, 0.5f);
 
@@ -75,7 +75,7 @@ namespace Pathing
             if (GameTime.DeltaTime == 0)
                 return;
 
-            PathfindMovingJob job = new()
+            MovementJob job = new()
             {
             };
             state.Dependency = job.ScheduleParallelByRef(state.Dependency);

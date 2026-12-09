@@ -60,6 +60,11 @@ namespace InfoWindowViews
             StringBuilder textBuilder = new();
             textBuilder.AppendLine(buildComponent.state.ToString());
 
+            textBuilder.AppendLine("Assigned: ");
+            foreach (var item in JobOfferManager.instance.GetAssignedHumans(buildingEntity))
+            {
+                textBuilder.AppendLine($"{item}");
+            }
 
             if (buildComponent.state.HasFlag(BuildingState.WaitingForResources))
             {

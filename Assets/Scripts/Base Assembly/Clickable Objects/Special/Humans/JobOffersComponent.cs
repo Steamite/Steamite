@@ -9,6 +9,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
     {
         public Entity human;
         public JobType type;
+
+        public override string ToString()
+        {
+            return $"{type}: {human.Index}";
+        }
     }
 
     public struct DigAssign

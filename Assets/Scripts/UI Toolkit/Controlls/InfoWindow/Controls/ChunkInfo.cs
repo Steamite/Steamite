@@ -73,14 +73,13 @@ public partial class ChunkInfo : InfoWindowControl
     {
         StringBuilder textBuilder = new();
 
-        textBuilder.AppendLine();
+        textBuilder.AppendLine("Assigned: ");
         foreach (var item in JobOfferManager.instance.GetAssignedHumans(chunkEntity))
         {
-            textBuilder.AppendLine(item.human.Index.ToString());
+            textBuilder.AppendLine($"{item}");
         }
         assigned.text = textBuilder.ToString();
-        
-        
+
         textBuilder.Clear();
         textBuilder.AppendLine("Stored resources (available): ");
         var resourceComponent = manager.GetBuffer<StorageComponent>(chunkEntity);
