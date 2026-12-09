@@ -35,25 +35,29 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
 
                     /// TODO need to add it the construction back to the job list, if the constrction data is not full.
-                    foreach (var ev in s_offers.assignedJobs.GetValuesForKey(item))
+                    foreach (var assignment in s_offers.assignedJobs.GetValuesForKey(item))
                     {
-                        if (ev.type.HasFlag(JobType.Pickup))
+                        if (assignment.type.HasFlag(JobType.Pickup))
                         {
-                            if (FindSource(
-                                humanJobs.GetRefRW(ev.human),
-                                pathfind.GetRefRW(ev.human),
-                                positionNodes[ev.human],
-                                inventory.GetRefRW(ev.human),
+                            if (RelinkChunk(
+                                humanJobs.GetRefRW(assignment.human),
+                                pathfind.GetRefRW(assignment.human),
+                                positionNodes[assignment.human],
+                                inventory.GetRefRW(assignment.human),
                                 posArray,
                                 chunk,
-                                ev.human))
+                                assignment.human))
                             {
-                                Interrupt(ref ecb, humanJobs, remainingTime, pathfind, positionNodes, ev.human);
+                                s_offers.assignedJobs.Add(chunk, assignment);
+                            }
+                            else
+                            {
+                                Interrupt(ref ecb, humanJobs, remainingTime, pathfind, positionNodes, assignment.human);
                             }
                         }
-                        else if (ev.type.HasFlag(JobType.Supply))
+                        else if (assignment.type.HasFlag(JobType.Supply))
                         {
-                            Clear(ref ecb, pathfind, positionNodes, humanJobs, remainingTime, ev.human);
+                            Clear(ref ecb, pathfind, positionNodes, humanJobs, remainingTime, assignment.human);
                         }
                     }
 
@@ -77,7 +81,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             s_cancels.removedBuildigs.Clear();
         }
 
-        static bool FindSource(
+        static bool RelinkChunk(
             RefRW<HumanJobData> job,
             RefRW<PathfindComponent> pathfind,
             DynamicBuffer<PositionNode> nodes,
@@ -95,13 +99,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 /// TODO
                 // find another storage, not implemented now
                 Debug.Log("DAMN, what now ?! Kernel Panic :D");
-                return true;
+                return false;
             }
 
             job.ValueRW.currentInterest = chunk;
             job.ValueRW.targetPosition = des[0];
             job.ValueRW.targetLevel = des[0] / s_world.largestGridSize;
-            return false;
+            return true;
         }
     }
 }

@@ -70,7 +70,7 @@ namespace ModesNew
         [SerializeField] Material[] materials;
         [SerializeField] Material gridMaterial;
         [Header("Clicked Data")]
-        public int clickedType;
+        //public int clickedType;
         public int clickedIndex;
 
         public void AfterLoad()
@@ -200,8 +200,8 @@ namespace ModesNew
 
         public void SetChunkHighlight(int instanceId, bool hover, int2 pos)
         {
+            hoverWorldPosition = pos;
             SetEntityHighlight(instanceId, 2, hover);
-
         }
 
 
@@ -216,7 +216,7 @@ namespace ModesNew
             ClearSelectMaterial(MaterialType.Buildings);
             gridMaterial.SetVector("_SelectionRange", new(0.5f + mod, 0.5f + mod));
             gridMaterial.SetVector("_SelectionPosition", new Vector3(pos.x + 0.5f, 0, pos.y + 0.5f));
-            //gridMaterial.SetColor("_SelectionColor", color);
+            gridMaterial.SetColor("_SelectionColor", color);
 
             hoverWorldPosition = pos;
         }
@@ -310,7 +310,7 @@ namespace ModesNew
         public void DeselectObjects()
         {
             ClearSelectMaterial();
-            clickedType = -1;
+            //clickedType = -1;
             clickedIndex = -1;
         }
 
@@ -351,7 +351,7 @@ namespace ModesNew
             isForcedUpdate = true;
         }
 
-        public void UpdateTileUI(int pos, int level)
+        /*public void UpdateTileUI(int pos, int level)
         {
             // only mode one can select elements
             if (activeModeIndex != 0
@@ -360,7 +360,7 @@ namespace ModesNew
                 return;
 
             ((NothingNew)modes[0]).RefreshDownedTile();
-        }
+        }*/
 
         #region Shift
         public bool isShiftPressed;

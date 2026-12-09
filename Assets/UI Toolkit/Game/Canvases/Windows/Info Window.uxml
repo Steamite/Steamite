@@ -11,6 +11,7 @@
         <engine:VisualElement name="Body" style="flex-grow: 1; justify-content: flex-start; -unity-font-definition: resource(&quot;Fonts &amp; Materials/custom fonts/fonts/OpenSans/OpenSans-Bold&quot;); display: flex; flex-direction: column;">
             <InfoWindowViews.GeneralInfo style="display: none;"/>
             <RockInfo style="display: none;"/>
+            <ChunkInfo style="display: none;"/>
         </engine:VisualElement>
     </engine:VisualElement>
     <engine:VisualElement name="Second-Window-Container" style="flex-grow: 1; position: absolute; align-content: center; align-items: center; width: 0; height: 0; max-width: 0; max-height: 0; min-height: 0; min-width: 0;">

@@ -11,7 +11,8 @@ using UnityEngine.UIElements;
 public partial class ChunkInfo : InfoWindowControl
 {
     Label assigned;
-    ResourceList contains;
+    Label contains;
+    //ResourceList contains;
 
     /*public override void Open(object data)
     {
@@ -33,18 +34,19 @@ public partial class ChunkInfo : InfoWindowControl
     public ChunkInfo()
     {
         // Assigned
-        VisualElement element = new() { name = "Group" };
+        //VisualElement element = new() { name = "Group" };
 
-        VisualElement secElement = new() { name = "Line-Container" }; ;
-        secElement.Add(new Label("Assigned"));
-        secElement.Add(assigned = new Label("Unknown"));
+        //VisualElement secElement = new() { name = "Line-Container" }; ;
+        //secElement.Add(new Label("Assigned"));
+        /*secElement.Add(assigned = new Label("Unknown"));
         element.Add(secElement);
-        Add(element);
+        Add(element);*/
 
         //inventory
-        Add(new Label("Contains") { name = "Resource-Header" });
-        Add(contains = new ResourceList());
-        contains.verticalPadding = 2;
+        Add(assigned = new Label("Assigned") { name = "" });
+        Add(contains = new Label("Contains") { name = "" });
+        /*Add(contains = new ResourceList());
+        contains.verticalPadding = 2;*/
     }
 
 
@@ -71,17 +73,21 @@ public partial class ChunkInfo : InfoWindowControl
     {
         StringBuilder textBuilder = new();
 
+        textBuilder.AppendLine();
+        foreach (var item in JobOfferManager.instance.GetAssignedHumans(chunkEntity))
+        {
+            textBuilder.AppendLine(item.human.Index.ToString());
+        }
+        assigned.text = textBuilder.ToString();
+        
+        
+        textBuilder.Clear();
         textBuilder.AppendLine("Stored resources (available): ");
         var resourceComponent = manager.GetBuffer<StorageComponent>(chunkEntity);
         foreach (var item in resourceComponent)
         {
             textBuilder.AppendLine(item.ToString());
         }
-
-        textBuilder.AppendLine();
-        foreach (var item in JobOfferManager.instance.GetAssignedHumans(chunkEntity))
-        {
-            textBuilder.AppendLine(item.human.Index.ToString());
-        }
+        contains.text = textBuilder.ToString();
     }
 }

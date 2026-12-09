@@ -61,7 +61,7 @@ public class NothingNew : GridTilesModeNew
         return base.CheckMidObstruction(pos, localIndex, tile);
     }
 
-    private bool CheckChunk(int2 pos, LevelGridTile tile)
+    private bool CheckChunk(int2 pos, LevelGridTile tile, bool hover = true)
     {
         TileType tileType = (TileType)tile.Type;
         if (tileType == TileType.Road || tileType == TileType.Empty)
@@ -75,11 +75,9 @@ public class NothingNew : GridTilesModeNew
 
             if (manager.GetChunkAtPosition(globalPos, out float index, out Entity entity))
             {
-
-                controller.SetChunkHighlight((int)index, true, pos);
-
-                //HandleSelectionTypes(tile, localIndex, pos);
-                Debug.Log("hit a chunk");
+                controller.SetChunkHighlight((int)index, hover, pos);
+                if (!hover)
+                    InfoWindowAdapter.Window.Open(entity, InfoMode.Chunk);
                 return true;
             }
         }
@@ -104,21 +102,27 @@ public class NothingNew : GridTilesModeNew
                 controller.SetGridSelectColor(worldPos, selectionColor, 0.0001f);
 
                 controller.clickedWorldPosition = worldPos;
-                controller.clickedType = tile.Type;
+                //controller.clickedType = tile.Type;
                 controller.clickedIndex = localIndex;
                 Debug.Log(tile);
                 break;
             case TileType.Road:
             case TileType.Empty:
                 //InfoWindowAdapter.Window.Open(tile, InfoMode.None);
-
-                controller.SetGridSelectColor(worldPos, selectionColor, -0.0001f);
-
+                if(CheckChunk(worldPos, tile, false))
+                {
+                    controller.clickedIndex = localIndex;
+                }
+                else
+                {
+                    controller.SetGridSelectColor(worldPos, selectionColor, -0.0001f);
+                    InfoWindowAdapter.Window.Close();
+                    //controller.clickedType = tile.Type;
+                    controller.clickedIndex = localIndex;
+                    posSetter.SetPos(worldPos);
+                }
                 controller.clickedWorldPosition = worldPos;
-                controller.clickedType = tile.Type;
-                controller.clickedIndex = localIndex;
 
-                posSetter.SetPos(worldPos);
                 break;
             case TileType.Building:
             case TileType.Elevator:

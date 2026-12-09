@@ -37,7 +37,7 @@ public class InfoWindowAdapter : MonoBehaviour
     public static InfoWindowAdapter Window => instance;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
-    public static void Clear() => instance = null;
+    static void Clear() => instance = null;
 
     IUIInfoWindow realInfoWindow;
     private void Awake()
