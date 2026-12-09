@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Transforms;
 using UnityEngine;
@@ -14,29 +15,30 @@ namespace Assets.Scripts.Systems.Human.JobFind
     [BurstCompile]
     public static class ChunkCreationUtil
     {
-        public static Entity CreateChunk(ref EntityCommandBuffer ecb, JobOffersComponent jobOffers, Entity chunkPrefab, byte type, byte amount, float3 position, int globalPos)
+        public static Entity CreateChunk(
+            ref EntityCommandBuffer ecb, 
+            JobOffersComponent jobOffers, 
+            ref ChunkPrefab chunkPrefab, 
+            byte type, 
+            byte amount, 
+            WorldComponent world, 
+            int globalPos)
         {
-            Entity chunk = ecb.Instantiate(chunkPrefab);
-            ecb.SetComponent(chunk,
-                new LocalToWorld() { Value = Matrix4x4.TRS(position + new float3(0.5f, 0, 0.5f), Quaternion.identity, Vector3.one) });
+            NativeArray<StorageComponent> storage = new(1, Allocator.TempJob);
+            storage[0] = new() { resourceType = type,  amountReal = amount, amountAvailable = amount};
 
-            var storage = ecb.SetBuffer<StorageComponent>(chunk);
-            storage.Add(new() { resourceType = type, amountReal = amount, amountAvailable = amount });
-
-            var entryPoints = ecb.SetBuffer<EntryPoints>(chunk);
-            entryPoints.Add(new() { position = globalPos });
-
-            jobOffers.SourceEntities.Add(type, chunk);
-            jobOffers.cleanpJobs.Add(chunk);
+            Entity chunk = CreateDumpChunk(ref ecb, jobOffers, Entity.Null, ref chunkPrefab, storage, globalPos, world);
+            
+            storage.Dispose();
 
             return chunk;
         }
 
         public static Entity CreateDumpChunk(
-            EntityCommandBuffer ecb,
+            ref EntityCommandBuffer ecb,
             JobOffersComponent jobOffers,
             Entity prevBuilding,
-            Entity chunkPrefab,
+            ref ChunkPrefab chunkPrefab,
             NativeArray<StorageComponent> storageOld,
             int globalPos,
             WorldComponent world)
@@ -54,13 +56,26 @@ namespace Assets.Scripts.Systems.Human.JobFind
             if (!hasResources)
                 return Entity.Null;
 
-            Entity chunk = ecb.Instantiate(chunkPrefab);
+            float id = chunkPrefab.lastId++;
+            
+            ecb.SetComponent(chunkPrefab.prefab,    new EntitySelectionId() { Value = id });
+            ecb.SetComponent(chunkPrefab.top,       new EntitySelectionId() { Value = id });
+            ecb.SetComponent(chunkPrefab.bottom,    new EntitySelectionId() { Value = id });
 
-
+            Entity chunk = ecb.Instantiate(chunkPrefab.prefab);
             int3 pos = Recalculation.GlobalPosFromGlobalIndex(globalPos, world.LargestLevelDimensionScaled, world.largestGridSize);
 
-            ecb.SetComponent(chunk,
-                new LocalToWorld() { Value = Matrix4x4.TRS(pos + new float3(0.5f, 0, 0.5f), Quaternion.identity, Vector3.one) });
+
+            
+            pos.y = 0;
+            ecb.SetComponent(chunk, new LocalTransform() { Position = pos, Scale = 1 });
+            /*ecb.SetComponent(chunk,
+                new LocalToWorld() 
+                { 
+                    Value = Matrix4x4.TRS(pos + new float3(0.5f, 0, 0.5f), 
+                    Quaternion.identity, 
+                    Vector3.one) 
+                });*/
 
             var storage = ecb.SetBuffer<StorageComponent>(chunk);
             foreach (var item in storageOld)
@@ -69,21 +84,26 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 if (item.amountAvailable > 0)
                 {
                     jobOffers.SourceEntities.Add(item.resourceType, chunk);
-                    jobOffers.SourceEntities.Remove(item.resourceType, prevBuilding);
+                    
+                    
+                    if(!prevBuilding.Equals(Entity.Null))
+                        jobOffers.SourceEntities.Remove(item.resourceType, prevBuilding);
                 }
             }
 
             var entryPoints = ecb.SetBuffer<EntryPoints>(chunk);
             entryPoints.Add(new() { position = globalPos });
             jobOffers.cleanpJobs.Add(chunk);
+
+            jobOffers.chunksByPos.Add(globalPos, chunk);
             return chunk;
         }
 
         public static void CreateDumpChunk(
-            EntityCommandBuffer ecb,
+            ref EntityCommandBuffer ecb,
             JobOffersComponent jobOffers,
             Entity prevBuilding,
-            Entity chunkPrefab,
+            ref ChunkPrefab chunkPrefab,
             DynamicBuffer<ConstructionInventory> storageOld,
             int globalPos,
             WorldComponent world)
@@ -99,12 +119,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 });
             }
 
-            CreateDumpChunk(ecb, jobOffers, prevBuilding, chunkPrefab, storages, globalPos, world);
+            CreateDumpChunk(ref ecb, jobOffers, prevBuilding, ref chunkPrefab, storages, globalPos, world);
             storages.Dispose();
         }
 
-        public static void DestroyChunk(EntityCommandBuffer ecb, Entity currentInterest)
+        public static void DestroyChunk(EntityCommandBuffer ecb, Entity currentInterest, int globalPos, JobOffersComponent jobOffers)
         {
+            jobOffers.chunksByPos.Remove(globalPos);
             // chunk destroyed
             ecb.DestroyEntity(currentInterest);
         }

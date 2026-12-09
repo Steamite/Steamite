@@ -4,6 +4,7 @@ using InfoWindowViews;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Entities;
 using UnityEngine;
 using UnityEngine.UIElements;
 /// <summary>
@@ -162,8 +163,10 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
                 activeControl = windowBody.Q<RockInfo>();
                 activeControl.Select(new() { localPosition = (int)dataSource });
                 break;
-
-
+            case InfoMode.Chunk:
+                activeControl = windowBody.Q<ChunkInfo>();
+                activeControl.Select(new() { entity = (Entity)dataSource});
+                break;
             default:
                 Close();
                 break;

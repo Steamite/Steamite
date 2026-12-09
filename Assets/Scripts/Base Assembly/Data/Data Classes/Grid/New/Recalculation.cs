@@ -1,4 +1,5 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
+using System;
 using Unity.Collections;
 using Unity.Mathematics;
 
@@ -66,7 +67,7 @@ public static class Recalculation
         return new(x, y);
     }
 
-    public static int GlobalIndexFromWorldPos(int2 world, int largestLevel)
+    public static int WorldIndexFromWorldPos(int2 world, int largestLevel)
     {
         return world.y * largestLevel + world.x;
     }

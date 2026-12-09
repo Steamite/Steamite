@@ -22,7 +22,7 @@ public static class OverlayChanges
             level.renderGrid[localIndex] = gridTile;
         }
 
-        int worldIndex = Recalculation.GlobalIndexFromWorldPos(world, largestLevel);
+        int worldIndex = Recalculation.WorldIndexFromWorldPos(world, largestLevel);
         if (gridTile.TType == TileType.Road)
         {
             if (entranceCount == 0)

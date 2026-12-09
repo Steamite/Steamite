@@ -8,6 +8,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
     public partial struct JobCancelSystem : ISystem
     {
         private void DestroyBuilding(
+            ref EntityCommandBuffer ecb,
             ComponentLookup<HumanJobData> humanJobs,
             ComponentLookup<RemainingTime> remainingTime,
             ComponentLookup<PathfindComponent> pathfind,
@@ -16,7 +17,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         {
             foreach (var item in s_cancels.removedBuildigs)
             {
-                s_ecb.DestroyEntity(item);
+                ecb.DestroyEntity(item);
 
                 if (s_storages.TryGetBuffer(item, out var storage))
                 {
@@ -24,10 +25,10 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     NativeArray<int> posArray = new NativeArray<int>(1, Allocator.TempJob);
                     posArray[0] = globalPos;
                     var chunk = ChunkCreationUtil.CreateDumpChunk(
-                        s_ecb,
+                        ref ecb,
                         s_offers,
                         item,
-                        chunkPrefab.entity,
+                        ref chunkPrefab.ValueRW,
                         storage.AsNativeArray(),
                         globalPos,
                         s_world);
@@ -47,12 +48,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
                                 chunk,
                                 ev.human))
                             {
-                                Interrupt(humanJobs, remainingTime, pathfind, positionNodes, ev.human);
+                                Interrupt(ref ecb, humanJobs, remainingTime, pathfind, positionNodes, ev.human);
                             }
                         }
                         else if (ev.type.HasFlag(JobType.Supply))
                         {
-                            Clear(pathfind, positionNodes, humanJobs, remainingTime, ev.human);
+                            Clear(ref ecb, pathfind, positionNodes, humanJobs, remainingTime, ev.human);
                         }
                     }
 
@@ -62,10 +63,10 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 {
                     int globalPos = s_entryPoints[item][0].position;
                     ChunkCreationUtil.CreateDumpChunk(
-                        s_ecb,
+                        ref ecb,
                         s_offers,
                         item,
-                        chunkPrefab.entity,
+                        ref chunkPrefab.ValueRW,
                         constructionInventory,
                         globalPos,
                         s_world);

@@ -6,6 +6,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
     public partial struct JobCancelSystem : ISystem
     {
         private static void CancelConstruction(
+            ref EntityCommandBuffer ecb,
             ComponentLookup<HumanJobData> humans,
             ComponentLookup<RemainingTime> times,
             ComponentLookup<PathfindComponent> pathfind,
@@ -29,7 +30,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
                 foreach (var a in s_offers.assignedJobs.GetValuesForKey(item))
                 {
-                    Clear(pathfind, positionNodes, humans, times, a.human);
+                    Clear(ref ecb, pathfind, positionNodes, humans, times, a.human);
                 }
                 s_offers.assignedJobs.Remove(item);
             }

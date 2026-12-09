@@ -30,6 +30,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
         public NativeList<uint> digRegions;
         public NativeList<int> impossibleToDig;
 
+
+        public NativeHashMap<int, Entity> chunksByPos;
         /// <summary>
         /// Key is position, entity is Human.
         /// </summary>
@@ -91,6 +93,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 digRegions.Dispose();
             if (impossibleToDig.IsCreated)
                 impossibleToDig.Dispose();
+
+            if (chunksByPos.IsCreated)
+                chunksByPos.Dispose();
 
             if (supplyJobs.IsCreated)
                 supplyJobs.Dispose();

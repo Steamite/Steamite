@@ -33,9 +33,9 @@ public class DeconstructNew : GridTilesModeNew
 
     public override void DownObject()
     {
-        if (controller.hoverObjectType < TileType.Building)
+        if (controller.hoverTileType < TileType.Building)
             return;
-        SceneRefs.World.WorldBuildings.RemoveBuilding(controller.hoverObjectIndex);
+        SceneRefs.World.WorldBuildings.RemoveBuilding(controller.hoverLocalIndex);
         controller.RefreshHover();
     }
 }

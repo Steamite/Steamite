@@ -1813,6 +1813,7 @@ MonoBehaviour:
   cursorOffset: {x: 0, y: 0}
   ToggleMod: 0
   selectionColor: {r: 1, g: 0, b: 0, a: 0.77254903}
+  manager: {fileID: 1587689418}
 --- !u!114 &971749950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1889,8 +1890,8 @@ MonoBehaviour:
   hoverWorldPosition:
     x: 0
     y: 0
-  hoverObjectIndex: 0
-  hoverObjectType: 0
+  hoverLocalIndex: 0
+  hoverTileType: 0
   isForcedUpdate: 1
   materials:
   - {fileID: 2100000, guid: d734ed55235db8044b2f15779ca6e0b6, type: 2}

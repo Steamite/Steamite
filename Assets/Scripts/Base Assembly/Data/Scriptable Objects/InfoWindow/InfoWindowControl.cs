@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 public struct SelectionData
 {
     public int localPosition;
-    public Entity entityId;
+    public Entity entity;
 }
 
 public abstract class InfoWindowControl : VisualElement, IUIElement

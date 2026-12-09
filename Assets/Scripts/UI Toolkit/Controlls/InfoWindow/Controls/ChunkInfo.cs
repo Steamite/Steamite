@@ -1,5 +1,10 @@
 using InfoWindowElements;
+using JobFind;
+using NUnit.Framework.Interfaces;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using Unity.Entities;
 using UnityEngine.UIElements;
 
 [UxmlElement]
@@ -8,7 +13,7 @@ public partial class ChunkInfo : InfoWindowControl
     Label assigned;
     ResourceList contains;
 
-    public override void Open(object data)
+    /*public override void Open(object data)
     {
         // Assigned Binding
         DataBinding binding = BindingUtil.CreateBinding(nameof(Chunk.LocalRes));
@@ -20,7 +25,11 @@ public partial class ChunkInfo : InfoWindowControl
 
         contains.Open(data);
     }
-
+*/
+    public override void Open(object data)
+    {
+        throw new System.NotImplementedException();
+    }
     public ChunkInfo()
     {
         // Assigned
@@ -36,5 +45,43 @@ public partial class ChunkInfo : InfoWindowControl
         Add(new Label("Contains") { name = "Resource-Header" });
         Add(contains = new ResourceList());
         contains.verticalPadding = 2;
+    }
+
+
+    Entity chunkEntity;
+    public override void Select(SelectionData data)
+    {
+        chunkEntity = data.entity;
+        base.Select(data);
+    }
+    
+
+    public override bool Update()
+    {
+        EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+        if (!manager.Exists(chunkEntity))
+            return false;
+
+        UpdateData(ref manager);
+
+        return true;
+    }
+
+    private void UpdateData(ref EntityManager manager)
+    {
+        StringBuilder textBuilder = new();
+
+        textBuilder.AppendLine("Stored resources (available): ");
+        var resourceComponent = manager.GetBuffer<StorageComponent>(chunkEntity);
+        foreach (var item in resourceComponent)
+        {
+            textBuilder.AppendLine(item.ToString());
+        }
+
+        textBuilder.AppendLine();
+        foreach (var item in JobOfferManager.instance.GetAssignedHumans(chunkEntity))
+        {
+            textBuilder.AppendLine(item.human.Index.ToString());
+        }
     }
 }

@@ -5,7 +5,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 {
     public partial struct JobCancelSystem : ISystem
     {
-        private static void CancelDigs(ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes)
+        private static void CancelDigs(ref EntityCommandBuffer ecb, ComponentLookup<HumanJobData> humans, ComponentLookup<RemainingTime> times, ComponentLookup<PathfindComponent> pathfind, BufferLookup<PositionNode> positionNodes)
         {
             foreach (var position in s_cancels.digsToCancel)
             {
@@ -38,7 +38,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
                 if (s_offers.assignedDigJobs.TryGetValue(position, out Entity humanEnt))
                 {
-                    Clear(pathfind, positionNodes, humans, times, humanEnt);
+                    Clear(ref ecb, pathfind, positionNodes, humans, times, humanEnt);
                     s_offers.assignedDigJobs.Remove(position);
                 }
             }

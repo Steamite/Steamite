@@ -1,6 +1,7 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Buildings;
 using Assets.Scripts.Systems.Human.JobFind;
+using System;
 using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Entities;
@@ -92,6 +93,7 @@ namespace JobFind
             {
                 digJobs = new NativeList<int>(50, Allocator.Persistent),
                 digRegions = new NativeList<uint>(50, Allocator.Persistent),
+                chunksByPos = new NativeHashMap<int, Entity>(20, Allocator.Persistent),
                 impossibleToDig = new NativeList<int>(50, Allocator.Persistent),
                 assignedDigJobs = new NativeParallelHashMap<int, Entity>(30, Allocator.Persistent),
 
@@ -134,6 +136,17 @@ namespace JobFind
             return false;
         }
 
+        public NativeParallelMultiHashMap<Entity, HumanAssignment>.Enumerator GetAssignedHumans(Entity target)//, List<Entity> entities)
+        {
+            return offers.assignedJobs.GetValuesForKey(target);
+            /*entities.Clear();
+
+            foreach (var item in offers.assignedJobs.GetValuesForKey(target))
+            {
+                entities.Add(item.human);
+            }*/
+        }
+
         public void AddStorage(byte type, Entity ent)
         {
             offers.SourceEntities.Add(type, ent);
@@ -168,8 +181,18 @@ namespace JobFind
                 RemoveStorageAll(buildEntity, manager.GetBuffer<StorageComponent>(buildEntity));
             }
             cancels.removedBuildigs.Add(buildEntity);
+        }
 
-            //cancels.
+        public bool GetChunkAtPosition(int globalPos, out float instanceId, out Entity entity)
+        {
+            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+            if(offers.chunksByPos.TryGetValue(globalPos, out entity))
+            { 
+                instanceId = manager.GetComponentData<EntitySelectionId>(entity).Value;
+                return true;
+            }
+            instanceId = -1;
+            return false;
         }
     }
 }

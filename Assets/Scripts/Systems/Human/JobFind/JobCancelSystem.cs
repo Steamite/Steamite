@@ -23,8 +23,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         static JobCancelComponent s_cancels;
         static WorldComponent s_world;
         static DynamicBuffer<LevelComponent> s_levelArray;
-        static EntityCommandBuffer s_ecb;
-        static ChunkPrefab chunkPrefab;
+        static RefRW<ChunkPrefab> chunkPrefab;
 
 
         public void OnCreate(ref SystemState state)
@@ -36,7 +35,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
         public void OnUpdate(ref SystemState state)
         {
-            chunkPrefab = SystemAPI.GetSingleton<ChunkPrefab>();
+            chunkPrefab = SystemAPI.GetSingletonRW<ChunkPrefab>();
 
             s_offers = SystemAPI.GetSingleton<JobOffersComponent>();
             s_cancels = SystemAPI.GetSingleton<JobCancelComponent>();
@@ -54,27 +53,27 @@ namespace Assets.Scripts.Systems.Human.JobFind
             s_entryPoints = SystemAPI.GetBufferLookup<EntryPoints>();
 
             var ecbSingleton = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>();
-            s_ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);
+            var ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);
 
             foreach (var item in s_cancels.finishHuman)
             {
-                FreeHuman(humanJobs, remainingTime, pathfind, positionNodes, item);
+                FreeHuman(ref ecb, humanJobs, remainingTime, pathfind, positionNodes, item);
             }
             foreach (var item in s_cancels.cancelHuman)
             {
-                Interrupt(humanJobs, remainingTime, pathfind, positionNodes, item);
+                Interrupt(ref ecb, humanJobs, remainingTime, pathfind, positionNodes, item);
             }
 
-            CancelDigs(humanJobs, remainingTime, pathfind, positionNodes);
-            CancelConstruction(humanJobs, remainingTime, pathfind, positionNodes);
+            CancelDigs(ref ecb, humanJobs, remainingTime, pathfind, positionNodes);
+            CancelConstruction(ref ecb, humanJobs, remainingTime, pathfind, positionNodes);
 
-            DestroyBuilding(humanJobs, remainingTime, pathfind, s_inventories, positionNodes);
+            DestroyBuilding(ref ecb, humanJobs, remainingTime, pathfind, s_inventories, positionNodes);
 
-            if (!s_ecb.IsEmpty)
+            if (!ecb.IsEmpty)
             {
-                s_ecb.Playback(state.EntityManager);
+                ecb.Playback(state.EntityManager);
             }
-            s_ecb.ShouldPlayback = false;
+            ecb.ShouldPlayback = false;
 
             s_cancels.finishHuman.Clear();
             s_cancels.cancelHuman.Clear();
@@ -91,6 +90,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="finishHuman"></param>
         /// <param name="offers"></param>
         static void FreeHuman(
+            ref EntityCommandBuffer ecb,
             ComponentLookup<HumanJobData> humans,
             ComponentLookup<RemainingTime> times,
             ComponentLookup<PathfindComponent> pathfind,
@@ -102,7 +102,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var data = humans[humanEntity];
 
             if (finishHuman.clear)
-                Clear(pathfind, positionNodes, humans, times, humanEntity);
+                Clear(ref ecb, pathfind, positionNodes, humans, times, humanEntity);
 
             var jobType = data.jobType;
             if (jobType == JobType.Free)
@@ -142,7 +142,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="nodes"></param>
         /// <param name="inventory"></param>
         /// <returns>True if a suitable storage is found.</returns>
-        static bool ResourceClear(RefRW<HumanJobData> job, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanInventory> inventory, Entity human)
+        static bool ResourceClear(ref EntityCommandBuffer ecb, RefRW<HumanJobData> job, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanInventory> inventory, Entity human)
         {
             ResourceOrderUtil.UnOrderResource(
                 s_constructions,
@@ -166,12 +166,12 @@ namespace Assets.Scripts.Systems.Human.JobFind
                         s_world.largestGridSize,
                         s_world.LargestLevelDimensionScaled);
                     ChunkCreationUtil.CreateChunk(
-                        ref s_ecb,
+                        ref ecb,
                         s_offers,
-                        chunkPrefab.entity,
+                        ref chunkPrefab.ValueRW,
                         inventory.ValueRO.type,
                         inventory.ValueRO.stored,
-                        roundPos,
+                        s_world,
                         globalPos);
                     inventory.ValueRW.stored = 0;
                 }
@@ -219,6 +219,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="times"></param>
         /// <param name="humanEntity"></param>
         static void Clear(
+            ref EntityCommandBuffer ecb,
             ComponentLookup<PathfindComponent> pathfind,
             BufferLookup<PositionNode> positionNodes,
             ComponentLookup<HumanJobData> humans,
@@ -233,7 +234,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var invent = s_inventories.GetRefRW(humanEntity);
             if (invent.ValueRO.ordered > 0 || invent.ValueRO.stored > 0)
             {
-                if (ResourceClear(humanData, path, nodes, invent, humanEntity))
+                if (ResourceClear(ref ecb, humanData, path, nodes, invent, humanEntity))
                 {
                     return;
                 }
@@ -272,6 +273,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
         #region Interrupt
         static void Interrupt(
+            ref EntityCommandBuffer ecb,
             ComponentLookup<HumanJobData> humans,
             ComponentLookup<RemainingTime> times,
             ComponentLookup<PathfindComponent> pathfind,
@@ -279,7 +281,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             Entity humanEntity)
         {
             var data = humans[humanEntity];
-            Clear(pathfind, positionNodes, humans, times, humanEntity);
+            Clear(ref ecb, pathfind, positionNodes, humans, times, humanEntity);
 
             if (data.jobType == JobType.Free)
                 Debug.LogError("Why - I'm already free!?");
