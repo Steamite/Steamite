@@ -123,11 +123,31 @@ namespace Assets.Scripts.Systems.Human.JobFind
             storages.Dispose();
         }
 
-        public static void DestroyChunk(EntityCommandBuffer ecb, Entity currentInterest, int globalPos, JobOffersComponent jobOffers)
+
+        public static void DestroyChunk(
+            ref EntityCommandBuffer ecb, 
+            Entity currentInterest, 
+            int globalPos, 
+            JobOffersComponent jobOffers)
         {
             jobOffers.chunksByPos.Remove(globalPos);
+            
             // chunk destroyed
             ecb.DestroyEntity(currentInterest);
+        }
+        public static void DestroyChunkIfEmpty(
+            ref EntityCommandBuffer ecb,
+            Entity currentInterest,
+            int globalPos,
+            JobOffersComponent jobOffers,
+            DynamicBuffer<StorageComponent> storage)
+        {
+            foreach (var item in storage)
+            {
+                if (item.amountReal > 0)
+                    return;
+            }
+            DestroyChunk(ref ecb, currentInterest, globalPos, jobOffers);
         }
     }
 }

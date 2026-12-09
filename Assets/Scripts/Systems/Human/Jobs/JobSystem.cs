@@ -78,7 +78,12 @@ namespace Assets.Scripts.Systems.Human.Jobs
                     if (Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.currentInterest, time))
                     {
                         if (SystemAPI.HasComponent<ChunkTag>(jobData.ValueRO.currentInterest))
-                            ChunkCreationUtil.DestroyChunk(ecb, jobData.ValueRO.currentInterest, jobData.ValueRO.targetPosition, jobOffers.ValueRO);
+                            ChunkCreationUtil.DestroyChunkIfEmpty(
+                                ref ecb, 
+                                jobData.ValueRO.currentInterest, 
+                                jobData.ValueRO.targetPosition, 
+                                jobOffers.ValueRO,
+                                storageLookup[jobData.ValueRO.currentInterest]);
 
                         HandleAfterPickup(worldComponent, ref levels, ref jobCancel, ref entryPointLookup, jobData, pathing, nodes, humanEntity);
                     }
