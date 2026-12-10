@@ -37,7 +37,7 @@ public class DigAdmin : GridTilesModeNew
         return true;
     }
 
-    protected override bool CheckMidObstruction(int2 pos, int index, LevelGridTile tileType, ref NativeList<int> visitedChunks)
+    protected override bool CheckMidObstruction(int2 pos, int index, LevelGridTile tileType, ref NativeList<int3> visitedChunks)
     {
         return false;
     }

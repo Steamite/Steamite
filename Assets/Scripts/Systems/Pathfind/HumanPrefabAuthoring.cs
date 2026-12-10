@@ -24,6 +24,7 @@ namespace Pathing
 
                 AddComponent<HumanJobData>(ent, new() { jobType = JobType.Free, currentInterest = Entity.Null, targetPosition = -1, destinationInterest = Entity.Null, targetLevel = -1 });
                 AddComponent<RemainingTime>(ent, new() { remainingTime = 0 });
+                AddComponent<EntitySelectionId>(ent);
                 SetComponentEnabled<RemainingTime>(ent, false);
                 SetComponentEnabled<HumanJobData>(ent, false);
 

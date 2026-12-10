@@ -48,9 +48,9 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculation
             in float3 capsuleCenter, 
             in float rangeSqr, 
             in float heightHalf,
-            out float centerDistance)
+            out float t_Magnitude)
         {
-            centerDistance = float.MaxValue;
+            float t_CenterDistanceSqr = float.MaxValue;
 
             float3 sphereOffset = capsuleCenter - origin;
 
@@ -61,19 +61,22 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculation
             
             // pythagoras theorem 
             float h_DistanceSqr = h_CenterDistanceSqr - (h_Magnitude * h_Magnitude);
+            Debug.Log(h_DistanceSqr);
 
             if (h_DistanceSqr > rangeSqr)
+            {
+                t_Magnitude = 0;
                 return false;
+            }
 
             // Get total distance
-            float t_CenterDistanceSqr = math.dot(sphereOffset, sphereOffset);
-            float t_Magnitude = math.dot(directionNormalized, sphereOffset);
+            //t_CenterDistanceSqr = math.dot(sphereOffset, sphereOffset);
+            t_Magnitude = math.dot(directionNormalized, sphereOffset);
             // Calculate vertical distance from horizontal and vertical
             //float t_VertDist = t_CentDist - h_Distance;
 
-            centerDistance = t_CenterDistanceSqr;
             float dest_y = origin.y + directionNormalized.y * t_Magnitude;
-            return math.abs(capsuleCenter.y - dest_y) < heightHalf;
+            return (dest_y > 0) && (math.abs(capsuleCenter.y - dest_y) < heightHalf);
         }
     }
 }

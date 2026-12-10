@@ -30,7 +30,7 @@ namespace Assets.Scripts.Systems
             HumanPrefab pref = SystemAPI.GetSingleton<HumanPrefab>();
             if (pref.count == 1)
             {
-                CreateHuman(ref buffer, ref pref, pref.pos);
+                CreateHuman(ref buffer, ref pref, pref.pos, 1);
             }
             else
             {
@@ -54,7 +54,7 @@ namespace Assets.Scripts.Systems
                             levels[yPos].dimensionsScaled)]
                         .TType != TileType.Road);
 
-                    CreateHuman(ref buffer, ref pref, new(pos.x, yPos, pos.y));
+                    CreateHuman(ref buffer, ref pref, new(pos.x, yPos, pos.y), i);
                 }
             }
 
@@ -64,9 +64,10 @@ namespace Assets.Scripts.Systems
             Enabled = false;
         }
 
-        private static void CreateHuman(ref EntityCommandBuffer buffer, ref HumanPrefab pref, int3 pos)
+        private static void CreateHuman(ref EntityCommandBuffer buffer, ref HumanPrefab pref, int3 pos, float i)
         {
             var ent = buffer.Instantiate(pref.entity);
+            buffer.SetComponent<EntitySelectionId>(ent, new() { Value = i });
             buffer.SetComponent<PathfindComponent>(ent, new()
             {
                 currentWaypoint = -1,

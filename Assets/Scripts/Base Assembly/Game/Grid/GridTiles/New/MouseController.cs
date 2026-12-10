@@ -1,6 +1,7 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Grid.New;
 using JobFind;
+using System;
 using System.CodeDom;
 using Unity.Hierarchy;
 using Unity.Mathematics;
@@ -159,7 +160,7 @@ namespace ModesNew
             hoverLocalIndex = hoverIndex;
         }
 
-        void SetEntityHighlight(int renderIndex, int type, bool hover)
+        void SetEntityHighlight(float renderIndex, float type, bool hover)
         {
             if (hover)
             {
@@ -193,12 +194,17 @@ namespace ModesNew
             }
         }
 
-        public void SetChunkHighlight(int instanceId, bool hover, int2 pos)
+        public void SetChunkHighlight(float instanceId, bool hover, int2 pos)
         {
             hoverWorldPosition = pos;
             SetEntityHighlight(instanceId, 2, hover);
         }
 
+        public void SetHumanHighlight(float instanceId, bool hover, int2 worldPos)
+        {
+            hoverWorldPosition = worldPos;
+            SetEntityHighlight(instanceId, 3, hover);
+        }
 
         /// <summary>
         /// Grid
@@ -377,6 +383,7 @@ namespace ModesNew
 
         private void ShiftAction(InputAction.CallbackContext obj)
             => isShiftPressed = obj.performed;
+
         #endregion
     }
 }

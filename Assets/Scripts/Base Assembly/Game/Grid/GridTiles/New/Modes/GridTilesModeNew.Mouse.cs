@@ -22,11 +22,11 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
     float3 chunkOffset = new(0.5f, 0.3f, 0.5f);
     float3 humanOffsetFixed = new(0.5f, 0.5f, 0.5f);
-    float humanHeightHalf = 0.3f;
-
-    [SerializeField] protected float humanRadius = 0.3f;
+    
+    [SerializeField] float humanHeightHalf = 0.5f;
+    [SerializeField] protected float humanRadius = 0.4f;
     float HumanRadiusSqr => humanRadius * humanRadius;
-
+    float3 humanPos;
     private void OnDrawGizmos()
     {
         Color c = Color.red;
@@ -41,7 +41,24 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
         //Gizmos.DrawCube(new(0, low.distance, 0), new(1000, 0.1f, 1000));
         Gizmos.DrawLine(topPoint, currentFloat);
+        Gizmos.DrawLine(currentFloat, humanPos);
+        
 
+
+        float3 next = new float3(0, humanHeightHalf, 0);
+        Gizmos.DrawLine(humanPos, humanPos - next);
+        Gizmos.DrawLine(humanPos - next + new float3(0, 0, humanRadius), humanPos - next - new float3(0, 0, humanRadius));
+        Gizmos.DrawLine(humanPos - next + new float3(humanRadius, 0, 0), humanPos - next - new float3(humanRadius, 0, 0));
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(humanPos, humanPos + next);
+        Gizmos.DrawLine(humanPos + next + new float3(0, 0, humanRadius), humanPos + next - new float3(0, 0, humanRadius));
+        Gizmos.DrawLine(humanPos + next + new float3(humanRadius, 0, 0), humanPos + next - new float3(humanRadius, 0, 0));
+
+        Gizmos.color = Color.orange;
+        Gizmos.DrawLine(topPoint + directionNormalized * 3, topPoint);
+
+        //Gizmos.DrawSphere();
         //Gizmos.DrawLine();
         //Gizmos.DrawWireSphere(offsetVal, chunkRadius);
     }
@@ -71,7 +88,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         LevelGridTile tile;
         int tileLocalIndex;
 
-        NativeList<int> visitedChunks = new(18, Allocator.Temp);
+        NativeList<int3> visitedChunks = new(18, Allocator.Temp);
 
 
         bool found = false;
@@ -100,7 +117,8 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
         // mark road
         // NewMethod(tile, index, prevPos);
-        FallbackColor(tile, tileLocalIndex, prevTileGridPosition);
+        if(!found)
+            FallbackColor(tile, tileLocalIndex, prevTileGridPosition);
     }
     int2 MovePosition(int2 currentTilePos, float2 modDir, ref float3 currentFloat, float3 dir, int2 moveVector)
     {
@@ -154,7 +172,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         return false;
     }
 
-    protected virtual bool CheckMidObstruction(int2 worldPos, int index, LevelGridTile tile, ref NativeList<int> visitedChunks)
+    protected virtual bool CheckMidObstruction(int2 worldPos, int index, LevelGridTile tile, ref NativeList<int3> visitedChunks)
     {
         TileType tType = (TileType)tile.Type;
         if (tType == TileType.Road || tType == TileType.Empty)
@@ -170,9 +188,10 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
             if(surroundingHumans.Count > 0)
             {
                 float2 h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
+                Debug.Log("there are humans!");
 
                 bool foundHuman = false;
-                float minDistance = float.MaxValue;
+                float minMagnitude = float.MaxValue;
                 Entity closestHuman = Entity.Null;
                 foreach (var item in surroundingHumans)
                 {
@@ -183,11 +202,12 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
                         item.realPos,
                         HumanRadiusSqr,
                         humanHeightHalf, 
-                        out float centerDistance))
+                        out float magnitude))
                     {
-                        if(centerDistance < minDistance)
+                        if(magnitude < minMagnitude)
                         {
-                            minDistance = centerDistance;
+                            humanPos = item.realPos;//new();
+                            minMagnitude = magnitude;
                             closestHuman = item.humanEntity;
                             foundHuman = true;
                         }
@@ -197,12 +217,10 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
                 surroundingHumans.Dispose();
                 if (foundHuman)
                 {
-                    Debug.Log("hitting human!");
+                    currentFloat = origin + directionNormalized * minMagnitude;
+                    float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(closestHuman).Value;
+                    controller.SetHumanHighlight(id, true, worldPos);
                     return true;
-                }
-                else
-                {
-                    Debug.Log("not now");
                 }
             }
             else

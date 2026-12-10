@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Transforms;
 using UnityEngine;
 
 namespace JobFind
@@ -200,23 +201,26 @@ namespace JobFind
 
         
 
-        public NativeList<HumanHoverPos> GetHumansAround(int2 worldPos, int currentLevelIndex, ref NativeList<int> visitedChunks)
+        public NativeList<HumanHoverPos> GetHumansAround(int2 worldPos, int currentLevelIndex, ref NativeList<int3> visitedChunks)
         {
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
             NativeList<HumanHoverPos> positions = new(5, Allocator.TempJob);
-            for (int i = worldPos.x - 1; i < worldPos.x + 1; i++)
+            for (int i = worldPos.x - 1; i <= worldPos.x + 1; i++)
             {
-                for (int j = worldPos.y - 1; j < worldPos.y + 1; j++)
+                for (int j = worldPos.y - 1; j <= worldPos.y + 1; j++)
                 {
                     int3 testPos = new(i, currentLevelIndex, j);
+                    if (visitedChunks.Contains(testPos))
+                        continue;
+                    visitedChunks.Add(testPos);
+
                     foreach (var item in offers.humanPositions.GetValuesForKey(testPos))
                     {
 
-                        positions.Add(new() 
-                        { 
-                            humanEntity = item, 
-                            realPos = 
-                                manager.GetComponentData<PathfindComponent>(item).position + new float3(0.5f, 0.4f, 0.5f)
+                        positions.Add(new()
+                        {
+                            humanEntity = item,
+                            realPos = manager.GetComponentData<LocalTransform>(item).Position
                         });
                     }
                 }
