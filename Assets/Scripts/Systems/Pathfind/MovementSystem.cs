@@ -1,5 +1,7 @@
-﻿using Humans;
+﻿using Assets.Scripts.Systems.Human.JobFind;
+using Humans;
 using Unity.Burst;
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
@@ -13,6 +15,9 @@ namespace Pathing
     {
         static readonly float3 offset = new float3(0.5f, 0, 0.5f);
 
+        [NativeDisableParallelForRestriction]
+        public NativeParallelMultiHashMap<int3, Entity> humanPosition;
+
         [BurstCompile]
         public void Execute(
             ref PathfindComponent path,
@@ -20,10 +25,14 @@ namespace Pathing
             ref RemainingTime time,
             in DynamicBuffer<PositionNode> nodes,
             EnabledRefRW<RemainingTime> timeEnabled,
-            EnabledRefRO<HumanJobData> jobData)
+            EnabledRefRO<HumanJobData> jobData, 
+            in Entity entity)
         {
             if (path.currentWaypoint == -1 || path.currentWaypoint >= nodes.Length)
+            {
+                humanPosition.Add((int3)math.floor(path.position), entity);
                 return;
+            }
 
             float sp = path.speed * time.remainingTime;
             float maxDistance = sp * sp;// math.pow(path.speed * DeltaTime, 2);
@@ -56,6 +65,7 @@ namespace Pathing
                 dir = math.normalizesafe(dir) * sp;
                 transform.Position += new float3(dir.x, 0, dir.y);
             }
+            humanPosition.Add((int3)math.floor(path.position), entity);
         }
     }
 
@@ -75,8 +85,12 @@ namespace Pathing
             if (GameTime.DeltaTime == 0)
                 return;
 
+            var positions = SystemAPI.GetSingleton<JobOffersComponent>().humanPositions;
+
+            positions.Clear();
             MovementJob job = new()
             {
+                humanPosition = positions
             };
             state.Dependency = job.ScheduleParallelByRef(state.Dependency);
         }

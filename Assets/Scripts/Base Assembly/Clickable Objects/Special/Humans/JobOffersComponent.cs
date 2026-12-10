@@ -2,6 +2,7 @@
 using System;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Mathematics;
 
 namespace Assets.Scripts.Systems.Human.JobFind
 {
@@ -89,6 +90,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// Building to construct (final step)
         /// </summary>
         public NativeList<Entity> constructionJobs;
+        public NativeParallelMultiHashMap<int3, Entity> humanPositions;
 
         public void Dispose()
         {
@@ -124,6 +126,9 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             if (StorageEntities.IsCreated)
                 StorageEntities.Dispose();
+
+            if (humanPositions.IsCreated)
+                humanPositions.Dispose();
 
             if (assignedDigJobs.IsCreated)
                 assignedDigJobs.Dispose();

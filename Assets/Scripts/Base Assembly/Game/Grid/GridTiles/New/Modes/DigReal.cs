@@ -58,7 +58,7 @@ public class DigReal : GridTilesModeNew
         return true;
     }
 
-    protected override bool CheckMidObstruction(int2 pos, int index, LevelGridTile tileType)
+    protected override bool CheckMidObstruction(int2 pos, int index, LevelGridTile tileType, ref NativeList<int> visitedChunks)
     {
         return false;
     }

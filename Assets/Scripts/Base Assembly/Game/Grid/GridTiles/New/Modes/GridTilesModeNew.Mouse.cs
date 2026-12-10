@@ -3,8 +3,10 @@ using Grid.New;
 using JobFind;
 using System;
 using System.Net.NetworkInformation;
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using UnityEditor;
 using UnityEngine;
 
 public abstract partial class GridTilesModeNew : MonoBehaviour
@@ -18,7 +20,12 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
     [SerializeField] protected float chunkRadius = 0.4f;
     float ChunkRadiusSqr => chunkRadius * chunkRadius;
 
-    float3 offsetVal = new(0.5f, 0.3f, 0.5f);
+    float3 chunkOffset = new(0.5f, 0.3f, 0.5f);
+    float3 humanOffsetFixed = new(0.5f, 0.5f, 0.5f);
+    float humanHeightHalf = 0.3f;
+
+    [SerializeField] protected float humanRadius = 0.3f;
+    float HumanRadiusSqr => humanRadius * humanRadius;
 
     private void OnDrawGizmos()
     {
@@ -35,6 +42,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         //Gizmos.DrawCube(new(0, low.distance, 0), new(1000, 0.1f, 1000));
         Gizmos.DrawLine(topPoint, currentFloat);
 
+        //Gizmos.DrawLine();
         //Gizmos.DrawWireSphere(offsetVal, chunkRadius);
     }
 
@@ -63,20 +71,32 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         LevelGridTile tile;
         int tileLocalIndex;
 
-        int2 prevTileGridPosition;
+        NativeList<int> visitedChunks = new(18, Allocator.Temp);
+
+
+        bool found = false;
+        int2 prevTileGridPosition = tileGridPosition;
         do
         {
             tile = controller.world.GetActiveTile(tileGridPosition.x, tileGridPosition.y, out tileLocalIndex);
 
             if (CheckTopObstruction(tileGridPosition, tileLocalIndex, tile))
-                return;
+            {
+                found = true;
+                break;
+            }
 
-            if (CheckMidObstruction(tileGridPosition, tileLocalIndex, tile))
-                return;
+            if (CheckMidObstruction(tileGridPosition, tileLocalIndex, tile, ref visitedChunks))
+            {
+                found = true;
+                break;
+            }
 
             prevTileGridPosition = tileGridPosition;
             tileGridPosition = MovePosition(tileGridPosition, modDir, ref currentFloat, directionNormalized, step);
         } while (currentFloat.y > highHeight);
+        
+        visitedChunks.Dispose();
 
         // mark road
         // NewMethod(tile, index, prevPos);
@@ -134,16 +154,59 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         return false;
     }
 
-    protected virtual bool CheckMidObstruction(int2 pos, int index, LevelGridTile tile)
+    protected virtual bool CheckMidObstruction(int2 worldPos, int index, LevelGridTile tile, ref NativeList<int> visitedChunks)
     {
         TileType tType = (TileType)tile.Type;
         if (tType == TileType.Road || tType == TileType.Empty)
         {
-            if(ChunkDetector.ChunkIntersect(origin, directionNormalized, new float3(pos.x, 0, pos.y) + offsetVal, ChunkRadiusSqr))
+            float3 tileCenter = new float3(worldPos.x, 0, worldPos.y);
+            if (CollisionDetector.ChunkIntersect(origin, directionNormalized, tileCenter + chunkOffset, ChunkRadiusSqr))
             {
-                if (CheckChunk(pos, tile))
+                if (CheckChunk(worldPos, tile))
                     return true;
             }
+
+            var surroundingHumans = JobOfferManager.instance.GetHumansAround(worldPos, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
+            if(surroundingHumans.Count > 0)
+            {
+                float2 h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
+
+                bool foundHuman = false;
+                float minDistance = float.MaxValue;
+                Entity closestHuman = Entity.Null;
+                foreach (var item in surroundingHumans)
+                {
+                    if (CollisionDetector.Cylinder(
+                        origin,
+                        directionNormalized,
+                        h_normalized,
+                        item.realPos,
+                        HumanRadiusSqr,
+                        humanHeightHalf, 
+                        out float centerDistance))
+                    {
+                        if(centerDistance < minDistance)
+                        {
+                            minDistance = centerDistance;
+                            closestHuman = item.humanEntity;
+                            foundHuman = true;
+                        }
+                    }
+
+                }
+                surroundingHumans.Dispose();
+                if (foundHuman)
+                {
+                    Debug.Log("hitting human!");
+                    return true;
+                }
+                else
+                {
+                    Debug.Log("not now");
+                }
+            }
+            else
+                surroundingHumans.Dispose();
         }
         return false;
     }

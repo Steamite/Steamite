@@ -1,4 +1,5 @@
 ﻿using Grid.New;
+using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -36,7 +37,7 @@ public class DigAdmin : GridTilesModeNew
         return true;
     }
 
-    protected override bool CheckMidObstruction(int2 pos, int index, LevelGridTile tileType)
+    protected override bool CheckMidObstruction(int2 pos, int index, LevelGridTile tileType, ref NativeList<int> visitedChunks)
     {
         return false;
     }
