@@ -50,9 +50,19 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculation
             in float heightHalf,
             out float t_Magnitude)
         {
-            float t_CenterDistanceSqr = float.MaxValue;
-
             float3 sphereOffset = capsuleCenter - origin;
+            t_Magnitude = math.dot(directionNormalized, sphereOffset);
+
+            float3 closestPoint = origin + directionNormalized * t_Magnitude;
+
+            float3 t_Dist = capsuleCenter - closestPoint;
+
+            if (math.abs(t_Dist.y) > heightHalf)
+                return false;
+
+            float horizontalDistSqr = (t_Dist.x * t_Dist.x) + (t_Dist.z * t_Dist.z);
+            return horizontalDistSqr < rangeSqr;
+/*
 
             // Check horizontal distance first            
             float2 h_Offset = new(sphereOffset.x, sphereOffset.z);
@@ -71,12 +81,11 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculation
 
             // Get total distance
             //t_CenterDistanceSqr = math.dot(sphereOffset, sphereOffset);
-            t_Magnitude = math.dot(directionNormalized, sphereOffset);
             // Calculate vertical distance from horizontal and vertical
             //float t_VertDist = t_CentDist - h_Distance;
 
             float dest_y = origin.y + directionNormalized.y * t_Magnitude;
-            return (dest_y > 0) && (math.abs(capsuleCenter.y - dest_y) < heightHalf);
+            return (dest_y > 0) && (math.abs(capsuleCenter.y - dest_y) < heightHalf);*/
         }
     }
 }
