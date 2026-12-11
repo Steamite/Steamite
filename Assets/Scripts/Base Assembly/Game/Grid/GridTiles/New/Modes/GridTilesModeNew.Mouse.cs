@@ -3,6 +3,7 @@ using Grid.New;
 using JobFind;
 using System;
 using System.Net.NetworkInformation;
+using System.Text.RegularExpressions;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -16,6 +17,10 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
     float3 currentFloat;
     float3 origin;
     float3 directionNormalized;
+
+    float h_magnitude;
+    float2 h_normalized;
+    float3 h_moved;
 
     [SerializeField] protected float chunkRadius = 0.4f;
     float ChunkRadiusSqr => chunkRadius * chunkRadius;
@@ -40,10 +45,10 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         Gizmos.color = c;
 
         //Gizmos.DrawCube(new(0, low.distance, 0), new(1000, 0.1f, 1000));
-        Gizmos.DrawLine(topPoint, currentFloat);
+        /*Gizmos.DrawLine(topPoint, currentFloat);
         Gizmos.DrawLine(currentFloat, humanPos);
         
-
+*/
 
         float3 next = new float3(0, humanHeightHalf, 0);
         Gizmos.DrawLine(humanPos, humanPos - next);
@@ -56,7 +61,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         Gizmos.DrawLine(humanPos + next + new float3(humanRadius, 0, 0), humanPos + next - new float3(humanRadius, 0, 0));
 
         Gizmos.color = Color.orange;
-        Gizmos.DrawLine(topPoint + directionNormalized * 3, topPoint);
+        Gizmos.DrawLine(origin, origin + h_moved);
 
         //Gizmos.DrawSphere();
         //Gizmos.DrawLine();
@@ -187,41 +192,54 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
             var surroundingHumans = JobOfferManager.instance.GetHumansAround(worldPos, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
             if(surroundingHumans.Count > 0)
             {
-                float2 h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
+                h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
                 Debug.Log("there are humans!");
 
                 bool foundHuman = false;
                 float minMagnitude = float.MaxValue;
+                float min_h_magnitude = 0;
                 Entity closestHuman = Entity.Null;
                 foreach (var item in surroundingHumans)
                 {
-                    if (CollisionDetector.Cylinder(
-                        origin,
-                        directionNormalized,
-                        h_normalized,
-                        item.realPos,
-                        HumanRadiusSqr,
-                        humanHeightHalf, 
-                        out float magnitude))
+                    if (CollisionDetector.Capsule(origin, directionNormalized, item.realPos, humanRadius))
                     {
-                        if(magnitude < minMagnitude)
+                        /*if (CollisionDetector.Cylinder(
+                            origin,
+                            directionNormalized,
+                            h_normalized,
+                            item.realPos,
+                            HumanRadiusSqr,
+                            humanHeightHalf, 
+                            out float magnitude,
+                            out float h_magnitude))
+                        {*/
+                        /*if (magnitude < minMagnitude)
                         {
+                            min_h_magnitude = h_magnitude;
                             humanPos = item.realPos;//new();
                             minMagnitude = magnitude;
+
                             closestHuman = item.humanEntity;
                             foundHuman = true;
-                        }
-                    }
+                        }*/
+                        surroundingHumans.Dispose();
 
+                        float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(item.humanEntity).Value;
+                        controller.SetHumanHighlight(id, true, worldPos);
+                        return true;
+
+                    }
                 }
                 surroundingHumans.Dispose();
-                if (foundHuman)
+                /*if (foundHuman)
                 {
+                    h_moved = new(h_normalized.x * min_h_magnitude, 0, h_normalized.y * min_h_magnitude);
+
                     currentFloat = origin + directionNormalized * minMagnitude;
                     float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(closestHuman).Value;
                     controller.SetHumanHighlight(id, true, worldPos);
                     return true;
-                }
+                }*/
             }
             else
                 surroundingHumans.Dispose();

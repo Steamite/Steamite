@@ -1816,7 +1816,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: BaseAssembly::NothingNew
   hoverColor: {r: 0.5754717, g: 0.5754717, b: 0.5754717, a: 0.7019608}
   chunkRadius: 0.4
-  humanHeightHalf: 0.6
+  humanHeightHalf: 1
   humanRadius: 0.51
   cursor: {fileID: 0}
   cursorOffset: {x: 0, y: 0}
