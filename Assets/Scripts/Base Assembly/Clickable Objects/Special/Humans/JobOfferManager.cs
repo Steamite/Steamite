@@ -216,7 +216,7 @@ namespace JobFind
 
                     foreach (var item in offers.humanPositions.GetValuesForKey(testPos))
                     {
-
+                        //float3 pos = 
                         positions.Add(new()
                         {
                             humanEntity = item,

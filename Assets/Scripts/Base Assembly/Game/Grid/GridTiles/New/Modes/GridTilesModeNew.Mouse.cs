@@ -18,7 +18,8 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
     float3 origin;
     float3 directionNormalized;
 
-    float h_magnitude;
+    float3 spinePosition;
+
     float2 h_normalized;
     float3 h_moved;
 
@@ -28,10 +29,11 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
     float3 chunkOffset = new(0.5f, 0.3f, 0.5f);
     float3 humanOffsetFixed = new(0.5f, 0.5f, 0.5f);
     
-    [SerializeField] float humanHeightHalf = 0.5f;
+    [SerializeField] float humanHeight = 0.5f;
     [SerializeField] protected float humanRadius = 0.4f;
     float HumanRadiusSqr => humanRadius * humanRadius;
     float3 humanPos;
+
     private void OnDrawGizmos()
     {
         Color c = Color.red;
@@ -50,18 +52,33 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         
 */
 
-        float3 next = new float3(0, humanHeightHalf, 0);
-        Gizmos.DrawLine(humanPos, humanPos - next);
-        Gizmos.DrawLine(humanPos - next + new float3(0, 0, humanRadius), humanPos - next - new float3(0, 0, humanRadius));
-        Gizmos.DrawLine(humanPos - next + new float3(humanRadius, 0, 0), humanPos - next - new float3(humanRadius, 0, 0));
+        float3 top = humanPos + new float3(0, humanHeight, 0);
+
+        Gizmos.DrawLine(humanPos, top);
+        Gizmos.DrawLine(humanPos + new float3(0, 0, humanRadius), humanPos - new float3(0, 0, humanRadius));
+        Gizmos.DrawLine(humanPos + new float3(humanRadius, 0, 0), humanPos - new float3(humanRadius, 0, 0));
 
         Gizmos.color = Color.red;
-        Gizmos.DrawLine(humanPos, humanPos + next);
-        Gizmos.DrawLine(humanPos + next + new float3(0, 0, humanRadius), humanPos + next - new float3(0, 0, humanRadius));
-        Gizmos.DrawLine(humanPos + next + new float3(humanRadius, 0, 0), humanPos + next - new float3(humanRadius, 0, 0));
+        Gizmos.DrawLine(top + new float3(0, 0, humanRadius), top - new float3(0, 0, humanRadius));
+        Gizmos.DrawLine(top + new float3(humanRadius, 0, 0), top - new float3(humanRadius, 0, 0));
+
+
 
         Gizmos.color = Color.orange;
         Gizmos.DrawLine(origin, origin + h_moved);
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(spinePosition, 0.08f);
+
+        // Draw the calculated closest point on the ray (Cyan)
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(origin + h_moved, 0.08f);
+
+        // Draw the connecting line between them (Green = hit, Magenta = miss)
+        Gizmos.color = math.distancesq(origin + h_moved, spinePosition) <= humanRadius * humanRadius
+            ? Color.green
+            : Color.magenta;
+        Gizmos.DrawLine(origin + h_moved, spinePosition);
 
         //Gizmos.DrawSphere();
         //Gizmos.DrawLine();
@@ -102,6 +119,8 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         {
             tile = controller.world.GetActiveTile(tileGridPosition.x, tileGridPosition.y, out tileLocalIndex);
 
+            //if(CheckObstructions(tileGridPosition, tileLocalIndex, tile);
+            
             if (CheckTopObstruction(tileGridPosition, tileLocalIndex, tile))
             {
                 found = true;
@@ -201,7 +220,16 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
                 Entity closestHuman = Entity.Null;
                 foreach (var item in surroundingHumans)
                 {
-                    if (CollisionDetector.Capsule(origin, directionNormalized, item.realPos, humanRadius))
+                    float3 pos = new(item.realPos.x, humanRadius, item.realPos.z);
+                    if (CollisionDetector.Capsule(
+                        origin, 
+                        directionNormalized, 
+                        pos,
+                        humanHeight,
+                        humanRadius,
+                        HumanRadiusSqr,
+                        out float magnitude,
+                        out float yDist))
                     {
                         /*if (CollisionDetector.Cylinder(
                             origin,
@@ -215,13 +243,12 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
                         {*/
                         /*if (magnitude < minMagnitude)
                         {
-                            min_h_magnitude = h_magnitude;
-                            humanPos = item.realPos;//new();
-                            minMagnitude = magnitude;
-
-                            closestHuman = item.humanEntity;
-                            foundHuman = true;
                         }*/
+                        humanPos = pos;//new();
+                        spinePosition = humanPos + new float3(0, yDist, 0);
+                        h_moved = directionNormalized * magnitude;
+                        closestHuman = item.humanEntity;
+                        foundHuman = true;
                         surroundingHumans.Dispose();
 
                         float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(item.humanEntity).Value;
