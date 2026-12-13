@@ -3,8 +3,10 @@ using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes;
 using Grid.New;
 using ModesNew;
 using System;
+using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
+
 
 public class BuildModeNew : GridTilesModeNew
 {
@@ -42,17 +44,17 @@ public class BuildModeNew : GridTilesModeNew
 
     public void AttachToWrapperChange(Action<BuildingWrapper> action) => onWrapperChange += action;
 
-    protected override bool CheckTopObstruction(int2 pos, int index, LevelGridTile tile)
+    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
-        TileType tileType = (TileType)tile.Type;
-        if (tileType < TileType.Road)
+        TileType type = tile.TType;
+        if (TestRock(type))
         {
-            controller.hoverWorldPosition = pos;
-
+            controller.hoverWorldPosition = tileGridPosition;
             return true;
         }
         return false;
     }
+
     protected override void FallbackColor(LevelGridTile tile, int index, int2 prevPos)
     {
         controller.hoverWorldPosition = prevPos;

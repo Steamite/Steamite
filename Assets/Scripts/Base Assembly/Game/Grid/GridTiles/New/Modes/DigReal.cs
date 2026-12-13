@@ -1,9 +1,11 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Grid.New;
 using JobFind;
+using System;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 public class DigReal : GridTilesModeNew
 {
@@ -30,37 +32,31 @@ public class DigReal : GridTilesModeNew
         }
     }
 
-    protected override bool CheckTopObstruction(int2 pos, int index, LevelGridTile tile)
+    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
         TileType tileType = tile.TType;
 
         if (tileType == TileType.Wall)
         {
             var world = SceneRefs.World;
-            int worldIndex = world.GetWorldIndex(pos);
+            int worldIndex = world.GetWorldIndex(tileGridPosition);
 
             if (drag)
             {
-                controller.SetGridHoverColor(pos, removing ? RemoveColor : toBeDugColor, tileType, index, 0.0001f);
+                controller.SetGridHoverColor(tileGridPosition, removing ? RemoveColor : toBeDugColor, tileType, tileLocalIndex, 0.0001f);
             }
             else
             {
                 if (SceneRefs.World.currentOverlay.markedTilesGrid.GetBits(worldIndex) == 1)
-                    controller.SetGridHoverColor(pos, RemoveColor, tileType, index, 0.0001f);
+                    controller.SetGridHoverColor(tileGridPosition, RemoveColor, tileType, tileLocalIndex, 0.0001f);
                 else
-                    controller.SetGridHoverColor(pos, toBeDugColor, tileType, index, 0.0001f);
+                    controller.SetGridHoverColor(tileGridPosition, toBeDugColor, tileType, tileLocalIndex, 0.0001f);
             }
-
         }
         else
             return false;
 
         return true;
-    }
-
-    protected override bool CheckMidObstruction(int2 pos, int index, LevelGridTile tileType, ref NativeList<int3> visitedChunks)
-    {
-        return false;
     }
 
     protected override void FallbackColor(LevelGridTile tile, int index, int2 worldPosition)

@@ -1,13 +1,10 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Grid.New;
-using JobFind;
-using System;
-using System.CodeDom;
-using Unity.Hierarchy;
+using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Transforms;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.PlayerSettings;
 
 namespace ModesNew
 {
@@ -120,7 +117,10 @@ namespace ModesNew
                 Mouse.current.position.value,
                 0,
                 maxDim);
-            if (!isForcedUpdate && Mathf.Approximately(mousePos.x, lastPos.x) && Mathf.Approximately(mousePos.y, lastPos.y))
+            if (!isForcedUpdate &&
+                GameTime.ScaleTime == 0 &&
+                Mathf.Approximately(mousePos.x, lastPos.x) && 
+                Mathf.Approximately(mousePos.y, lastPos.y))
                 return;
 
             lastPos = mousePos;
@@ -196,9 +196,10 @@ namespace ModesNew
             SetEntityHighlight(instanceId, 2, hover);
         }
 
-        public void SetHumanHighlight(float instanceId, bool hover, int2 worldPos)
+        public void SetHumanHighlight(float instanceId, bool hover, Entity entity, int2 worldPos)
         {
             hoverWorldPosition = worldPos;
+            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
             SetEntityHighlight(instanceId, 3, hover);
         }
 

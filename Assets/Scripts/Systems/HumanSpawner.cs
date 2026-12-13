@@ -1,4 +1,5 @@
-﻿using Grid.New;
+﻿using Assets.Scripts.Systems.Human.JobFind;
+using Grid.New;
 using Humans;
 using Pathing;
 using Unity.Collections;
@@ -15,6 +16,7 @@ namespace Assets.Scripts.Systems
         {
             RequireForUpdate<HumanPrefab>();
             RequireForUpdate<WorldComponent>();
+            RequireForUpdate<JobOffersComponent>();
         }
 
         protected override void OnUpdate()
@@ -27,10 +29,12 @@ namespace Assets.Scripts.Systems
             // people
             rand = new Unity.Mathematics.Random(1); // Provide seed
 
+            var humanPositions = SystemAPI.GetSingleton<JobOffersComponent>().humanPositions;
+
             HumanPrefab pref = SystemAPI.GetSingleton<HumanPrefab>();
             if (pref.count == 1)
             {
-                CreateHuman(ref buffer, ref pref, pref.pos, 1);
+                CreateHuman(ref buffer, ref pref, pref.pos, 1, humanPositions);
             }
             else
             {
@@ -54,7 +58,7 @@ namespace Assets.Scripts.Systems
                             levels[yPos].dimensionsScaled)]
                         .TType != TileType.Road);
 
-                    CreateHuman(ref buffer, ref pref, new(pos.x, yPos, pos.y), i);
+                    CreateHuman(ref buffer, ref pref, new(pos.x, yPos, pos.y), i, humanPositions);
                 }
             }
 
@@ -64,7 +68,7 @@ namespace Assets.Scripts.Systems
             Enabled = false;
         }
 
-        private static void CreateHuman(ref EntityCommandBuffer buffer, ref HumanPrefab pref, int3 pos, float i)
+        private static void CreateHuman(ref EntityCommandBuffer buffer, ref HumanPrefab pref, int3 pos, float i, NativeParallelMultiHashMap<int3, Entity> humanPositions)
         {
             var ent = buffer.Instantiate(pref.entity);
             buffer.SetComponent<EntitySelectionId>(ent, new() { Value = i });
@@ -80,6 +84,8 @@ namespace Assets.Scripts.Systems
                 Position = pos + new float3(0.5f, 1, 0.5f),
                 Scale = 1
             });
+
+            humanPositions.Add(pos, ent);
         }
     }
 }

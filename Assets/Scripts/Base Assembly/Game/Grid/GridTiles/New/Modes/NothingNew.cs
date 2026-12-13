@@ -2,11 +2,11 @@
 using JobFind;
 using ModesNew;
 using System;
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Rendering;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 [Serializable]
 [MaterialProperty("_MySelectionId")]
@@ -46,19 +46,62 @@ public class NothingNew : GridTilesModeNew
             out int index);
         HandleSelectionTypes(tile, index, controller.hoverWorldPosition);
     }
+    /*
+        Entity hoverEntity;
+        int hoverId;*/
 
-    /*public void RefreshDownedTile()
+    InfoMode lastHoverObject;
+    float entityId;
+    Entity hoverEntity;
+
+    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
-        var tile = controller.world.currentLevel.renderGrid[controller.clickedIndex];
-        HandleSelectionTypes(tile, controller.clickedIndex, controller.clickedWorldPosition);
+        entityId = -1;
+        TileType type = tile.TType;
+
+        if (TestRock(type))
+        {
+            lastHoverObject = InfoMode.Rock;
+            controller.SetGridHoverColor(tileGridPosition, hoverColor, type, tileLocalIndex, 0.001f);
+            return true;
+        }
+
+        if (TestHuman(nextPos.y, type, tileGridPosition, ref visitedChunks, out float humanId, out Entity human))
+        {
+            entityId = humanId;
+            hoverEntity = human;
+
+            lastHoverObject = InfoMode.Human;
+            controller.SetHumanHighlight(humanId, true, human, tileGridPosition);
+            return true;
+        }
+
+        if (TestBuilding(nextPos.y, type))
+        {
+            entityId = tile.Amount;
+            lastHoverObject = InfoMode.Building;
+            controller.SetBuildingHighligh(tileGridPosition, true, tile.Amount);
+            return true;
+        }
+        
+        if(TestChunk(nextPos.y, type, tileGridPosition, out float chunkId, out Entity chunk))
+        {
+            entityId = chunkId;
+            hoverEntity = chunk;
+
+            lastHoverObject = InfoMode.Chunk;
+            controller.SetChunkHighlight(chunkId, true, tileGridPosition);
+            return true;
+        }
+
+        return false;
     }
 
     protected override void FallbackColor(LevelGridTile tile, int index, int2 prevPos)
     {
-        //if (!CheckChunk(prevPos, tile))
+        lastHoverObject = InfoMode.None;
         base.FallbackColor(tile, index, prevPos);
-    }*/
-
+    }
 
     void HandleSelectionTypes(LevelGridTile tile, int localIndex, int2 worldPos)
     {
@@ -76,19 +119,27 @@ public class NothingNew : GridTilesModeNew
                 break;
             case TileType.Road:
             case TileType.Empty:
-                //InfoWindowAdapter.Window.Open(tile, InfoMode.None);
-                if(CheckChunk(worldPos, tile, false))
+                /*if(lastHoverObject == InfoMode.Chunk)
                 {
-                    controller.clickedIndex = localIndex;
+                    controller.clickedIndex = entityId;
+                    controller.SetChunkHighlight(entityId, false, worldPos);
+                }
+                else if(lastHoverObject == InfoMode.Human)
+                {
+                    controller.clickedIndex = localInde
+                }
+
+                if (TestChunk(0, , false))
+                {
                 }
                 else
-                {
+                {*/
                     controller.SetGridSelectColor(worldPos, selectionColor, -0.0001f);
                     InfoWindowAdapter.Window.Close();
                     //controller.clickedType = tile.Type;
                     controller.clickedIndex = localIndex;
                     posSetter.SetPos(worldPos);
-                }
+                //}
                 controller.clickedWorldPosition = worldPos;
 
                 break;
@@ -101,4 +152,5 @@ public class NothingNew : GridTilesModeNew
                 break;
         }
     }
+
 }

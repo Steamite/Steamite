@@ -1,14 +1,15 @@
 ﻿using Grid.New;
+using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 public class DeconstructNew : GridTilesModeNew
 {
-    protected override bool CheckTopObstruction(int2 pos, int index, LevelGridTile tile)
+    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
         TileType tileType = (TileType)tile.Type;
         if (tileType >= TileType.Building)
         {
-            controller.SetBuildingHighligh(pos, true, tile.Amount, hoverColor);
+            controller.SetBuildingHighligh(tileGridPosition, true, tile.Amount, hoverColor);
             return true;
         }
         return false;

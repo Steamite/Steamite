@@ -291,6 +291,8 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
             transform.RotateAround(
                 transform.position,
                 Vector3.up, rotAmmount);
+
+            hasMoved = true;
         }
     }
 
@@ -313,6 +315,7 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
         currentZoom += nextZoom;
 
         childCamera.Translate(0, 0, nextZoom);
+        hasMoved = true;
         /*
         if (zoom > 0 && cam.localPosition.y > minY)
         {

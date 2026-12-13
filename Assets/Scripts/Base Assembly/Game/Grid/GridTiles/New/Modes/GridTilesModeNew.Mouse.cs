@@ -10,6 +10,7 @@ using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine;
 using static UnityEditor.PlayerSettings;
+using static UnityEditor.Progress;
 
 public abstract partial class GridTilesModeNew : MonoBehaviour
 {
@@ -27,14 +28,14 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
     float ChunkRadiusSqr => chunkRadius * chunkRadius;
 
     float3 chunkOffset = new(0.5f, 0.3f, 0.5f);
-    float3 humanOffsetFixed = new(0.5f, 0.5f, 0.5f);
     
     [SerializeField] float humanHeight = 0.5f;
     [SerializeField] protected float humanRadius = 0.4f;
-    float fullHeight => humanHeight + humanRadius * 2;
+    float FullHeight => humanHeight + humanRadius * 2;
 
     float HumanRadiusSqr => humanRadius * humanRadius;
     float3 humanPos;
+
 
     private void OnDrawGizmos()
     {
@@ -128,27 +129,17 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
 
             // Chained if(s) based on the nextPos.y
-
-            if (CheckObstructions(prevTileGridPosition, tileLocalIndex, tile, currentFloat, nextPos, ref visitedChunks))
+            if (CheckObstructions(
+                prevTileGridPosition, 
+                tileLocalIndex, 
+                tile, 
+                nextPos, 
+                ref visitedChunks))
             {
                 found = true;
                 break;
             }
             currentFloat = nextPos;
-/*
-            currentFloat = nextPos;
-
-            if (CheckTopObstruction(prevTileGridPosition, tileLocalIndex, tile))
-            {
-                found = true;
-                break;
-            }
-
-            if (CheckMidObstruction(prevTileGridPosition, tileLocalIndex, tile, ref visitedChunks))
-            {
-                found = true;
-                break;
-            }*/
 
         } while (currentFloat.y > 0);
         
@@ -158,120 +149,13 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
             FallbackColor(tile, tileLocalIndex, prevTileGridPosition);
     }
 
-    protected virtual bool CheckObstructions(
-        int2 tileGridPosition, 
-        int tileLocalIndex, 
-        LevelGridTile tile, 
-        float3 currentFloat, 
-        float3 nextPos, 
-        ref NativeList<int3> visitedChunks)
-    {
-        TileType type = tile.TType;
-        if (type < TileType.Road)
-        {
-            controller.SetGridHoverColor(tileGridPosition, hoverColor, type, tileLocalIndex, 0.0001f);
-            return true;
-        }
-
-        if(nextPos.y <= fullHeight)
-        {
-            if (TestHuman(tileGridPosition, ref visitedChunks))
-                return false;
-        }
-
-
-        if(nextPos.y <= 1)
-        {
-            if (type >= TileType.Building)
-            {
-                controller.SetBuildingHighligh(tileGridPosition, true, tile.Amount, hoverColor);
-                return true;
-            }
-
-        }
-
-        if(nextPos.y <= chunkRadius)
-        {
-            float3 tileCenter = new float3(tileGridPosition.x, 0, tileGridPosition.y) + chunkOffset;
-            if (CollisionDetector.ChunkIntersect(origin, directionNormalized, tileCenter, ChunkRadiusSqr))
-            {
-                if (CheckChunk(tileGridPosition, tile))
-                    return true;
-            }
-        }
-
-        return false;
-    }
-
-    bool TestHuman(int2 tileGridPosition, ref NativeList<int3> visitedChunks)
-    {
-        var surroundingHumans = JobOfferManager.instance.GetHumansAround(tileGridPosition, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
-        if (surroundingHumans.Count > 0)
-        {
-            h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
-            Debug.Log("there are humans!");
-
-            bool foundHuman = false;
-            float minMagnitude = float.MaxValue;
-            float min_h_magnitude = 0;
-            Entity closestHuman = Entity.Null;
-            foreach (var item in surroundingHumans)
-            {
-                float3 pos = new(item.realPos.x, humanRadius, item.realPos.z);
-                if (CollisionDetector.Capsule(
-                    origin,
-                    directionNormalized,
-                    pos,
-                    humanHeight,
-                    humanRadius,
-                    HumanRadiusSqr,
-                    out float magnitude,
-                    out float yDist))
-                {
-                    /*if (CollisionDetector.Cylinder(
-                        origin,
-                        directionNormalized,
-                        h_normalized,
-                        item.realPos,
-                        HumanRadiusSqr,
-                        humanHeightHalf, 
-                        out float magnitude,
-                        out float h_magnitude))
-                    {*/
-                    /*if (magnitude < minMagnitude)
-                    {
-                    }*/
-                    humanPos = pos;//new();
-                    spinePosition = humanPos + new float3(0, yDist, 0);
-                    h_moved = directionNormalized * magnitude;
-                    closestHuman = item.humanEntity;
-                    foundHuman = true;
-                    surroundingHumans.Dispose();
-
-                    float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(item.humanEntity).Value;
-                    controller.SetHumanHighlight(id, true, tileGridPosition);
-                    return true;
-
-                }
-            }
-            surroundingHumans.Dispose();
-            /*if (foundHuman)
-            {
-                h_moved = new(h_normalized.x * min_h_magnitude, 0, h_normalized.y * min_h_magnitude);
-
-                currentFloat = origin + directionNormalized * minMagnitude;
-                float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(closestHuman).Value;
-                controller.SetHumanHighlight(id, true, worldPos);
-                return true;
-            }*/
-        }
-        else
-            surroundingHumans.Dispose();
-
-        return false;
-    }
-
-
+    protected abstract bool CheckObstructions(
+        int2 tileGridPosition,
+        int tileLocalIndex,
+        LevelGridTile tile,
+        float3 nextPos,
+        ref NativeList<int3> visitedChunks);
+    
     int2 MovePosition(int2 currentTilePos, float2 modDir, float3 currentFloat, float3 dir, int2 moveVector, out float3 nextPos)
     {
         // distance to the next whole number
@@ -311,123 +195,102 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         controller.SetGridHoverColor(prevPos, hoverColor, (TileType)tile.Type, index, -0.001f);
     }
 
-    protected virtual bool CheckTopObstruction(int2 pos, int index, LevelGridTile tile)
+    
+    
+    protected bool TestRock(TileType type) => type < (TileType)2;
+
+    protected bool TestBuilding(float yPos, TileType type) => 
+        yPos <= 1 && 
+        type >= TileType.Building;
+
+    protected bool TestHuman(float yPos, TileType type, int2 tileGridPosition, ref NativeList<int3> visitedChunks, out float humanId, out Entity human)
     {
-        TileType tileType = (TileType)tile.Type;
-        if (tileType < TileType.Road)
-        {
-            controller.SetGridHoverColor(pos, hoverColor, tileType, index, 0.0001f);
-            return true;
-        }
-        else if (tileType >= TileType.Building)
-        {
-            controller.SetBuildingHighligh(pos, true, tile.Amount, hoverColor);
-            return true;
-        }
-        return false;
-    }
+        humanId = -1;
+        human = Entity.Null;
 
-    protected virtual bool CheckMidObstruction(int2 worldPos, int index, LevelGridTile tile, ref NativeList<int3> visitedChunks)
-    {
-        TileType tType = (TileType)tile.Type;
-        if (tType == TileType.Road || tType == TileType.Empty)
+        if (yPos > FullHeight || !(type == TileType.Road || type == TileType.Empty || type >= TileType.PassableBuilding))
+            return false;
+
+        var surroundingHumans = JobOfferManager.instance.GetHumansAround(tileGridPosition, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
+        if (surroundingHumans.Count > 0)
         {
-            float3 tileCenter = new float3(worldPos.x, 0, worldPos.y);
-            if (CollisionDetector.ChunkIntersect(origin, directionNormalized, tileCenter + chunkOffset, ChunkRadiusSqr))
+            h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
+
+            bool foundHuman = false;
+            float minMagnitude = float.MaxValue;
+            float min_h_magnitude = 0;
+
+            int minId = int.MaxValue;
+
+            foreach (var item in surroundingHumans)
             {
-                if (CheckChunk(worldPos, tile))
-                    return true;
-            }
+                float3 pos = new(item.realPos.x, humanRadius, item.realPos.z);
+                if (CollisionDetector.Capsule(
+                    origin,
+                    directionNormalized,
+                    pos,
+                    humanHeight,
+                    humanRadius,
+                    HumanRadiusSqr,
 
-            var surroundingHumans = JobOfferManager.instance.GetHumansAround(worldPos, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
-            if(surroundingHumans.Count > 0)
-            {
-                h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
-                Debug.Log("there are humans!");
-
-                bool foundHuman = false;
-                float minMagnitude = float.MaxValue;
-                float min_h_magnitude = 0;
-                Entity closestHuman = Entity.Null;
-                foreach (var item in surroundingHumans)
+                    out float magnitude,
+                    out float yDist))
                 {
-                    float3 pos = new(item.realPos.x, humanRadius, item.realPos.z);
-                    if (CollisionDetector.Capsule(
-                        origin, 
-                        directionNormalized, 
-                        pos,
-                        humanHeight,
-                        humanRadius,
-                        HumanRadiusSqr,
-                        out float magnitude,
-                        out float yDist))
+                    if (magnitude <= minMagnitude)
                     {
-                        /*if (CollisionDetector.Cylinder(
-                            origin,
-                            directionNormalized,
-                            h_normalized,
-                            item.realPos,
-                            HumanRadiusSqr,
-                            humanHeightHalf, 
-                            out float magnitude,
-                            out float h_magnitude))
-                        {*/
-                        /*if (magnitude < minMagnitude)
+                        if (Mathf.Approximately(magnitude, minMagnitude))
                         {
-                        }*/
-                        humanPos = pos;//new();
+                            if (item.humanEntity.Index >= minId)
+                                continue;
+                        }
+
+                        minId = item.humanEntity.Index;
+                        human = item.humanEntity;
+
+                        humanPos = pos;
+                        minMagnitude = magnitude;
+                        
                         spinePosition = humanPos + new float3(0, yDist, 0);
-                        h_moved = directionNormalized * magnitude;
-                        closestHuman = item.humanEntity;
+
                         foundHuman = true;
-                        surroundingHumans.Dispose();
-
-                        float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(item.humanEntity).Value;
-                        controller.SetHumanHighlight(id, true, worldPos);
-                        return true;
-
                     }
                 }
-                surroundingHumans.Dispose();
-                /*if (foundHuman)
-                {
-                    h_moved = new(h_normalized.x * min_h_magnitude, 0, h_normalized.y * min_h_magnitude);
-
-                    currentFloat = origin + directionNormalized * minMagnitude;
-                    float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(closestHuman).Value;
-                    controller.SetHumanHighlight(id, true, worldPos);
-                    return true;
-                }*/
             }
-            else
-                surroundingHumans.Dispose();
-        }
-        return false;
-    }
 
+            surroundingHumans.Dispose();
 
-
-    protected bool CheckChunk(int2 pos, LevelGridTile tile, bool hover = true)
-    {
-        TileType tileType = (TileType)tile.Type;
-        if (tileType == TileType.Road || tileType == TileType.Empty)
-        {
-            int globalPos = Recalculation.GlobalIndexFromGlobalPos(
-                new(pos.x,
-                    controller.world.CurrentLevelIndex,
-                    pos.y),
-                controller.world.GridSizeScaled,
-                controller.world.LargestLevelDimensionScaled);
-
-            if (JobOfferManager.instance.GetChunkAtPosition(globalPos, out float index, out Entity entity))
+            if (foundHuman)
             {
-                controller.SetChunkHighlight((int)index, hover, pos);
-                if (!hover)
-                    InfoWindowAdapter.Window.Open(entity, InfoMode.Chunk);
+                h_moved = new(h_normalized.x * min_h_magnitude, 0, h_normalized.y * min_h_magnitude);
+
+                humanId = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(human).Value;
                 return true;
             }
         }
+        else
+            surroundingHumans.Dispose();
 
         return false;
+    }
+
+    protected bool TestChunk(float yPos, TileType type, int2 tileGridPosition, out float id, out Entity entity)
+    {
+        id = -1;
+        entity = Entity.Null;
+        if (yPos > chunkRadius || !(type == TileType.Road || type == TileType.Empty))
+            return false;
+
+        float3 tileCenter = new float3(tileGridPosition.x, 0, tileGridPosition.y) + chunkOffset;
+        if (!CollisionDetector.ChunkIntersect(origin, directionNormalized, tileCenter, ChunkRadiusSqr))
+            return false;
+        
+        int globalPos = Recalculation.GlobalIndexFromGlobalPos(
+            new(tileGridPosition.x,
+                controller.world.CurrentLevelIndex,
+                tileGridPosition.y),
+            controller.world.GridSizeScaled,
+            controller.world.LargestLevelDimensionScaled);
+
+        return JobOfferManager.instance.GetChunkAtPosition(globalPos, out id, out entity);
     }
 }
