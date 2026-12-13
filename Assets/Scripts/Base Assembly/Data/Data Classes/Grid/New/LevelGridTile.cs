@@ -10,6 +10,7 @@ namespace Grid.New
         Wall,
         Road,
         Empty,
+
         Vein,
         Water,
         Building,

@@ -46,10 +46,6 @@ namespace ModesNew
         public GridWorld world;
         MouseClicker mouseClicker;
 
-        [Header("Mouse Listener")]
-        [SerializeField] float topHeight;
-        [SerializeField] float lowHeight;
-
         [SerializeField] float2 lastPos;
 
         [Header("Hover Temp Data")]
@@ -97,7 +93,7 @@ namespace ModesNew
             mouseClicker = GetComponent<MouseClicker>();
             mouseClicker.Init(this);
 
-            top = new(Vector3.up, new Vector3(0, topHeight, 0));
+            top = new(Vector3.up, new Vector3(0, WConfig.TopHeight, 0));
 
             ClearHoverMaterial();
             ClearSelectMaterial();
@@ -142,7 +138,7 @@ namespace ModesNew
         {
             ray = Camera.main.ScreenPointToRay((Vector2)lastPos);
 
-            activeMode.MouseTrack(lowHeight, topHeight, ray);
+            activeMode.MouseTrack(WConfig.TopHeight, ray);
         }
 
 

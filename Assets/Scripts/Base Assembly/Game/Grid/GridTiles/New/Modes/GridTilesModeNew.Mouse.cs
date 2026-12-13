@@ -9,12 +9,12 @@ using Unity.Entities;
 using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 public abstract partial class GridTilesModeNew : MonoBehaviour
 {
     [SerializeField] protected Color hoverColor = new(1, 1, 1);
     float3 topPoint;
-    float3 currentFloat;
     float3 origin;
     float3 directionNormalized;
 
@@ -31,6 +31,8 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
     
     [SerializeField] float humanHeight = 0.5f;
     [SerializeField] protected float humanRadius = 0.4f;
+    float fullHeight => humanHeight + humanRadius * 2;
+
     float HumanRadiusSqr => humanRadius * humanRadius;
     float3 humanPos;
 
@@ -79,13 +81,9 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
             ? Color.green
             : Color.magenta;
         Gizmos.DrawLine(origin + h_moved, spinePosition);
-
-        //Gizmos.DrawSphere();
-        //Gizmos.DrawLine();
-        //Gizmos.DrawWireSphere(offsetVal, chunkRadius);
     }
 
-    public virtual void MouseTrack(float highHeight, float lowHeight, Ray ray)
+    public virtual void MouseTrack(float highHeight, Ray ray)
     {
         int2 tileGridPosition = new();
 
@@ -93,9 +91,9 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
         directionNormalized = ray.direction.normalized;
 
-        float mod = (origin.y - lowHeight) / directionNormalized.y;
+        float mod = (origin.y - highHeight) / directionNormalized.y;
         topPoint = origin - directionNormalized * mod;
-        currentFloat = topPoint;
+        float3 currentFloat = topPoint;
 
         tileGridPosition.x = Mathf.FloorToInt(currentFloat.x);
         tileGridPosition.y = Mathf.FloorToInt(currentFloat.z);
@@ -114,37 +112,167 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
 
         bool found = false;
-        int2 prevTileGridPosition = tileGridPosition;
+        int2 prevTileGridPosition;
         do
         {
             tile = controller.world.GetActiveTile(tileGridPosition.x, tileGridPosition.y, out tileLocalIndex);
 
-            //if(CheckObstructions(tileGridPosition, tileLocalIndex, tile);
-            
-            if (CheckTopObstruction(tileGridPosition, tileLocalIndex, tile))
-            {
-                found = true;
-                break;
-            }
-
-            if (CheckMidObstruction(tileGridPosition, tileLocalIndex, tile, ref visitedChunks))
-            {
-                found = true;
-                break;
-            }
-
             prevTileGridPosition = tileGridPosition;
-            tileGridPosition = MovePosition(tileGridPosition, modDir, ref currentFloat, directionNormalized, step);
-        } while (currentFloat.y > highHeight);
+            tileGridPosition = MovePosition(
+                tileGridPosition, 
+                modDir, 
+                currentFloat, 
+                directionNormalized, 
+                step, 
+                out float3 nextPos);
+
+
+            // Chained if(s) based on the nextPos.y
+
+            if (CheckObstructions(prevTileGridPosition, tileLocalIndex, tile, currentFloat, nextPos, ref visitedChunks))
+            {
+                found = true;
+                break;
+            }
+            currentFloat = nextPos;
+/*
+            currentFloat = nextPos;
+
+            if (CheckTopObstruction(prevTileGridPosition, tileLocalIndex, tile))
+            {
+                found = true;
+                break;
+            }
+
+            if (CheckMidObstruction(prevTileGridPosition, tileLocalIndex, tile, ref visitedChunks))
+            {
+                found = true;
+                break;
+            }*/
+
+        } while (currentFloat.y > 0);
         
         visitedChunks.Dispose();
 
-        // mark road
-        // NewMethod(tile, index, prevPos);
         if(!found)
             FallbackColor(tile, tileLocalIndex, prevTileGridPosition);
     }
-    int2 MovePosition(int2 currentTilePos, float2 modDir, ref float3 currentFloat, float3 dir, int2 moveVector)
+
+    protected virtual bool CheckObstructions(
+        int2 tileGridPosition, 
+        int tileLocalIndex, 
+        LevelGridTile tile, 
+        float3 currentFloat, 
+        float3 nextPos, 
+        ref NativeList<int3> visitedChunks)
+    {
+        TileType type = tile.TType;
+        if (type < TileType.Road)
+        {
+            controller.SetGridHoverColor(tileGridPosition, hoverColor, type, tileLocalIndex, 0.0001f);
+            return true;
+        }
+
+        if(nextPos.y <= fullHeight)
+        {
+            if (TestHuman(tileGridPosition, ref visitedChunks))
+                return false;
+        }
+
+
+        if(nextPos.y <= 1)
+        {
+            if (type >= TileType.Building)
+            {
+                controller.SetBuildingHighligh(tileGridPosition, true, tile.Amount, hoverColor);
+                return true;
+            }
+
+        }
+
+        if(nextPos.y <= chunkRadius)
+        {
+            float3 tileCenter = new float3(tileGridPosition.x, 0, tileGridPosition.y) + chunkOffset;
+            if (CollisionDetector.ChunkIntersect(origin, directionNormalized, tileCenter, ChunkRadiusSqr))
+            {
+                if (CheckChunk(tileGridPosition, tile))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    bool TestHuman(int2 tileGridPosition, ref NativeList<int3> visitedChunks)
+    {
+        var surroundingHumans = JobOfferManager.instance.GetHumansAround(tileGridPosition, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
+        if (surroundingHumans.Count > 0)
+        {
+            h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
+            Debug.Log("there are humans!");
+
+            bool foundHuman = false;
+            float minMagnitude = float.MaxValue;
+            float min_h_magnitude = 0;
+            Entity closestHuman = Entity.Null;
+            foreach (var item in surroundingHumans)
+            {
+                float3 pos = new(item.realPos.x, humanRadius, item.realPos.z);
+                if (CollisionDetector.Capsule(
+                    origin,
+                    directionNormalized,
+                    pos,
+                    humanHeight,
+                    humanRadius,
+                    HumanRadiusSqr,
+                    out float magnitude,
+                    out float yDist))
+                {
+                    /*if (CollisionDetector.Cylinder(
+                        origin,
+                        directionNormalized,
+                        h_normalized,
+                        item.realPos,
+                        HumanRadiusSqr,
+                        humanHeightHalf, 
+                        out float magnitude,
+                        out float h_magnitude))
+                    {*/
+                    /*if (magnitude < minMagnitude)
+                    {
+                    }*/
+                    humanPos = pos;//new();
+                    spinePosition = humanPos + new float3(0, yDist, 0);
+                    h_moved = directionNormalized * magnitude;
+                    closestHuman = item.humanEntity;
+                    foundHuman = true;
+                    surroundingHumans.Dispose();
+
+                    float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(item.humanEntity).Value;
+                    controller.SetHumanHighlight(id, true, tileGridPosition);
+                    return true;
+
+                }
+            }
+            surroundingHumans.Dispose();
+            /*if (foundHuman)
+            {
+                h_moved = new(h_normalized.x * min_h_magnitude, 0, h_normalized.y * min_h_magnitude);
+
+                currentFloat = origin + directionNormalized * minMagnitude;
+                float id = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(closestHuman).Value;
+                controller.SetHumanHighlight(id, true, worldPos);
+                return true;
+            }*/
+        }
+        else
+            surroundingHumans.Dispose();
+
+        return false;
+    }
+
+
+    int2 MovePosition(int2 currentTilePos, float2 modDir, float3 currentFloat, float3 dir, int2 moveVector, out float3 nextPos)
     {
         // distance to the next whole number
         float2 diff = new(
@@ -172,8 +300,11 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
             currentTilePos.y += moveVector.y;
         }
+        nextPos = currentFloat;
         return currentTilePos;
     }
+
+
 
     protected virtual void FallbackColor(LevelGridTile tile, int index, int2 prevPos)
     {
@@ -190,7 +321,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         }
         else if (tileType >= TileType.Building)
         {
-            controller.SetBuildingHighligh(pos, true, tile.Amount, hoverColor);//, tileType, tile.Amount, 0.0001f);
+            controller.SetBuildingHighligh(pos, true, tile.Amount, hoverColor);
             return true;
         }
         return false;

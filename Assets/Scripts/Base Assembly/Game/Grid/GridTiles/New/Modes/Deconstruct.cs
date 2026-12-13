@@ -15,11 +15,11 @@ public class DeconstructNew : GridTilesModeNew
     }
 
 
-    public override void MouseTrack(float highHeight, float lowHeight, Ray _ray)
+    public override void MouseTrack(float highHeight, Ray _ray)
     {
         int2 lastPos = controller.hoverWorldPosition;
 
-        base.MouseTrack(highHeight, lowHeight, _ray);
+        base.MouseTrack(highHeight, _ray);
         if (!lastPos.Equals(controller.hoverWorldPosition))
         {
         }

@@ -1,21 +1,26 @@
 ﻿using Grid.New;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
+public static class WConfig
+{
+    public static readonly float TopHeight = 2;
+}
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 {
-
+    [BurstCompile]
     public struct CreateMeshJob : IJobFor
     {
         static readonly float[] TILE_HEIGHT =
         {
-            1,
-            1,
+            WConfig.TopHeight,
+            WConfig.TopHeight,
             0,
-            1.2f,
+            0.2f,
 
             0.2f,
             0,
@@ -35,6 +40,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
             new(1, 1),
             new(0, 0),
+
             new(0.6f, 0.1f),
             new(0.6f, 0.1f),
             new(0.6f, 0.1f),
@@ -99,25 +105,24 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
         void CreateHiddenTile(int vertexIndex, int sTriangleIndex, int x, int y)
         {
-            int yHeight = 1;
+            float yHeight = WConfig.TopHeight;
             float2 uvPoint = UV_MAPPING[0];
 
-            vertexes[vertexIndex] = new(new(x, yHeight, y), upNormal, uvPoint);
-            vertexes[vertexIndex + 1] = new(new(x + 1, yHeight, y), upNormal, uvPoint);
-            vertexes[vertexIndex + 2] = new(new(x, yHeight, y + 1), upNormal, uvPoint);
-            vertexes[vertexIndex + 3] = new(new(x + 1, yHeight, y + 1), upNormal, uvPoint);
+            vertexes[vertexIndex]       = new(new(x, yHeight, y), upNormal, uvPoint);
+            vertexes[vertexIndex + 1]   = new(new(x + 1, yHeight, y), upNormal, uvPoint);
+            vertexes[vertexIndex + 2]   = new(new(x, yHeight, y + 1), upNormal, uvPoint);
+            vertexes[vertexIndex + 3]   = new(new(x + 1, yHeight, y + 1), upNormal, uvPoint);
 
-            triangles[sTriangleIndex] = vertexIndex;
-            triangles[sTriangleIndex + 1] = vertexIndex + 2;
-            triangles[sTriangleIndex + 2] = vertexIndex + 3;
+            triangles[sTriangleIndex]       = vertexIndex;
+            triangles[sTriangleIndex + 1]   = vertexIndex + 2;
+            triangles[sTriangleIndex + 2]   = vertexIndex + 3;
 
-            triangles[sTriangleIndex + 3] = vertexIndex;
-            triangles[sTriangleIndex + 4] = vertexIndex + 3;
-            triangles[sTriangleIndex + 5] = vertexIndex + 1;
+            triangles[sTriangleIndex + 3]   = vertexIndex;
+            triangles[sTriangleIndex + 4]   = vertexIndex + 3;
+            triangles[sTriangleIndex + 5]   = vertexIndex + 1;
         }
         void CreateTile(int dataIndex, int vertexIndex, int sTriangleIndex, int x, int y, int tileType)
         {
-            // TODO
             float yHeight = TILE_HEIGHT[tileType];
 
             float2 uvPoint = UV_MAPPING[tileType];
@@ -209,12 +214,12 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
                     UV_MAPPING[neighbourType]);
 
                 vertexes[sVertexIndex + 2] = new Vertex(
-                    new(x + offset.c0.x, 1, z + offset.c0.y),
+                    new(x + offset.c0.x, WConfig.TopHeight, z + offset.c0.y),
                     NORMALS[i],
                     UV_MAPPING[neighbourType]);
 
                 vertexes[sVertexIndex + 3] = new Vertex(
-                    new(x + offset.c1.x, 1, z + offset.c1.y),
+                    new(x + offset.c1.x, WConfig.TopHeight, z + offset.c1.y),
                     NORMALS[i],
                     UV_MAPPING[neighbourType]);
 

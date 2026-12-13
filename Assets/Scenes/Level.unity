@@ -1891,7 +1891,7 @@ MonoBehaviour:
   buildMode: {fileID: 0}
   activeModeIndex: 0
   world: {fileID: 0}
-  topHeight: 1
+  topHeight: 2
   lowHeight: 0
   lastPos:
     x: 0

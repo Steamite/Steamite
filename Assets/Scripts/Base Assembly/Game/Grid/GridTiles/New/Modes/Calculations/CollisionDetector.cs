@@ -103,20 +103,20 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculation
             return distance < rangeSqr;*/
         }
 
-        [BurstCompile]
+        /*[BurstCompile]
         public static bool Cylinder(
             in float3 origin,
             in float3 directionNormalized,
             in float2 h_Normalized,
-            in float3 capsuleCenter, 
-            in float rangeSqr, 
+            in float3 capsuleCenter,
+            in float rangeSqr,
             in float heightHalf,
             out float t_Magnitude,
             out float h_Magnitude)
         {
             float3 sphereOffset = capsuleCenter - origin;
             t_Magnitude = math.dot(directionNormalized, sphereOffset);
-            /*
+
 
             float3 closestPoint = origin + directionNormalized * t_Magnitude;
 
@@ -126,7 +126,7 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculation
                 return false;
 
             float horizontalDistSqr = (t_Dist.x * t_Dist.x) + (t_Dist.z * t_Dist.z);
-            return horizontalDistSqr < rangeSqr;*/
+            return horizontalDistSqr < rangeSqr;
 
 
             // Check horizontal distance first            
@@ -157,7 +157,7 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculation
             //float dest_y = origin.y + directionNormalized.y * t_Magnitude;
             return (dest_y > 0) && (math.abs(capsuleCenter.y - dest_y) < heightHalf);
         }
-
+*/
 
     }
 }
