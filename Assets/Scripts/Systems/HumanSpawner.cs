@@ -71,10 +71,10 @@ namespace Assets.Scripts.Systems
         private static void CreateHuman(ref EntityCommandBuffer buffer, ref HumanPrefab pref, int3 pos, float i, NativeParallelMultiHashMap<int3, Entity> humanPositions)
         {
             var ent = buffer.Instantiate(pref.entity);
-            
+
             humanPositions.Add(pos, ent);
-            
-            
+
+
             buffer.SetComponent<EntitySelectionId>(ent, new() { Value = i });
             buffer.SetComponent<PathfindComponent>(ent, new()
             {

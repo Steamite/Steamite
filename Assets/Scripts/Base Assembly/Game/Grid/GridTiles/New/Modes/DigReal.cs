@@ -1,11 +1,9 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Grid.New;
 using JobFind;
-using System;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 public class DigReal : GridTilesModeNew
 {

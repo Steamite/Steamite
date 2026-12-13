@@ -1,16 +1,10 @@
 ﻿using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculations;
 using Grid.New;
 using JobFind;
-using System;
-using System.Net.NetworkInformation;
-using System.Text.RegularExpressions;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
-using UnityEditor;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
-using static UnityEditor.Progress;
 
 public abstract partial class GridTilesModeNew : MonoBehaviour
 {
@@ -21,14 +15,13 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
     float3 spinePosition;
 
-    float2 h_normalized;
     float3 h_moved;
 
     [SerializeField] protected float chunkRadius = 0.4f;
     float ChunkRadiusSqr => chunkRadius * chunkRadius;
 
     float3 chunkOffset = new(0.5f, 0.3f, 0.5f);
-    
+
     [SerializeField] float humanHeight = 0.5f;
     [SerializeField] protected float humanRadius = 0.4f;
     float FullHeight => humanHeight + humanRadius * 2;
@@ -44,7 +37,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         Gizmos.color = c;
         //Gizmos.DrawCube(new(0, low.distance, 0), new(1000, 0.1f, 1000));
         Gizmos.DrawLine(origin, topPoint);
-        
+
         Gizmos.color = Color.azure;
         Gizmos.DrawRay(topPoint, directionNormalized * 2);
 
@@ -123,20 +116,20 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
             prevTileGridPosition = tileGridPosition;
             tileGridPosition = MovePosition(
-                tileGridPosition, 
-                modDir, 
-                currentFloat, 
-                directionNormalized, 
-                step, 
+                tileGridPosition,
+                modDir,
+                currentFloat,
+                directionNormalized,
+                step,
                 out float3 nextPos);
 
 
             // Chained if(s) based on the nextPos.y
             if (CheckObstructions(
-                prevTileGridPosition, 
-                tileLocalIndex, 
-                tile, 
-                nextPos, 
+                prevTileGridPosition,
+                tileLocalIndex,
+                tile,
+                nextPos,
                 ref visitedChunks))
             {
                 found = true;
@@ -145,10 +138,10 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
             currentFloat = nextPos;
 
         } while (currentFloat.y > 0);
-        
+
         visitedChunks.Dispose();
 
-        if(!found)
+        if (!found)
             FallbackColor(tile, tileLocalIndex, prevTileGridPosition);
     }
 
@@ -158,7 +151,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         LevelGridTile tile,
         float3 nextPos,
         ref NativeList<int3> visitedChunks);
-    
+
     int2 MovePosition(int2 currentTilePos, float2 modDir, float3 currentFloat, float3 dir, int2 moveVector, out float3 nextPos)
     {
         // distance to the next whole number
@@ -198,12 +191,12 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         controller.SetGridHoverColor(prevPos, hoverColor, (TileType)tile.Type, index, -0.001f);
     }
 
-    
-    
+
+
     protected bool TestRock(TileType type) => type < (TileType)2;
 
-    protected bool TestBuilding(float yPos, TileType type) => 
-        yPos <= 1 && 
+    protected bool TestBuilding(float yPos, TileType type) =>
+        yPos <= 1 &&
         type >= TileType.Building;
 
     protected bool TestHuman(float yPos, TileType type, int2 tileGridPosition, ref NativeList<int3> visitedChunks, out float humanId, out Entity human)
@@ -217,11 +210,8 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         var surroundingHumans = JobOfferManager.instance.GetHumansAround(tileGridPosition, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
         if (surroundingHumans.Count > 0)
         {
-            h_normalized = new Vector2(directionNormalized.x, directionNormalized.z).normalized;
-
             bool foundHuman = false;
             float minMagnitude = float.MaxValue;
-            float min_h_magnitude = 0;
 
             int minId = int.MaxValue;
 
@@ -252,7 +242,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
                         humanPos = pos;
                         minMagnitude = magnitude;
-                        
+
                         spinePosition = humanPos + new float3(0, yDist, 0);
 
                         foundHuman = true;
@@ -264,7 +254,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
             if (foundHuman)
             {
-                h_moved = new(h_normalized.x * min_h_magnitude, 0, h_normalized.y * min_h_magnitude);
+                h_moved = directionNormalized * minMagnitude;// new(.x * minMagnitude, , h_normalized.y * minMagnitude);
 
                 humanId = World.DefaultGameObjectInjectionWorld.EntityManager.GetComponentData<EntitySelectionId>(human).Value;
                 return true;
@@ -286,7 +276,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         float3 tileCenter = new float3(tileGridPosition.x, 0, tileGridPosition.y) + chunkOffset;
         if (!CollisionDetector.ChunkIntersect(origin, directionNormalized, tileCenter, ChunkRadiusSqr))
             return false;
-        
+
         int globalPos = Recalculation.GlobalIndexFromGlobalPos(
             new(tileGridPosition.x,
                 controller.world.CurrentLevelIndex,

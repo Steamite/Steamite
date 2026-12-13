@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Rendering;
@@ -23,7 +21,7 @@ public class ChunkTopAuthoring : MonoBehaviour
         {
             Entity entity = GetEntity(TransformUsageFlags.Dynamic);
             AddComponent(entity, authoring.color);// new TopColor { Value =  });
-            AddComponent(entity, new EntitySelectionId() { Value = -1});// new TopColor { Value =  });
+            AddComponent(entity, new EntitySelectionId() { Value = -1 });// new TopColor { Value =  });
         }
     }
 }

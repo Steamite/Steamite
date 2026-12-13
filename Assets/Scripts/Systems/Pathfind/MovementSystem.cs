@@ -1,7 +1,5 @@
-﻿using Assets.Scripts.Systems.Human.JobFind;
-using Humans;
+﻿using Humans;
 using Unity.Burst;
-using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
@@ -22,7 +20,7 @@ namespace Pathing
             ref RemainingTime time,
             in DynamicBuffer<PositionNode> nodes,
             EnabledRefRW<RemainingTime> timeEnabled,
-            EnabledRefRO<HumanJobData> jobData, 
+            EnabledRefRO<HumanJobData> jobData,
             in Entity entity)
         {
             if (path.currentWaypoint == -1 || path.currentWaypoint >= nodes.Length)

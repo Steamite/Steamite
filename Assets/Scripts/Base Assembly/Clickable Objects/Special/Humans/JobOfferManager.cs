@@ -1,7 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Buildings;
 using Assets.Scripts.Systems.Human.JobFind;
-using Humans;
 using System;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -190,8 +189,8 @@ namespace JobFind
         public bool GetChunkAtPosition(int globalPos, out float instanceId, out Entity entity)
         {
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-            if(offers.chunksByPos.TryGetValue(globalPos, out entity))
-            { 
+            if (offers.chunksByPos.TryGetValue(globalPos, out entity))
+            {
                 instanceId = manager.GetComponentData<EntitySelectionId>(entity).Value;
                 return true;
             }
@@ -199,7 +198,7 @@ namespace JobFind
             return false;
         }
 
-        
+
 
         public NativeList<HumanHoverPos> GetHumansAround(int2 worldPos, int currentLevelIndex, ref NativeList<int3> visitedChunks)
         {

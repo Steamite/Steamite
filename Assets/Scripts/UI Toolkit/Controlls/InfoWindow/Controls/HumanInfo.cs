@@ -1,7 +1,4 @@
 using Humans;
-using InfoWindowElements;
-using JobFind;
-using NUnit.Framework;
 using System.Text;
 using Unity.Entities;
 using UnityEngine.UIElements;
@@ -48,19 +45,19 @@ public partial class HumanInfo : InfoWindowControl
     private void UpdateData(ref EntityManager manager)
     {
         StringBuilder textBuilder = new();
-/*
-        textBuilder.AppendLine("Assigned: ");
+        /*
+                textBuilder.AppendLine("Assigned: ");
 
 
-        foreach (var item in JobOfferManager.instance.getHuman.GetAssignedHumans(chunkEntity))
-        {
-            textBuilder.AppendLine($"{item}");
-        }
-        assigned.text = textBuilder.ToString();
+                foreach (var item in JobOfferManager.instance.getHuman.GetAssignedHumans(chunkEntity))
+                {
+                    textBuilder.AppendLine($"{item}");
+                }
+                assigned.text = textBuilder.ToString();
 
-        textBuilder.Clear();*/
+                textBuilder.Clear();*/
         textBuilder.AppendLine("Stored resources (available): ");
-        
+
         var resourceComponent = manager.GetComponentData<HumanInventory>(humanEntity);
         textBuilder.Append(resourceComponent);
         /*

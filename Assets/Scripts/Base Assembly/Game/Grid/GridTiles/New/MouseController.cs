@@ -1,8 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Grid.New;
-using Unity.Entities;
 using Unity.Mathematics;
-using Unity.Transforms;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -49,7 +47,7 @@ namespace ModesNew
         public int2 hoverWorldPosition;
         public int hoverLocalIndex;
         public TileType hoverTileType;
-        
+
         Plane top;
         public bool isForcedUpdate = true;
 
@@ -57,7 +55,7 @@ namespace ModesNew
 
         readonly int _HoverKey = Shader.PropertyToID("_Hover");
         readonly int _SelectKey = Shader.PropertyToID("_Select");
-        
+
         /// <summary>
         /// Grid, Building, Human, ....
         /// </summary>
@@ -119,7 +117,7 @@ namespace ModesNew
                 maxDim);
             if (!isForcedUpdate &&
                 GameTime.ScaleTime == 0 &&
-                Mathf.Approximately(mousePos.x, lastPos.x) && 
+                Mathf.Approximately(mousePos.x, lastPos.x) &&
                 Mathf.Approximately(mousePos.y, lastPos.y))
                 return;
 
@@ -306,6 +304,7 @@ namespace ModesNew
 
         public void DeselectObjects()
         {
+            ClearHoverMaterial();
             ClearSelectMaterial();
             //clickedType = -1;
             clickedIndex = -1;

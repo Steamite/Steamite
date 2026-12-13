@@ -1,9 +1,6 @@
 ﻿using Assets.Scripts.Systems.Human.JobFind;
 using Humans;
 using Pathing;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;

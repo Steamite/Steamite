@@ -83,8 +83,8 @@ public class NothingNew : GridTilesModeNew
             controller.SetBuildingHighligh(tileGridPosition, true, tile.Amount);
             return true;
         }
-        
-        if(TestChunk(nextPos.y, type, tileGridPosition, out float chunkId, out Entity chunk))
+
+        if (TestChunk(nextPos.y, type, tileGridPosition, out float chunkId, out Entity chunk))
         {
             entityId = chunkId;
             hoverEntity = chunk;

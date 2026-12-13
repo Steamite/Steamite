@@ -7,7 +7,7 @@ using Unity.Mathematics;
 using UnityEngine;
 public static class WConfig
 {
-    public static readonly float TopHeight = 1;
+    public static readonly float TopHeight = 2;
 }
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
@@ -108,18 +108,18 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             float yHeight = WConfig.TopHeight;
             float2 uvPoint = UV_MAPPING[0];
 
-            vertexes[vertexIndex]       = new(new(x, yHeight, y), upNormal, uvPoint);
-            vertexes[vertexIndex + 1]   = new(new(x + 1, yHeight, y), upNormal, uvPoint);
-            vertexes[vertexIndex + 2]   = new(new(x, yHeight, y + 1), upNormal, uvPoint);
-            vertexes[vertexIndex + 3]   = new(new(x + 1, yHeight, y + 1), upNormal, uvPoint);
+            vertexes[vertexIndex] = new(new(x, yHeight, y), upNormal, uvPoint);
+            vertexes[vertexIndex + 1] = new(new(x + 1, yHeight, y), upNormal, uvPoint);
+            vertexes[vertexIndex + 2] = new(new(x, yHeight, y + 1), upNormal, uvPoint);
+            vertexes[vertexIndex + 3] = new(new(x + 1, yHeight, y + 1), upNormal, uvPoint);
 
-            triangles[sTriangleIndex]       = vertexIndex;
-            triangles[sTriangleIndex + 1]   = vertexIndex + 2;
-            triangles[sTriangleIndex + 2]   = vertexIndex + 3;
+            triangles[sTriangleIndex] = vertexIndex;
+            triangles[sTriangleIndex + 1] = vertexIndex + 2;
+            triangles[sTriangleIndex + 2] = vertexIndex + 3;
 
-            triangles[sTriangleIndex + 3]   = vertexIndex;
-            triangles[sTriangleIndex + 4]   = vertexIndex + 3;
-            triangles[sTriangleIndex + 5]   = vertexIndex + 1;
+            triangles[sTriangleIndex + 3] = vertexIndex;
+            triangles[sTriangleIndex + 4] = vertexIndex + 3;
+            triangles[sTriangleIndex + 5] = vertexIndex + 1;
         }
         void CreateTile(int dataIndex, int vertexIndex, int sTriangleIndex, int x, int y, int tileType)
         {
@@ -269,19 +269,19 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             {
                 // LEFT
                 vertexes[vertexIndex] = new Vertex(
-                    new(x + triangleVertexOffset[i].x * OreX, 1, y + triangleVertexOffset[i].y * OreZ),
+                    new(x + triangleVertexOffset[i].x * OreX, WConfig.TopHeight, y + triangleVertexOffset[i].y * OreZ),
                     new(1),
                     new(0.9f, 0));
 
                 // TOP
                 vertexes[vertexIndex + 1] = new Vertex(
-                    new(x, 1 + OreY, y),
+                    new(x, WConfig.TopHeight + OreY, y),
                     new(1),
                     new(0.9f, 0));
 
                 // RIGHT
                 vertexes[vertexIndex + 2] = new Vertex(
-                    new(x + triangleVertexOffset[i].z * OreX, 1, y + triangleVertexOffset[i].w * OreZ),
+                    new(x + triangleVertexOffset[i].z * OreX, WConfig.TopHeight, y + triangleVertexOffset[i].w * OreZ),
                     new(1),
                     new(0.9f, 0));
 

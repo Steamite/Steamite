@@ -17,7 +17,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
     {
         public GraphicsBuffer argBuffer;
         public IndirectDrawIndexedArgs[] args;
-        
+
         public WorldBuildings buildings;
         public BuildingRenderManager manager;
 

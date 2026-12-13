@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Unity.Entities;
-using Unity.Rendering;
+﻿using Unity.Entities;
 using UnityEngine;
 
 

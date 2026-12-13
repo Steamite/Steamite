@@ -66,7 +66,7 @@ namespace Buildings
                 {
                     var b = buildingsToLoad[i];
                     uint location = b.data.encodedLocalPosition;
-                    
+
                     byte d = 127;
                     if (b.constructing)
                         d = BuildingRecalculation.CalculateContructionProgress(0, 1);
@@ -352,6 +352,6 @@ namespace Buildings
 
         public int2 GetBatchIndex(int listIndex)
             => new(buildings[listIndex].meshIndex + 1, buildings[listIndex].indexInBatch);
-        
+
     }
 }

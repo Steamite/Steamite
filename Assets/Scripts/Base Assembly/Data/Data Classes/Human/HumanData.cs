@@ -20,6 +20,8 @@ namespace Humans
 
         public override string ToString()
         {
+            if (type == byte.MaxValue)
+                return "";
             return $"type: {ResFluidTypes.GetResByIndex(type).Name}: {stored} ({ordered})";
         }
     }

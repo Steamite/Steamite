@@ -166,7 +166,7 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes
 
 
 
-        
+
         public void UpdateData(int2 i, byte ammount)
         {
             renderBatches[i.x].instanceData[i.y] = BuildingRecalculation.AddConstructionProgress(renderBatches[i.x].instanceData[i.y], ammount);

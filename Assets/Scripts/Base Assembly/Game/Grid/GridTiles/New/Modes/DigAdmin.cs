@@ -1,9 +1,7 @@
 ﻿using Grid.New;
-using System;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 public class DigAdmin : GridTilesModeNew
 {

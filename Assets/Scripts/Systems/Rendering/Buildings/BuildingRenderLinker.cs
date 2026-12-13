@@ -4,7 +4,6 @@ using Buildings;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
-using UnityEngine.Assertions.Must;
 using static UnityEngine.GraphicsBuffer;
 
 namespace Assets.Scripts.Systems.Rendering.Buildings
@@ -18,7 +17,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
         {
             BuildingRenderSystem system = UploadBuildingData(world.WorldBuildings.GetInitialRenderData(), world.levelArray);
             world.WorldBuildings.buildingRenderer = new(system.batches, system.args, system.argBuffer, system);
-            
+
             system.manager = world.WorldBuildings.buildingRenderer;
             system.buildings = world.WorldBuildings;
 
@@ -111,7 +110,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
                 RenderBatch batch = renderBatches[batchIndex];
 
                 position = Recalculation.LocalBuildingPosToWorldBuildingPos(position, levels[y].offsetsScaled);
-                
+
                 batch.instanceData[batch.numberOfItems] = position;
 
                 build.indexInBatch = batch.numberOfItems;

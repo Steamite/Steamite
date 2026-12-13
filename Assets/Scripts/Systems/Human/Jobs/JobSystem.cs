@@ -79,9 +79,9 @@ namespace Assets.Scripts.Systems.Human.Jobs
                     {
                         if (SystemAPI.HasComponent<ChunkTag>(jobData.ValueRO.currentInterest))
                             ChunkCreationUtil.DestroyChunkIfEmpty(
-                                ref ecb, 
-                                jobData.ValueRO.currentInterest, 
-                                jobData.ValueRO.targetPosition, 
+                                ref ecb,
+                                jobData.ValueRO.currentInterest,
+                                jobData.ValueRO.targetPosition,
                                 jobOffers.ValueRO,
                                 storageLookup[jobData.ValueRO.currentInterest]);
 

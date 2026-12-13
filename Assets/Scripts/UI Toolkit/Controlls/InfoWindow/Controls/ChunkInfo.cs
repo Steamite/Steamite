@@ -1,8 +1,4 @@
-using InfoWindowElements;
 using JobFind;
-using NUnit.Framework.Interfaces;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using Unity.Entities;
 using UnityEngine.UIElements;
@@ -56,7 +52,7 @@ public partial class ChunkInfo : InfoWindowControl
         chunkEntity = data.entity;
         base.Select(data);
     }
-    
+
 
     public override bool Update()
     {

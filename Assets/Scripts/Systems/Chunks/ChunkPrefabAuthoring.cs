@@ -1,8 +1,5 @@
 using JobFind;
-using System;
 using Unity.Entities;
-using Unity.Mathematics;
-using Unity.Rendering;
 using UnityEngine;
 
 public struct ChunkPrefab : IComponentData
@@ -35,7 +32,7 @@ public class ChunkPrefabAuthoring : MonoBehaviour
             AddBuffer<StorageComponent>(chunkPrefab);
             AddBuffer<EntryPoints>(chunkPrefab);
             AddComponent<ChunkTag>(chunkPrefab);
-            
+
             AddComponent<EntitySelectionId>(chunkPrefab);
             //AddComponent<TopColor>(chunkPrefab, new() { Value = new(Color.beige.r, Color.beige.g, Color.beige.b, Color.beige.a) });
 
@@ -52,7 +49,7 @@ public class ChunkPrefabAuthoring : MonoBehaviour
             {
                 Entity childEntity = GetEntity(child.gameObject, TransformUsageFlags.Dynamic);
                 linkedGroup.Add(new LinkedEntityGroup { Value = childEntity });
-                if(child.name == "Bottom")
+                if (child.name == "Bottom")
                     pref.bottom = childEntity;
                 else
                     pref.top = childEntity;

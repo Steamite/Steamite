@@ -35,6 +35,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
             inventory.stored -= inventory.ordered;
             inventory.ordered = 0;
+            inventory.type = byte.MaxValue;
 
             return true;
         }

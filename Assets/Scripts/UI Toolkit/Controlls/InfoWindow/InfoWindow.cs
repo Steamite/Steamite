@@ -165,7 +165,7 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
                 break;
             case InfoMode.Chunk:
                 activeControl = windowBody.Q<ChunkInfo>();
-                activeControl.Select(new() { entity = (Entity)dataSource});
+                activeControl.Select(new() { entity = (Entity)dataSource });
                 break;
             case InfoMode.Human:
                 activeControl = windowBody.Q<HumanInfo>();
