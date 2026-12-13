@@ -96,7 +96,7 @@ public class BuildModeNew : GridTilesModeNew
         buildingBlueprint.encodedLocalPosition = buildingPos;
 
         bool clearBlueprint = !controller.isShiftPressed;
-        buildingBlueprint.renderIndex = buildingRenderer.PlaceBlueprint(clearBlueprint);
+        buildingBlueprint.renderIndex = buildingRenderer.PlaceBlueprint(clearBlueprint, out buildingBlueprint.indexInBatch);
 
         SceneRefs.World.WorldBuildings.PlaceBuilding(
             wrapper,
@@ -111,25 +111,6 @@ public class BuildModeNew : GridTilesModeNew
             UpdateEmmissionColor();
         }
     }
-
-    /*    public bool TestPlacement(int2 size, int2 world)
-        {
-            int originalX = world.x;
-            for (int j = 0; j < size.y; j++)
-            {
-                for (int i = 0; i < size.x; i++)
-                {
-                    var a = SceneRefs.World.GetActiveTile(world).TType;
-                    if (a != TileType.Empty && a != TileType.Road)
-                        return false;
-
-                    world.x++;
-                }
-                world.x = originalX;
-                world.y++;
-            }
-            return true;
-        }*/
 
     public override void ExitMod()
     {
@@ -180,7 +161,8 @@ public class BuildModeNew : GridTilesModeNew
 
         uint pos = (uint)(~(0x7 << 20) & buildingPos);
         uint levelPos = (uint)((SceneRefs.World.CurrentLevelIndex & 0x7) << 20);
-        buildingPos = pos | levelPos;
+        uint alpha = 28;
+        buildingPos = pos | levelPos | alpha << 25;
 
         buildingBlueprint.encodedLocalPosition = buildingPos;
 

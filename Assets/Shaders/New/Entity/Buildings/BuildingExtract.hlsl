@@ -4,6 +4,7 @@
 struct PackedBuilding
 {
     uint data;
+    //half construction;
 };
 
 StructuredBuffer<PackedBuilding> _BuildingInstanceBuffer;
@@ -18,6 +19,7 @@ float _SelectedLevel;
 /// 10 - 19 - z             <br/>
 /// 20 - 22 - y             <br/>
 /// 23 - 24 - y (rotation)  <br/>
+/// 25 - 31 - 0x7F
  -------------------------------------------------------------
 */
 
@@ -29,12 +31,14 @@ void UnpackBuildingData2Bit(
     out uint gridX,
     out uint gridZ,
     out uint gridY,
-    out uint rot2)
+    out uint rot2,
+    out uint buildA)
 {
     gridX = packedData & 0x3FF;
     gridZ = (packedData >> 10) & 0x3FF;
     gridY = (packedData >> 20) & 0x7;
-    rot2 = (packedData >> 23) & 0x3; 
+    rot2 = (packedData >> 23) & 0x3;
+    buildA = (packedData >> 25) & 0x7F;
 }
 
 /// <summary>
@@ -45,8 +49,7 @@ float3 TransformInstanceVertex2Bit(
     uint gridX,
     uint gridZ,
     uint rot2,
-    float cellSize,
-    out float3 Rotation)
+    float cellSize)
 {
     // Exact Cosine and Sine lookups for 0, 90, 180, 270 degrees (Zero trig math required!)
     // static const arrays are embedded directly into GPU registers
@@ -80,7 +83,7 @@ float3 TransformInstanceVertex2Bit(
     float3 worldPos = float3((float) (gridX * cellSize), 0, (float) (gridZ * cellSize));
     
     
-    Rotation = float3(0, radians(degTable[rot2]), 0);
+    //Rotation = float3(0, radians(degTable[rot2]), 0);
     
     return rotatedVertex + worldPos;
 }
@@ -92,9 +95,9 @@ void UnpackBuilding2Bit_float(
     float cellSize,
 
     out float3 WorldPosition,
-    out float3 Rotation,
     out float instanceIDFixed,
-    out float3 debugColor)
+    out float3 debugColor,
+    out uint buildA)
 {
     uint packedUint = 0;
     uint RotationIndex = 0;
@@ -108,14 +111,16 @@ void UnpackBuilding2Bit_float(
     
 #if defined(SHADERGRAPH_PREVIEW)
     packedUint = 0;
+    buildA = 127;
 #else
     packedUint = _BuildingInstanceBuffer[(uint) instanceID].data;
+    //buildA = 127;
 #endif
     
-    UnpackBuildingData2Bit(packedUint, GridX, GridZ, GridY, RotationIndex);
+    UnpackBuildingData2Bit(packedUint, GridX, GridZ, GridY, RotationIndex, buildA);
     if (_SelectedLevel == GridY)
     {
-        WorldPosition = TransformInstanceVertex2Bit(localPosition, GridX, GridZ, RotationIndex, cellSize, Rotation);
+        WorldPosition = TransformInstanceVertex2Bit(localPosition, GridX, GridZ, RotationIndex, cellSize);
     }
     else
     {
@@ -123,6 +128,7 @@ void UnpackBuilding2Bit_float(
     }
     
     debugColor = float3(instanceID, packedUint, GridY);
+
 }
 
 #endif // BUILDING_UNPACK_2BIT_INCLUDED

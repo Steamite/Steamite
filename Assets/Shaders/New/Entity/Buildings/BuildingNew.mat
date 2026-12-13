@@ -16,7 +16,7 @@ Material:
   m_LightmapFlags: 1
   m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3000
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
@@ -38,15 +38,34 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Alpha: 0.36
+    - _AlphaClip: 0
+    - _AlphaToMask: 0
+    - _Blend: 0
+    - _BlendModePreserveSpecular: 1
+    - _CastShadows: 1
     - _CellSize: 1
+    - _Cull: 2
+    - _DstBlend: 0
+    - _DstBlendAlpha: 0
+    - _Float: 1
     - _HoverIndex: -1
     - _InstanceType: 1
     - _LevelOffset: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Range: 0
+    - _ReceiveShadows: 1
     - _SelectedIndex: -1
+    - _SrcBlend: 1
+    - _SrcBlendAlpha: 1
+    - _Surface: 0
+    - _WorkflowMode: 1
+    - _ZTest: 1
+    - _ZWrite: 1
+    - _ZWriteControl: 0
     m_Colors:
+    - _Color: {r: 0, g: 0, b: 0, a: 1}
     - _HighlightColor: {r: 0, g: 0, b: 2, a: 2}
     - _HoverColor: {r: 0.5188679, g: 0.5188679, b: 0.5188679, a: 1}
     - _HoverPosition: {r: 80.5, g: 0, b: 80.5, a: 0}

@@ -7,7 +7,7 @@ using Unity.Mathematics;
 using UnityEngine;
 public static class WConfig
 {
-    public static readonly float TopHeight = 2;
+    public static readonly float TopHeight = 1;
 }
 
 namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New

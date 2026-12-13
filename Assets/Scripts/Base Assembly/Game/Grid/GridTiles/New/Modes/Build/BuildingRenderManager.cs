@@ -1,8 +1,10 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
+﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
+using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Systems.Rendering.Buildings;
 using System;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Mathematics;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -21,9 +23,8 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes
             this.argsBuffer = argsBuffer;
         }
 
-        public int RemoveBuilding(int index)
+        public int RemoveBuilding(int index, out int batchIndex)
         {
-            int batchIndex;
             for (batchIndex = 0; batchIndex < renderBatches.Length; batchIndex++)
             {
                 if ((renderBatches[batchIndex].startIndex + renderBatches[batchIndex].numberOfItems) > index)
@@ -82,9 +83,9 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes
         }
 
         const int INCREASE_AMMOUNT = 5;
-        public short PlaceBlueprint(bool clearBlueprint)
+        public short PlaceBlueprint(bool clearBlueprint, out int indexInBatch)
         {
-            int dataIndex = renderBatches[prefabIndex].numberOfItems;
+            indexInBatch = renderBatches[prefabIndex].numberOfItems;
             renderBatches[prefabIndex].numberOfItems++;
 
 
@@ -98,11 +99,11 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes
             }
             argsBuffer.SetData(args, prefabIndex, prefabIndex, 1);
 
-            renderBatches[prefabIndex].instanceData[dataIndex] = renderBatches[0].instanceData[0];
-            renderBatches[prefabIndex].UpdateInstanceData(dataIndex);
+            renderBatches[prefabIndex].instanceData[indexInBatch] = renderBatches[0].instanceData[0];
+            renderBatches[prefabIndex].UpdateInstanceData(indexInBatch);
 
 
-            return (short)(dataIndex + renderBatches[prefabIndex].startIndex);
+            return (short)(indexInBatch + renderBatches[prefabIndex].startIndex);
         }
 
         void HandleInstanceRealoc(int index)
@@ -161,6 +162,19 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes
             {
                 item.Dispose();
             }
+        }
+
+
+
+        
+        public void UpdateData(int2 i, byte ammount)
+        {
+            renderBatches[i.x].instanceData[i.y] = BuildingRecalculation.AddConstructionProgress(renderBatches[i.x].instanceData[i.y], ammount);
+        }
+
+        public void UpdateBatchData(int item)
+        {
+            renderBatches[item].UpdateInstanceData();
         }
     }
 }

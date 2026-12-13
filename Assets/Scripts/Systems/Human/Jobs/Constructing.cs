@@ -8,7 +8,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 {
     public partial struct JobSystem : ISystem
     {
-        private static bool DoConstruct(
+        private static bool Construct(
             ref JobCancelComponent jobCancel,
             ref ComponentLookup<ConstructionProgressComponent> constructionLookup,
             ref ComponentLookup<BuildingComponent> buildingLookup,
@@ -20,7 +20,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             var constructionEntity = jobData.currentInterest;
             var construction = constructionLookup.GetRefRW(constructionEntity);
             construction.ValueRW.currentProgress += time.ValueRO.remainingTime;
-
+            construction.ValueRW.hasChanged = true;
 
             if (construction.ValueRO.currentProgress >= construction.ValueRO.maxProgress)
             {

@@ -17,6 +17,7 @@ namespace Assets.Scripts.Systems.Buildings
     public struct BuildingComponent : IComponentData
     {
         public int listIndex;
+        //public int 
         public BuildingState state;
     }
 
@@ -24,6 +25,7 @@ namespace Assets.Scripts.Systems.Buildings
     {
         public float currentProgress;
         public float maxProgress;
+        public bool hasChanged;
     }
 
 

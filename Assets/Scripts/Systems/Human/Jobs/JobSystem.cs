@@ -68,7 +68,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 }
                 else if (jobType == JobType.Construct)
                 {
-                    if (DoConstruct(ref jobCancel, ref constructionLookup, ref buildingLookup, ref ecb, jobData.ValueRO, time))
+                    if (Construct(ref jobCancel, ref constructionLookup, ref buildingLookup, ref ecb, jobData.ValueRO, time))
                     {
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }

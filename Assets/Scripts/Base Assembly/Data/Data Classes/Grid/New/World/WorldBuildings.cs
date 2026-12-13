@@ -64,8 +64,19 @@ namespace Buildings
                 }
                 else
                 {
-                    int index = AddBuildingToArray(buildingsToLoad[i].data);
-                    CreateEntity(index, buildingsToLoad[i].inventory, buildingsToLoad[i].entryPoints, buildingsToLoad[i].constructing);
+                    var b = buildingsToLoad[i];
+                    uint location = b.data.encodedLocalPosition;
+                    
+                    byte d = 127;
+                    if (b.constructing)
+                        d = BuildingRecalculation.CalculateContructionProgress(0, 1);
+
+                    location = BuildingRecalculation.AddConstructionProgress(location, d);
+                    b.data.encodedLocalPosition = location;
+
+
+                    int index = AddBuildingToArray(b.data);
+                    CreateEntity(index, b.inventory, b.entryPoints, b.constructing);
                 }
 
             }
@@ -230,7 +241,8 @@ namespace Buildings
         {
             if (index < firstRemovedSpace)
                 firstRemovedSpace = index;
-            int count = buildingRenderer.RemoveBuilding(buildings[index].renderIndex);
+            int count = buildingRenderer.RemoveBuilding(buildings[index].renderIndex, out int batchIndex);
+            batchIndex = batchIndex - 1;
 
             int startIndex = buildings[index].renderIndex;
             int max = startIndex + count;
@@ -239,7 +251,11 @@ namespace Buildings
             for (int i = 0; i < buildings.Length; i++)
             {
                 if (span[i].renderIndex >= startIndex && span[i].renderIndex < max)
+                {
+                    if (span[i].meshIndex == batchIndex)
+                        span[i].indexInBatch--;
                     span[i].renderIndex--;
+                }
             }
             buildings[index] = BuildingRenderData.Null;
 
@@ -333,5 +349,9 @@ namespace Buildings
             if (buildingEntities.IsCreated)
                 buildingEntities.Dispose();
         }
+
+        public int2 GetBatchIndex(int listIndex)
+            => new(buildings[listIndex].meshIndex + 1, buildings[listIndex].indexInBatch);
+        
     }
 }

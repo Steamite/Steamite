@@ -44,6 +44,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Building
         /// Index shared with the 3d model, used for hover and selection colors.
         /// </summary>
         public short renderIndex;
+        public int indexInBatch;
 
         /// <summary>
         /// Index of the buildingType (index of the wrapper), used for creating and destroying.

@@ -6,7 +6,6 @@ using static UnityEngine.GraphicsBuffer;
 
 namespace Assets.Scripts.Systems.Rendering.Buildings
 {
-
     public class RenderBatch : IDisposable
     {
         public Mesh mesh;
@@ -34,6 +33,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
         {
             instaceBuffer.SetData(instanceData, start, start, size - start);
         }
+
 
         public RenderBatch(Mesh mesh, Material material, int itemCount, int startIndex, int groupIndex)
         {
