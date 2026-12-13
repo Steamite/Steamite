@@ -1,14 +1,20 @@
+using Humans;
 using InfoWindowElements;
+using JobFind;
+using NUnit.Framework;
+using System.Text;
+using Unity.Entities;
 using UnityEngine.UIElements;
 
 [UxmlElement]
 public partial class HumanInfo : InfoWindowControl
 {
-    Label specialization, efficiency, jobType, jobPosition, jobObject, inventoryLabel;
-    ResourceList inventory;
+    Label label;
+    /*Label specialization, efficiency, jobType, jobPosition, jobObject, inventoryLabel;
+    ResourceList inventory;*/
     public override void Open(object data)
     {
-        ((IUIElement)inventory).Open(dataSource);
+        /*((IUIElement)inventory).Open(dataSource);
         specialization.text = ((Human)dataSource).specialization.ToString();
 
         // Inventory size Binding
@@ -18,12 +24,57 @@ public partial class HumanInfo : InfoWindowControl
         // Efficiency Binding
         DataBinding efficiencyBinding = BindingUtil.CreateBinding(nameof(Human.Efficiency));
         efficiencyBinding.sourceToUiConverters.AddConverter((ref Efficiency efficiency) => $"{efficiency.efficiency * 100:0.#}%");
-        InfoWindow.Window.RegisterTempBinding(new(efficiency, "text"), efficiencyBinding, dataSource);
+        InfoWindow.Window.RegisterTempBinding(new(efficiency, "text"), efficiencyBinding, dataSource);*/
+    }
+
+    Entity humanEntity;
+    public override void Select(SelectionData data)
+    {
+        humanEntity = data.entity;
+        base.Select(data);
+    }
+
+    public override bool Update()
+    {
+        EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+        if (!manager.Exists(humanEntity))
+            return false;
+
+        UpdateData(ref manager);
+
+        return true;
+    }
+
+    private void UpdateData(ref EntityManager manager)
+    {
+        StringBuilder textBuilder = new();
+/*
+        textBuilder.AppendLine("Assigned: ");
+
+
+        foreach (var item in JobOfferManager.instance.getHuman.GetAssignedHumans(chunkEntity))
+        {
+            textBuilder.AppendLine($"{item}");
+        }
+        assigned.text = textBuilder.ToString();
+
+        textBuilder.Clear();*/
+        textBuilder.AppendLine("Stored resources (available): ");
+        
+        var resourceComponent = manager.GetComponentData<HumanInventory>(humanEntity);
+        textBuilder.Append(resourceComponent);
+        /*
+        foreach (var item in resourceComponent)
+        {
+            textBuilder.AppendLine(item.ToString());
+        }*/
+        label.text = textBuilder.ToString();
     }
 
     public HumanInfo()
     {
-        VisualElement view = new();
+        Add(label = new());
+        /*VisualElement view = new();
         Add(view);
         // Stats
         VisualElement element = new() { name = "Group" };
@@ -45,6 +96,6 @@ public partial class HumanInfo : InfoWindowControl
         element.Add(inventoryLabel = new Label("Inventory") { name = "Resource-Header" });
         element.Add(inventory = new ResourceList());
         inventory.verticalPadding = 2;
-        Add(element);
+        Add(element);*/
     }
 }

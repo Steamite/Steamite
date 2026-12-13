@@ -44,7 +44,7 @@ namespace Orders
                     resourceGens.RemoveAt(resourceGens.Count - 1);
                     dirty = true;
                 }
-                for (int i = 0; i < resourceGens.Count; i++)
+                for (byte i = 0; i < resourceGens.Count; i++)
                 {
                     if (resourceGens[i].type != ResFluidTypes.GetResByIndex(i))
                     {

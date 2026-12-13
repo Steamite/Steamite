@@ -93,14 +93,14 @@ public class OutpostSave : LocationSave
     public bool exists;
     public bool buildInProgress;
     public ResourceSave production;
-    public int[] outpostLevels;
+    public byte[] outpostLevels;
 
     public ResourceSave storedResources = new();
 
     public OutpostSave() : base() { }
     public OutpostSave(string _name)
     {
-        outpostLevels = new int[Outpost.MAX_LEVEL];
+        outpostLevels = new byte[Outpost.MAX_LEVEL];
         production = new();
         exists = false;
         buildInProgress = false;

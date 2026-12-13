@@ -60,7 +60,7 @@ Material:
     - _Cull: 2
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _IncreasedSize: 1.05
+    - _IncreasedSize: 1.025
     - _InstanceId: 0
     - _InstanceType: 3
     - _IntanceType: 0
@@ -76,8 +76,8 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _BaseColor: {r: 0, g: 0, b: 0, a: 1}
-    - _HoverColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 1}
+    - _HoverColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
     - _SelectColor: {r: 1, g: 1, b: 1, a: 1}
     - _TopColor: {r: 1, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []

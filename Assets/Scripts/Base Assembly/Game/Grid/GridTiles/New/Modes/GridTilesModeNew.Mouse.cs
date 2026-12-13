@@ -44,6 +44,9 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         Gizmos.color = c;
         //Gizmos.DrawCube(new(0, low.distance, 0), new(1000, 0.1f, 1000));
         Gizmos.DrawLine(origin, topPoint);
+        
+        Gizmos.color = Color.azure;
+        Gizmos.DrawRay(topPoint, directionNormalized * 2);
 
         c = Color.blue;
         c.a = 0.5f;

@@ -28,7 +28,13 @@ namespace Pathing
                 SetComponentEnabled<RemainingTime>(ent, false);
                 SetComponentEnabled<HumanJobData>(ent, false);
 
-                AddComponent<HumanInventory>(ent);
+                AddComponent<HumanInventory>(ent, new HumanInventory()
+                {
+                    type = 255,
+                    ordered = 0,
+                    stored = 0
+
+                });
                 AddBuffer<PositionNode>(ent);
 
                 var e = CreateAdditionalEntity(TransformUsageFlags.None);

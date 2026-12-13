@@ -110,8 +110,10 @@ public static class ResFluidTypes
         return type;
     }
 
-    public static ResourceType GetResByIndex(int i)
+    public static ResourceType GetResByIndex(byte i)
     {
+        if (i == byte.MaxValue)
+            return none;
         return resources[i];
     }
 
@@ -152,8 +154,8 @@ public static class ResFluidTypes
     public static List<ResourceType> GetResList()
         => resources.Skip(2).ToList();
 
-    public static int GetResourceIndex(ResourceType resourceType)
-        => resources.IndexOf(resourceType);
+    public static byte GetResourceIndex(ResourceType resourceType)
+        => (byte)resources.IndexOf(resourceType);
 
     public static List<string> GetFluidNames()
         => fluids.Select(q => q?.Name).ToList();

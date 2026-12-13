@@ -22,7 +22,7 @@ public interface IStorage
         LocalResources.ammounts = new();
         CanStore = new();
 
-        int i = 0;
+        byte i = 0;
         ulong mask = CanStoreMask;
         try
         {

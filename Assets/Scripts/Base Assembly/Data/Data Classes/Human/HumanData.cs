@@ -17,6 +17,11 @@ namespace Humans
         /// can be theoreticaly remove (and use just stored, if there's one storage trip)
         /// </summary>
         public byte ordered;
+
+        public override string ToString()
+        {
+            return $"type: {ResFluidTypes.GetResByIndex(type).Name}: {stored} ({ordered})";
+        }
     }
 
     public struct HumanReferences : IComponentData

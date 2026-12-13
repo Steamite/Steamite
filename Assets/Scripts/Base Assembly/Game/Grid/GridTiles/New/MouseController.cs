@@ -196,10 +196,9 @@ namespace ModesNew
             SetEntityHighlight(instanceId, 2, hover);
         }
 
-        public void SetHumanHighlight(float instanceId, bool hover, Entity entity, int2 worldPos)
+        public void SetHumanHighlight(float instanceId, bool hover, int2 worldPos)
         {
             hoverWorldPosition = worldPos;
-            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
             SetEntityHighlight(instanceId, 3, hover);
         }
 

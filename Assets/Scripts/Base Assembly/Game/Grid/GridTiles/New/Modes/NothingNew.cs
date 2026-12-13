@@ -72,7 +72,7 @@ public class NothingNew : GridTilesModeNew
             hoverEntity = human;
 
             lastHoverObject = InfoMode.Human;
-            controller.SetHumanHighlight(humanId, true, human, tileGridPosition);
+            controller.SetHumanHighlight(humanId, true, tileGridPosition);
             return true;
         }
 
@@ -119,27 +119,26 @@ public class NothingNew : GridTilesModeNew
                 break;
             case TileType.Road:
             case TileType.Empty:
-                /*if(lastHoverObject == InfoMode.Chunk)
+                if (lastHoverObject == InfoMode.Chunk)
                 {
-                    controller.clickedIndex = entityId;
+                    controller.clickedIndex = (int)entityId;
                     controller.SetChunkHighlight(entityId, false, worldPos);
+                    InfoWindowAdapter.Window.Open(hoverEntity, InfoMode.Chunk);
                 }
-                else if(lastHoverObject == InfoMode.Human)
+                else if (lastHoverObject == InfoMode.Human)
                 {
-                    controller.clickedIndex = localInde
-                }
-
-                if (TestChunk(0, , false))
-                {
+                    controller.clickedIndex = (int)entityId;
+                    controller.SetHumanHighlight(entityId, false, worldPos);
+                    InfoWindowAdapter.Window.Open(hoverEntity, InfoMode.Human);
                 }
                 else
-                {*/
+                {
                     controller.SetGridSelectColor(worldPos, selectionColor, -0.0001f);
                     InfoWindowAdapter.Window.Close();
                     //controller.clickedType = tile.Type;
                     controller.clickedIndex = localIndex;
                     posSetter.SetPos(worldPos);
-                //}
+                }
                 controller.clickedWorldPosition = worldPos;
 
                 break;

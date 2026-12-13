@@ -385,10 +385,10 @@ public class StorageRequestSave
 
 public class TradeDealSave
 {
-    public int type;
+    public byte type;
     public int cost;
 
-    public TradeDealSave(int _type, int _cost)
+    public TradeDealSave(byte _type, int _cost)
     {
         type = _type;
         cost = _cost;
