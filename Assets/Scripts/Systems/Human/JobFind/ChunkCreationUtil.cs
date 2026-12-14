@@ -101,7 +101,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             JobOffersComponent jobOffers,
             Entity prevBuilding,
             ref ChunkPrefab chunkPrefab,
-            DynamicBuffer<ConstructionInventory> storageOld,
+            DynamicBuffer<InputResources> storageOld,
             int globalPos,
             WorldComponent world)
         {

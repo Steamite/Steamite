@@ -29,13 +29,12 @@ namespace Assets.Scripts.Systems.Buildings
     }
 
 
+    /// <summary>
+    /// Works for both constructions and productions.
+    /// </summary>
     [InternalBufferCapacity(3)]
-    public struct ConstructionInventory : IBufferElementData
+    public struct InputResources : IBufferElementData
     {
-        /// <summary>
-        /// 0 - 3
-        /// 4 - 7
-        /// </summary>
         public byte resourceType;
         public byte stored;
         public byte ordered;
@@ -50,17 +49,5 @@ namespace Assets.Scripts.Systems.Buildings
         {
             return $"type: {ResFluidTypes.GetResByIndex(resourceType).Name}, stored: {stored} / {cost}";
         }
-    }
-
-    [InternalBufferCapacity(3)]
-    public struct ProductionData : IBufferElementData
-    {
-        /// <summary>
-        /// 0 - 3
-        /// 4 - 7
-        /// </summary>
-        public byte type;
-        public byte stored;
-        public byte reward;
     }
 }

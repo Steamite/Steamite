@@ -77,11 +77,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var entryPoints = SystemAPI.GetBufferLookup<EntryPoints>();
 
             BufferLookup<StorageComponent> storageLookups = default;
-            BufferLookup<ConstructionInventory> constructionLookups = default;
+            BufferLookup<InputResources> constructionLookups = default;
             if (offers.supplyJobs.Count > 0)
             {
                 storageLookups = SystemAPI.GetBufferLookup<StorageComponent>();
-                constructionLookups = SystemAPI.GetBufferLookup<ConstructionInventory>();
+                constructionLookups = SystemAPI.GetBufferLookup<InputResources>();
             }
 
             foreach ((var pathfind, var nodes, var job, var inventory, var hasJob, var time, var humanEntity) in SystemAPI.Query<

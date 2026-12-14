@@ -53,10 +53,10 @@ public class BuildingWrapper : DataObject
         throw new NotImplementedException();
     }
 
-    public ICollection<ConstructionInventory> FillCost(bool fillStored = false)
+    public ICollection<InputResources> FillCost(bool fillStored = false)
     {
         var resource = cost.resource;
-        ConstructionInventory[] buildingInventories = new ConstructionInventory[resource.Count];
+        InputResources[] buildingInventories = new InputResources[resource.Count];
 
         for (int i = 0; i < resource.Count; i++)
         {

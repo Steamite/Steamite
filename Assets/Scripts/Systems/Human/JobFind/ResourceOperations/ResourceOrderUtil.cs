@@ -17,7 +17,7 @@ public static class ResourceOrderUtil
     /// <param name="amount"></param>
     /// <returns>Returns true if the storage no longer has any available resource of this type</returns>
     public static void OrderResources(
-        DynamicBuffer<ConstructionInventory> destination,
+        DynamicBuffer<InputResources> destination,
         DynamicBuffer<StorageComponent> storage,
         Entity sourceEntity,
         byte type,
@@ -36,7 +36,7 @@ public static class ResourceOrderUtil
     /// <param name="inventory"></param>
     /// <returns></returns>
     public static bool UnOrderResource(
-        BufferLookup<ConstructionInventory> constructions,
+        BufferLookup<InputResources> constructions,
         BufferLookup<StorageComponent> storages,
         NativeParallelMultiHashMap<byte, Entity> sourceEntities,
         HumanJobData jobData,
@@ -113,7 +113,7 @@ public static class ResourceOrderUtil
         return -1;
     }
 
-    static int ConstructionOrder(DynamicBuffer<ConstructionInventory> construction, byte type, byte amount, bool add = true)
+    static int ConstructionOrder(DynamicBuffer<InputResources> construction, byte type, byte amount, bool add = true)
     {
         for (int i = 0; i < construction.Length; i++)
         {

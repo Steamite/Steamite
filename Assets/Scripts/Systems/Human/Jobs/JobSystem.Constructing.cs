@@ -26,7 +26,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             {
                 time.ValueRW.remainingTime = construction.ValueRO.currentProgress - construction.ValueRO.maxProgress;
 
-                ecb.RemoveComponent<ConstructionInventory>(constructionEntity);
+                ecb.RemoveComponent<InputResources>(constructionEntity);
                 ecb.RemoveComponent<ConstructionProgressComponent>(constructionEntity);
                 ecb.AddBuffer<StorageComponent>(constructionEntity);
                 buildingLookup.GetRefRW(constructionEntity).ValueRW.state = BuildingState.None;

@@ -12,7 +12,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateBefore(typeof(JobCheckAvailabilitySystem))]
     public partial struct JobCancelSystem : ISystem
     {
-        static BufferLookup<ConstructionInventory> s_constructions;
+        static BufferLookup<InputResources> s_constructions;
         static BufferLookup<StorageComponent> s_storages;
         static BufferLookup<EntryPoints> s_entryPoints;
 
@@ -46,7 +46,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             var pathfind = SystemAPI.GetComponentLookup<PathfindComponent>();
             var positionNodes = SystemAPI.GetBufferLookup<PositionNode>();
 
-            s_constructions = SystemAPI.GetBufferLookup<ConstructionInventory>();
+            s_constructions = SystemAPI.GetBufferLookup<InputResources>();
             s_storages = SystemAPI.GetBufferLookup<StorageComponent>();
             s_inventories = SystemAPI.GetComponentLookup<HumanInventory>();
             s_entryPoints = SystemAPI.GetBufferLookup<EntryPoints>();

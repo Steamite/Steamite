@@ -38,7 +38,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
             var entryPointLookup = SystemAPI.GetBufferLookup<EntryPoints>();
             var storageLookup = SystemAPI.GetBufferLookup<StorageComponent>();
-            var supplyLookup = SystemAPI.GetBufferLookup<ConstructionInventory>();
+            var supplyLookup = SystemAPI.GetBufferLookup<InputResources>();
 
             var ecbSingleton = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>();
             var ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);

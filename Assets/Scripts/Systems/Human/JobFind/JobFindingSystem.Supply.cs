@@ -20,7 +20,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             RefRW<HumanJobData> job,
 
             BufferLookup<EntryPoints> entrypointLookup,
-            BufferLookup<ConstructionInventory> constructionLookup,
+            BufferLookup<InputResources> constructionLookup,
             BufferLookup<StorageComponent> storageLookups,
 
             RefRW<HumanInventory> inventory,
@@ -94,7 +94,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             return true;
         }
 
-        static (byte type, byte amount) GetBestResources(DynamicBuffer<ConstructionInventory> destination, DynamicBuffer<StorageComponent> storage)
+        static (byte type, byte amount) GetBestResources(DynamicBuffer<InputResources> destination, DynamicBuffer<StorageComponent> storage)
         {
             byte bestType = default;
             byte bestAm = 0;
@@ -136,7 +136,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <returns></returns>
         public static bool FindClosestStorage(
             NativeParallelMultiHashMap<byte, Entity> sourceEntities,
-            DynamicBuffer<ConstructionInventory> inventory,
+            DynamicBuffer<InputResources> inventory,
             int3 pos,
             BufferLookup<EntryPoints> points,
             WorldComponent world,
@@ -147,7 +147,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
             bool found = false;
 
 
-            foreach (ConstructionInventory invent in inventory)
+            foreach (InputResources invent in inventory)
             {
                 byte resType = invent.resourceType;
                 int done = invent.ordered + invent.stored;
@@ -171,7 +171,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
         }
 
         public static NativeList<Entity> StoragesWithResource(
-            DynamicBuffer<ConstructionInventory> construction,
+            DynamicBuffer<InputResources> construction,
             NativeParallelMultiHashMap<byte, Entity> sourceEntities)
         {
             NativeList<Entity> entities = new(10, Allocator.TempJob);

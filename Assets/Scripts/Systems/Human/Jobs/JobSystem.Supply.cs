@@ -9,7 +9,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
     public partial struct JobSystem : ISystem
     {
         bool Supply(
-            BufferLookup<ConstructionInventory> storageLookup,
+            BufferLookup<InputResources> storageLookup,
             ref HumanInventory inventory,
             Entity destinationInterest,
             RefRW<RemainingTime> time,

@@ -18,7 +18,7 @@ public partial class MapGenNew : MonoBehaviour
 
         int2 constructionPos = new(centerPos, centerPos);
 
-        List<ConstructionInventory> storageInventory = wrappers[2].FillCost(true).ToList();
+        List<InputResources> storageInventory = wrappers[2].FillCost(true).ToList();
 
 
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();
@@ -76,7 +76,7 @@ public partial class MapGenNew : MonoBehaviour
         return buildsAndChunksSaveNew;
     }
 
-    BuildingSaveData TestBuilding(int2 _centerPos, int level, List<ConstructionInventory> inventory, bool isInConstruction = false, int rot = 0)
+    BuildingSaveData TestBuilding(int2 _centerPos, int level, List<InputResources> inventory, bool isInConstruction = false, int rot = 0)
     {
         return new BuildingSaveData(
             new BuildingRenderData()

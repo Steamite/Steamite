@@ -58,11 +58,14 @@ namespace Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes.Calculation
             float3 distanceVector = humanPos - origin;
             rayDot = math.dot(n_dir, distanceVector);
 
+            // magical calculation offset,
+            // but it somehow helps find the closest point to the spine,
+            // instead the bottom position
+
             float denom = math.max(1e-5f, 1f - (n_dir.y * n_dir.y));
 
-            yDist = (rayDot * n_dir.y - distanceVector.y) / denom;// (1 - (distanceDot * distanceDot));
-            /*if (yDist > humanHeight + range || yDist < -range)
-                return false;*/
+
+            yDist = (rayDot * n_dir.y - distanceVector.y) / denom;
 
             yDist = math.clamp(yDist, 0, humanHeight);
 

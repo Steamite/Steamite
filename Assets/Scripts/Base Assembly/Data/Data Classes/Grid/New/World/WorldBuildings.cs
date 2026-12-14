@@ -155,7 +155,7 @@ namespace Buildings
             return index;
         }
 
-        void CreateEntity(int index, ICollection<ConstructionInventory> resource, IEnumerable<int> entrypoints, bool constructing = true)
+        void CreateEntity(int index, ICollection<InputResources> resource, IEnumerable<int> entrypoints, bool constructing = true)
         {
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
@@ -181,7 +181,7 @@ namespace Buildings
                 if (needsResources)
                 {
                     state |= BuildingState.WaitingForResources;
-                    var inventory = manager.AddBuffer<ConstructionInventory>(ent);
+                    var inventory = manager.AddBuffer<InputResources>(ent);
                     foreach (var res in resource)
                     {
                         inventory.Add(res);

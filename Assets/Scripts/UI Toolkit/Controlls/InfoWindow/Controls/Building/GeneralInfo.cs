@@ -69,8 +69,8 @@ namespace InfoWindowViews
             if (buildComponent.state.HasFlag(BuildingState.WaitingForResources))
             {
                 textBuilder.AppendLine("Waiting for resources: ");
-                var resourceComponent = entManager.GetBuffer<ConstructionInventory>(buildingEntity);
-                foreach (ConstructionInventory invent in resourceComponent)
+                var resourceComponent = entManager.GetBuffer<InputResources>(buildingEntity);
+                foreach (InputResources invent in resourceComponent)
                 {
                     textBuilder.AppendLine(invent.ToStringManaged());
                 }

@@ -15,11 +15,11 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Building
     public struct BuildingSaveData
     {
         public BuildingRenderData data;
-        public List<ConstructionInventory> inventory;
+        public List<InputResources> inventory;
         public bool constructing;
         public List<int> entryPoints;
 
-        public BuildingSaveData(BuildingRenderData data, List<ConstructionInventory> inventory, bool isInConstruction)
+        public BuildingSaveData(BuildingRenderData data, List<InputResources> inventory, bool isInConstruction)
         {
             this.data = data;
             this.inventory = inventory;
