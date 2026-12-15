@@ -1,24 +1,22 @@
 ﻿using Assets.Scripts.Systems.Buildings;
-using Assets.Scripts.Systems.Human.JobFind;
 using Humans;
 using JobFind;
+using Unity.Burst;
 using Unity.Entities;
 
 namespace Assets.Scripts.Systems.Human.Jobs
 {
     public partial struct JobSystem : ISystem
     {
-        private static bool Construct(
-            ref JobCancelComponent jobCancel,
-            ref ComponentLookup<ConstructionProgressComponent> constructionLookup,
-            ref ComponentLookup<BuildingComponent> buildingLookup,
+        [BurstCompile]
+        private bool Construct(
             ref EntityCommandBuffer ecb,
 
             HumanJobData jobData,
             RefRW<RemainingTime> time)
         {
             var constructionEntity = jobData.currentInterest;
-            var construction = constructionLookup.GetRefRW(constructionEntity);
+            var construction = _constructionLookup.GetRefRW(constructionEntity);
             construction.ValueRW.currentProgress += time.ValueRO.remainingTime;
             construction.ValueRW.hasChanged = true;
 
@@ -29,7 +27,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 ecb.RemoveComponent<InputResources>(constructionEntity);
                 ecb.RemoveComponent<ConstructionProgressComponent>(constructionEntity);
                 ecb.AddBuffer<StorageComponent>(constructionEntity);
-                buildingLookup.GetRefRW(constructionEntity).ValueRW.state = BuildingState.None;
+                _buildingLookup.GetRefRW(constructionEntity).ValueRW.state = BuildingState.None;
                 return true;
             }
 

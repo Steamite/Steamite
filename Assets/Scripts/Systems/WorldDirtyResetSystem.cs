@@ -1,7 +1,7 @@
 ﻿using Unity.Burst;
 using Unity.Entities;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind
 {
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(JobCheckAvailabilitySystem))]
     partial struct WorldDirtyResetSystem : ISystem

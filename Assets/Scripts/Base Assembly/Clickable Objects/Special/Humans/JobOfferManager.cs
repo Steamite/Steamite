@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Buildings;
-using Assets.Scripts.Systems.Human.JobFind;
 using System;
 using System.Collections.Generic;
 using Unity.Collections;

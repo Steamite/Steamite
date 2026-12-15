@@ -3,7 +3,7 @@ using Unity.Burst;
 using Unity.Entities;
 using UnityEngine;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind
 {
     [UpdateInGroup(typeof(HumanUpdateGroup)), BurstCompile]
     public partial struct JobCheckAvailabilitySystem : ISystem

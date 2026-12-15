@@ -3,9 +3,11 @@ using Humans;
 using JobFind;
 using System;
 using System.Collections.Generic;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 
+[BurstCompile]
 public static class ResourceOrderUtil
 {
     /// <summary>
@@ -16,16 +18,17 @@ public static class ResourceOrderUtil
     /// <param name="type"></param>
     /// <param name="amount"></param>
     /// <returns>Returns true if the storage no longer has any available resource of this type</returns>
+    [BurstCompile]
     public static void OrderResources(
-        DynamicBuffer<InputResources> destination,
-        DynamicBuffer<StorageComponent> storage,
-        Entity sourceEntity,
+        ref DynamicBuffer<InputResources> destination,
+        ref DynamicBuffer<StorageComponent> storage,
+        in Entity sourceEntity,
         byte type,
         byte amount,
-        NativeParallelMultiHashMap<byte, Entity> sourceEntities)
+        in NativeParallelMultiHashMap<byte, Entity> sourceEntities)
     {
-        ConstructionOrder(destination, type, amount);
-        StorageOrder(storage, sourceEntity, type, amount, sourceEntities);
+        ConstructionOrder(ref destination, type, amount);
+        StorageOrder(ref storage, sourceEntity, type, amount, sourceEntities);
     }
 
     /// <summary>
@@ -35,29 +38,30 @@ public static class ResourceOrderUtil
     /// <param name="storage"></param>
     /// <param name="inventory"></param>
     /// <returns></returns>
+    [BurstCompile]
     public static bool UnOrderResource(
-        BufferLookup<InputResources> constructions,
-        BufferLookup<StorageComponent> storages,
-        NativeParallelMultiHashMap<byte, Entity> sourceEntities,
-        HumanJobData jobData,
-        HumanInventory inventory)
+        ref BufferLookup<InputResources> constructions,
+        in BufferLookup<StorageComponent> storages,
+        in NativeParallelMultiHashMap<byte, Entity> sourceEntities,
+        in HumanJobData jobData,
+        in HumanInventory inventory)
     {
         byte type = inventory.type;
         byte amount = inventory.stored;
         byte ordered = inventory.ordered;
 
-        if (jobData.jobType.HasFlag(JobType.Pickup))
+        if ((jobData.jobType & JobType.Pickup) == JobType.Pickup)
         {
             if (storages.TryGetBuffer(jobData.currentInterest, out var source))
-                StorageOrder(source, jobData.currentInterest, type, ordered, sourceEntities, false);
+                StorageOrder(ref source, jobData.currentInterest, type, ordered, sourceEntities, false);
 
             if (constructions.TryGetBuffer(jobData.destinationInterest, out var dest))
-                ConstructionOrder(dest, type, (byte)(amount + ordered), false);
+                ConstructionOrder(ref dest, type, (byte)(amount + ordered), false);
         }
         else
         {
             if (constructions.TryGetBuffer(jobData.currentInterest, out var dest))
-                ConstructionOrder(dest, type, ordered, false);
+                ConstructionOrder(ref dest, type, ordered, false);
         }
         return false;
     }
@@ -75,12 +79,13 @@ public static class ResourceOrderUtil
             return false;
         }*/
 
+    [BurstCompile]
     private static int StorageOrder(
-        DynamicBuffer<StorageComponent> source,
-        Entity sourceEntity,
+        ref DynamicBuffer<StorageComponent> source,
+        in Entity sourceEntity,
         byte type,
         byte ordered,
-        NativeParallelMultiHashMap<byte, Entity> sourceEntities,
+        in NativeParallelMultiHashMap<byte, Entity> sourceEntities,
         bool add = true)
     {
         for (int i = 0; i < source.Length; i++)
@@ -113,7 +118,12 @@ public static class ResourceOrderUtil
         return -1;
     }
 
-    static int ConstructionOrder(DynamicBuffer<InputResources> construction, byte type, byte amount, bool add = true)
+    [BurstCompile]
+    static int ConstructionOrder(
+        ref DynamicBuffer<InputResources> construction, 
+        byte type, 
+        byte amount, 
+        bool add = true)
     {
         for (int i = 0; i < construction.Length; i++)
         {

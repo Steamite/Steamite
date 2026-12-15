@@ -1,4 +1,4 @@
-﻿using Assets.Scripts.Systems.Human.JobFind;
+﻿using JobFind;
 using Humans;
 using Pathing;
 using Unity.Burst;

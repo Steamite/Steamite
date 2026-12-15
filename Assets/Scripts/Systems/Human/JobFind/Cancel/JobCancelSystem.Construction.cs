@@ -1,16 +1,13 @@
 ﻿using Humans;
+using Unity.Burst;
 using Unity.Entities;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind.Cancels
 {
     public partial struct JobCancelSystem : ISystem
     {
-        private static void CancelConstruction(
-            ref EntityCommandBuffer ecb,
-            ComponentLookup<HumanJobData> humans,
-            ComponentLookup<RemainingTime> times,
-            ComponentLookup<PathfindComponent> pathfind,
-            BufferLookup<PositionNode> positionNodes)
+        [BurstCompile]
+        private void CancelConstruction(ref EntityCommandBuffer ecb)
         {
             foreach (var item in s_cancels.constructionsToCancel)
             {
@@ -30,7 +27,7 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
                 foreach (var a in s_offers.assignedJobs.GetValuesForKey(item))
                 {
-                    Clear(ref ecb, pathfind, positionNodes, humans, times, a.human);
+                    Clear(ref ecb, a.human);
                 }
                 s_offers.assignedJobs.Remove(item);
             }

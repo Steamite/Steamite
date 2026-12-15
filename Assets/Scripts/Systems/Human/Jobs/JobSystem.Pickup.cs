@@ -1,4 +1,4 @@
-﻿using Assets.Scripts.Systems.Human.JobFind;
+﻿using JobFind;
 using Humans;
 using JobFind;
 using Unity.Collections;
@@ -9,7 +9,6 @@ namespace Assets.Scripts.Systems.Human.Jobs
     public partial struct JobSystem : ISystem
     {
         bool Pickup(
-            BufferLookup<StorageComponent> storageLookup,
             ref HumanInventory inventory,
 
             Entity buildingInterest,
@@ -19,7 +18,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
             byte invType = inventory.type;
 
-            var storageComponent = storageLookup[buildingInterest];
+            var storageComponent = _storageLookup[buildingInterest];
             for (int i = 0; i < storageComponent.Length; i++)
             {
                 if (storageComponent[i].resourceType == invType)
@@ -36,17 +35,16 @@ namespace Assets.Scripts.Systems.Human.Jobs
             return true;
         }
 
-        private static void HandleAfterPickup(
+        private void HandleAfterPickup(
             WorldComponent worldComponent,
             ref DynamicBuffer<LevelComponent> levels,
             ref JobCancelComponent jobCancel,
-            ref BufferLookup<EntryPoints> entryPointLookup,
             RefRW<HumanJobData> jobData,
             RefRW<PathfindComponent> pathing,
             DynamicBuffer<PositionNode> nodes,
             Entity humanEntity)
         {
-            var epBuffer = entryPointLookup[jobData.ValueRO.destinationInterest];
+            var epBuffer = _entryLookup[jobData.ValueRO.destinationInterest];
             NativeArray<int> entryPoints = new(epBuffer.Length, Allocator.TempJob);
             for (int i = 0; i < epBuffer.Length; i++)
             {

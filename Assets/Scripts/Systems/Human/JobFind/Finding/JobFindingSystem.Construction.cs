@@ -1,23 +1,29 @@
 ﻿using Humans;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind
 {
     public partial struct JobFindingSystem : ISystem
     {
-        static bool FindConstructionJob(JobOffersComponent offers, WorldComponent world, DynamicBuffer<LevelComponent> levels, RefRW<PathfindComponent> pathfind, DynamicBuffer<PositionNode> nodes, RefRW<HumanJobData> job, BufferLookup<EntryPoints> bufferLookup, Entity humanEntity)
+        [BurstCompile]
+        bool FindConstructionJob(
+            in RefRW<PathfindComponent> pathfind, 
+            in DynamicBuffer<PositionNode> nodes, 
+            in RefRW<HumanJobData> job, 
+            in Entity humanEntity)
         {
-            if (offers.constructionJobs.Count == 0)
+            if (_offers.constructionJobs.Count == 0)
                 return false;
 
-            NativeList<Entity> possibleTargets = offers.constructionJobs;
+            NativeList<Entity> possibleTargets = _offers.constructionJobs;
 
             Entity construction = Pathing.Pathfind.PathToBuildings(
-                world,
+                _world,
                 pathfind,
                 nodes,
-                bufferLookup,
+                _entryPoints,
                 ref possibleTargets,
                 out int globalPos,
                 out int buildingIndex,
@@ -28,16 +34,16 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
                 globalPos,
-                levels.AsNativeArray(),
-                world.largestGridSize,
+                _levels.AsNativeArray(),
+                _world.largestGridSize,
                 out job.ValueRW.targetLevel);
 
             job.ValueRW.currentInterest = construction;
             job.ValueRW.jobType = JobType.Construct;
 
-            offers.assignedJobs.Add(job.ValueRO.currentInterest, new() { human = humanEntity, type = JobType.Construct });
+            _offers.assignedJobs.Add(job.ValueRO.currentInterest, new() { human = humanEntity, type = JobType.Construct });
 
-            offers.constructionJobs.RemoveAt(buildingIndex);
+            _offers.constructionJobs.RemoveAt(buildingIndex);
 
             return true;
         }

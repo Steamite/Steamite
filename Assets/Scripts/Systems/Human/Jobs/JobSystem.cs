@@ -1,27 +1,52 @@
 ﻿using Assets.Scripts.Systems.Buildings;
-using Assets.Scripts.Systems.Human.JobFind;
 using Humans;
 using JobFind;
+using JobFind.Chunks;
 using Pathing;
+using Unity.Burst;
 using Unity.Entities;
 
 namespace Assets.Scripts.Systems.Human.Jobs
 {
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(MovementSystem))]
+    [BurstCompile]
     public partial struct JobSystem : ISystem
     {
+        public ComponentLookup<ConstructionProgressComponent> _constructionLookup;
+        public ComponentLookup<BuildingComponent> _buildingLookup;
+        
+        public BufferLookup<EntryPoints> _entryLookup;
+        public BufferLookup<StorageComponent> _storageLookup;
+        public BufferLookup<InputResources> _inputLookups;
+        
         public void OnCreate(ref SystemState state)
         {
             state.RequireForUpdate<HumanJobData>();
             state.RequireForUpdate<WorldComponent>();
 
             state.RequireForUpdate<JobCancelComponent>();
+
+            _constructionLookup = state.GetComponentLookup<ConstructionProgressComponent>();
+            _buildingLookup = state.GetComponentLookup<BuildingComponent>();
+
+            _entryLookup = state.GetBufferLookup<EntryPoints>();
+            _storageLookup = state.GetBufferLookup<StorageComponent>();
+            _inputLookups = state.GetBufferLookup<InputResources>();
+
         }
 
+        [BurstCompile]
         public void OnUpdate(ref SystemState state)
         {
             if (GameTime.DeltaTime == 0)
                 return;
+
+            _constructionLookup.Update(ref state);
+            _buildingLookup.Update(ref state);
+
+            _entryLookup.Update(ref state);
+            _storageLookup.Update(ref state);
+            _inputLookups.Update(ref state);
 
             var worldComponent = SystemAPI.GetSingleton<WorldComponent>();
             var levels = SystemAPI.GetSingletonBuffer<LevelComponent>();
@@ -31,14 +56,6 @@ namespace Assets.Scripts.Systems.Human.Jobs
             var change = SystemAPI.GetSingletonRW<OverlayChangeComponent>();
 
             var jobCancel = SystemAPI.GetSingleton<JobCancelComponent>();
-
-
-            var constructionLookup = SystemAPI.GetComponentLookup<ConstructionProgressComponent>();
-            var buildingLookup = SystemAPI.GetComponentLookup<BuildingComponent>();
-
-            var entryPointLookup = SystemAPI.GetBufferLookup<EntryPoints>();
-            var storageLookup = SystemAPI.GetBufferLookup<StorageComponent>();
-            var supplyLookup = SystemAPI.GetBufferLookup<InputResources>();
 
             var ecbSingleton = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>();
             var ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);
@@ -68,14 +85,14 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 }
                 else if (jobType == JobType.Construct)
                 {
-                    if (Construct(ref jobCancel, ref constructionLookup, ref buildingLookup, ref ecb, jobData.ValueRO, time))
+                    if (Construct(ref ecb, jobData.ValueRO, time))
                     {
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }
                 }
-                else if (jobType.HasFlag(JobType.Pickup))
+                else if ((jobType & JobType.Pickup) == JobType.Pickup)
                 {
-                    if (Pickup(storageLookup, ref inventory.ValueRW, jobData.ValueRO.currentInterest, time))
+                    if (Pickup(ref inventory.ValueRW, jobData.ValueRO.currentInterest, time))
                     {
                         if (SystemAPI.HasComponent<ChunkTag>(jobData.ValueRO.currentInterest))
                             ChunkCreationUtil.DestroyChunkIfEmpty(
@@ -83,23 +100,23 @@ namespace Assets.Scripts.Systems.Human.Jobs
                                 jobData.ValueRO.currentInterest,
                                 jobData.ValueRO.targetPosition,
                                 jobOffers.ValueRO,
-                                storageLookup[jobData.ValueRO.currentInterest]);
+                                _storageLookup[jobData.ValueRO.currentInterest]);
 
-                        HandleAfterPickup(worldComponent, ref levels, ref jobCancel, ref entryPointLookup, jobData, pathing, nodes, humanEntity);
+                        HandleAfterPickup(worldComponent, ref levels, ref jobCancel, jobData, pathing, nodes, humanEntity);
                     }
                 }
-                else if (jobType.HasFlag(JobType.Supply))
+                else if ((jobType & JobType.Supply) == JobType.Supply)
                 {
                     var ent = jobData.ValueRO.currentInterest;
-                    if (jobType.HasFlag(JobType.Construct))
+                    if ((jobType & JobType.Construct) == JobType.Construct)
                     {
-                        if (Supply(supplyLookup, ref inventory.ValueRW, ent, time, out bool finished))
+                        if (Supply(ref inventory.ValueRW, ent, time, out bool finished))
                         {
                             if (finished)
                             {
                                 //ecb.RemoveComponent<ConstructionInventory>(ent);
                                 ecb.AddComponent<ConstructionProgressComponent>(ent);
-                                buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
+                                _buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
 
                                 jobOffers.ValueRO.constructionJobs.Add(ent);
                             }
@@ -108,7 +125,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                     }
                     else
                     {
-                        if (Supply(storageLookup, ref inventory.ValueRW, ent, time, ref jobOffers.ValueRW.SourceEntities, out bool finished))
+                        if (Supply(ref inventory.ValueRW, ent, time, ref jobOffers.ValueRW.SourceEntities, out bool finished))
                         {
                             if (finished)
                             {

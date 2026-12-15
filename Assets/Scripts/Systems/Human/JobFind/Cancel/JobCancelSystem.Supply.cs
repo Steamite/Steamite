@@ -1,18 +1,15 @@
 ﻿using Humans;
+using Unity.Burst;
 using Unity.Entities;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind.Cancels
 {
     public partial struct JobCancelSystem : ISystem
     {
-        private static void CancelSupply(
-            JobOffersComponent offers,
-            JobCancelComponent cancels,
-
-            ComponentLookup<HumanJobData> humans,
-            ComponentLookup<RemainingTime> times,
-            ComponentLookup<PathfindComponent> pathfind,
-            BufferLookup<PositionNode> positionNodes)
+        [BurstCompile]
+        private void CancelSupply(
+            in JobOffersComponent offers,
+            in JobCancelComponent cancels)
         {
             foreach (var item in cancels.supplyCancel)
             {

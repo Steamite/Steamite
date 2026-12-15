@@ -1,27 +1,24 @@
 ﻿using Humans;
+using JobFind.Chunks;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind.Cancels
 {
     public partial struct JobCancelSystem : ISystem
     {
-        private void DestroyBuilding(
-            ref EntityCommandBuffer ecb,
-            ComponentLookup<HumanJobData> humanJobs,
-            ComponentLookup<RemainingTime> remainingTime,
-            ComponentLookup<PathfindComponent> pathfind,
-            ComponentLookup<HumanInventory> inventory,
-            BufferLookup<PositionNode> positionNodes)
+        [BurstCompile]
+        void DestroyBuilding(ref EntityCommandBuffer ecb)
         {
             foreach (var item in s_cancels.removedBuildigs)
             {
                 ecb.DestroyEntity(item);
 
-                if (s_storages.TryGetBuffer(item, out var storage))
+                if (_storageLookups.TryGetBuffer(item, out var storage))
                 {
-                    int globalPos = s_entryPoints[item][0].position;
+                    int globalPos = _entryPointLookups[item][0].position;
                     NativeArray<int> posArray = new NativeArray<int>(1, Allocator.TempJob);
                     posArray[0] = globalPos;
                     var chunk = ChunkCreationUtil.CreateDumpChunk(
@@ -37,13 +34,13 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     /// TODO need to add it the construction back to the job list, if the constrction data is not full.
                     foreach (var assignment in s_offers.assignedJobs.GetValuesForKey(item))
                     {
-                        if (assignment.type.HasFlag(JobType.Pickup))
+                        if ((assignment.type & JobType.Pickup) == JobType.Pickup)
                         {
                             if (RelinkChunk(
-                                humanJobs.GetRefRW(assignment.human),
-                                pathfind.GetRefRW(assignment.human),
-                                positionNodes[assignment.human],
-                                inventory.GetRefRW(assignment.human),
+                                _humanJobs.GetRefRW(assignment.human),
+                                _pathfind.GetRefRW(assignment.human),
+                                _positionNodes[assignment.human],
+                                _humanInventories.GetRefRW(assignment.human),
                                 posArray,
                                 chunk,
                                 assignment.human))
@@ -52,20 +49,20 @@ namespace Assets.Scripts.Systems.Human.JobFind
                             }
                             else
                             {
-                                Interrupt(ref ecb, humanJobs, remainingTime, pathfind, positionNodes, assignment.human);
+                                Interrupt(ref ecb, assignment.human);
                             }
                         }
-                        else if (assignment.type.HasFlag(JobType.Supply))
+                        else if ((assignment.type & JobType.Supply) == JobType.Supply)
                         {
-                            Clear(ref ecb, pathfind, positionNodes, humanJobs, remainingTime, assignment.human);
+                            Clear(ref ecb, assignment.human);
                         }
                     }
 
                     posArray.Dispose();
                 }
-                else if (s_constructions.TryGetBuffer(item, out var constructionInventory))
+                else if (_constructionLookups.TryGetBuffer(item, out var constructionInventory))
                 {
-                    int globalPos = s_entryPoints[item][0].position;
+                    int globalPos = _entryPointLookups[item][0].position;
                     ChunkCreationUtil.CreateDumpChunk(
                         ref ecb,
                         s_offers,
@@ -81,7 +78,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
             s_cancels.removedBuildigs.Clear();
         }
 
-        static bool RelinkChunk(
+        [BurstCompile]
+        bool RelinkChunk(
             RefRW<HumanJobData> job,
             RefRW<PathfindComponent> pathfind,
             DynamicBuffer<PositionNode> nodes,

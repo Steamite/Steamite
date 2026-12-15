@@ -7,7 +7,7 @@ using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind.Chunks
 {
     [BurstCompile]
     public static class ChunkCreationUtil

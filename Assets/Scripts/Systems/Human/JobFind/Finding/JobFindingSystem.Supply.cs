@@ -2,32 +2,27 @@
 using Humans;
 using JobFind;
 using System;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind
 {
     public partial struct JobFindingSystem : ISystem
     {
-        private static bool FindSupplyJob(
-            JobOffersComponent offers,
-            WorldComponent world,
-            DynamicBuffer<LevelComponent> levels,
-            RefRW<PathfindComponent> pathfind,
-            DynamicBuffer<PositionNode> nodes,
+        [BurstCompile]
+        bool FindSupplyJob(
+            in RefRW<PathfindComponent> pathfind,
+            in DynamicBuffer<PositionNode> nodes,
 
-            RefRW<HumanJobData> job,
+            in RefRW<HumanJobData> job,
 
-            BufferLookup<EntryPoints> entrypointLookup,
-            BufferLookup<InputResources> constructionLookup,
-            BufferLookup<StorageComponent> storageLookups,
+            in RefRW<HumanInventory> inventory,
 
-            RefRW<HumanInventory> inventory,
-
-            Entity humanEntity)
+            in Entity humanEntity)
         {
-            if (offers.supplyJobs.Count == 0)
+            if (_offers.supplyJobs.Count == 0)
                 return false;
 
             var roundPosition = (int3)math.round(pathfind.ValueRO.position);
@@ -39,20 +34,23 @@ namespace Assets.Scripts.Systems.Human.JobFind
             do
             {
                 jobIndex++;
-                if (jobIndex == offers.supplyJobs.Count)
+                if (jobIndex == _offers.supplyJobs.Count)
                     return false;
 
-                destinationEntity = offers.supplyJobs[jobIndex];
+                destinationEntity = _offers.supplyJobs[jobIndex];
 
-            } while (world.regions[entrypointLookup[destinationEntity][0].position] != world.regions[Recalculation.GlobalIndexFromGlobalPos(roundPosition, world.largestGridSize, world.LargestLevelDimensionScaled)]);
+            } while (_world.regions[_entryPoints[destinationEntity][0].position] != _world.regions[Recalculation.GlobalIndexFromGlobalPos(
+                roundPosition, 
+                _world.largestGridSize, 
+                _world.LargestLevelDimensionScaled)]);
 
             /// possible to change order, eg. if I add priority :)
             /// right now it's ordered by time of addition (FIFO)
-            var destination = constructionLookup[destinationEntity];
+            var destination = _constructionLookups[destinationEntity];
 
-            NativeList<Entity> entities = StoragesWithResource(destination, offers.SourceEntities);
+            NativeList<Entity> entities = StoragesWithResource(destination, _offers.SourceEntities);
 
-            Entity storageEntity = Pathing.Pathfind.PathToBuildings(world, pathfind, nodes, entrypointLookup, ref entities, out int pos, out _);
+            Entity storageEntity = Pathing.Pathfind.PathToBuildings(_world, pathfind, nodes, _entryPoints, ref entities, out int pos, out _);
 
             if (storageEntity.Equals(Entity.Null))
                 return false;
@@ -60,25 +58,25 @@ namespace Assets.Scripts.Systems.Human.JobFind
 
             job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
                 pos,
-                levels.AsNativeArray(),
-                world.largestGridSize,
+                _levels.AsNativeArray(),
+                _world.largestGridSize,
                 out job.ValueRW.targetLevel);
 
             job.ValueRW.currentInterest = storageEntity;
             job.ValueRW.destinationInterest = destinationEntity;
             job.ValueRW.jobType = JobType.Pickup | JobType.Construct;
 
-            var storage = storageLookups[storageEntity];
+            var storage = _storageLookups[storageEntity];
 
             // TODO: more material types ?
-            (byte type, byte amount) = GetBestResources(destination, storage);
-            ResourceOrderUtil.OrderResources(destination, storage, storageEntity, type, amount, offers.SourceEntities);
+            GetBestResources(destination, storage, out FindData found);
+            ResourceOrderUtil.OrderResources(ref destination, ref storage, storageEntity, found.type, found.amount, _offers.SourceEntities);
 
-            offers.assignedJobs.Add(storageEntity, new() { human = humanEntity, type = JobType.Pickup });
-            offers.assignedJobs.Add(destinationEntity, new() { human = humanEntity, type = JobType.Supply });
+            _offers.assignedJobs.Add(storageEntity, new() { human = humanEntity, type = JobType.Pickup });
+            _offers.assignedJobs.Add(destinationEntity, new() { human = humanEntity, type = JobType.Supply });
 
-            inventory.ValueRW.type = type;
-            inventory.ValueRW.ordered = amount;
+            inventory.ValueRW.type = found.type;
+            inventory.ValueRW.ordered = found.amount;
 
             bool finished = true;
             foreach (var item in destination)
@@ -90,11 +88,26 @@ namespace Assets.Scripts.Systems.Human.JobFind
                 }
             }
             if (finished)
-                offers.supplyJobs.RemoveAt(jobIndex);
+                _offers.supplyJobs.RemoveAt(jobIndex);
             return true;
         }
 
-        static (byte type, byte amount) GetBestResources(DynamicBuffer<InputResources> destination, DynamicBuffer<StorageComponent> storage)
+        struct FindData
+        {
+            public byte type;
+            public byte amount;
+
+            public FindData(byte type, byte amount)
+            {
+                this.type = type;
+                this.amount = amount;
+            }
+        }
+        [BurstCompile]
+        static void GetBestResources(
+            in DynamicBuffer<InputResources> destination, 
+            in DynamicBuffer<StorageComponent> storage, 
+            out FindData data)
         {
             byte bestType = default;
             byte bestAm = 0;
@@ -111,7 +124,8 @@ namespace Assets.Scripts.Systems.Human.JobFind
                         int available = storeAmount.amountAvailable;
                         if (available >= missing)
                         {
-                            return (destAmount.resourceType, (byte)missing);
+                            data = new FindData(destAmount.resourceType, (byte)missing);
+                            return;
                         }
                         else if (available > bestAm)
                         {
@@ -121,11 +135,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
                     }
                 }
             }
-            return (bestType, bestAm);
+            data = new(bestType, bestAm);
         }
 
 
-
+        [BurstCompile]
         /// <summary>
         /// Returns closest storage, that has any needed resources.
         /// </summary>
@@ -135,11 +149,11 @@ namespace Assets.Scripts.Systems.Human.JobFind
         /// <param name="world"></param>
         /// <returns></returns>
         public static bool FindClosestStorage(
-            NativeParallelMultiHashMap<byte, Entity> sourceEntities,
-            DynamicBuffer<InputResources> inventory,
-            int3 pos,
-            BufferLookup<EntryPoints> points,
-            WorldComponent world,
+            in NativeParallelMultiHashMap<byte, Entity> sourceEntities,
+            in DynamicBuffer<InputResources> inventory,
+            in int3 pos,
+            ref BufferLookup<EntryPoints> points,
+            in WorldComponent world,
             out Entity bestStorage)
         {
             bestStorage = default;
@@ -192,13 +206,14 @@ namespace Assets.Scripts.Systems.Human.JobFind
             return entities;
         }
 
+        [BurstCompile]
         public static void CompareDistance(
             ref BufferLookup<EntryPoints> points,
-            WorldComponent world,
-            int3 pos,
+            in WorldComponent world,
+            in int3 pos,
             ref Entity bestStorage,
             ref int bestDistance,
-            Entity store)
+            in Entity store)
         {
             int3 storagePos = Recalculation.GlobalPosFromGlobalIndex(
                 points[store][0].position,

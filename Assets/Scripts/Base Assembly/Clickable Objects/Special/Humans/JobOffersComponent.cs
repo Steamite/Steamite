@@ -4,7 +4,7 @@ using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 
-namespace Assets.Scripts.Systems.Human.JobFind
+namespace JobFind
 {
     public struct HumanAssignment
     {

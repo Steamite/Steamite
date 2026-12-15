@@ -9,7 +9,6 @@ namespace Assets.Scripts.Systems.Human.Jobs
     public partial struct JobSystem : ISystem
     {
         bool Supply(
-            BufferLookup<InputResources> storageLookup,
             ref HumanInventory inventory,
             Entity destinationInterest,
             RefRW<RemainingTime> time,
@@ -17,7 +16,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
         {
             byte invType = inventory.type;
 
-            var storageComponent = storageLookup[destinationInterest];
+            var storageComponent = _inputLookups[destinationInterest];
             finished = true;
 
             for (int i = 0; i < storageComponent.Length; i++)
@@ -41,17 +40,15 @@ namespace Assets.Scripts.Systems.Human.Jobs
         }
 
         bool Supply(
-            BufferLookup<StorageComponent> storageLookup,
             ref HumanInventory inventory,
             Entity destinationInterest,
             RefRW<RemainingTime> time,
-            //ref NativeParallelMultiHashMap<byte, Entity> storageMap,
             ref NativeParallelMultiHashMap<byte, Entity> supplyMap,
             out bool finished)
         {
             byte invType = inventory.type;
 
-            var storageComponent = storageLookup[destinationInterest];
+            var storageComponent = _storageLookup[destinationInterest];
             finished = true;
 
             for (int i = 0; i < storageComponent.Length; i++)

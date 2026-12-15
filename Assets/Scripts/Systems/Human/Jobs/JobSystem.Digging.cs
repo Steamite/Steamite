@@ -1,5 +1,5 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Paths;
-using Assets.Scripts.Systems.Human.JobFind;
+using JobFind;
 using Humans;
 using Unity.Entities;
 
