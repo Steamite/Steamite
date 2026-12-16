@@ -173,7 +173,7 @@ namespace JobFind
         {
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
-            if (manager.HasComponent<ConstructionProgressComponent>(buildEntity))
+            if (manager.HasComponent<Construction>(buildEntity))
             {
                 CancelConstructionJob(buildEntity);
             }

@@ -148,7 +148,7 @@ namespace JobFind
         /// <param name="points"></param>
         /// <param name="world"></param>
         /// <returns></returns>
-        public static bool FindClosestStorage(
+        public bool FindClosestStorage(
             in NativeParallelMultiHashMap<byte, Entity> sourceEntities,
             in DynamicBuffer<InputResources> inventory,
             in int3 pos,
@@ -184,7 +184,7 @@ namespace JobFind
             return found;
         }
 
-        public static NativeList<Entity> StoragesWithResource(
+        public NativeList<Entity> StoragesWithResource(
             DynamicBuffer<InputResources> construction,
             NativeParallelMultiHashMap<byte, Entity> sourceEntities)
         {
@@ -207,7 +207,7 @@ namespace JobFind
         }
 
         [BurstCompile]
-        public static void CompareDistance(
+        public void CompareDistance(
             ref BufferLookup<EntryPoints> points,
             in WorldComponent world,
             in int3 pos,

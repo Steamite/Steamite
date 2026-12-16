@@ -77,7 +77,7 @@ namespace InfoWindowViews
             }
             else if (buildComponent.state.HasFlag(BuildingState.Constructing))
             {
-                var constructionProgress = entManager.GetComponentData<ConstructionProgressComponent>(buildingEntity);
+                var constructionProgress = entManager.GetComponentData<ProgressComponent>(buildingEntity);
                 textBuilder.AppendLine($"Progress: {constructionProgress.currentProgress:0.##}/{constructionProgress.maxProgress}");
             }
             else

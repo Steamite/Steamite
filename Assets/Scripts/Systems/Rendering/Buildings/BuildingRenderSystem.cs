@@ -39,7 +39,13 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
         protected override void OnUpdate()
         {
             NativeList<int> progressChanges = new(10, Allocator.TempJob);
-            foreach ((var progress, var build) in SystemAPI.Query<RefRW<ConstructionProgressComponent>, BuildingComponent>())
+            foreach ((
+                var progress, 
+                var construction, 
+                var build) in SystemAPI.Query<
+                    RefRW<ProgressComponent>, 
+                    Construction, 
+                    BuildingComponent>())
             {
                 if (progress.ValueRO.hasChanged)
                 {

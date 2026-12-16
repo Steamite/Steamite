@@ -21,7 +21,9 @@ namespace Assets.Scripts.Systems.Buildings
         public BuildingState state;
     }
 
-    public struct ConstructionProgressComponent : IComponentData
+    public struct Construction : IComponentData {}
+
+    public struct ProgressComponent : IComponentData
     {
         public float currentProgress;
         public float maxProgress;

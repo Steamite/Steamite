@@ -12,7 +12,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
     [BurstCompile]
     public partial struct JobSystem : ISystem
     {
-        public ComponentLookup<ConstructionProgressComponent> _constructionLookup;
+        public ComponentLookup<ProgressComponent> _constructionLookup;
         public ComponentLookup<BuildingComponent> _buildingLookup;
         
         public BufferLookup<EntryPoints> _entryLookup;
@@ -26,7 +26,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
             state.RequireForUpdate<JobCancelComponent>();
 
-            _constructionLookup = state.GetComponentLookup<ConstructionProgressComponent>();
+            _constructionLookup = state.GetComponentLookup<ProgressComponent>();
             _buildingLookup = state.GetComponentLookup<BuildingComponent>();
 
             _entryLookup = state.GetBufferLookup<EntryPoints>();
@@ -115,7 +115,8 @@ namespace Assets.Scripts.Systems.Human.Jobs
                             if (finished)
                             {
                                 //ecb.RemoveComponent<ConstructionInventory>(ent);
-                                ecb.AddComponent<ConstructionProgressComponent>(ent);
+                                ecb.RemoveComponent<Construction>(ent);
+                                ecb.AddComponent<ProgressComponent>(ent);
                                 _buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
 
                                 jobOffers.ValueRO.constructionJobs.Add(ent);

@@ -14,11 +14,11 @@ namespace JobFind.Chunks
     {
         public static Entity CreateChunk(
             ref EntityCommandBuffer ecb,
-            JobOffersComponent jobOffers,
+            in JobOffersComponent jobOffers,
             ref ChunkPrefab chunkPrefab,
             byte type,
             byte amount,
-            WorldComponent world,
+            in WorldComponent world,
             int globalPos)
         {
             NativeArray<StorageComponent> storage = new(1, Allocator.TempJob);

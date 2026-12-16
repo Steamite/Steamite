@@ -193,7 +193,8 @@ namespace Buildings
                     jobOfferManager.AddConstructionJob(ent);
                 }
 
-                manager.AddComponentData<ConstructionProgressComponent>(ent, new()
+                manager.AddComponent<Construction>(ent);
+                manager.AddComponentData<ProgressComponent>(ent, new()
                 {
                     currentProgress = 0,
                     maxProgress = sum
@@ -215,6 +216,8 @@ namespace Buildings
 
                     jobOfferManager.AddStorage(res.resourceType, ent);
                 }
+
+                // Prep here?
             }
 
 
