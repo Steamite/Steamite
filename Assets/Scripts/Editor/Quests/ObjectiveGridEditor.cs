@@ -1,4 +1,5 @@
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
+using Assets.Scripts.Editor.New;
 using Assets.Scripts.Editor.New.Resources;
 using Objectives;
 using System;
@@ -11,9 +12,8 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class ObjectiveGridEditor : QuestCompositorList<Objective>
 {
-    List<Type> buildingTypes = TypeCache.GetTypesDerivedFrom(typeof(BuildingNew)).ToList();
-
-    public ObjectiveGridEditor() : base()
+    public ObjectiveGridEditor() : base() { }
+    public ObjectiveGridEditor(BuildingData data) : base()
     {
         columns.Add(new Column()
         {
@@ -87,11 +87,10 @@ public partial class ObjectiveGridEditor : QuestCompositorList<Objective>
                         cell.Bind(item.FindPropertyRelative(nameof(ResourceObjective.resource)));
                         break;
                     case nameof(BuildingObjective):// building:
-                        DropdownField field = new();
+                        DataAssignRow<BuildingData, BuildCategWrapper, BuildingWrapper> field = new();
                         el.Add(field);
 
-                        field.choices = buildingTypes.Select(q => q.Name).ToList();
-                        field.BindProperty(GetItemAt(i));
+                        field.Bind(data, GetItemAt(i).FindPropertyRelative(nameof(BuildingObjective.buildingAssign)));
 
                         break;
                 }

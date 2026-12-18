@@ -12,7 +12,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
     [BurstCompile]
     public partial struct JobSystem : ISystem
     {
-        public ComponentLookup<ProgressComponent> _constructionLookup;
+        public ComponentLookup<ProgressComponent> _progressLookup;
         public ComponentLookup<BuildingComponent> _buildingLookup;
         
         public BufferLookup<EntryPoints> _entryLookup;
@@ -26,7 +26,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
             state.RequireForUpdate<JobCancelComponent>();
 
-            _constructionLookup = state.GetComponentLookup<ProgressComponent>();
+            _progressLookup = state.GetComponentLookup<ProgressComponent>();
             _buildingLookup = state.GetComponentLookup<BuildingComponent>();
 
             _entryLookup = state.GetBufferLookup<EntryPoints>();
@@ -41,7 +41,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             if (GameTime.DeltaTime == 0)
                 return;
 
-            _constructionLookup.Update(ref state);
+            _progressLookup.Update(ref state);
             _buildingLookup.Update(ref state);
 
             _entryLookup.Update(ref state);
@@ -83,9 +83,9 @@ namespace Assets.Scripts.Systems.Human.Jobs
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }
                 }
-                else if (jobType == JobType.Construct)
+                else if (jobType == JobType.Construct || jobType == JobType.Fulltime)
                 {
-                    if (Construct(ref ecb, jobData.ValueRO, time))
+                    if (Progress(jobData.ValueRO, time))
                     {
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }

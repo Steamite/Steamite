@@ -49,7 +49,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
             {
                 if (progress.ValueRO.hasChanged)
                 {
-                    byte ammount = BuildingRecalculation.CalculateContructionProgress(progress.ValueRO.currentProgress, progress.ValueRO.maxProgress);
+                    byte ammount = BuildingRecalculation.CalculateContructionProgress(progress.ValueRO.currentProgress, progress.ValueRO.targetProgress);
                     progress.ValueRW.hasChanged = false;
 
                     int2 batchIndex = buildings.GetBatchIndex(build.listIndex);

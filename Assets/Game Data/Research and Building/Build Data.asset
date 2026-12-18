@@ -61,22 +61,12 @@ MonoBehaviour:
         Name: 
         description: 
         id: 274342640
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 17
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 4
-          wrapperIndex: 2
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: c770445d57d1c8041b75bef58b05f5d3, type: 3}
         blueprint:
           size:
@@ -89,28 +79,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 1153726817925070940
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 512409920
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 8
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 2
-          wrapperIndex: 2
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 17f94f26da813984e91e7ac514c22efa, type: 3}
         blueprint:
           size:
@@ -123,28 +107,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 3815251082451353677
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: ateatea
         description: 
         id: 37179
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 4
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 1
-          wrapperIndex: 2
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 0}
         blueprint:
           size:
@@ -157,28 +135,22 @@ MonoBehaviour:
           mesh: {fileID: 3735029673142812049, guid: a5fc4d65593ece84aa598ba7c6b5d4d0, type: 3}
           material: {fileID: 0}
           itemArray: 0200000001000000i
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 3815251082451353683
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 17938
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 5
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 1
-          wrapperIndex: 3
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 0}
         blueprint:
           size:
@@ -191,28 +163,22 @@ MonoBehaviour:
           mesh: {fileID: -2879120165439915887, guid: a5fc4d65593ece84aa598ba7c6b5d4d0, type: 3}
           material: {fileID: 0}
           itemArray: 020000000200000002000000010000000100000001000000010000000100000001000000i
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 5286523460443963457
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 1599500820
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 9
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 2
-          wrapperIndex: 3
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 61ddc400ef1828b44aea71e08150614e, type: 3}
         blueprint:
           size:
@@ -225,28 +191,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 5286523460443963458
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 343481641
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 15
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 4
-          wrapperIndex: 0
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 844559dcf93745c499f6f30a2b1dd430, type: 3}
         blueprint:
           size:
@@ -259,28 +219,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 5286523460443963459
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 1169593243
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 16
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 4
-          wrapperIndex: 1
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 0255a6fef51cb4442a4c4011e20d89b8, type: 3}
         blueprint:
           size:
@@ -293,6 +247,10 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251701909258314
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -305,17 +263,6 @@ MonoBehaviour:
 
           dsadas'
         id: 1458562700
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 0
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 0
-          wrapperIndex: 0
         modifications:
         - name: 13
           size: 0
@@ -355,6 +302,7 @@ MonoBehaviour:
             amount: 0
           moneyCost: 30
         selectedLevel: 0
+        components: 270
         preview: {fileID: 21300000, guid: 28711bc89a9f8b244a01e3d359df53d2, type: 3}
         blueprint:
           size:
@@ -367,28 +315,22 @@ MonoBehaviour:
           mesh: {fileID: 3735029673142812049, guid: a5fc4d65593ece84aa598ba7c6b5d4d0, type: 3}
           material: {fileID: 0}
           itemArray: 0200000001000000i
+        assignLimit: 5
+        canStore: 0
+        stabilitySupport: 0
+        range: 5
     - rid: 8808251703612669980
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: Empty II.
         description: 
         id: 242703327
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 1
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 0
-          wrapperIndex: 1
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 0ef82ac86a3e2e94298e673ef0925f4d, type: 3}
         blueprint:
           size:
@@ -401,23 +343,16 @@ MonoBehaviour:
           mesh: {fileID: 3735029673142812049, guid: a5fc4d65593ece84aa598ba7c6b5d4d0, type: 3}
           material: {fileID: 0}
           itemArray: 0200000001000000i
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669983
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: Elevator
         description: "\t"
         id: 1235511660
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 2
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 1
-          wrapperIndex: 0
         modifications:
         - name: 15
           size: 0
@@ -460,6 +395,7 @@ MonoBehaviour:
             amount: 5
           moneyCost: 50
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: e2dedb0ab53d02a4a8b0e2eb23c72ddb, type: 3}
         blueprint:
           size:
@@ -472,23 +408,16 @@ MonoBehaviour:
           mesh: {fileID: -7614807428085643112, guid: a5fc4d65593ece84aa598ba7c6b5d4d0, type: 3}
           material: {fileID: 0}
           itemArray: 020000000200000002000000010000000300000001000000010000000400000001000000010000000100000001000000i
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669985
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: Test sphere
         description: 
         id: 1915475883
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 3
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 1
-          wrapperIndex: 1
         modifications:
         - name: 5
           size: 0
@@ -533,6 +462,7 @@ MonoBehaviour:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 6141d9965f66f6a4097dac7efb27eaa4, type: 3}
         blueprint:
           size:
@@ -545,28 +475,22 @@ MonoBehaviour:
           mesh: {fileID: 3074696894467530729, guid: a5fc4d65593ece84aa598ba7c6b5d4d0, type: 3}
           material: {fileID: 0}
           itemArray: 020000000200000001000000010000000100000001000000i
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669986
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 268937765
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 6
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 2
-          wrapperIndex: 0
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 99c47f49e7b31bb458a9f7b76d1fe662, type: 3}
         blueprint:
           size:
@@ -579,28 +503,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669987
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 640485558
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 7
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 2
-          wrapperIndex: 1
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 729a493191982dd44beeec1170baec64, type: 3}
         blueprint:
           size:
@@ -613,28 +531,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669988
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 1277743679
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 10
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 3
-          wrapperIndex: 0
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: af12f7dbf4371724b9331c594fb1b6d4, type: 3}
         blueprint:
           size:
@@ -647,28 +559,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669989
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 63962023
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 11
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 3
-          wrapperIndex: 1
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 8d56f6d5e177f0343bf4465b57cb3d33, type: 3}
         blueprint:
           size:
@@ -681,28 +587,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669990
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 1611848327
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 12
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 3
-          wrapperIndex: 2
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: c63621c53a7984e41a870e4e0778ed5e, type: 3}
         blueprint:
           size:
@@ -715,28 +615,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669991
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 1298733611
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 13
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 3
-          wrapperIndex: 3
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 8831f13d226e4154897c29c1f62d2eed, type: 3}
         blueprint:
           size:
@@ -749,28 +643,22 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0
     - rid: 8808251703612669992
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
         Name: 
         description: 
         id: 159146180
-        building:
-          renderData:
-            encodedLocalPosition: 0
-            renderIndex: 0
-            meshIndex: 14
-          IsConstructing: 0
-          IsDeconstructing: 0
-          resources: 
-          renderIndex: 0
-          categoryIndex: 3
-          wrapperIndex: 4
         modifications: []
         cost:
           resource: []
           moneyCost: 0
         selectedLevel: 0
+        components: 0
         preview: {fileID: 21300000, guid: 3c805fc3897ae954594f05dc27600b4d, type: 3}
         blueprint:
           size:
@@ -783,3 +671,7 @@ MonoBehaviour:
           mesh: {fileID: -5495902117074765545, guid: 81a09ed25fb411c468555499f95c104c, type: 3}
           material: {fileID: 0}
           itemArray: 
+        assignLimit: 0
+        canStore: 0
+        stabilitySupport: 0
+        range: 0

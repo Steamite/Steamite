@@ -17,13 +17,15 @@ namespace LocalMenuUtility
         {
             base.OnUIReload();
 
-            InfoWindow.Window.buildingCostChange = (building) =>
+
+            // TODO RETURN
+            /*InfoWindow.Window.buildingCostChange = (building) =>
             {
                 if (activeObject == null)
                     return;
                 if (building.Equals(((BuildingWrapper)activeObject).Building))
                     UpdateContent(activeObject, onlyUpdate: true);
-            };
+            };*/
         }
 
         /*

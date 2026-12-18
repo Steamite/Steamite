@@ -23,12 +23,37 @@ public class MoneyNew
     public short moneyCost;
 }
 
+
+
+/// <summary>
+/// Editor mask for selecting components on the building
+/// </summary>
+[Flags]
+public enum BuildingComponenents
+{
+    Storage = 1,
+    Assign = 1 << 1,
+    Fulltime = 1 << 2,
+
+    /// <summary>
+    /// Might be redundant
+    /// </summary>
+    Home = 1 << 3,
+
+
+    InputResources = 1 << 6,
+    /// <summary>
+    /// Might be redundant
+    /// </summary>
+    InputSourceTiles = 1 << 7,
+    Range = 1 << 8,
+    Research = 1 << 9,
+    Stability = 1 << 10
+}
+
 [Serializable]
 public class BuildingWrapper : DataObject
 {
-    public BuildingNew Building => building;
-    [SerializeField] BuildingNew building;
-
     public List<BuildingModifications> modifications;
 
     public MoneyNew cost;
@@ -36,11 +61,21 @@ public class BuildingWrapper : DataObject
 #if UNITY_EDITOR
     public int selectedLevel;
 #endif
+
+    public BuildingComponenents components;
+
     public Sprite preview;
 
     public BuildingGrid blueprint;
 
     [NonSerialized] public bool unlocked = true;
+
+
+    public int assignLimit;
+    public int canStore;
+    
+    public int stabilitySupport;
+    public int range;
 
     public BuildingWrapper(int _id) : base(_id)
     {
@@ -48,10 +83,6 @@ public class BuildingWrapper : DataObject
 
     public BuildingWrapper() { }
 
-    public void SetBuilding(BuildingNew building)
-    {
-        throw new NotImplementedException();
-    }
 
     public ICollection<InputResources> FillCost(bool fillStored = false)
     {

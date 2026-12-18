@@ -18,18 +18,21 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
     List<Type> rewardTypes;
     List<Type> penaltyTypes;
 
+    BuildingData data;
+
     /// <summary>Opens the window, if it's alreopened close it.</summary>
     [MenuItem("Custom Editors/Building Quest Register %j", priority = 16)]
     public static void Open()
     {
         QuestRegister wnd = GetWindow<QuestRegister>();
         wnd.titleContent = new GUIContent("Quest Register");
-
     }
 
     /// <summary>Fills the button style and recalculates head placement</summary>
     protected override void CreateGUI()
     {
+        data = AssetDatabase.LoadAssetAtPath<BuildingData>(BuildingData.EDITOR_PATH);
+
         questTypes = TypeCache.GetTypesDerivedFrom<Quest>().ToList();
         objectiveTypes = TypeCache.GetTypesDerivedFrom<Objective>().ToList();
         rewardTypes = TypeCache.GetTypesDerivedFrom<QuestReward>().ToList();
@@ -133,12 +136,12 @@ public class QuestRegister : DataGridWindow<QuestCategory, Quest>
         {
             name = "objective",
             title = "Objective",
-            makeCell = () => new ObjectiveGridEditor(),
+            makeCell = () => new ObjectiveGridEditor(data),
             bindCell = (el, i) =>
             {
                 (el as ObjectiveGridEditor).Bind(
-                        GetWrapperAt(i),
-                        objectiveTypes);
+                    GetWrapperAt(i),
+                    objectiveTypes);
             },
             resizable = true,
             width = 600,

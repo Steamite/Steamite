@@ -62,15 +62,15 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Building
         public readonly bool IsValid => meshIndex != -1;
     }
 
-    [Serializable]
+    /*[Serializable]
     public class BuildingNew
     {
-        public BuildingRenderData renderData;
+        //public BuildingRenderData renderData;
 
         public bool IsConstructing = false;
         public bool IsDeconstructing = false;
 
-        public List<int> resources;
+        //public List<int> resources;
         public int renderIndex;
 
         /// <summary>
@@ -90,16 +90,16 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Building
             BuildingNew building = new();
             building.categoryIndex = categoryIndex;
             building.wrapperIndex = wrapperIndex;
-            building.renderData = renderData;
+            //building.renderData = renderData;
 
             return building;
         }
 
-        /*public void SetBindingIndex(int catIndex, int wrapIndex, uint meshIndex)
+        public void SetBindingIndex(int catIndex, int wrapIndex, uint meshIndex)
         {
             categoryIndex = (byte)catIndex;
             wrapperIndex = (byte)wrapIndex;
             renderData.meshIndex = meshIndex;
-        }*/
-    }
+        }
+    }*/
 }

@@ -3,25 +3,20 @@ using UnityEngine;
 
 public class BuildingObjective : Objective
 {
-    [SerializeField] string _buildingTypeName;
-    public string BuildingTypeName
-    {
-        get => _buildingTypeName;
-        set => _buildingTypeName = value;
-    }
+    public DataAssign buildingAssign;
 
-    public override string Descr => $"Construct {_buildingTypeName}:";
+    public override string Descr => $"Construct {buildingAssign}:";
     public BuildingObjective() { }
 
     public override bool UpdateProgress(object data, QuestController controller)
     {
         bool res = false;
-        if (data.GetType().Name == _buildingTypeName)
+        /*if (  == building)
         {
             res = base.UpdateProgress(data, controller);
             if (res)
                 Cancel(controller);
-        }
+        }*/
         return res;
     }
 

@@ -3,6 +3,8 @@ using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes;
 using Assets.Scripts.Systems.Buildings;
 using JobFind;
+using Mono.Cecil;
+using NUnit;
 using System;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -163,7 +165,6 @@ namespace Buildings
             buildingEntities[index] = ent;
 
             BuildingState state;
-
             if (constructing)
             {
                 state = BuildingState.Constructing;
@@ -197,9 +198,8 @@ namespace Buildings
                 manager.AddComponentData<ProgressComponent>(ent, new()
                 {
                     currentProgress = 0,
-                    maxProgress = sum
+                    targetProgress = sum
                 });
-
             }
             else
             {
@@ -216,11 +216,7 @@ namespace Buildings
 
                     jobOfferManager.AddStorage(res.resourceType, ent);
                 }
-
-                // Prep here?
             }
-
-
 
             manager.AddComponentData<BuildingComponent>(ent, new()
             {
@@ -234,7 +230,25 @@ namespace Buildings
             {
                 buffer.Add(new() { position = item });
             }
+
+            //BaseBuildingEntity(ref ent, ref manager, index, state, entrypoints);
         }
+
+        /*void BaseBuildingEntity(ref Entity ent, ref EntityManager manager, int index, BuildingState state, IEnumerable<int> entrypoints)
+        {
+            manager.AddComponentData<BuildingComponent>(ent, new()
+            {
+                listIndex = index,
+                state = state
+            });
+
+            var buffer = manager.AddBuffer<EntryPoints>(ent);
+
+            foreach (var item in entrypoints)
+            {
+                buffer.Add(new() { position = item });
+            }
+        }*/
 
         /// <summary>
         /// Removes the data from render array, and updates renderIndexes.
@@ -305,7 +319,7 @@ namespace Buildings
             int arrayIndex = AddBuildingToArray(buildingData);
 
 
-            NativeList<int> points = new NativeList<int>(10, Allocator.Temp);
+            NativeList<int> entryPoints = new NativeList<int>(10, Allocator.Temp);
             BuildingChanges.MarkTiles(
                 blueprint.blueprint,
                 buildingData.encodedLocalPosition,
@@ -313,16 +327,16 @@ namespace Buildings
                 ref worldComponent,
                 in levelArray,
                 ref overlays,
-                ref points);
+                ref entryPoints);
 
             List<int> pts = new();
-            foreach (var item in points)
+            foreach (var item in entryPoints)
             {
                 pts.Add(item);
             }
 
             CreateEntity(arrayIndex, blueprint.FillCost(), pts);
-            points.Dispose();
+            entryPoints.Dispose();
 
 
 

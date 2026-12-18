@@ -71,7 +71,7 @@ namespace LocalMenuUtility
 
                     if (wrapper.unlocked)
                     {
-                        costList.Open(wrapper.Building);
+                        costList.Open(wrapper.cost);
                     }
                     else
                     {

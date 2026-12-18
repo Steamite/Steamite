@@ -22,11 +22,28 @@ namespace Assets.Scripts.Systems.Buildings
     }
 
     public struct Construction : IComponentData {}
+    
+    /// <summary>
+    /// Marks a production building (tag for filtering, might add a buffer link for assigned humans)
+    /// </summary>
+    public struct ProductionBuilding : IComponentData 
+    {
+        public bool keepProduction;
+    }
+
+    /// <summary>
+    /// Hold information about assigned worker, be carefull to manage it well
+    /// </summary>
+    public struct AssignLimit : IComponentData
+    {
+        public byte limit;
+        public byte current;
+    }
 
     public struct ProgressComponent : IComponentData
     {
         public float currentProgress;
-        public float maxProgress;
+        public float targetProgress;
         public bool hasChanged;
     }
 

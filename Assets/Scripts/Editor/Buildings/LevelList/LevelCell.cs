@@ -29,9 +29,9 @@ namespace Assets.Scripts.Editor.Buildings.LevelList
             BuildingWrapper wrapper = data as BuildingWrapper;
             if (wrapper.selectedLevel == -1)
                 wrapper.selectedLevel = 0;
-
+/*
             BuildingNew building = wrapper.Building;
-            if (building == null)
+            if (building == null)*/
                 return;
 
             /*SerializedObject sO = new(building);

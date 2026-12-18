@@ -1,8 +1,11 @@
 ﻿using Assets.Scripts.Editor.Columns;
 using Assets.Scripts.Editor.New.Resources;
 using EditorWindows.Windows;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Editor.Buildings.CommonColumns
@@ -18,24 +21,28 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
 
         public override void CreateColumns()
         {
+            var values = Enum.GetValues(typeof(BuildingComponenents));
+            List<int> mask = new();
+            foreach (var item in values)
+                mask.Add((int)item);
+
+            var choices = Enum.GetNames(typeof(BuildingComponenents)).ToList();
             #region Type
             view.columns["type"].makeCell =
-                () => new DropdownField();
+                () => new MaskField() { choices = choices, choicesMasks = mask};
             view.columns["type"].bindCell =
                 (el, i) =>
                 {
-                    DropdownField field = (DropdownField)el;
-                    field.choices = register.BuildingTypes.Select(q => q.Name).ToList();//.Select(q => q.Name).Where(q => !q.Contains("Pipe")).ToList();
-
-                    // register.GetBuildingWrapperAt(i).FindPropertyRelative("building").type
-                    field.value = register.GetWrapperAt(i).FindPropertyRelative("building").type;//((BuildingWrapper)view.itemsSource[i]).Building.GetType().ToString();
-                    field.RegisterValueChangedCallback(actions.TypeChange);
+                    MaskField field = (MaskField)el;
+                    var prop = register.GetWrapperAt(i).FindPropertyRelative(nameof(BuildingWrapper.components));
+                    field.BindProperty(register.GetWrapperAt(i).FindPropertyRelative(nameof(BuildingWrapper.components)));
+                    field.TrackPropertyValue(prop, (_) => { view.RefreshItem(i); });
                 };
             view.columns["type"].unbindCell =
                 (el, i) =>
                 {
-                    DropdownField field = (DropdownField)el;
-                    field.UnregisterValueChangedCallback(actions.TypeChange);
+                    MaskField field = (MaskField)el;
+                    field.Unbind();
                 };
             #endregion
 

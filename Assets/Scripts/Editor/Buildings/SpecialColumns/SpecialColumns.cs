@@ -1,6 +1,6 @@
 ﻿using Assets.Scripts.Editor.Columns;
-using Assets.Scripts.Editor.Shortcuts;
 using EditorWindows.Windows;
+using NUnit.Framework.Internal;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -31,15 +31,13 @@ namespace Assets.Scripts.Editor.Buildings.SpecialColumns
                 {
                     IntegerField field = el.Q<IntegerField>();
 
-                    var building = register.GetWrapperAt(i).FindPropertyRelative("building");
+                    var wrapper = register.GetWrapperAt(i);
+                    var building = wrapper.FindPropertyRelative(nameof(BuildingWrapper.components)).enumValueFlag;
 
-                    if (building.GetPropertyType() is IAssign)
+                    if ((building & (int)BuildingComponenents.Assign) == (int)BuildingComponenents.Assign)
                     {
                         field.enabledSelf = true;
-                        building
-                            .FindPropertyRelative("assignData")
-                            .FindPropertyRelative("AssignLimit")
-                            .FindPropertyRelative("baseValue");
+                        field.BindProperty(wrapper.FindPropertyRelative(nameof(BuildingWrapper.assignLimit)));
                     }
                     else
                         field.enabledSelf = false;
@@ -93,20 +91,17 @@ namespace Assets.Scripts.Editor.Buildings.SpecialColumns
                 makeCell = () => new Mask64Field(),
                 bindCell = (el, i) =>
                 {
-                    var building = register.GetWrapperAt(i).FindPropertyRelative("building");
-
+                    var wrapper = register.GetWrapperAt(i);
+                    var building = wrapper.FindPropertyRelative(nameof(BuildingWrapper.components)).enumValueFlag;
 
                     Mask64Field field = (Mask64Field)el;
-                    if (building.GetPropertyType() is IStorage storage)
+                    if ((building & (int)BuildingComponenents.Storage) == (int)BuildingComponenents.Storage)
                     {
                         el.style.display = DisplayStyle.Flex;
                         List<string> choices = ResFluidTypes.GetResNamesList();
                         field.choices = choices;
 
-                        field.BindProperty(
-                            register.GetWrapperAt(i)
-                            .FindPropertyRelative("building")
-                            .FindPropertyRelative("canStoreInt"));
+                        field.BindProperty(wrapper.FindPropertyRelative(nameof(BuildingWrapper.canStore)));
                     }
                     /*else if (building is FluidTank tank)
                     {
@@ -225,18 +220,19 @@ namespace Assets.Scripts.Editor.Buildings.SpecialColumns
                 bindCell = (el, i) =>
                 {
                     IntegerField field = el as IntegerField;
-                    var building = register.GetWrapperAt(i).FindPropertyRelative("building");
 
-                    if (building.GetPropertyType() is not IEffectObject effect)
+                    var wrapper = register.GetWrapperAt(i);
+                    var building = wrapper.FindPropertyRelative(nameof(BuildingWrapper.components)).enumValueFlag;
+
+
+                    if ((building & (int)BuildingComponenents.Range) == (int)BuildingComponenents.Range)
                     {
-                        field.enabledSelf = false;
-                        return;
+                        field.enabledSelf = true;
+                        field.BindProperty(wrapper.FindPropertyRelative(nameof(BuildingWrapper.range)));
                     }
+                    else
+                        field.enabledSelf = false;
 
-                    effect.Range ??= new(-1);
-                    building
-                        .FindPropertyRelative("range")
-                        .FindPropertyRelative("baseValue");
                 },
                 unbindCell = (el, i) =>
                 {
@@ -256,21 +252,16 @@ namespace Assets.Scripts.Editor.Buildings.SpecialColumns
                 {
                     IntegerField intField = (IntegerField)el;
 
-                    var building = register.GetWrapperAt(i).FindPropertyRelative("building");
+                    var wrapper = register.GetWrapperAt(i);
+                    var building = wrapper.FindPropertyRelative(nameof(BuildingWrapper.components)).enumValueFlag;
 
-                    if (building.GetPropertyType() is not IStabilitySupport)
+                    if ((building & (int)BuildingComponenents.Stability) == (int)BuildingComponenents.Stability)
                     {
-                        intField.enabledSelf = false;
-                        return;
+                        intField.enabledSelf = true;
+                        intField.BindProperty(wrapper.FindPropertyRelative(nameof(BuildingWrapper.stabilitySupport)));
                     }
-                    intField.enabledSelf = true;
-
-                    SerializedProperty prop =
-                        building.FindPropertyRelative(
-                        nameof(IStabilitySupport.SupportValue)
-                        .LowerCamelCase());
-
-                    intField.BindProperty(prop);
+                    else
+                        intField.enabledSelf = false;
                 },
                 unbindCell = (el, i) =>
                 {

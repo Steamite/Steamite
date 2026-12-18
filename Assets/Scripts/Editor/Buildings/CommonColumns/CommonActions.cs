@@ -56,35 +56,6 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
             return AssetDatabase.LoadAssetAtPath<Sprite>(importer.assetPath);
         }
 
-        public void TypeChange(ChangeEvent<string> ev)
-        {
-            int i = ev.target.GetRowIndex();
-            var wrapperProperty = register.GetWrapperAt(i);
-
-            // Is there a building?
-            if (((BuildingWrapper)wrapperProperty.boxedValue).Building == null)
-            {
-                wrapperProperty.FindPropertyRelative(nameof(BuildingWrapper.Building)).boxedValue = new BuildingNew();
-                wrapperProperty.serializedObject.ApplyModifiedPropertiesWithoutUndo();
-            }
-
-            BuildingWrapper wrapper = (BuildingWrapper)wrapperProperty.boxedValue;
-            if (wrapper.Building != null)
-            {
-                Type t = register.BuildingTypes.FirstOrDefault(q => q.Name == ev.newValue);
-                if (t != null && wrapper.Building.GetType() != t)
-                {
-                    BuildingNew building = (BuildingNew)Activator.CreateInstance(t);
-                    building.CopyFrom(wrapper.Building);
-
-                    wrapper.SetBuilding(building);
-
-                    register.ChangedType = true;
-                    view.RefreshItem(i);
-                }
-            }
-        }
-
         public void BlueprintEvent(ClickEvent ev)
         {
             int i = ev.target.GetRowIndex();

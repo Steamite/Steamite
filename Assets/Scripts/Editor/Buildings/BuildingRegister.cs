@@ -22,18 +22,9 @@ namespace EditorWindows.Windows
 
 
         bool changedType;
-        /*
-                AddressableAssetSettings settings;
-                AddressableAssetGroup group;*/
 
         SpecialColumns specialColumns;
         CommonColumns commonColumns;
-
-
-        public List<Type> BuildingTypes { get => buildingTypes; set => buildingTypes = value; }
-        public bool ChangedType { get => changedType; set => changedType = value; }
-        /*public AddressableAssetSettings Settings { get => settings; set => settings = value; }
-        public AddressableAssetGroup Group { get => group; set => group = value; }*/
 
         [MenuItem("Custom Editors/Building register %g", priority = 14)]
         public static void Open()
@@ -45,9 +36,9 @@ namespace EditorWindows.Windows
 
         #region Overrides
         protected override void CreateGUI()
-        {
+        {/*
             buildingTypes = TypeCache.GetTypesDerivedFrom<BuildingNew>().ToList();
-            buildingTypes.Prepend(typeof(BuildingNew));
+            buildingTypes.Prepend(typeof(BuildingNew));*/
             Holder = AssetDatabase.LoadAssetAtPath<BuildingData>(BuildingData.EDITOR_PATH);
             serializedHolder = new(Holder);
 

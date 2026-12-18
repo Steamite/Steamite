@@ -59,7 +59,6 @@ public partial class MapGenNew : MonoBehaviour
     [Header("Resource data")]
     [SerializeField] public List<MinableRes> minableResources;
 
-    [SerializeField] ElevatorNew elevator;
     [SerializeField] float holeTreshold;
 
 
