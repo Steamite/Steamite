@@ -27,6 +27,7 @@ namespace Pathing
                 AddComponent<EntitySelectionId>(ent);
                 SetComponentEnabled<RemainingTime>(ent, false);
                 SetComponentEnabled<HumanJobData>(ent, false);
+                AddComponent<HumanReferences>(ent);
 
                 AddComponent<HumanInventory>(ent, new HumanInventory()
                 {

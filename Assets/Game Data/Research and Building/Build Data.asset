@@ -462,7 +462,7 @@ MonoBehaviour:
           resource: []
           moneyCost: 0
         selectedLevel: 0
-        components: 0
+        components: 70
         preview: {fileID: 21300000, guid: 6141d9965f66f6a4097dac7efb27eaa4, type: 3}
         blueprint:
           size:
@@ -475,7 +475,7 @@ MonoBehaviour:
           mesh: {fileID: 3074696894467530729, guid: a5fc4d65593ece84aa598ba7c6b5d4d0, type: 3}
           material: {fileID: 0}
           itemArray: 020000000200000001000000010000000100000001000000i
-        assignLimit: 0
+        assignLimit: 5
         canStore: 0
         stabilitySupport: 0
         range: 0

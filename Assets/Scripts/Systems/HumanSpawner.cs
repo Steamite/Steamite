@@ -23,11 +23,9 @@ namespace Assets.Scripts.Systems
         {
             // Spheres
             var rand = new Unity.Mathematics.Random(1); // Provide seed
-
             var buffer = new EntityCommandBuffer(Allocator.TempJob);
 
-            // people
-            rand = new Unity.Mathematics.Random(1); // Provide seed
+
 
             var jobOffers = SystemAPI.GetSingleton<JobOffersComponent>();
             var humanPositions = jobOffers.humanPositions;

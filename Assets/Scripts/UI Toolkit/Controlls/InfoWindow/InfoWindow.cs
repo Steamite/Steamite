@@ -1,12 +1,11 @@
-﻿
-
-using InfoWindowViews;
+﻿using InfoWindowViews;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Entities;
 using UnityEngine;
 using UnityEngine.UIElements;
+
 /// <summary>
 /// A temporary binding context that only exists for the time of inspection.<br/>
 /// Used by ALL <see cref="InfoWindow"/> bindings.
@@ -103,7 +102,19 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
         header = bar[0] as IUIElement;
 
         bar.Q<Button>("Close").RegisterCallback<ClickEvent>(CloseButton);
+        
+        buildingInfo = windowBody.Q<BuildingInfo>();
+        assignInfo = windowBody.Q<AssignInfo>();
+        rockInfo = windowBody.Q<RockInfo>();
+        chunkInfo = windowBody.Q<ChunkInfo>();
+        humanInfo = windowBody.Q<HumanInfo>();
     }
+    BuildingInfo buildingInfo;
+    AssignInfo assignInfo;
+    RockInfo rockInfo;
+    ChunkInfo chunkInfo;
+    HumanInfo humanInfo;
+
 
     void CloseButton(ClickEvent ev)
     {
@@ -124,18 +135,23 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
             SceneRefs.MouseController.DeselectObjects();
             window.style.display = DisplayStyle.None;
         }
-        //windowBody.Clear();
 
         secondWindow.style.display = DisplayStyle.None;
-        //secondBody.Clear();
 
         // TODO create function
         //SceneRefs.Overlays.overlay.ClearTileOverlay();
         activeBindings.Clear();
 
-        if (activeControl != null)
-            activeControl.style.display = DisplayStyle.None;// Visibility.Hidden;
-        activeControl = null;
+
+        if(mainControler != null)
+            mainControler.style.display = DisplayStyle.None;
+        mainControler = null;
+        
+        /*foreach (var item in additionalContolers)
+            item.style.display = DisplayStyle.None;*/
+
+        //additionalContolers.Clear();
+
         deltaTime = updateInterval;
     }
     #endregion
@@ -149,48 +165,65 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
     /// <exception cref="NotImplementedException"><paramref name="active"/> was out of range.</exception>
     public void Open(object dataSource, InfoMode active)
     {
+        firstUpdate = true;
         Close(false);
+
         window.style.display = DisplayStyle.Flex;
         TabView = null;
-        //window.style.width = new Length(25, LengthUnit.Percent);
+
         switch (active)
         {
             case InfoMode.Building:
-                activeControl = windowBody.Q<BuildingInfo>();
-                activeControl.Select(new() { localPosition = (int)dataSource });
+                mainControler = buildingInfo;
+                int amm = SceneRefs.World.currentLevel.renderGrid[(int)dataSource].Amount;
+                buildingInfo.Select(new() 
+                { 
+                    LocalIndex = amm,
+                });
+                ///additionalContolers.Add(assignInfo);
                 break;
             case InfoMode.Rock:
-                activeControl = windowBody.Q<RockInfo>();
-                activeControl.Select(new() { localPosition = (int)dataSource });
+                mainControler = rockInfo;
+                rockInfo.Select(new() { LocalIndex = (int)dataSource });
                 break;
             case InfoMode.Chunk:
-                activeControl = windowBody.Q<ChunkInfo>();
-                activeControl.Select(new() { entity = (Entity)dataSource });
+                mainControler = chunkInfo;
+                chunkInfo.Select(new() { entity = (Entity)dataSource });
                 break;
             case InfoMode.Human:
-                activeControl = windowBody.Q<HumanInfo>();
-                activeControl.Select(new() { entity = (Entity)dataSource });
+                mainControler = humanInfo;
+                humanInfo.Select(new() { entity = (Entity)dataSource });
                 break;
             default:
                 Close();
                 break;
         }
     }
+    InfoWindowControl mainControler;/*
+    List<InfoWindowControl> additionalContolers;*/
 
-    InfoWindowControl activeControl;
+
+
     [SerializeField] float updateInterval;
     [SerializeField] float deltaTime;
+    bool firstUpdate;
 
     private void LateUpdate()
     {
-        if (activeControl != null)
+        if (mainControler != null)
         {
             deltaTime += Time.deltaTime;
             if (deltaTime >= updateInterval)
             {
                 deltaTime = 0;
-                if (!activeControl.Update())
+
+                if(!mainControler.Update(firstUpdate))
                     Close();
+                
+                /*foreach (var controls in additionalContolers)
+                    controls.Update(firstUpdate);*/
+
+                firstUpdate = false;
             }
         }
     }

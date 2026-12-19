@@ -54,7 +54,7 @@ public partial class ChunkInfo : InfoWindowControl
     }
 
 
-    public override bool Update()
+    public override bool Update(bool firstUpdate )
     {
         EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
         if (!manager.Exists(chunkEntity))

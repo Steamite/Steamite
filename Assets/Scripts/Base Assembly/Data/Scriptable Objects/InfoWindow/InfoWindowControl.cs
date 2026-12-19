@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 public struct SelectionData
 {
-    public int localPosition;
+    public int LocalIndex;
     public Entity entity;
 }
 
@@ -21,7 +21,7 @@ public abstract class InfoWindowControl : VisualElement, IUIElement
     /// 
     /// </summary>
     /// <returns>False if the update was invalid (data object doesn't exist anymore)</returns>
-    public virtual bool Update()
+    public virtual bool Update(bool firstUpdate)
     {
         throw new NotImplementedException();
     }

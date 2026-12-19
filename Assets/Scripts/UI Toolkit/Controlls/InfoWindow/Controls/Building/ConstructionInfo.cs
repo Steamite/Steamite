@@ -36,7 +36,7 @@ public partial class ConstructionInfo : InfoWindowControl
     int selectedIndex;
     public override void Select(SelectionData data)
     {
-        selectedIndex = data.localPosition;
+        selectedIndex = data.LocalIndex;
         int buildingIndex = SceneRefs.World.currentLevel.renderGrid[selectedIndex].Amount;
         var buildings = SceneRefs.World.WorldBuildings;
 

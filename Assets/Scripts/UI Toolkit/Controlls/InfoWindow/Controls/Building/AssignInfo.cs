@@ -33,7 +33,7 @@ namespace InfoWindowViews
         //HumanUtil humans;
 
         /// <summary>Item prefab.</summary>
-        [UxmlAttribute] VisualTreeAsset prefab;
+        public VisualTreeAsset prefab;
 
         /// <summary>Header label.</summary>
         Label assignLabel;
@@ -106,7 +106,7 @@ namespace InfoWindowViews
                 Entity human = (Entity)view.itemsSource[i];
                 el.dataSource = human;
 
-                el.Q<Button>().clickable = new((_) => ManageHuman((Entity)view.itemsSource[i], isFree));
+                el.Q<Button>().clickable = new((_) => ManageHuman(i, isFree));
 
                 el.Q<Label>("Name").text = human.Index.ToString();
                 //el.Q<Label>("Spec").text = human.specialization.ToString();
@@ -137,7 +137,7 @@ namespace InfoWindowViews
         /// <inheritdoc/>
         public override void Open(object obj)
         {
-            building = (Entity)obj;
+         /*   building = (Entity)obj;
 
             EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
@@ -147,21 +147,50 @@ namespace InfoWindowViews
             bool isProd = manager.HasComponent<ProgressComponent>(building);
 
             assignLabel.text = $"Assigned {limit.current}/{limit.limit}";
-            
+
 
             RenderItems(assignView, JobOfferManager.instance.GetAssignedHumans(building, JobType.Fulltime));
 
             unassigned = JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager);
             //RenderItems(this.Q<ListView>(FREE), JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager));
+         */
         }
 
-
-        public override bool Update()
+        public override void Select(SelectionData data)
         {
-            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-            // will probably be really slow !!!
-            freeView.itemsSource = unassigned.ToList();
-            return manager.Exists(building);
+            base.Select(data);
+
+            building = data.entity;
+
+            EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+
+            if (manager.HasComponent<Construction>(building))
+                return;
+            AssignLimit limit = manager.GetComponentData<AssignLimit>(building);
+            bool isProd = manager.HasComponent<ProgressComponent>(building);
+
+            assignLabel.text = $"Assigned {limit.current}/{limit.limit}";
+
+
+            RenderItems(assignView, JobOfferManager.instance.GetAssignedHumans(building, JobType.Fulltime));
+
+            unassigned = JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager);
+        }
+
+        public override bool Update(bool firstUpdate)
+        {
+            if (firstUpdate)
+            {
+                List<Entity> entities = new(unassigned.Count);
+                foreach (var item in unassigned)
+                {
+                    entities.Add(item);
+                }
+                freeView.itemsSource = entities;
+            }
+
+
+            return true;
         }
 
 
@@ -210,24 +239,30 @@ namespace InfoWindowViews
         /// </summary>
         /// <param name="id">Human <see cref="ClickableObject.id"/>.</param>
         /// <param name="add">Assign if <see langword="true"/>.</param>
-        void ManageHuman(Entity entity, bool add) //adding or removing humans
+        void ManageHuman(int i, bool add) //adding or removing humans
         {
-            /*if (add)
+            if (add)
             {
-                Entity h = unassigned.First(q => q.id == id);
-                if (building.ManageAssigned(h, true))
-                    unassigned.Remove(h);
+                Debug.Log($"{((Entity)freeView.itemsSource[i]).Index}: {add}");
+                Entity ent = (Entity)freeView.itemsSource[i];
 
+                freeView.itemsSource.RemoveAt(i);
+                freeView.RefreshItems();
+
+                assignView.itemsSource.Add(ent);
+                assignView.RefreshItems();
             }
             else
             {
-                Entity h = building.AssignData.Assign.First(q => q.id == id);
-                if (building.ManageAssigned(h, false))
-                    unassigned.Add(h);
-            }*/
+                Debug.Log($"{((Entity)assignView.itemsSource[i]).Index}: {add}");
+                Entity ent = (Entity)assignView.itemsSource[i];
+                
+                assignView.itemsSource.RemoveAt(i);
+                assignView.RefreshItems();
 
-            /*RenderItems(this.Q<ListView>(ASSIGN), building.AssignData.Assign);
-            RenderItems(this.Q<ListView>(FREE), unassigned);*/
+                freeView.itemsSource.Add(ent);
+                freeView.RefreshItems();
+            }
         }
         #endregion
     }

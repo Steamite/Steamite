@@ -9,7 +9,7 @@
             <engine:Button icon-image="project://database/Assets/Sprites/Icons/Info%20window/Cancel.png?fileID=2800000&amp;guid=a038df6f8c235ab42ac4da953bbda40d&amp;type=3#Cancel" name="Close" class="close-button"/>
         </engine:VisualElement>
         <engine:VisualElement name="Body" style="flex-grow: 1; justify-content: flex-start; -unity-font-definition: resource(&quot;Fonts &amp; Materials/custom fonts/fonts/OpenSans/OpenSans-Bold&quot;); display: flex; flex-direction: column;">
-            <InfoWindowViews.BuildingInfo style="display: none;"/>
+            <InfoWindowViews.BuildingInfo worker-button="project://database/Assets/UI%20Toolkit/Game/Elements/Worker%20Button.uxml?fileID=9197481963319205126&amp;guid=e76fd5099dd522240b3cbf7c60edcd25&amp;type=3#Worker Button" style="display: none;"/>
             <RockInfo style="display: none;"/>
             <ChunkInfo style="display: none;"/>
             <HumanInfo style="display: none;"/>

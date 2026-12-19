@@ -9,7 +9,7 @@ namespace Assets.Scripts.UI_Toolkit.Controlls.InfoWindow.Controls.Building.New
             throw new NotImplementedException();
         }
 
-        public override bool Update()
+        public override bool Update(bool firstUpdate)
         {
             return true;
         }

@@ -11,27 +11,32 @@ namespace InfoWindowViews
     [UxmlElement]
     public partial class BuildingInfo : InfoWindowControl
     {
+        [UxmlAttribute] VisualTreeAsset workerButton;
         Label title;
         Label secText;
+        AssignInfo assign;
 
         public BuildingInfo()
         {
             Add(title = new() { name = "title" });
             Add(secText = new() { name = "secText" });
+            Add(assign = new() { style = { display = DisplayStyle.None }});
         }
 
 
         public override void Open(object data)
         {
-            switch (data)
+            /*switch (data)
             {
                 case Pub pub:
                     title.text = "Increses happines of workers who live in the range.";
                     secText.text = $"Range: {pub.Range}";
                     break;
-            }
+            }*/
         }
 
+
+        bool hasAssign;
 
         int selectedIndex;
         Entity buildingEntity;
@@ -41,21 +46,30 @@ namespace InfoWindowViews
         {
             base.Select(data);
 
-            selectedIndex = SceneRefs.World.currentLevel.renderGrid[data.localPosition].Amount;
             var buildings = SceneRefs.World.WorldBuildings;
+            selectedIndex = data.LocalIndex;
 
             title.text = $"Building ID: {selectedIndex}";
 
             buildingEntity = buildings.buildingEntities[selectedIndex];
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
-            var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
+            //var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
+            
+            hasAssign = entManager.HasComponent<AssignLimit>(buildingEntity);
+            if (hasAssign)
+            {
+                assign.prefab = workerButton;
+                assign.Select(new() { entity = buildingEntity });
+            }
+            else
+                assign.style.display = DisplayStyle.None;
 
-
-            secText.text = ConstructInfo(entManager, buildComponent).ToString();
             buildingRenderDatas = buildings.buildings;
+            
+            //secText.text = ConstructInfo(entManager, buildComponent).ToString();
         }
 
-        private StringBuilder ConstructInfo(EntityManager entManager, BuildingComponent buildComponent)
+        private void ConstructInfo(EntityManager entManager, BuildingComponent buildComponent, bool firstUpdate)
         {
             StringBuilder textBuilder = new();
             textBuilder.AppendLine(buildComponent.state.ToString());
@@ -88,16 +102,21 @@ namespace InfoWindowViews
                 {
                     textBuilder.AppendLine(item.ToString());
                 }
+
+                if (hasAssign)
+                {
+                    assign.Update(firstUpdate);
+                }
             }
 
-            return textBuilder;
+            secText.text = textBuilder.ToString();
         }
 
-        public override bool Update()
+        public override bool Update(bool firstUpdate)
         {
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
             var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
-            secText.text = ConstructInfo(entManager, buildComponent).ToString();
+            ConstructInfo(entManager, buildComponent, firstUpdate);
 
             return buildingRenderDatas[selectedIndex].IsValid;
         }

@@ -23,7 +23,7 @@ public partial class RockInfo : InfoWindowControl
 
     PrevData prevData;
 
-    public override bool Update()
+    public override bool Update(bool firstUpdate)
     {
         var level = SceneRefs.World.levelArray[levelIndex];
         LevelGridTile tile = level.renderGrid[localIndex];
@@ -64,7 +64,7 @@ public partial class RockInfo : InfoWindowControl
     {
         base.Select(data);
         var world = SceneRefs.World;
-        localIndex = data.localPosition;
+        localIndex = data.LocalIndex;
         levelIndex = world.CurrentLevelIndex;
 
         var level = world.levelArray[levelIndex];
@@ -77,8 +77,6 @@ public partial class RockInfo : InfoWindowControl
 
         prevData = new() { durability = float.MinValue, assigned = Entity.Null };
         assigned.text = "Empty";
-
-        Update();
     }
 
     public override void Open(object data)
