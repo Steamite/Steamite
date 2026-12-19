@@ -4,7 +4,6 @@ using Unity.Mathematics;
 
 namespace Humans
 {
-    //[InternalBufferCapacity(3)]
     public struct HumanInventory : IComponentData
     {
         /// <summary>
@@ -28,8 +27,7 @@ namespace Humans
 
     public struct HumanReferences : IComponentData
     {
-        public Entity interest;
-        public Entity destination;
+        public Entity workplace;
         public Entity house;
     }
 

@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Buildings;
+using Humans;
 using System;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -7,6 +8,7 @@ using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace JobFind
 {
@@ -15,6 +17,7 @@ namespace JobFind
         Entity jobEntity;
         JobOffersComponent offers;
         JobCancelComponent cancels;
+        HumanAssignQuery assignQuery;
 
         NativeList<int> toDigMarks;
 
@@ -27,7 +30,7 @@ namespace JobFind
                 toDigMarks.Dispose();
 
             offers.Dispose();
-            cancels.Dispose();
+            assignQuery.Dispose();
         }
 
         public void ResetMark()
@@ -111,7 +114,7 @@ namespace JobFind
 
                 SourceEntities = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent),
                 StorageEntities = new NativeParallelMultiHashMap<byte, Entity>(50, Allocator.Persistent),
-                humanPositions = new NativeParallelMultiHashMap<int3, Entity>(10, Allocator.Persistent)
+                humanPositions = new NativeParallelMultiHashMap<int3, Entity>(10, Allocator.Persistent),
             };
 
             cancels = new()
@@ -125,8 +128,16 @@ namespace JobFind
 
             };
 
+            assignQuery = new()
+            {
+                entities = new NativeList<Entity>(10, Allocator.Persistent),
+                target = Entity.Null,
+                isJob = true
+            };
+
             manager.AddComponentData(jobEntity, offers);
             manager.AddComponentData(jobEntity, cancels);
+            manager.AddComponentData(jobEntity, assignQuery);
         }
 
         public bool GetAssignedHuman(int globalPosition, out Entity assigned)
@@ -141,13 +152,20 @@ namespace JobFind
         public NativeParallelMultiHashMap<Entity, HumanAssignment>.Enumerator GetAssignedHumans(Entity target)//, List<Entity> entities)
         {
             return offers.assignedJobs.GetValuesForKey(target);
-            /*entities.Clear();
-
-            foreach (var item in offers.assignedJobs.GetValuesForKey(target))
-            {
-                entities.Add(item.human);
-            }*/
         }
+
+        public IEnumerable<Entity> GetAssignedHumans(Entity building, JobType fullTime)
+        {
+            List<Entity> entities = new();
+            foreach (var item in offers.assignedJobs.GetValuesForKey(building))
+            {
+                if ((item.type & fullTime) == fullTime)
+                    entities.Add(item.human);
+            }
+
+            return entities;
+        }
+
 
         public void AddStorage(byte type, Entity ent)
         {
@@ -225,6 +243,22 @@ namespace JobFind
 
             return positions;
         }
+
+        public NativeList<Entity> GetUnassignedHumans(Entity building, bool isProd, EntityManager manager)
+        {
+            assignQuery.isJob = isProd;
+            assignQuery.target = building;
+            manager.SetComponentData<HumanAssignQuery>(jobEntity, assignQuery);
+            return assignQuery.entities;
+        }
+
+        public void ClearQuery()
+        {
+            assignQuery.target = Entity.Null;
+            World.DefaultGameObjectInjectionWorld.EntityManager
+                .SetComponentData<HumanAssignQuery>(jobEntity, assignQuery);
+        }
+
     }
     public struct HumanHoverPos
     {

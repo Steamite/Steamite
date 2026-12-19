@@ -29,7 +29,11 @@ namespace Assets.Scripts.Systems
             // people
             rand = new Unity.Mathematics.Random(1); // Provide seed
 
-            var humanPositions = SystemAPI.GetSingleton<JobOffersComponent>().humanPositions;
+            var jobOffers = SystemAPI.GetSingleton<JobOffersComponent>();
+            var humanPositions = jobOffers.humanPositions;
+
+
+
 
             HumanPrefab pref = SystemAPI.GetSingleton<HumanPrefab>();
             if (pref.count == 1)

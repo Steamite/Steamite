@@ -185,4 +185,17 @@ namespace JobFind
                             humansFinishedWithoutCancel.Dispose();*/
         }
     }
+
+    public struct HumanAssignQuery : IComponentData, IDisposable
+    {
+        public NativeList<Entity> entities;
+        public Entity target;
+
+        public bool isJob;
+
+        public void Dispose()
+        {
+            entities.Dispose();
+        }
+    }
 }

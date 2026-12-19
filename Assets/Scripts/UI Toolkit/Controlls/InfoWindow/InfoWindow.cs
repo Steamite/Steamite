@@ -156,7 +156,7 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
         switch (active)
         {
             case InfoMode.Building:
-                activeControl = windowBody.Q<GeneralInfo>();
+                activeControl = windowBody.Q<BuildingInfo>();
                 activeControl.Select(new() { localPosition = (int)dataSource });
                 break;
             case InfoMode.Rock:
@@ -181,7 +181,7 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
     [SerializeField] float updateInterval;
     [SerializeField] float deltaTime;
 
-    void Update()
+    private void LateUpdate()
     {
         if (activeControl != null)
         {

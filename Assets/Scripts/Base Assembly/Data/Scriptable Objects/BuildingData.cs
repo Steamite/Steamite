@@ -71,7 +71,7 @@ public class BuildingWrapper : DataObject
     [NonSerialized] public bool unlocked = true;
 
 
-    public int assignLimit;
+    public byte assignLimit;
     public int canStore;
     
     public int stabilitySupport;

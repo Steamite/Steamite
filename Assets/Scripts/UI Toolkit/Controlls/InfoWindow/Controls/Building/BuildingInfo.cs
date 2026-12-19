@@ -9,12 +9,12 @@ using UnityEngine.UIElements;
 namespace InfoWindowViews
 {
     [UxmlElement]
-    public partial class GeneralInfo : InfoWindowControl
+    public partial class BuildingInfo : InfoWindowControl
     {
         Label title;
         Label secText;
 
-        public GeneralInfo()
+        public BuildingInfo()
         {
             Add(title = new() { name = "title" });
             Add(secText = new() { name = "secText" });

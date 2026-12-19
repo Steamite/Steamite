@@ -1,5 +1,10 @@
+using Assets.Scripts.Systems.Buildings;
+using Humans;
+using JobFind;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Collections;
+using Unity.Entities;
 using Unity.Properties;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -17,12 +22,15 @@ namespace InfoWindowViews
         [UxmlAttribute] string FREE = "Unassigned";
 
         /// <summary>Inspected building-</summary>
-        IAssign building;
+        Entity building;
+
+        AssignLimit assignLimit;
+
         /// <summary>List of unassigned <see cref="Human"/>.</summary>
-        List<Human> unassigned;
+        NativeList<Entity> unassigned;
 
         /// <summary>HumanUtil for accesing <see cref="Human"/>.</summary>
-        HumanUtil humans;
+        //HumanUtil humans;
 
         /// <summary>Item prefab.</summary>
         [UxmlAttribute] VisualTreeAsset prefab;
@@ -45,6 +53,9 @@ namespace InfoWindowViews
         }
         #endregion
 
+        ListView assignView;
+        ListView freeView;
+
         #region Builder init
         public AssignInfo()
         {
@@ -58,102 +69,118 @@ namespace InfoWindowViews
             view.style.flexGrow = 1;
 
             Add(view);
-            view.Add(InitListView(ASSIGN));
-            view.Add(InitListView(FREE));
+            view.Add(InitListView(ASSIGN, out assignView, false));
+            view.Add(InitListView(FREE, out freeView, true));
         }
         /// <summary>
         /// Inits one of the tabs. Links item actions and applies styles.
         /// </summary>
         /// <param name="tabName">New tab name.</param>
         /// <returns>The new ready tab.</returns>
-        Tab InitListView(string tabName)
+        Tab InitListView(string tabName, out ListView listView, bool isFree)
         {
-            List<Human> humans = new();
-            ListView listView = new(humans); // content for assigned
-            listView.name = tabName;
-            listView.virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight;
-            listView.selectionType = SelectionType.None;
-            listView.style.flexGrow = 1;
-            listView.style.backgroundColor = new StyleColor(Color.black);
-            listView.style.unityTextAlign = TextAnchor.MiddleCenter;
-            listView.makeItem = () =>
+            List<Entity> humans = new();
+            ListView view = new(humans)
             {
-                VisualElement visualElement = prefab.CloneTree();
-                return visualElement;
+                name = tabName,
+                virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight,
+                selectionType = SelectionType.None,
+                style = 
+                { 
+                    flexGrow = 1, 
+                    backgroundColor = new StyleColor(Color.black), 
+                    unityTextAlign = TextAnchor.MiddleCenter 
+                },
+                makeItem = () =>
+                {
+                    VisualElement visualElement = prefab.CloneTree();
+                    return visualElement;
+                }
             };
+            listView = view;
 
-            var boo = tabName == FREE;
-            listView.bindItem = (el, i) =>
+
+            view.bindItem = (el, i) =>
             {
                 el.style.backgroundColor = new(StyleKeyword.None);
-                Human human = (Human)listView.itemsSource[i];
+                Entity human = (Entity)view.itemsSource[i];
                 el.dataSource = human;
-                el.Q<Button>().clickable = new((_) => ManageHuman(((Human)listView.itemsSource[i]).id, boo));
 
-                el.Q<Label>("Name").text = human.Name;
-                el.Q<Label>("Spec").text = human.specialization.ToString();
+                el.Q<Button>().clickable = new((_) => ManageHuman((Entity)view.itemsSource[i], isFree));
 
-                DataBinding binding = BindingUtil.CreateBinding(nameof(Human.Job));
+                el.Q<Label>("Name").text = human.Index.ToString();
+                //el.Q<Label>("Spec").text = human.specialization.ToString();
+
+
+
+                /*DataBinding binding = BindingUtil.CreateBinding(nameof(Human.Job));
                 binding.sourceToUiConverters.AddConverter((ref JobData data) => data.job.ToString());
-                InfoWindow.Window.RegisterTempBinding(new(el.Q<Label>("Job"), "text"), binding, human);
+                InfoWindow.Window.RegisterTempBinding(new(el.Q<Label>("Job"), "text"), binding, human);*/
             };
 
-            listView.unbindItem = (el, i) =>
+            view.unbindItem = (el, i) =>
             {
                 //Debug.LogWarning($"Unassigned: {boo}, {el.Q<Label>("Name").text}");
             };
 
             Tab tab = new(tabName);
             tab.style.flexGrow = 1;
-            tab.Add(listView);
+            tab.Add(view);
             return tab;
         }
 
         #endregion
 
+
+        // 
         #region Logic
         /// <inheritdoc/>
         public override void Open(object obj)
         {
-            building = (IAssign)obj;
-            if (!humans)
-            {
-                humans = SceneRefs.Humans;
-            }
+            building = (Entity)obj;
 
-            assignLabel.text = $"Assigned {building.AssignData.AssignNumber}/{building.AssignData.AssignLimit}";
-            DataBinding binding = BindingUtil.CreateBinding(nameof(IAssign.AssignData));
-            binding.sourceToUiConverters.AddConverter((ref AssignData assig) => $"Assigned {assig.AssignNumber}/{assig.AssignLimit}");
-            InfoWindow.Window.RegisterTempBinding(new(assignLabel, "text"), binding, building);
+            EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
-            binding = BindingUtil.CreateBinding(nameof(IAssign.AssignData));
-            binding.sourceToUiConverters.AddConverter((ref AssignData assig) => $"Assigned {assig.AssignNumber}/{assig.AssignLimit}");
-            InfoWindow.Window.RegisterTempBinding(new(this, nameof(assignTextCap)), binding, building);
+            if (manager.HasComponent<Construction>(building))
+                return;
+            AssignLimit limit = manager.GetComponentData<AssignLimit>(building);
+            bool isProd = manager.HasComponent<ProgressComponent>(building);
 
-            unassigned = building.GetUnassigned();
+            assignLabel.text = $"Assigned {limit.current}/{limit.limit}";
+            
 
-            // create buttons for assigned humans
-            RenderItems(this.Q<ListView>(ASSIGN), building.AssignData.Assign);
-            // create buttons for unassigned humans
-            RenderItems(this.Q<ListView>(FREE), unassigned);
+            RenderItems(assignView, JobOfferManager.instance.GetAssignedHumans(building, JobType.Fulltime));
+
+            unassigned = JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager);
+            //RenderItems(this.Q<ListView>(FREE), JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager));
         }
+
+
+        public override bool Update()
+        {
+            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+            // will probably be really slow !!!
+            freeView.itemsSource = unassigned.ToList();
+            return manager.Exists(building);
+        }
+
 
         /// <summary>
         /// Changes the item sources to have the same elements as humans and rebuilds the UI.
         /// </summary>
         /// <param name="listView">List view to change.</param>
         /// <param name="humans">Humans to assign to the listView.</param>
-        void RenderItems(ListView listView, IEnumerable<Human> humans)
+        void RenderItems(ListView listView, IEnumerable<Entity> humans)
         {
-            List<Human> rendered = new();
-            foreach (Human h in listView.itemsSource)
+            List<Entity> rendered = new();
+            foreach (Entity h in listView.itemsSource)
                 rendered.Add(h);
 
-            List<Human> pool = rendered.ToList();
-            foreach (Human h in humans)
+            List<Entity> pool = rendered.ToList();
+            foreach (Entity h in humans)
                 pool.Remove(h);
 
-            foreach (Human h in humans)
+            foreach (Entity h in humans)
             {
                 int i = rendered.IndexOf(h);
                 if (i == -1)
@@ -170,7 +197,8 @@ namespace InfoWindowViews
                     }
                 }
             }
-            foreach (Human h in pool)
+
+            foreach (Entity h in pool)
             {
                 listView.itemsSource.Remove(h);
             }
@@ -182,24 +210,24 @@ namespace InfoWindowViews
         /// </summary>
         /// <param name="id">Human <see cref="ClickableObject.id"/>.</param>
         /// <param name="add">Assign if <see langword="true"/>.</param>
-        void ManageHuman(int id, bool add) //adding or removing humans
+        void ManageHuman(Entity entity, bool add) //adding or removing humans
         {
-            if (add)
+            /*if (add)
             {
-                Human h = unassigned.First(q => q.id == id);
+                Entity h = unassigned.First(q => q.id == id);
                 if (building.ManageAssigned(h, true))
                     unassigned.Remove(h);
 
             }
             else
             {
-                Human h = building.AssignData.Assign.First(q => q.id == id);
+                Entity h = building.AssignData.Assign.First(q => q.id == id);
                 if (building.ManageAssigned(h, false))
                     unassigned.Add(h);
-            }
+            }*/
 
-            RenderItems(this.Q<ListView>(ASSIGN), building.AssignData.Assign);
-            RenderItems(this.Q<ListView>(FREE), unassigned);
+            /*RenderItems(this.Q<ListView>(ASSIGN), building.AssignData.Assign);
+            RenderItems(this.Q<ListView>(FREE), unassigned);*/
         }
         #endregion
     }

@@ -78,7 +78,7 @@ namespace Buildings
 
 
                     int index = AddBuildingToArray(b.data);
-                    CreateEntity(index, b.inventory, b.entryPoints, b.constructing);
+                    CreateEntity(index, b.inventory, b.entryPoints, buildingPrefabs.GetBuilding(b.data.meshIndex), b.constructing);
                 }
 
             }
@@ -157,7 +157,7 @@ namespace Buildings
             return index;
         }
 
-        void CreateEntity(int index, ICollection<InputResources> resource, IEnumerable<int> entrypoints, bool constructing = true)
+        void CreateEntity(int index, ICollection<InputResources> resource, IEnumerable<int> entrypoints, BuildingWrapper wrapper, bool constructing = true)
         {
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
@@ -230,6 +230,12 @@ namespace Buildings
             {
                 buffer.Add(new() { position = item });
             }
+
+            if ((wrapper.components & BuildingComponenents.Assign) == BuildingComponenents.Assign)
+                manager.AddComponentData<AssignLimit>(ent, new() { limit = wrapper.assignLimit});
+
+            //if((wrapper.components & BuildingCom))
+
 
             //BaseBuildingEntity(ref ent, ref manager, index, state, entrypoints);
         }
@@ -335,7 +341,7 @@ namespace Buildings
                 pts.Add(item);
             }
 
-            CreateEntity(arrayIndex, blueprint.FillCost(), pts);
+            CreateEntity(arrayIndex, blueprint.FillCost(), pts, blueprint);
             entryPoints.Dispose();
 
 
