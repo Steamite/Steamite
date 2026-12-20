@@ -83,12 +83,16 @@ namespace Assets.Scripts.Systems.Human.Jobs
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }
                 }
-                else if (jobType == JobType.Construct || jobType == JobType.Fulltime)
+                else if (jobType == JobType.Construct)
                 {
                     if (Progress(jobData.ValueRO, time))
                     {
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }
+                }
+                else if(jobType == JobType.Fulltime)
+                {
+                    Progress(jobData.ValueRO, time);
                 }
                 else if ((jobType & JobType.Pickup) == JobType.Pickup)
                 {
@@ -114,8 +118,6 @@ namespace Assets.Scripts.Systems.Human.Jobs
                         {
                             if (finished)
                             {
-                                //ecb.RemoveComponent<ConstructionInventory>(ent);
-                                //ecb.RemoveComponent<Construction>(ent);
                                 ecb.AddComponent<ProgressComponent>(ent);
                                 _buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
 

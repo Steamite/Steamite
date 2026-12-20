@@ -178,11 +178,11 @@ namespace JobFind
             if (constructionsToCancel.IsCreated)
                 constructionsToCancel.Dispose();
 
-            if (removedBuildigs.IsCreated)
-                removedBuildigs.Dispose();
-
             if (supplyCancel.IsCreated)
                 supplyCancel.Dispose();
+
+            if (removedBuildigs.IsCreated)
+                removedBuildigs.Dispose();
 
             if (finishHuman.IsCreated)
                 finishHuman.Dispose();
@@ -198,8 +198,8 @@ namespace JobFind
         {
             digsToCancel.Clear();
             constructionsToCancel.Clear();
-            removedBuildigs.Clear();
             supplyCancel.Clear();
+            removedBuildigs.Clear();
             finishHuman.Clear();
             cancelHuman.Clear();
             workplaceAssignChanges.Clear();

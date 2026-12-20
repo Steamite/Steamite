@@ -173,7 +173,8 @@ namespace Pathing
             {
                 indexes.Dispose();
                 entryPoints.Dispose();
-                possibleTargets.Dispose();
+                if(disposeTargets)
+                    possibleTargets.Dispose();
 
                 globalPos = -1;
                 targetIndex = -1;

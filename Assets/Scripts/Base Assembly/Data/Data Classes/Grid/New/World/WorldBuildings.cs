@@ -216,6 +216,11 @@ namespace Buildings
 
                     jobOfferManager.AddStorage(res.resourceType, ent);
                 }
+
+
+
+                if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
+                    manager.AddComponentData<ProgressComponent>(ent, new() { });
             }
 
             manager.AddComponentData<BuildingComponent>(ent, new()
