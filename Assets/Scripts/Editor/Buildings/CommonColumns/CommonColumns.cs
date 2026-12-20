@@ -29,7 +29,7 @@ namespace Assets.Scripts.Editor.Buildings.CommonColumns
             var choices = Enum.GetNames(typeof(BuildingComponenents)).ToList();
             #region Type
             view.columns["type"].makeCell =
-                () => new MaskField() { choices = choices, choicesMasks = mask};
+                () => new MaskField() { choices = choices, choicesMasks = mask };
             view.columns["type"].bindCell =
                 (el, i) =>
                 {

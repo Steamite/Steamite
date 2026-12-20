@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
-using UnityEngine.UIElements;
+﻿using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Editor.Buildings.LevelList
 {
@@ -29,10 +28,10 @@ namespace Assets.Scripts.Editor.Buildings.LevelList
             BuildingWrapper wrapper = data as BuildingWrapper;
             if (wrapper.selectedLevel == -1)
                 wrapper.selectedLevel = 0;
-/*
-            BuildingNew building = wrapper.Building;
-            if (building == null)*/
-                return;
+            /*
+                        BuildingNew building = wrapper.Building;
+                        if (building == null)*/
+            return;
 
             /*SerializedObject sO = new(building);
             SerializedProperty prop = sO.FindProperty(nameof(Building.maxLevel));

@@ -1,6 +1,6 @@
-﻿using JobFind;
-using Grid.New;
+﻿using Grid.New;
 using Humans;
+using JobFind;
 using Pathing;
 using Unity.Collections;
 using Unity.Entities;

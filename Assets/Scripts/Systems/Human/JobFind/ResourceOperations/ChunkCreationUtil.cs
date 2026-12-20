@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.Systems.Buildings;
-using JobFind;
 using System.Collections.Generic;
 using Unity.Burst;
 using Unity.Collections;

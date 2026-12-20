@@ -102,7 +102,7 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
         header = bar[0] as IUIElement;
 
         bar.Q<Button>("Close").RegisterCallback<ClickEvent>(CloseButton);
-        
+
         buildingInfo = windowBody.Q<BuildingInfo>();
         assignInfo = windowBody.Q<AssignInfo>();
         rockInfo = windowBody.Q<RockInfo>();
@@ -143,10 +143,10 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
         activeBindings.Clear();
 
 
-        if(mainControler != null)
+        if (mainControler != null)
             mainControler.style.display = DisplayStyle.None;
         mainControler = null;
-        
+
         /*foreach (var item in additionalContolers)
             item.style.display = DisplayStyle.None;*/
 
@@ -176,8 +176,8 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
             case InfoMode.Building:
                 mainControler = buildingInfo;
                 int amm = SceneRefs.World.currentLevel.renderGrid[(int)dataSource].Amount;
-                buildingInfo.Select(new() 
-                { 
+                buildingInfo.Select(new()
+                {
                     LocalIndex = amm,
                 });
                 ///additionalContolers.Add(assignInfo);
@@ -217,9 +217,9 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
             {
                 deltaTime = 0;
 
-                if(!mainControler.Update(firstUpdate))
+                if (!mainControler.Update(firstUpdate))
                     Close();
-                
+
                 /*foreach (var controls in additionalContolers)
                     controls.Update(firstUpdate);*/
 

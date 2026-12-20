@@ -3,8 +3,6 @@ using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Base_Assembly.Game.Grid.GridTiles.New.Modes;
 using Assets.Scripts.Systems.Buildings;
 using JobFind;
-using Mono.Cecil;
-using NUnit;
 using System;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -237,11 +235,11 @@ namespace Buildings
             }
 
             if ((wrapper.components & BuildingComponenents.Assign) == BuildingComponenents.Assign)
-                manager.AddComponentData<AssignLimit>(ent, new() { limit = wrapper.assignLimit});
+                manager.AddComponentData<AssignLimit>(ent, new() { limit = wrapper.assignLimit });
 
             if ((wrapper.components & BuildingComponenents.Home) == BuildingComponenents.Home)
                 manager.AddComponentData<HomeComponent>(ent, new() { });
-            
+
             if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
                 manager.AddComponentData<ProductionBuilding>(ent, new() { keepProduction = true });
         }

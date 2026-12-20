@@ -1,6 +1,4 @@
-﻿using Assets.Scripts.Systems.Buildings;
-using Humans;
-using JobFind;
+﻿using Humans;
 using Unity.Burst;
 using Unity.Entities;
 

@@ -1,4 +1,3 @@
-using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
 using Assets.Scripts.Systems.Buildings;
 using Levels;
 using System;
@@ -73,7 +72,7 @@ public class BuildingWrapper : DataObject
 
     public byte assignLimit;
     public int canStore;
-    
+
     public int stabilitySupport;
     public int range;
 

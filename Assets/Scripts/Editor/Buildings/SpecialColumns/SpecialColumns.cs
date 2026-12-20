@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Editor.Columns;
 using EditorWindows.Windows;
-using NUnit.Framework.Internal;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.UIElements;

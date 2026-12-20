@@ -1,6 +1,6 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.Humans;
-using JobFind;
 using Humans;
+using JobFind;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
@@ -173,7 +173,7 @@ namespace Pathing
             {
                 indexes.Dispose();
                 entryPoints.Dispose();
-                if(disposeTargets)
+                if (disposeTargets)
                     possibleTargets.Dispose();
 
                 globalPos = -1;

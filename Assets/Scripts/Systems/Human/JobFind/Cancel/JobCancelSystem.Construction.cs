@@ -1,5 +1,4 @@
-﻿using Humans;
-using Unity.Burst;
+﻿using Unity.Burst;
 using Unity.Entities;
 
 namespace JobFind.Cancels

@@ -1,5 +1,4 @@
-﻿using JobFind;
-using Humans;
+﻿using Humans;
 using JobFind;
 using Unity.Collections;
 using Unity.Entities;

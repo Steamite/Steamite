@@ -8,9 +8,9 @@ namespace JobFind
     {
         [BurstCompile]
         bool FindDigJobs(
-            in RefRW<PathfindComponent> pathfind, 
-            in DynamicBuffer<PositionNode> nodes, 
-            in RefRW<HumanJobData> job, 
+            in RefRW<PathfindComponent> pathfind,
+            in DynamicBuffer<PositionNode> nodes,
+            in RefRW<HumanJobData> job,
             in Entity humanEntity)
         {
             if (_offers.digJobs.Count == 0)

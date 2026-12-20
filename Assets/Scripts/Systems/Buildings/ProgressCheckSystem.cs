@@ -1,10 +1,5 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New.World.Buildings;
-using Assets.Scripts.Systems.Human.Jobs;
+﻿using Assets.Scripts.Systems.Human.Jobs;
 using JobFind;
-using Mono.Cecil.Cil;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Unity.Entities;
 
 namespace Assets.Scripts.Systems.Buildings
@@ -25,32 +20,33 @@ namespace Assets.Scripts.Systems.Buildings
             var ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);
 
             foreach ((var progress, var construction, var building, var ent) in SystemAPI.Query<
-                RefRW<ProgressComponent>, 
-                RefRW<Construction>, 
-                RefRW<BuildingComponent>>().WithEntityAccess())
+                RefRW<ProgressComponent>,
+                RefRW<Construction>,
+                RefRW<BuildingComponent>>()
+                .WithAbsent<ProductionBuilding>().WithEntityAccess())
             {
                 if (progress.ValueRO.hasChanged)
                 {
-                    if(progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
+                    if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
                     {
                         // add a check to keep it for production buildings
                         ecb.RemoveComponent<InputResources>(ent);
                         ecb.RemoveComponent<Construction>(ent);
 
                         ecb.RemoveComponent<ProgressComponent>(ent);
-                        
+
                         ecb.AddBuffer<StorageComponent>(ent);
                         building.ValueRW.state = BuildingState.None;
-                        
+
                         construction.ValueRW.finished = true;
                     }
                 }
             }
 
             foreach ((var progress, var construction, var building, var production, var ent) in SystemAPI.Query<
-                RefRW<ProgressComponent>, 
-                RefRW<Construction>, 
-                RefRW<BuildingComponent>, 
+                RefRW<ProgressComponent>,
+                RefRW<Construction>,
+                RefRW<BuildingComponent>,
                 RefRO<ProductionBuilding>>().WithEntityAccess())
             {
                 if (progress.ValueRO.hasChanged)
@@ -68,7 +64,7 @@ namespace Assets.Scripts.Systems.Buildings
                         building.ValueRW.state = BuildingState.None;
 
                         progress.ValueRW.currentProgress = 0;
-                        
+
                         construction.ValueRW.finished = true;
                     }
                 }
@@ -76,18 +72,18 @@ namespace Assets.Scripts.Systems.Buildings
 
 
             foreach ((var progress, var building) in SystemAPI.Query<
-                RefRW<ProgressComponent>, 
+                RefRW<ProgressComponent>,
                 RefRO<ProductionBuilding>>().WithAbsent<Construction>())
             {
                 if (progress.ValueRO.hasChanged)
                 {
                     progress.ValueRW.hasChanged = false;
-                    if(progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
+                    if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
                     {
                         progress.ValueRW.currentProgress = 0;
 
 
-                        
+
                     }
                 }
             }

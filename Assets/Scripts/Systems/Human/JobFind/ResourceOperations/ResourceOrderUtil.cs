@@ -120,9 +120,9 @@ public static class ResourceOrderUtil
 
     [BurstCompile]
     static int ConstructionOrder(
-        ref DynamicBuffer<InputResources> construction, 
-        byte type, 
-        byte amount, 
+        ref DynamicBuffer<InputResources> construction,
+        byte type,
+        byte amount,
         bool add = true)
     {
         for (int i = 0; i < construction.Length; i++)

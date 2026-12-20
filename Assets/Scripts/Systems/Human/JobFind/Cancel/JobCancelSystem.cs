@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Systems.Buildings;
 using Humans;
-using JobFind;
 using JobFind.Chunks;
 using Pathing;
 using System;
@@ -102,12 +101,12 @@ namespace JobFind.Cancels
                     };
 
                     Pathfind.PathToBuildings(
-                        _world, 
-                        _pathfind.GetRefRW(item.humanEntity), 
-                        _positionNodes[item.humanEntity], 
-                        _entryPointLookups, 
-                        ref entities, 
-                        out int pos, 
+                        _world,
+                        _pathfind.GetRefRW(item.humanEntity),
+                        _positionNodes[item.humanEntity],
+                        _entryPointLookups,
+                        ref entities,
+                        out int pos,
                         out int target);
 
                     var job = _humanJobs.GetRefRW(item.humanEntity);
@@ -115,7 +114,7 @@ namespace JobFind.Cancels
                     job.ValueRW.currentInterest = workplace;
                     job.ValueRW.targetPosition = pos;
 
-                    
+
                     var _j = _humanJobs.GetEnabledRefRW<HumanJobData>(item.humanEntity);
                     _j.ValueRW = true;
                     var time = _remainingTime.GetEnabledRefRW<RemainingTime>(item.humanEntity);
@@ -199,11 +198,11 @@ namespace JobFind.Cancels
         /// <returns>True if a suitable storage is found.</returns>
         [BurstCompile]
         bool ResourceClear(
-            ref EntityCommandBuffer ecb, 
-            in RefRW<HumanJobData> job, 
-            in RefRW<PathfindComponent> pathfind, 
-            in DynamicBuffer<PositionNode> nodes, 
-            in RefRW<HumanInventory> inventory, 
+            ref EntityCommandBuffer ecb,
+            in RefRW<HumanJobData> job,
+            in RefRW<PathfindComponent> pathfind,
+            in DynamicBuffer<PositionNode> nodes,
+            in RefRW<HumanInventory> inventory,
             in Entity human)
         {
             ResourceOrderUtil.UnOrderResource(
@@ -243,10 +242,10 @@ namespace JobFind.Cancels
 
         [BurstCompile]
         bool FindStorage(
-            in RefRW<HumanJobData> job, 
-            in RefRW<PathfindComponent> pathfind, 
-            in DynamicBuffer<PositionNode> nodes, 
-            in RefRW<HumanInventory> inventory, 
+            in RefRW<HumanJobData> job,
+            in RefRW<PathfindComponent> pathfind,
+            in DynamicBuffer<PositionNode> nodes,
+            in RefRW<HumanInventory> inventory,
             in Entity human)
         {
             var storageMap = _offers.StorageEntities;
@@ -346,7 +345,7 @@ namespace JobFind.Cancels
 
             if (data.jobType == JobType.Free)
             {
-                if(!freeIsOkay)
+                if (!freeIsOkay)
                     Debug.LogError("Why - I'm already free!?");
             }
             else if (data.jobType == JobType.Dig)

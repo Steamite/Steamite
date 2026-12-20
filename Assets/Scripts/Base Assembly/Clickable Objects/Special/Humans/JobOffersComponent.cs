@@ -1,7 +1,5 @@
 ﻿using Humans;
 using System;
-using System.Collections.Generic;
-using System.IO;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;

@@ -3,7 +3,6 @@ using Buildings;
 using Humans;
 using JobFind;
 using System.Collections.Generic;
-using System.Linq;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Properties;
@@ -86,11 +85,11 @@ namespace InfoWindowViews
                 name = tabName,
                 virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight,
                 selectionType = SelectionType.None,
-                style = 
-                { 
-                    flexGrow = 1, 
-                    backgroundColor = new StyleColor(Color.black), 
-                    unityTextAlign = TextAnchor.MiddleCenter 
+                style =
+                {
+                    flexGrow = 1,
+                    backgroundColor = new StyleColor(Color.black),
+                    unityTextAlign = TextAnchor.MiddleCenter
                 },
                 makeItem = () =>
                 {
@@ -138,23 +137,23 @@ namespace InfoWindowViews
         /// <inheritdoc/>
         public override void Open(object obj)
         {
-         /*   building = (Entity)obj;
+            /*   building = (Entity)obj;
 
-            EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+               EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
-            if (manager.HasComponent<Construction>(building))
-                return;
-            AssignLimit limit = manager.GetComponentData<AssignLimit>(building);
-            bool isProd = manager.HasComponent<ProgressComponent>(building);
+               if (manager.HasComponent<Construction>(building))
+                   return;
+               AssignLimit limit = manager.GetComponentData<AssignLimit>(building);
+               bool isProd = manager.HasComponent<ProgressComponent>(building);
 
-            assignLabel.text = $"Assigned {limit.current}/{limit.limit}";
+               assignLabel.text = $"Assigned {limit.current}/{limit.limit}";
 
 
-            RenderItems(assignView, JobOfferManager.instance.GetAssignedHumans(building, JobType.Fulltime));
+               RenderItems(assignView, JobOfferManager.instance.GetAssignedHumans(building, JobType.Fulltime));
 
-            unassigned = JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager);
-            //RenderItems(this.Q<ListView>(FREE), JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager));
-         */
+               unassigned = JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager);
+               //RenderItems(this.Q<ListView>(FREE), JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager));
+            */
         }
 
         bool isProd;
@@ -168,11 +167,11 @@ namespace InfoWindowViews
 
             EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
-            if (manager.HasComponent<Construction>(building))
+            /*if (manager.HasComponent<Construction>(building))
             {
                 assignQuery = default;
                 return;
-            }
+            }*/
             AssignLimit limit = manager.GetComponentData<AssignLimit>(building);
             isProd = !manager.HasComponent<HomeComponent>(building);
 

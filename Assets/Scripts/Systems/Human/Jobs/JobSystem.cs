@@ -14,11 +14,11 @@ namespace Assets.Scripts.Systems.Human.Jobs
     {
         public ComponentLookup<ProgressComponent> _progressLookup;
         public ComponentLookup<BuildingComponent> _buildingLookup;
-        
+
         public BufferLookup<EntryPoints> _entryLookup;
         public BufferLookup<StorageComponent> _storageLookup;
         public BufferLookup<InputResources> _inputLookups;
-        
+
         public void OnCreate(ref SystemState state)
         {
             state.RequireForUpdate<HumanJobData>();
@@ -90,7 +90,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }
                 }
-                else if(jobType == JobType.Fulltime)
+                else if (jobType == JobType.Fulltime)
                 {
                     Progress(jobData.ValueRO, time);
                 }

@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Systems.Buildings;
 using Humans;
-using JobFind;
 using Unity.Burst;
 using Unity.Entities;
 
@@ -45,12 +44,12 @@ namespace JobFind
 
             _world = SystemAPI.GetSingleton<WorldComponent>();
             _levels = SystemAPI.GetSingletonBuffer<LevelComponent>();
-/*
-            if (_offers.supplyJobs.Count > 0)
-            {*/
-                _storageLookups.Update(ref state);// = SystemAPI.GetBufferLookup<StorageComponent>();
-                _constructionLookups.Update(ref state);// = SystemAPI.GetBufferLookup<InputResources>();
-                _entryPoints.Update(ref state);// = SystemAPI.GetBufferLookup<EntryPoints>();
+            /*
+                        if (_offers.supplyJobs.Count > 0)
+                        {*/
+            _storageLookups.Update(ref state);// = SystemAPI.GetBufferLookup<StorageComponent>();
+            _constructionLookups.Update(ref state);// = SystemAPI.GetBufferLookup<InputResources>();
+            _entryPoints.Update(ref state);// = SystemAPI.GetBufferLookup<EntryPoints>();
             //}
 
             foreach ((var pathfind, var nodes, var job, var inventory, var hasJob, var time, var humanEntity) in SystemAPI.Query<

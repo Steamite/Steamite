@@ -40,19 +40,19 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
         {
             NativeList<int> progressChanges = new(10, Allocator.TempJob);
             foreach ((
-                var progress, 
-                var construction, 
+                var progress,
+                var construction,
                 var build) in SystemAPI.Query<
-                    RefRW<ProgressComponent>, 
-                    RefRO<Construction>, 
+                    RefRW<ProgressComponent>,
+                    RefRO<Construction>,
                     RefRO<BuildingComponent>>())
             {
                 if (progress.ValueRO.hasChanged)
                 {
                     byte ammount = byte.MaxValue;
-                    if(!construction.ValueRO.finished)
+                    if (!construction.ValueRO.finished)
                         ammount = BuildingRecalculation.CalculateContructionProgress(
-                            progress.ValueRO.currentProgress, 
+                            progress.ValueRO.currentProgress,
                             progress.ValueRO.targetProgress);
 
                     Update(ref progressChanges, build.ValueRO, ammount);

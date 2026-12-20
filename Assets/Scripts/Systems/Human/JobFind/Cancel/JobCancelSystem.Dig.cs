@@ -1,5 +1,4 @@
-﻿using Humans;
-using Unity.Entities;
+﻿using Unity.Entities;
 
 namespace JobFind.Cancels
 {

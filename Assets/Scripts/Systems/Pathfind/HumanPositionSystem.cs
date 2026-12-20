@@ -1,5 +1,5 @@
-﻿using JobFind;
-using Humans;
+﻿using Humans;
+using JobFind;
 using Pathing;
 using Unity.Burst;
 using Unity.Collections;

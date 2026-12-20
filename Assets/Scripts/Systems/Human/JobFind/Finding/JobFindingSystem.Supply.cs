@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Systems.Buildings;
 using Humans;
-using JobFind;
 using System;
 using Unity.Burst;
 using Unity.Collections;
@@ -40,8 +39,8 @@ namespace JobFind
                 destinationEntity = _offers.supplyJobs[jobIndex];
 
             } while (_world.regions[_entryPoints[destinationEntity][0].position] != _world.regions[Recalculation.GlobalIndexFromGlobalPos(
-                roundPosition, 
-                _world.largestGridSize, 
+                roundPosition,
+                _world.largestGridSize,
                 _world.LargestLevelDimensionScaled)]);
 
             /// possible to change order, eg. if I add priority :)
@@ -105,8 +104,8 @@ namespace JobFind
         }
         [BurstCompile]
         static void GetBestResources(
-            in DynamicBuffer<InputResources> destination, 
-            in DynamicBuffer<StorageComponent> storage, 
+            in DynamicBuffer<InputResources> destination,
+            in DynamicBuffer<StorageComponent> storage,
             out FindData data)
         {
             byte bestType = default;
