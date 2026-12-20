@@ -2,6 +2,7 @@
 using Humans;
 using JobFind;
 using JobFind.Chunks;
+using Pathing;
 using System;
 using Unity.Burst;
 using Unity.Collections;
@@ -24,13 +25,14 @@ namespace JobFind.Cancels
         ComponentLookup<HumanJobData> _humanJobs;
         ComponentLookup<RemainingTime> _remainingTime;
         ComponentLookup<PathfindComponent> _pathfind;
+        ComponentLookup<HumanReferences> _humanRefs;
 
 
 
-        JobOffersComponent s_offers;
-        JobCancelComponent s_cancels;
-        WorldComponent s_world;
-        DynamicBuffer<LevelComponent> s_levelArray;
+        JobOffersComponent _offers;
+        JobCancelComponent _cancels;
+        WorldComponent _world;
+        DynamicBuffer<LevelComponent> _levelArray;
         RefRW<ChunkPrefab> chunkPrefab;
 
         [BurstCompile]
@@ -50,6 +52,7 @@ namespace JobFind.Cancels
             _humanJobs = SystemAPI.GetComponentLookup<HumanJobData>();
             _remainingTime = SystemAPI.GetComponentLookup<RemainingTime>();
             _pathfind = SystemAPI.GetComponentLookup<PathfindComponent>();
+            _humanRefs = SystemAPI.GetComponentLookup<HumanReferences>();
         }
 
         [BurstCompile]
@@ -63,27 +66,61 @@ namespace JobFind.Cancels
 
             chunkPrefab = SystemAPI.GetSingletonRW<ChunkPrefab>();
 
-            s_offers = SystemAPI.GetSingleton<JobOffersComponent>();
-            s_cancels = SystemAPI.GetSingleton<JobCancelComponent>();
-            s_world = SystemAPI.GetSingleton<WorldComponent>();
-            s_levelArray = SystemAPI.GetSingletonBuffer<LevelComponent>();
+            _offers = SystemAPI.GetSingleton<JobOffersComponent>();
+            _cancels = SystemAPI.GetSingleton<JobCancelComponent>();
+            _world = SystemAPI.GetSingleton<WorldComponent>();
+            _levelArray = SystemAPI.GetSingletonBuffer<LevelComponent>();
 
             _humanJobs.Update(ref state);
             _remainingTime.Update(ref state);
             _pathfind.Update(ref state);
             _positionNodes.Update(ref state);
-
+            _humanRefs.Update(ref state);
 
             var ecbSingleton = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>();
             var ecb = ecbSingleton.CreateCommandBuffer(state.WorldUnmanaged);
 
-            foreach (var item in s_cancels.finishHuman)
+            foreach (var item in _cancels.finishHuman)
             {
-                FreeHuman(ref ecb, item);
+                FinishHuman(ref ecb, item);
             }
-            foreach (var item in s_cancels.cancelHuman)
+            foreach (var item in _cancels.cancelHuman)
             {
                 Interrupt(ref ecb, item);
+            }
+
+            foreach (var item in _cancels.workplaceAssignChanges)
+            {
+                if (item.add)
+                {
+                    Interrupt(ref ecb, item.humanEntity, true);
+
+                    Entity workplace = _humanRefs[item.humanEntity].workplace;
+                    NativeList<Entity> entities = new(1, Allocator.TempJob)
+                    {
+                        workplace
+                    };
+
+                    Pathfind.PathToBuildings(
+                        _world, 
+                        _pathfind.GetRefRW(item.humanEntity), 
+                        _positionNodes[item.humanEntity], 
+                        _entryPointLookups, 
+                        ref entities, 
+                        out int pos, 
+                        out int target);
+
+                    var job = _humanJobs.GetRefRW(item.humanEntity);
+                    job.ValueRW.jobType = JobType.Fulltime;
+                    job.ValueRW.currentInterest = workplace;
+                    job.ValueRW.targetPosition = pos;
+
+                    
+                    var _j = _humanJobs.GetEnabledRefRW<HumanJobData>(item.humanEntity);
+                    _j.ValueRW = true;
+                    var time = _remainingTime.GetEnabledRefRW<RemainingTime>(item.humanEntity);
+                    time.ValueRW = true;
+                }
             }
 
             CancelDigs(ref ecb);
@@ -97,8 +134,7 @@ namespace JobFind.Cancels
             }
             ecb.ShouldPlayback = false;
 
-            s_cancels.finishHuman.Clear();
-            s_cancels.cancelHuman.Clear();
+            _cancels.Clear();
         }
 
         /// <summary>
@@ -112,7 +148,7 @@ namespace JobFind.Cancels
         /// <param name="finishHuman"></param>
         /// <param name="offers"></param>
         [BurstCompile]
-        void FreeHuman(
+        void FinishHuman(
             ref EntityCommandBuffer ecb,
             in FinishHuman finishHuman)
         {
@@ -130,7 +166,7 @@ namespace JobFind.Cancels
             }
             else if (jobType == JobType.Dig)
             {
-                s_offers.assignedDigJobs.Remove(data.targetPosition);
+                _offers.assignedDigJobs.Remove(data.targetPosition);
             }
             else if (jobType == JobType.Fulltime)
             {
@@ -138,11 +174,11 @@ namespace JobFind.Cancels
             }
             else if (jobType == JobType.Construct || (jobType & JobType.Supply) == JobType.Supply)
             {
-                RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.currentInterest);
+                RemoveAssignedJob(humanEntity, _offers.assignedJobs, data.currentInterest);
             }
             else if ((jobType & JobType.Pickup) == JobType.Pickup)
             {
-                RemoveAssignedJob(humanEntity, s_offers.assignedJobs, data.currentInterest);
+                RemoveAssignedJob(humanEntity, _offers.assignedJobs, data.currentInterest);
                 if (finishHuman.clear == false)
                 {
                     var rw = _humanJobs.GetRefRW(humanEntity);
@@ -173,7 +209,7 @@ namespace JobFind.Cancels
             ResourceOrderUtil.UnOrderResource(
                 ref _constructionLookups,
                 _storageLookups,
-                s_offers.SourceEntities,
+                _offers.SourceEntities,
                 job.ValueRO,
                 inventory.ValueRO);
 
@@ -189,15 +225,15 @@ namespace JobFind.Cancels
                     int3 roundPos = (int3)math.round(pathfind.ValueRO.position);
                     int globalPos = Recalculation.GlobalIndexFromGlobalPos(
                         roundPos,
-                        s_world.largestGridSize,
-                        s_world.LargestLevelDimensionScaled);
+                        _world.largestGridSize,
+                        _world.LargestLevelDimensionScaled);
                     ChunkCreationUtil.CreateChunk(
                         ref ecb,
-                        s_offers,
+                        _offers,
                         ref chunkPrefab.ValueRW,
                         inventory.ValueRO.type,
                         inventory.ValueRO.stored,
-                        s_world,
+                        _world,
                         globalPos);
                     inventory.ValueRW.stored = 0;
                 }
@@ -213,13 +249,13 @@ namespace JobFind.Cancels
             in RefRW<HumanInventory> inventory, 
             in Entity human)
         {
-            var storageMap = s_offers.StorageEntities;
+            var storageMap = _offers.StorageEntities;
 
             NativeList<Entity> storages = new(20, Allocator.TempJob);
             foreach (var item in storageMap.GetValuesForKey(inventory.ValueRO.type))
                 storages.Add(item);
 
-            Entity storage = Pathing.Pathfind.PathToBuildings(s_world, pathfind, nodes, _entryPointLookups, ref storages, out int globalPos, out _);
+            Entity storage = Pathing.Pathfind.PathToBuildings(_world, pathfind, nodes, _entryPointLookups, ref storages, out int globalPos, out _);
             if (storage.Equals(Entity.Null))
             {
                 return false;
@@ -227,8 +263,8 @@ namespace JobFind.Cancels
 
             job.ValueRW.targetPosition = Recalculation.LocalIndexFromGlobalIndex(
                 globalPos,
-                s_levelArray.AsNativeArray(),
-                s_world.largestGridSize,
+                _levelArray.AsNativeArray(),
+                _world.largestGridSize,
                 out job.ValueRW.targetLevel);
 
             job.ValueRW.currentInterest = storage;
@@ -236,7 +272,7 @@ namespace JobFind.Cancels
 
             inventory.ValueRW.ordered = inventory.ValueRO.stored;
 
-            s_offers.assignedJobs.Add(storage, new() { human = human, type = JobType.Supply });
+            _offers.assignedJobs.Add(storage, new() { human = human, type = JobType.Supply });
 
             return true;
         }
@@ -303,44 +339,47 @@ namespace JobFind.Cancels
 
         #region Interrupt
         [BurstCompile]
-        void Interrupt(ref EntityCommandBuffer ecb, Entity humanEntity)
+        void Interrupt(ref EntityCommandBuffer ecb, Entity humanEntity, bool freeIsOkay = false)
         {
             var data = _humanJobs[humanEntity];
             Clear(ref ecb, humanEntity);
 
             if (data.jobType == JobType.Free)
-                Debug.LogError("Why - I'm already free!?");
+            {
+                if(!freeIsOkay)
+                    Debug.LogError("Why - I'm already free!?");
+            }
             else if (data.jobType == JobType.Dig)
             {
-                s_offers.assignedDigJobs.Remove(data.targetPosition);
-                s_offers.impossibleToDig.Add(data.targetPosition);
+                _offers.assignedDigJobs.Remove(data.targetPosition);
+                _offers.impossibleToDig.Add(data.targetPosition);
             }
             else if (data.jobType == JobType.Construct)
             {
-                MoveJob(humanEntity, data.currentInterest, JobType.Construct, ref s_offers.constructionJobs);
+                MoveJob(humanEntity, data.currentInterest, JobType.Construct, ref _offers.constructionJobs);
             }
             else if ((data.jobType & JobType.Supply) == JobType.Supply)
             {
                 if ((data.jobType & JobType.Construct) == JobType.Construct)
                 {
-                    if (!s_offers.impossibleSupplyJobs.Contains(data.destinationInterest) && !s_offers.supplyJobs.Contains(data.destinationInterest))
-                        MoveJob(humanEntity, data.destinationInterest, JobType.Supply, ref s_offers.impossibleSupplyJobs);
+                    if (!_offers.impossibleSupplyJobs.Contains(data.destinationInterest) && !_offers.supplyJobs.Contains(data.destinationInterest))
+                        MoveJob(humanEntity, data.destinationInterest, JobType.Supply, ref _offers.impossibleSupplyJobs);
                 }
             }
         }
         [BurstCompile]
         void MoveJob(Entity humanEntity, Entity targetEntity, JobType type, ref NativeList<Entity> jobArrs)
         {
-            s_offers.assignedJobs.TryGetFirstValue(targetEntity, out var assignment, out var it);
+            _offers.assignedJobs.TryGetFirstValue(targetEntity, out var assignment, out var it);
             do
             {
                 if (assignment.human == humanEntity && assignment.type == type)
                 {
-                    s_offers.assignedJobs.Remove(it);
+                    _offers.assignedJobs.Remove(it);
                     jobArrs.Add(targetEntity);
                     break;
                 }
-            } while (s_offers.assignedJobs.TryGetNextValue(out assignment, ref it));
+            } while (_offers.assignedJobs.TryGetNextValue(out assignment, ref it));
         }
         #endregion 
     }

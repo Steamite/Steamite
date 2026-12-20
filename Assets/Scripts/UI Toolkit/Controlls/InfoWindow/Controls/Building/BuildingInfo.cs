@@ -53,13 +53,17 @@ namespace InfoWindowViews
 
             buildingEntity = buildings.buildingEntities[selectedIndex];
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
-            //var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
+            var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
             
             hasAssign = entManager.HasComponent<AssignLimit>(buildingEntity);
             if (hasAssign)
             {
                 assign.prefab = workerButton;
                 assign.Select(new() { entity = buildingEntity });
+                if ((buildComponent.state & BuildingState.Constructing) == BuildingState.Constructing)
+                    assign.style.display = DisplayStyle.None;
+                else
+                    assign.style.display = DisplayStyle.Flex;
             }
             else
                 assign.style.display = DisplayStyle.None;
@@ -105,6 +109,7 @@ namespace InfoWindowViews
 
                 if (hasAssign)
                 {
+                    assign.style.display = DisplayStyle.Flex;
                     assign.Update(firstUpdate);
                 }
             }

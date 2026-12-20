@@ -8,7 +8,7 @@ using Unity.Entities;
 namespace Assets.Scripts.Systems.Buildings
 {
     /// <summary>
-    /// Updates <see cref="HumanAssignQuery.entities"/> of entities that match the query, each query runs only once.
+    /// Updates <see cref="HumanAssignQuery.unassigned"/> of entities that match the query, each query runs only once.
     /// </summary>
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(ProgressCheckSystem))]
     public partial struct AssignQuery : ISystem
@@ -27,23 +27,31 @@ namespace Assets.Scripts.Systems.Buildings
             if (query.target == Entity.Null)
                 return;
 
-            var ents = query.entities;
-            ents.Clear();
+            var unassigned = query.unassigned;
+            unassigned.Clear();
+
+            var assigned = query.assigned;
+            assigned.Clear();
+
 
             if (query.isJob)
             {
                 foreach ((var references, var humanEnt) in SystemAPI.Query<HumanReferences>().WithEntityAccess())
                 {
-                    if (!references.workplace.Equals(query.target))
-                        ents.Add(humanEnt);
+                    if (references.workplace.Equals(query.target))
+                        assigned.Add(humanEnt);
+                    else
+                        unassigned.Add(humanEnt);
                 }
             }
             else
             {
                 foreach ((var references, var humanEnt) in SystemAPI.Query<HumanReferences>().WithEntityAccess())
                 {
-                    if (!references.house.Equals(query.target))
-                        ents.Add(humanEnt);
+                    if (references.house.Equals(query.target))
+                        assigned.Add(humanEnt);
+                    else
+                        unassigned.Add(humanEnt);
                 }
             }
 

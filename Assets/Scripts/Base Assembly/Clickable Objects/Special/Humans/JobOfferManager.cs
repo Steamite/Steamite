@@ -30,6 +30,7 @@ namespace JobFind
                 toDigMarks.Dispose();
 
             offers.Dispose();
+            cancels.Dispose();
             assignQuery.Dispose();
         }
 
@@ -124,13 +125,14 @@ namespace JobFind
                 removedBuildigs = new NativeList<Entity>(10, Allocator.Persistent),
                 digsToCancel = new NativeList<int>(10, Allocator.Persistent),
                 cancelHuman = new NativeList<Entity>(10, Allocator.Persistent),
+                workplaceAssignChanges = new NativeList<AssignChange>(10, Allocator.Persistent),
                 finishHuman = new NativeList<FinishHuman>(10, Allocator.Persistent),
-
             };
 
             assignQuery = new()
             {
-                entities = new NativeList<Entity>(10, Allocator.Persistent),
+                unassigned = new NativeList<Entity>(10, Allocator.Persistent),
+                assigned = new NativeList<Entity>(10, Allocator.Persistent),
                 target = Entity.Null,
                 isJob = true
             };
@@ -244,12 +246,12 @@ namespace JobFind
             return positions;
         }
 
-        public NativeList<Entity> GetUnassignedHumans(Entity building, bool isProd, EntityManager manager)
+        public HumanAssignQuery GetHumanAssignLists(Entity building, bool isProd, EntityManager manager)
         {
             assignQuery.isJob = isProd;
             assignQuery.target = building;
             manager.SetComponentData<HumanAssignQuery>(jobEntity, assignQuery);
-            return assignQuery.entities;
+            return assignQuery;
         }
 
         public void ClearQuery()
@@ -257,6 +259,11 @@ namespace JobFind
             assignQuery.target = Entity.Null;
             World.DefaultGameObjectInjectionWorld.EntityManager
                 .SetComponentData<HumanAssignQuery>(jobEntity, assignQuery);
+        }
+
+        public void Assign(AssignChange assignChange)
+        {
+            cancels.workplaceAssignChanges.Add(assignChange);
         }
 
     }

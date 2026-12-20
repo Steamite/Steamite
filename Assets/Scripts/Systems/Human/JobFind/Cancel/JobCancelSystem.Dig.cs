@@ -7,28 +7,28 @@ namespace JobFind.Cancels
     {
         private void CancelDigs(ref EntityCommandBuffer ecb)
         {
-            foreach (var position in s_cancels.digsToCancel)
+            foreach (var position in _cancels.digsToCancel)
             {
                 bool found = false;
-                for (int i = 0; i < s_offers.impossibleToDig.Count; i++)
+                for (int i = 0; i < _offers.impossibleToDig.Count; i++)
                 {
-                    if (s_offers.impossibleToDig[i] == position)
+                    if (_offers.impossibleToDig[i] == position)
                     {
                         found = true;
-                        s_offers.impossibleToDig.RemoveAt(i);
+                        _offers.impossibleToDig.RemoveAt(i);
                         break;
                     }
                 }
                 if (found)
                     continue;
 
-                for (int i = 0; i < s_offers.digJobs.Count; i++)
+                for (int i = 0; i < _offers.digJobs.Count; i++)
                 {
-                    if (s_offers.digJobs[i] == position)
+                    if (_offers.digJobs[i] == position)
                     {
                         found = true;
-                        s_offers.digJobs.RemoveAt(i);
-                        s_offers.digRegions.RemoveAt(i);
+                        _offers.digJobs.RemoveAt(i);
+                        _offers.digRegions.RemoveAt(i);
                         break;
                     }
                 }
@@ -36,13 +36,12 @@ namespace JobFind.Cancels
                     continue;
 
 
-                if (s_offers.assignedDigJobs.TryGetValue(position, out Entity humanEnt))
+                if (_offers.assignedDigJobs.TryGetValue(position, out Entity humanEnt))
                 {
                     Clear(ref ecb, humanEnt);
-                    s_offers.assignedDigJobs.Remove(position);
+                    _offers.assignedDigJobs.Remove(position);
                 }
             }
-            s_cancels.digsToCancel.Clear();
         }
     }
 }

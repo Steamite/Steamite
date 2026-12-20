@@ -40,7 +40,7 @@ namespace JobFind
         {
             _offers = SystemAPI.GetSingleton<JobOffersComponent>();
 
-            if (AreThereJobs(_offers))
+            if (AreThereJobs())
                 return;
 
             _world = SystemAPI.GetSingleton<WorldComponent>();
@@ -64,7 +64,7 @@ namespace JobFind
                     .WithPresent<RemainingTime>()
                     .WithEntityAccess())
             {
-                if (AreThereJobs(_offers))
+                if (AreThereJobs())
                     break;
 
                 bool found =
@@ -81,7 +81,8 @@ namespace JobFind
                 }
             }
         }
-        bool AreThereJobs(JobOffersComponent offers)
-            => offers.digJobs.Count == 0 && offers.constructionJobs.Count == 0 && offers.supplyJobs.Count == 0;
+
+        bool AreThereJobs()
+            => _offers.digJobs.Count == 0 && _offers.constructionJobs.Count == 0 && _offers.supplyJobs.Count == 0;
     }
 }

@@ -12,7 +12,7 @@ namespace JobFind.Cancels
         [BurstCompile]
         void DestroyBuilding(ref EntityCommandBuffer ecb)
         {
-            foreach (var item in s_cancels.removedBuildigs)
+            foreach (var item in _cancels.removedBuildigs)
             {
                 ecb.DestroyEntity(item);
 
@@ -23,16 +23,16 @@ namespace JobFind.Cancels
                     posArray[0] = globalPos;
                     var chunk = ChunkCreationUtil.CreateDumpChunk(
                         ref ecb,
-                        s_offers,
+                        _offers,
                         item,
                         ref chunkPrefab.ValueRW,
                         storage.AsNativeArray(),
                         globalPos,
-                        s_world);
+                        _world);
 
 
                     /// TODO need to add it the construction back to the job list, if the constrction data is not full.
-                    foreach (var assignment in s_offers.assignedJobs.GetValuesForKey(item))
+                    foreach (var assignment in _offers.assignedJobs.GetValuesForKey(item))
                     {
                         if ((assignment.type & JobType.Pickup) == JobType.Pickup)
                         {
@@ -45,7 +45,7 @@ namespace JobFind.Cancels
                                 chunk,
                                 assignment.human))
                             {
-                                s_offers.assignedJobs.Add(chunk, assignment);
+                                _offers.assignedJobs.Add(chunk, assignment);
                             }
                             else
                             {
@@ -65,17 +65,16 @@ namespace JobFind.Cancels
                     int globalPos = _entryPointLookups[item][0].position;
                     ChunkCreationUtil.CreateDumpChunk(
                         ref ecb,
-                        s_offers,
+                        _offers,
                         item,
                         ref chunkPrefab.ValueRW,
                         constructionInventory,
                         globalPos,
-                        s_world);
+                        _world);
                 }
 
-                s_offers.assignedJobs.Remove(item);
+                _offers.assignedJobs.Remove(item);
             }
-            s_cancels.removedBuildigs.Clear();
         }
 
         [BurstCompile]
@@ -91,7 +90,7 @@ namespace JobFind.Cancels
             if (chunk.Equals(Entity.Null))
                 Debug.LogError("Chunk doesn't exist");
 
-            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, des, s_world);
+            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, des, _world);
             if (i == -1)
             {
                 /// TODO
@@ -102,7 +101,7 @@ namespace JobFind.Cancels
 
             job.ValueRW.currentInterest = chunk;
             job.ValueRW.targetPosition = des[0];
-            job.ValueRW.targetLevel = des[0] / s_world.largestGridSize;
+            job.ValueRW.targetLevel = des[0] / _world.largestGridSize;
             return true;
         }
     }

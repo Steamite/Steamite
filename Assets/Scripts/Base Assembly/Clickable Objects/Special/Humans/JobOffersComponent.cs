@@ -1,5 +1,7 @@
 ﻿using Humans;
 using System;
+using System.Collections.Generic;
+using System.IO;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -146,6 +148,11 @@ namespace JobFind
         public static FinishHuman OnlyRemoveJob(Entity entity) => new() { clear = false, human = entity };
     }
 
+    public struct AssignChange
+    {
+        public Entity humanEntity;
+        public bool add;
+    }
     public struct JobCancelComponent : IComponentData, IDisposable
     {
         /// <summary>
@@ -159,6 +166,8 @@ namespace JobFind
 
         public NativeList<FinishHuman> finishHuman;
         public NativeList<Entity> cancelHuman;
+
+        public NativeList<AssignChange> workplaceAssignChanges;
 
         public void Dispose()
         {
@@ -180,22 +189,35 @@ namespace JobFind
 
             if (cancelHuman.IsCreated)
                 cancelHuman.Dispose();
-            /*
-                        if (humansFinishedWithoutCancel.IsCreated)
-                            humansFinishedWithoutCancel.Dispose();*/
+
+            if (workplaceAssignChanges.IsCreated)
+                workplaceAssignChanges.Dispose();
+        }
+
+        public void Clear()
+        {
+            digsToCancel.Clear();
+            constructionsToCancel.Clear();
+            removedBuildigs.Clear();
+            supplyCancel.Clear();
+            finishHuman.Clear();
+            cancelHuman.Clear();
+            workplaceAssignChanges.Clear();
         }
     }
 
     public struct HumanAssignQuery : IComponentData, IDisposable
     {
-        public NativeList<Entity> entities;
+        public NativeList<Entity> assigned;
+        public NativeList<Entity> unassigned;
         public Entity target;
 
         public bool isJob;
 
         public void Dispose()
         {
-            entities.Dispose();
+            assigned.Dispose();
+            unassigned.Dispose();
         }
     }
 }

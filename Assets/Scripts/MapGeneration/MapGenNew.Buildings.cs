@@ -42,10 +42,10 @@ public partial class MapGenNew : MonoBehaviour
         buildings.Add(TestConstruction(constructionPos, 0, 3, wrappers, true, 2));
         
 
-        constructionPos.x -= 10;
+        constructionPos.x += 10;
         buildings.Add(TestConstruction(constructionPos, 0, 2, wrappers, false, 2));
 
-        constructionPos.x += 30;
+        constructionPos.x += 10;
         buildings.Add(TestBuilding(constructionPos, 0, storageInventory, 2));
 
 

@@ -9,31 +9,28 @@ namespace JobFind.Cancels
         [BurstCompile]
         private void CancelConstruction(ref EntityCommandBuffer ecb)
         {
-            foreach (var item in s_cancels.constructionsToCancel)
+            foreach (var item in _cancels.constructionsToCancel)
             {
 
                 bool found = false;
-                for (int i = 0; i < s_offers.constructionJobs.Count; i++)
+                for (int i = 0; i < _offers.constructionJobs.Count; i++)
                 {
-                    if (s_offers.constructionJobs[i] == item)
+                    if (_offers.constructionJobs[i] == item)
                     {
                         found = true;
-                        s_offers.constructionJobs.RemoveAt(i);
+                        _offers.constructionJobs.RemoveAt(i);
                         break;
                     }
                 }
                 if (found)
                     continue;
 
-                foreach (var a in s_offers.assignedJobs.GetValuesForKey(item))
+                foreach (var a in _offers.assignedJobs.GetValuesForKey(item))
                 {
                     Clear(ref ecb, a.human);
                 }
-                s_offers.assignedJobs.Remove(item);
+                _offers.assignedJobs.Remove(item);
             }
-
-            // clear supply
-            s_cancels.constructionsToCancel.Clear();
         }
     }
 }

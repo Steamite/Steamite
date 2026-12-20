@@ -115,7 +115,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                             if (finished)
                             {
                                 //ecb.RemoveComponent<ConstructionInventory>(ent);
-                                ecb.RemoveComponent<Construction>(ent);
+                                //ecb.RemoveComponent<Construction>(ent);
                                 ecb.AddComponent<ProgressComponent>(ent);
                                 _buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
 

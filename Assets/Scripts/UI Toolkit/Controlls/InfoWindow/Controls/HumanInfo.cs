@@ -56,6 +56,7 @@ public partial class HumanInfo : InfoWindowControl
                 assigned.text = textBuilder.ToString();
 
                 textBuilder.Clear();*/
+        textBuilder.AppendLine(humanEntity.Index.ToString());
         textBuilder.AppendLine("Stored resources (available): ");
 
         var resourceComponent = manager.GetComponentData<HumanInventory>(humanEntity);

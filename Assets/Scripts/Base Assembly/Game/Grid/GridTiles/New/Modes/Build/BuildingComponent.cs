@@ -21,7 +21,10 @@ namespace Assets.Scripts.Systems.Buildings
         public BuildingState state;
     }
 
-    public struct Construction : IComponentData {}
+    public struct Construction : IComponentData 
+    {
+        public bool finished;
+    }
     
     /// <summary>
     /// Marks a production building (tag for filtering, might add a buffer link for assigned humans)

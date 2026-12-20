@@ -44,20 +44,20 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
                 var construction, 
                 var build) in SystemAPI.Query<
                     RefRW<ProgressComponent>, 
-                    Construction, 
-                    BuildingComponent>())
+                    RefRO<Construction>, 
+                    RefRO<BuildingComponent>>())
             {
                 if (progress.ValueRO.hasChanged)
                 {
-                    byte ammount = BuildingRecalculation.CalculateContructionProgress(progress.ValueRO.currentProgress, progress.ValueRO.targetProgress);
+                    byte ammount = byte.MaxValue;
+                    if(!construction.ValueRO.finished)
+                        ammount = BuildingRecalculation.CalculateContructionProgress(
+                            progress.ValueRO.currentProgress, 
+                            progress.ValueRO.targetProgress);
+
+                    Update(ref progressChanges, build.ValueRO, ammount);
+
                     progress.ValueRW.hasChanged = false;
-
-                    int2 batchIndex = buildings.GetBatchIndex(build.listIndex);
-                    if (!progressChanges.Contains(batchIndex.x))
-                        progressChanges.Add(batchIndex.x);
-
-                    uint i = batches[batchIndex.x].instanceData[batchIndex.y];
-                    batches[batchIndex.x].instanceData[batchIndex.y] = BuildingRecalculation.AddConstructionProgress(i, ammount);
                 }
             }
 
@@ -79,5 +79,14 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
             }
         }
 
+        private void Update(ref NativeList<int> progressChanges, in BuildingComponent build, byte ammount)
+        {
+            int2 batchIndex = buildings.GetBatchIndex(build.listIndex);
+            if (!progressChanges.Contains(batchIndex.x))
+                progressChanges.Add(batchIndex.x);
+
+            uint i = batches[batchIndex.x].instanceData[batchIndex.y];
+            batches[batchIndex.x].instanceData[batchIndex.y] = BuildingRecalculation.AddConstructionProgress(i, ammount);
+        }
     }
 }

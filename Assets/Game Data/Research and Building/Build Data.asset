@@ -302,7 +302,7 @@ MonoBehaviour:
             amount: 0
           moneyCost: 30
         selectedLevel: 0
-        components: 270
+        components: 262
         preview: {fileID: 21300000, guid: 28711bc89a9f8b244a01e3d359df53d2, type: 3}
         blueprint:
           size:
@@ -395,7 +395,7 @@ MonoBehaviour:
             amount: 5
           moneyCost: 50
         selectedLevel: 0
-        components: 0
+        components: 1025
         preview: {fileID: 21300000, guid: e2dedb0ab53d02a4a8b0e2eb23c72ddb, type: 3}
         blueprint:
           size:
@@ -410,7 +410,7 @@ MonoBehaviour:
           itemArray: 020000000200000002000000010000000300000001000000010000000400000001000000010000000100000001000000i
         assignLimit: 0
         canStore: 0
-        stabilitySupport: 0
+        stabilitySupport: 5
         range: 0
     - rid: 8808251703612669985
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
@@ -459,7 +459,11 @@ MonoBehaviour:
               currentValue: 0
           statValues: []
         cost:
-          resource: []
+          resource:
+          - assign:
+              categoryId: 33938
+              objectId: 47085
+            amount: 1
           moneyCost: 0
         selectedLevel: 0
         components: 70

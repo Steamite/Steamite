@@ -1,4 +1,5 @@
 using Assets.Scripts.Systems.Buildings;
+using Buildings;
 using Humans;
 using JobFind;
 using System.Collections.Generic;
@@ -156,6 +157,9 @@ namespace InfoWindowViews
          */
         }
 
+        bool isProd;
+        HumanAssignQuery assignQuery;
+
         public override void Select(SelectionData data)
         {
             base.Select(data);
@@ -165,73 +169,40 @@ namespace InfoWindowViews
             EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
             if (manager.HasComponent<Construction>(building))
+            {
+                assignQuery = default;
                 return;
+            }
             AssignLimit limit = manager.GetComponentData<AssignLimit>(building);
-            bool isProd = manager.HasComponent<ProgressComponent>(building);
+            isProd = !manager.HasComponent<HomeComponent>(building);
 
             assignLabel.text = $"Assigned {limit.current}/{limit.limit}";
 
-
-            RenderItems(assignView, JobOfferManager.instance.GetAssignedHumans(building, JobType.Fulltime));
-
-            unassigned = JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager);
+            assignQuery = JobOfferManager.instance.GetHumanAssignLists(building, isProd, manager);
         }
 
         public override bool Update(bool firstUpdate)
         {
             if (firstUpdate)
             {
-                List<Entity> entities = new(unassigned.Count);
-                foreach (var item in unassigned)
+                List<Entity> entities = new(assignQuery.unassigned.Count);
+                foreach (var item in assignQuery.unassigned)
                 {
                     entities.Add(item);
                 }
                 freeView.itemsSource = entities;
+
+
+                entities = new();
+                foreach (var item in assignQuery.assigned)
+                {
+                    entities.Add(item);
+                }
+                assignView.itemsSource = entities;
             }
 
 
             return true;
-        }
-
-
-        /// <summary>
-        /// Changes the item sources to have the same elements as humans and rebuilds the UI.
-        /// </summary>
-        /// <param name="listView">List view to change.</param>
-        /// <param name="humans">Humans to assign to the listView.</param>
-        void RenderItems(ListView listView, IEnumerable<Entity> humans)
-        {
-            List<Entity> rendered = new();
-            foreach (Entity h in listView.itemsSource)
-                rendered.Add(h);
-
-            List<Entity> pool = rendered.ToList();
-            foreach (Entity h in humans)
-                pool.Remove(h);
-
-            foreach (Entity h in humans)
-            {
-                int i = rendered.IndexOf(h);
-                if (i == -1)
-                {
-                    if (pool.Count > 0)
-                    {
-                        i = rendered.IndexOf(pool[0]);
-                        listView.itemsSource[i] = h;
-                        pool.RemoveAt(0);
-                    }
-                    else
-                    {
-                        listView.itemsSource.Add(h);
-                    }
-                }
-            }
-
-            foreach (Entity h in pool)
-            {
-                listView.itemsSource.Remove(h);
-            }
-            listView.RefreshItems();
         }
 
         /// <summary>
@@ -241,28 +212,60 @@ namespace InfoWindowViews
         /// <param name="add">Assign if <see langword="true"/>.</param>
         void ManageHuman(int i, bool add) //adding or removing humans
         {
+            EntityManager entityManager = World.DefaultGameObjectInjectionWorld.EntityManager;
+            var limit = entityManager.GetComponentDataRW<AssignLimit>(building);
+
+            Entity humanEntity;
             if (add)
             {
-                Debug.Log($"{((Entity)freeView.itemsSource[i]).Index}: {add}");
-                Entity ent = (Entity)freeView.itemsSource[i];
+                if (limit.ValueRO.current >= limit.ValueRO.limit)
+                    return;
+
+                humanEntity = (Entity)freeView.itemsSource[i];
+
+                var humanReferences = entityManager.GetComponentDataRW<HumanReferences>(humanEntity);
+                if (isProd)
+                {
+                    humanReferences.ValueRW.workplace = building;
+                    JobOfferManager.instance.Assign(new() { add = add, humanEntity = humanEntity });
+                }
+                else
+                    humanReferences.ValueRW.house = building;
+
+                limit.ValueRW.current++;
 
                 freeView.itemsSource.RemoveAt(i);
                 freeView.RefreshItems();
 
-                assignView.itemsSource.Add(ent);
+                assignView.itemsSource.Add(humanEntity);
                 assignView.RefreshItems();
             }
             else
             {
-                Debug.Log($"{((Entity)assignView.itemsSource[i]).Index}: {add}");
-                Entity ent = (Entity)assignView.itemsSource[i];
-                
+                humanEntity = (Entity)assignView.itemsSource[i];
+
+                var humanReferences = entityManager.GetComponentDataRW<HumanReferences>(humanEntity);
+                if (isProd)
+                {
+                    humanReferences.ValueRW.workplace = Entity.Null;
+                    JobOfferManager.instance.Assign(new() { add = add, humanEntity = humanEntity });
+                }
+                else
+                    humanReferences.ValueRW.house = Entity.Null;
+
+                limit.ValueRW.current--;
+
+
                 assignView.itemsSource.RemoveAt(i);
                 assignView.RefreshItems();
 
-                freeView.itemsSource.Add(ent);
+                freeView.itemsSource.Add(humanEntity);
                 freeView.RefreshItems();
             }
+
+            assignLabel.text = $"Assigned {limit.ValueRO.current}/{limit.ValueRO.limit}";
+
+            Debug.Log($"{humanEntity.Index}: {add}");
         }
         #endregion
     }

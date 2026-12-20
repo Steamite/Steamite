@@ -234,27 +234,12 @@ namespace Buildings
             if ((wrapper.components & BuildingComponenents.Assign) == BuildingComponenents.Assign)
                 manager.AddComponentData<AssignLimit>(ent, new() { limit = wrapper.assignLimit});
 
-            //if((wrapper.components & BuildingCom))
-
-
-            //BaseBuildingEntity(ref ent, ref manager, index, state, entrypoints);
+            if ((wrapper.components & BuildingComponenents.Home) == BuildingComponenents.Home)
+                manager.AddComponentData<HomeComponent>(ent, new() { });
+            
+            if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
+                manager.AddComponentData<ProductionBuilding>(ent, new() { keepProduction = true });
         }
-
-        /*void BaseBuildingEntity(ref Entity ent, ref EntityManager manager, int index, BuildingState state, IEnumerable<int> entrypoints)
-        {
-            manager.AddComponentData<BuildingComponent>(ent, new()
-            {
-                listIndex = index,
-                state = state
-            });
-
-            var buffer = manager.AddBuffer<EntryPoints>(ent);
-
-            foreach (var item in entrypoints)
-            {
-                buffer.Add(new() { position = item });
-            }
-        }*/
 
         /// <summary>
         /// Removes the data from render array, and updates renderIndexes.
