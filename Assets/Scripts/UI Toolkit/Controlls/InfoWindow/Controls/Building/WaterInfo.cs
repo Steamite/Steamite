@@ -4,13 +4,13 @@ using UnityEngine.UIElements;
 public partial class WaterInfo : InfoWindowControl
 {
     Label waterAmmount;
-    public override void Open(object data)
+    /*public override void Open(object data)
     {
         dataSource = data;
         DataBinding binding = BindingUtil.CreateBinding(nameof(Water.Storing));
         binding.sourceToUiConverters.AddConverter((ref Resource ammount) => $"{ammount.Sum()}");
         InfoWindow.Window.RegisterTempBinding(new(waterAmmount, "text"), binding, data);
-    }
+    }*/
 
     public WaterInfo()
     {

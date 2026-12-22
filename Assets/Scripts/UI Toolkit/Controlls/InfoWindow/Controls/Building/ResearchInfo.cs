@@ -28,7 +28,7 @@ public partial class ResearchInfo : InfoWindowControl
         Add(progress);
     }
 
-    public override void Open(object data)
+    /*public override void Open(object data)
     {
         if (wasOpened == false)
         {
@@ -37,7 +37,7 @@ public partial class ResearchInfo : InfoWindowControl
             wasOpened = true;
         }
         RefillData(UIRefs.Research.CurrentResearch);
-    }
+    }*/
 
     /// <summary>
     /// Refils the data to the view.

@@ -56,7 +56,7 @@ MonoBehaviour:
           gq'
         id: 56684
         color: {r: 1, g: 0, b: 0.5207076, a: 1}
-        image: {fileID: 0}
+        image: {fileID: 2800000, guid: 9c948cd08b1522c4a95a3a66fe6242d4, type: 3}
     - rid: 8842880000011010614
       type: {class: ResourceType, ns: , asm: BaseAssembly}
       data:

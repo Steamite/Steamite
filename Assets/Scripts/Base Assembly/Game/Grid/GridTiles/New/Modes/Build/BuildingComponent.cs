@@ -1,4 +1,5 @@
 ﻿using System;
+using ResourceInterface;
 using Unity.Entities;
 
 namespace Assets.Scripts.Systems.Buildings
@@ -55,12 +56,18 @@ namespace Assets.Scripts.Systems.Buildings
     /// Works for both constructions and productions.
     /// </summary>
     [InternalBufferCapacity(3)]
-    public struct InputResources : IBufferElementData
+    public struct InputResources : IBufferElementData, IDoubleResourceElementData
     {
         public byte resourceType;
         public byte stored;
         public byte ordered;
         public byte cost;
+
+        public readonly byte Cost => cost;
+
+        public readonly byte Ammount => stored;
+
+        public readonly byte Type => resourceType;
 
         public readonly override string ToString()
         {

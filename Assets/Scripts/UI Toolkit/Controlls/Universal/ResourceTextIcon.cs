@@ -1,9 +1,9 @@
-﻿using Outposts;
+﻿using InfoWindowElements;
+using Outposts;
 using UnityEngine;
 using UnityEngine.UIElements;
-
 [UxmlElement]
-public partial class ResourceTextIcon : VisualElement
+public partial class ResourceListElem : VisualElement
 {
     Label value;
     public VisualElement icon;
@@ -12,7 +12,7 @@ public partial class ResourceTextIcon : VisualElement
     [UxmlAttribute] public float scale = 1;
     ResourceType resType;
 
-    public ResourceTextIcon()
+    public ResourceListElem()
     {
         value = new("####");
         Add(value);
@@ -20,7 +20,7 @@ public partial class ResourceTextIcon : VisualElement
         Add(icon);
     }
 
-    public ResourceTextIcon(float _scale = 1)
+    public ResourceListElem(float _scale = 1)
     {
         scale = _scale;
         value = new("####");
@@ -52,6 +52,14 @@ public partial class ResourceTextIcon : VisualElement
         icon.style.unityBackgroundImageTintColor = type.color;
         resType = type;
         icon.RegisterLocalMenu(type);
+    }
+
+    public void SetTextIcon(UIResourceNew resource)
+    {
+        value.text = resource.ToString();
+        icon.style.unityBackgroundImageTintColor = resource.type.color;
+        resType = resource.type;
+        icon.RegisterLocalMenu(resource.type);
     }
 
     public void ColorText(Color color)

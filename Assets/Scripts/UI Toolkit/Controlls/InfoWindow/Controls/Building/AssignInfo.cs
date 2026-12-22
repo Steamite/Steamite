@@ -135,27 +135,6 @@ namespace InfoWindowViews
         // 
         #region Logic
         /// <inheritdoc/>
-        public override void Open(object obj)
-        {
-            /*   building = (Entity)obj;
-
-               EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-
-               if (manager.HasComponent<Construction>(building))
-                   return;
-               AssignLimit limit = manager.GetComponentData<AssignLimit>(building);
-               bool isProd = manager.HasComponent<ProgressComponent>(building);
-
-               assignLabel.text = $"Assigned {limit.current}/{limit.limit}";
-
-
-               RenderItems(assignView, JobOfferManager.instance.GetAssignedHumans(building, JobType.Fulltime));
-
-               unassigned = JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager);
-               //RenderItems(this.Q<ListView>(FREE), JobOfferManager.instance.GetUnassignedHumans(building, isProd, manager));
-            */
-        }
-
         bool isProd;
         HumanAssignQuery assignQuery;
 

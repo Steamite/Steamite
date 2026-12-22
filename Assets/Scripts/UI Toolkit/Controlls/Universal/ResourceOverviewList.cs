@@ -14,7 +14,7 @@ namespace Assets.Scripts.UI_Toolkit.Controlls.Universal
         float scale;
         Label title;
 
-        List<ResourceTextIcon> icons;
+        List<ResourceListElem> icons;
         [CreateProperty] public List<UIRes> res { get; set; }
 
         VisualElement body;
@@ -71,9 +71,9 @@ namespace Assets.Scripts.UI_Toolkit.Controlls.Universal
             types = null;
             style.display = DisplayStyle.None;
         }
-        protected ResourceTextIcon MakeItem(ResourceType type, int ammount)
+        protected ResourceListElem MakeItem(ResourceType type, int ammount)
         {
-            ResourceTextIcon el2 = new ResourceTextIcon(scale);
+            ResourceListElem el2 = new ResourceListElem(scale);
             el2.SetTextIcon(ammount.ToString(), type);
             el2.style.marginTop = 5;
             el2.style.justifyContent = Justify.SpaceBetween;

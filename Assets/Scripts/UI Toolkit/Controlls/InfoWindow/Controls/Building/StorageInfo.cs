@@ -83,7 +83,7 @@ namespace InfoWindowElements
         /// Fills the elemlist
         /// </summary>
         /// <param name="_storage">Data source</param>
-        public override void Open(object _storage)
+        /*public override void Open(object _storage)
         {
             storage = (IStorage)_storage;
 
@@ -102,7 +102,7 @@ namespace InfoWindowElements
                     UpdateGroup(i);
                 }
             }
-        }
+        }*/
 
         #region Storage Managment
         /// <summary>

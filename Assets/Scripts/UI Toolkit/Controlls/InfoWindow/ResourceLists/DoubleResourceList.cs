@@ -62,7 +62,7 @@ namespace InfoWindowElements
         {
             base.BindItem(el, i);
             if (cost && resources[i].ammount < ((DoubleUIResource)resources[i]).secondAmmount)
-                (el as ResourceTextIcon).ColorText(Color.red);
+                (el as ResourceListElem).ColorText(Color.red);
         }
         #endregion
 

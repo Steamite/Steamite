@@ -168,8 +168,12 @@ namespace Buildings
                 state = BuildingState.Constructing;
                 int sum = 0;
                 bool needsResources = false;
+
+                var inventory = manager.AddBuffer<InputResources>(ent);
+
                 foreach (var item in resource)
                 {
+                    inventory.Add(item);
                     if (item.stored != item.cost)
                     {
                         needsResources = true;
@@ -177,14 +181,10 @@ namespace Buildings
                     sum += item.cost;
                 }
 
+                
                 if (needsResources)
                 {
                     state |= BuildingState.WaitingForResources;
-                    var inventory = manager.AddBuffer<InputResources>(ent);
-                    foreach (var res in resource)
-                    {
-                        inventory.Add(res);
-                    }
                     jobOfferManager.AddSupplyJob(ent);
                 }
                 else

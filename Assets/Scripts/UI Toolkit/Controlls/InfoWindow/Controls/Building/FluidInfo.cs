@@ -36,7 +36,7 @@ public partial class FluidInfo : InfoWindowControl
                 });
         }
     }
-    public override void Open(object data)
+    /*public override void Open(object data)
     {
         Clear();
         containers = new();
@@ -71,7 +71,7 @@ public partial class FluidInfo : InfoWindowControl
                 }
                 break;
         }
-    }
+    }*/
 
     public FluidInfo()
     {

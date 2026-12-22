@@ -9,9 +9,9 @@ public partial class HumanInfo : InfoWindowControl
     Label label;
     /*Label specialization, efficiency, jobType, jobPosition, jobObject, inventoryLabel;
     ResourceList inventory;*/
-    public override void Open(object data)
+    /*public void Open(object data)
     {
-        /*((IUIElement)inventory).Open(dataSource);
+        ((IUIElement)inventory).Open(dataSource);
         specialization.text = ((Human)dataSource).specialization.ToString();
 
         // Inventory size Binding
@@ -21,8 +21,8 @@ public partial class HumanInfo : InfoWindowControl
         // Efficiency Binding
         DataBinding efficiencyBinding = BindingUtil.CreateBinding(nameof(Human.Efficiency));
         efficiencyBinding.sourceToUiConverters.AddConverter((ref Efficiency efficiency) => $"{efficiency.efficiency * 100:0.#}%");
-        InfoWindow.Window.RegisterTempBinding(new(efficiency, "text"), efficiencyBinding, dataSource);*/
-    }
+        InfoWindow.Window.RegisterTempBinding(new(efficiency, "text"), efficiencyBinding, dataSource);
+    }*/
 
     Entity humanEntity;
     public override void Select(SelectionData data)

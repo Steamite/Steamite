@@ -6,18 +6,18 @@ public partial class PipeInfo : InfoWindowControl
 {
     Label networkId;
     ListView connectedNetworks;
-    public override void Open(object data)
+    /*public override void Open(object data)
     {
         FluidNetwork network = ((Pipe)data).network;
         networkId.text = network.networkID.ToString();
 
         connectedNetworks.itemsSource = network.buildings;
-        /*networkName.value = network.networkName;
-        networkName.RegisterValueChangedCallback(q => 
+        networkName.value = network.networkName;
+        networkName.RegisterValueChangedCallback(q =>
         {
             network.networkName = q.newValue;
-        });*/
-    }
+        });
+    }*/
 
     public PipeInfo()
     {

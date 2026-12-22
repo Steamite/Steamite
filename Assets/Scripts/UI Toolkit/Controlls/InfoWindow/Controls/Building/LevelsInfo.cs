@@ -134,7 +134,7 @@ namespace InfoWindowElements
         /// Refreshes <see cref="levelGroup"/> and level info.
         /// </summary>
         /// <param name="data">Elevator that is selected.</param>
-        public override void Open(object data)
+        /*public override void Open(object data)
         {
             selectedElevator = data as Elevator;
             if (SelectedLevel == -1)
@@ -145,7 +145,7 @@ namespace InfoWindowElements
             }
             else
                 SelectedLevel = levelGroup.Open(selectedElevator, LevelData);
-        }
+        }*/
 
         /// <summary>
         /// Switches level info and Updates <see cref="moveButton"/>.

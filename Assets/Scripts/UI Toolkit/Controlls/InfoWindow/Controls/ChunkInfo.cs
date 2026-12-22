@@ -23,26 +23,11 @@ public partial class ChunkInfo : InfoWindowControl
         contains.Open(data);
     }
 */
-    public override void Open(object data)
-    {
-        throw new System.NotImplementedException();
-    }
+
     public ChunkInfo()
     {
-        // Assigned
-        //VisualElement element = new() { name = "Group" };
-
-        //VisualElement secElement = new() { name = "Line-Container" }; ;
-        //secElement.Add(new Label("Assigned"));
-        /*secElement.Add(assigned = new Label("Unknown"));
-        element.Add(secElement);
-        Add(element);*/
-
-        //inventory
         Add(assigned = new Label("Assigned") { name = "" });
         Add(contains = new Label("Contains") { name = "" });
-        /*Add(contains = new ResourceList());
-        contains.verticalPadding = 2;*/
     }
 
 

@@ -197,7 +197,7 @@ namespace InfoWindowViews
         }
 
         /// <inheritdoc/>
-        public override void Open(object data)
+        /*public override void Open(object data)
         {
             if (data is NeedSourceProduction needSource)
             {
@@ -245,7 +245,7 @@ namespace InfoWindowViews
             binding.sourceToUiConverters.AddConverter((ref ModifiableFloat speed) => $"Speed\n{speed}x");
             InfoWindow.Window.RegisterTempBinding(new(prodSpeedLabel, "text"), binding, data);
             UpdateButton();
-        }
+        }*/
 
         /// <summary>Handles the button click.</summary>
         void ButtonClick()
@@ -258,6 +258,16 @@ namespace InfoWindowViews
         void UpdateButton()
         {
             button.iconImage = Play ? resumeTex : pauseTex; // Resources.Load<Texture2D>("Icon/Pause");
+        }
+
+        public override void Select(SelectionData data)
+        {
+            base.Select(data);
+        }
+
+        public override bool Update(bool firstUpdate)
+        {
+            return base.Update(firstUpdate);
         }
     }
 

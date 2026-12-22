@@ -120,7 +120,7 @@ namespace InfoWindowElements
         /// </summary>
         /// <returns>The instantiated item.</returns>
         protected virtual VisualElement MakeItem()
-            => new ResourceTextIcon(scale);
+            => new ResourceListElem(scale);
 
         /// <summary>
         /// Customizible function for binding data to items.
@@ -132,12 +132,12 @@ namespace InfoWindowElements
 
             el.RemoveFromClassList("unity-collection-view__item");
 
-            (el as ResourceTextIcon).SetTextIcon(ConvertString((UIResource)itemsSource[i]), ((UIResource)itemsSource[i]).type);
+            (el as ResourceListElem).SetTextIcon(ConvertString((UIResource)itemsSource[i]), ((UIResource)itemsSource[i]).type);
         }
 
         protected virtual void DestroyItem(VisualElement el)
         {
-            (el as ResourceTextIcon).icon.UnregisterLocalMenu();// LocalMenuController.UnregisterMouseEvents();
+            (el as ResourceListElem).icon.UnregisterLocalMenu();// LocalMenuController.UnregisterMouseEvents();
         }
 
 

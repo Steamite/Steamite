@@ -79,14 +79,14 @@ public partial class RockInfo : InfoWindowControl
         assigned.text = "Empty";
     }
 
-    public override void Open(object data)
+    /*public override void Open(object data)
     {
-        /*
+
         LevelGridTile gridTiles = (LevelGridTile)data;
         integrity.text = $"{gridTiles.Durability:0.##}";
-     */
 
-        /*
+
+
         // Assigned Binding
         DataBinding binding = BindingUtil.CreateBinding(nameof(Rock.Assigned));
         binding.sourceToUiConverters.AddConverter((ref Human human) => $"{(human ? human.Name : "None")}");
@@ -97,8 +97,8 @@ public partial class RockInfo : InfoWindowControl
         binding.sourceToUiConverters.AddConverter((ref float integrity) => $"{integrity:0.#}");
         InfoWindow.Window.RegisterTempBinding(new(integrity, "text"), binding, dataSource);
         yeild.Open(data);
-        */
-    }
+
+    }*/
 
     public RockInfo()
     {

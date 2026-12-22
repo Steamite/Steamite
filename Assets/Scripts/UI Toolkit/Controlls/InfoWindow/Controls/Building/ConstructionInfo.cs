@@ -1,47 +1,20 @@
+using Assets.Scripts.Systems.Buildings;
 using InfoWindowElements;
 using System;
+using Unity.Entities;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 [UxmlElement]
 public partial class ConstructionInfo : InfoWindowControl
 {
+    ProgressBar progressBar;
     Label progress, status;
-    DoubleResourceListWithEvent resourceList;
+
+    DoubleResourceInfoNew<InputResources> resourceList;
     Button button;
-    public override void Open(object data)
-    {
-        Building building = (Building)data;
-        DataBinding binding = BindingUtil.CreateBinding(nameof(Building.constructionProgress));
-        binding.sourceToUiConverters.AddConverter((ref float progress) => $"{(progress / building.maximalProgress) * 100:0}%");
-        InfoWindow.Window.RegisterTempBinding(new BindingContext(progress, "text"), binding, building);
 
-        if (building.Deconstructing)
-        {
-            resourceList.style.display = DisplayStyle.None;
-            UpdateConstructionText(building);
-        }
-        else
-        {
-            resourceList.style.display = DisplayStyle.Flex;
-            UpdateConstructionText(building);
-            resourceList.Open(new Tuple<Building, Action<bool>>(building,
-                    (_) =>
-                    {
-                        UpdateConstructionText(building);
-                    }));
-        }
-    }
-
-    int selectedIndex;
-    public override void Select(SelectionData data)
-    {
-        selectedIndex = data.LocalIndex;
-        int buildingIndex = SceneRefs.World.currentLevel.renderGrid[selectedIndex].Amount;
-        var buildings = SceneRefs.World.WorldBuildings;
-
-
-    }
+    Entity buildingEntity;
 
     public ConstructionInfo()
     {
@@ -66,13 +39,15 @@ public partial class ConstructionInfo : InfoWindowControl
         });
         Add(element);
 
-        VisualElement secElement = new() { name = "Line-Container" }; ;
-        secElement.Add(new Label("Construction Progress"));
-        secElement.Add(progress = new Label("###%"));
-        element.Add(secElement);
 
 
-        //inventory
+        Add(status = new Label("Construction Progress"));
+        Add(resourceList = new(true) {Empty = "Filled"});
+        
+        Add(progressBar = new() { title = "###/###"});
+
+        
+        /*//inventory
         Add(resourceList = new DoubleResourceListWithEvent()
         {
             cost = true,
@@ -84,6 +59,7 @@ public partial class ConstructionInfo : InfoWindowControl
                 maxWidth = StyleKeyword.Auto
             }
         });
+
         Add(button = new Button()
         {
             text = "Empty"
@@ -95,13 +71,37 @@ public partial class ConstructionInfo : InfoWindowControl
                 b.OrderDeconstruct();
                 if (b != null)
                     UpdateConstructionText(b);
-            };
+            };*/
     }
 
 
-    void UpdateConstructionText(Building building)
+    public override void Select(SelectionData data)
     {
-        if (building.InConstruction)
+        buildingEntity = data.entity;
+        resourceList.Select(buildingEntity);
+    }
+
+    public override bool Update(bool firstUpdate)
+    {
+        EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+        
+        var progress = manager.GetComponentData<ProgressComponent>(buildingEntity);
+        if (firstUpdate)
+        {
+            progressBar.highValue = progress.targetProgress;
+            progressBar.value = progress.currentProgress;
+        }
+
+        resourceList.Update();
+
+        progressBar.value = progress.currentProgress;
+        progressBar.title = $"{progress.currentProgress:0.##}/{progress.targetProgress:0.##}";
+        return true;
+    }
+
+    void UpdateConstructionText(BuildingComponent building)
+    {
+        /* if ((building.state & BuildingState.Constructing) == BuildingState.Constructing)
         {
             if (building.Deconstructing)
             {
@@ -129,6 +129,6 @@ public partial class ConstructionInfo : InfoWindowControl
                     status.text = "Constructing";
                 button.text = "Cancel construction";
             }
-        }
+        } */
     }
 }

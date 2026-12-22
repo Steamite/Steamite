@@ -22,6 +22,7 @@ namespace InfoWindowViews
 
 
         AssignInfo assign;
+        ConstructionInfo constructionInfo;
 
         TabView tabView;
         Tab generalTab;
@@ -45,7 +46,8 @@ namespace InfoWindowViews
             tabView.Add(constructionTab = new("Construction"));
             constructionTab.Add(new VisualElement() { style = { display = DisplayStyle.None } });
             constructionTab.Add(constructTitle = new() { name = "title" });
-            constructionTab.Add(constructSecText = new() { name = "secText" });
+            //constructionTab.Add(constructSecText = new() { name = "secText" });
+            constructionTab.Add(constructionInfo = new() { name = "" });
 
             tabView.Add(assignTab = new("Assign"));
             assignTab.Add(assign = new() { style = { display = DisplayStyle.None } });
@@ -69,18 +71,6 @@ namespace InfoWindowViews
             if (findFirst)
                 tabView.selectedTabIndex = firstActive;
         }
-
-        public override void Open(object data)
-        {
-            /*switch (data)
-            {
-                case Pub pub:
-                    title.text = "Increses happines of workers who live in the range.";
-                    secText.text = $"Range: {pub.Range}";
-                    break;
-            }*/
-        }
-
 
         bool hasAssign;
 
@@ -117,7 +107,8 @@ namespace InfoWindowViews
 
 
             base.Select(data);
-
+            
+            
             var buildings = SceneRefs.World.WorldBuildings;
             buildingRenderDatas = buildings.buildings;
             selectedIndex = data.LocalIndex;
@@ -134,6 +125,11 @@ namespace InfoWindowViews
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
             var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
 
+            wasWaitingForResources = 
+                (buildComponent.state & BuildingState.Constructing) == BuildingState.Constructing && 
+                (buildComponent.state & BuildingState.WaitingForResources) == BuildingState.WaitingForResources;
+
+
             hasAssign = entManager.HasComponent<AssignLimit>(buildingEntity);
 
             if (hasAssign)
@@ -147,6 +143,7 @@ namespace InfoWindowViews
             if ((buildComponent.state & BuildingState.Constructing) == BuildingState.Constructing)
             {
                 additionalTabs[1] = true;
+                constructionInfo.Select(new() {entity = buildingEntity});
             }
             else
             {
@@ -156,6 +153,7 @@ namespace InfoWindowViews
             ToggleTabs();
         }
 
+        bool wasWaitingForResources;
         private void ConstructInfo(EntityManager entManager, BuildingComponent buildComponent, bool firstUpdate)
         {
             StringBuilder textBuilder = new();
@@ -170,18 +168,23 @@ namespace InfoWindowViews
             if (buildComponent.state.HasFlag(BuildingState.WaitingForResources))
             {
                 textBuilder.AppendLine("Waiting for resources: ");
-                var resourceComponent = entManager.GetBuffer<InputResources>(buildingEntity);
+                /* var resourceComponent = entManager.GetBuffer<InputResources>(buildingEntity);
                 foreach (InputResources invent in resourceComponent)
                 {
                     textBuilder.AppendLine(invent.ToStringManaged());
                 }
                 constructSecText.text = textBuilder.ToString();
+                 */
+                constructionInfo.Update(firstUpdate);
             }
             else if (buildComponent.state.HasFlag(BuildingState.Constructing))
             {
-                var constructionProgress = entManager.GetComponentData<ProgressComponent>(buildingEntity);
+                /* var constructionProgress = entManager.GetComponentData<ProgressComponent>(buildingEntity);
                 textBuilder.AppendLine($"Progress: {constructionProgress.currentProgress:0.##}/{constructionProgress.targetProgress}");
-                constructSecText.text = textBuilder.ToString();
+                constructSecText.text = textBuilder.ToString(); */
+                
+                constructionInfo.Update(wasWaitingForResources || firstOpen);
+                wasWaitingForResources = false;
             }
             else
             {
@@ -202,7 +205,7 @@ namespace InfoWindowViews
                 {
                     if (hasAssign)
                     {
-                        assign.Update(false);
+                        assign.Update(firstUpdate);
                     }
                 }
 

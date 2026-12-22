@@ -12,7 +12,7 @@ public partial class OutpostView : TradeMapViewBase
 
     int outpostIndex;
     public TradeMap map;
-    ResourceTextIcon resText;
+    ResourceListElem resText;
     Button unlockButton;
 
     public OutpostView()

@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 public class ResourceRegister : DataGridWindow<ResourceTypeCategory, ResourceType>
 {
@@ -81,7 +82,7 @@ public class ResourceRegister : DataGridWindow<ResourceTypeCategory, ResourceTyp
             title = "Texture2D",
             resizable = true,
             minWidth = 200,
-            makeCell = () => new ObjectField(),
+            makeCell = () => new ObjectField() {objectType = typeof(Texture2D)},
             bindCell = (el, i) =>
             {
                 ObjectField field = (ObjectField)el;

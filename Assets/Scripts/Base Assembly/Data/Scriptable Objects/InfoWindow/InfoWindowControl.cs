@@ -10,7 +10,7 @@ public struct SelectionData
     public Entity entity;
 }
 
-public abstract class InfoWindowControl : VisualElement, IUIElement
+public abstract class InfoWindowControl : VisualElement
 {
     public virtual void Select(SelectionData data)
     {
@@ -26,8 +26,6 @@ public abstract class InfoWindowControl : VisualElement, IUIElement
         throw new NotImplementedException();
     }
 
-
-    public abstract void Open(object data);
     public InfoWindowControl()
     {
         style.flexGrow = 1;
