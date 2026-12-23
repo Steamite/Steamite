@@ -1,5 +1,6 @@
 using Objectives;
 using System;
+using Unity.Mathematics;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
@@ -8,12 +9,12 @@ public class EmptyEditorWindow : EditorWindow
 {
 
 }
-public class GridPosList : ListView
+public class float3List : ListView
 {
     QuestHolder holder;
     Action<int> countChange;
 
-    public GridPosList() : base()
+    public float3List() : base()
     {
         style.flexGrow = 1;
         selectionType = SelectionType.Single;
@@ -50,18 +51,18 @@ public class GridPosList : ListView
 
         bindItem = (el, i) =>
         {
-            GridPos gridPos = (GridPos)itemsSource[i];
+            float3 float3 = (float3)itemsSource[i];
             IntegerField integerField = el[0] as IntegerField;
-            integerField.value = (int)gridPos.x;
+            integerField.value = (int)float3.x;
             integerField.RegisterValueChangedCallback(ChangeValue);
 
             SliderInt slider = el[1] as SliderInt;
             slider.showInputField = true;
-            slider.value = gridPos.y;
+            slider.value = float3.y;
             slider.RegisterValueChangedCallback(ChangeValue);
 
             integerField = el[2] as IntegerField;
-            integerField.value = (int)gridPos.z;
+            integerField.value = (int)float3.z;
             integerField.RegisterValueChangedCallback(ChangeValue);
         };
 
@@ -74,7 +75,7 @@ public class GridPosList : ListView
 
         onAdd = (list) =>
         {
-            itemsSource.Add(new GridPos());
+            itemsSource.Add(new float3());
             EditorUtility.SetDirty(holder);
             RefreshItems();
             countChange?.Invoke(itemsSource.Count);
@@ -108,13 +109,13 @@ public class GridPosList : ListView
         int x = (ev.target as VisualElement).parent.IndexOf(ev.target as VisualElement);
         if (ev.previousValue != ev.newValue)
         {
-            GridPos pos = (GridPos)itemsSource[i];
+            float3 pos = (float3)itemsSource[i];
             if (x == 0)
-                itemsSource[i] = new GridPos(ev.newValue, pos.y, pos.z);
+                itemsSource[i] = new float3(ev.newValue, pos.y, pos.z);
             else if (x == 1)
-                itemsSource[i] = new GridPos(pos.x, ev.newValue, pos.z);
+                itemsSource[i] = new float3(pos.x, ev.newValue, pos.z);
             else
-                itemsSource[i] = new GridPos(pos.x, pos.y, ev.newValue);
+                itemsSource[i] = new float3(pos.x, pos.y, ev.newValue);
             EditorUtility.SetDirty(holder);
         }
     }

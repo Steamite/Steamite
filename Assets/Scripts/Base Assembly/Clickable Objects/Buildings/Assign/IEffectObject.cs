@@ -3,20 +3,21 @@ using System.Linq;
 
 public interface IEffectObject
 {
+    /* 
     public ModifiableInteger Range { get; set; }
     public List<Road> EffectRoads { get; set; }
 
-    GridPos EffectPos { get; set; }
+    float3 EffectPos { get; set; }
 
     void RepaintTiles()
     {
 
         //SceneRefs.Overlays.overlay.SetSelectedTiles(EffectRoads.Select(q=> q.GetPos()).ToList());
         // TODO
-        /*if(this is ClickableObject clickable && clickable.selected)
+        if(this is ClickableObject clickable && clickable.selected)
             SceneRefs.Overlays.overlay.MarkTiles(
                 EffectRoads.Select(q => q.GetPos()), 
-                Color.green);*/
+                Color.green);
     }
 
     public void RecalculateRange()
@@ -80,5 +81,5 @@ public interface IEffectObject
                 house.HasPub = false;
                 break;
         }
-    }
+    } */
 }

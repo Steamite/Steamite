@@ -16,9 +16,7 @@ public class SceneRefs : MonoBehaviour
     [Header("GridObjects")]
     [SerializeField] MouseController _mouseController;
     [SerializeField] UIOverlay _overlays;
-    [SerializeField] ClickableObjectFactory _objectFactory;
-    [SerializeField] HumanUtil _humans;
-    [SerializeField] JobQueue _jobQueue;
+    [SerializeField] HumanManager _humans;
     [SerializeField] Tick _tick;
 
     [Header("Canvas")]
@@ -40,16 +38,16 @@ public class SceneRefs : MonoBehaviour
     [SerializeReference] List<MonoBehaviour> afterLoads = new();
 
     [SerializeField] GridWorld _world;
+    
+    [SerializeField] public BuildingData _buildingDataPrefab;
+    public static BuildingData BuildingData;
 
     #endregion
 
     #region Getters
     public static MouseController MouseController => instance._mouseController;
     public static UIOverlay Overlays => instance._overlays;
-    [Obsolete]
-    public static ClickableObjectFactory ObjectFactory => instance._objectFactory;
-    public static HumanUtil Humans => instance._humans;
-    public static JobQueue JobQueue => instance._jobQueue;
+    public static HumanManager Humans => instance._humans;
     public static Tick Tick => instance._tick;
 
     public static GridWorld World => instance._world;
@@ -61,10 +59,6 @@ public class SceneRefs : MonoBehaviour
     public static ResearchAdapter ResearchAdapter => instance._researchAdapter;
     public static IQuestController QuestController => instance._questController as IQuestController;
 
-    [Obsolete("Do not use")]
-    public static GridTiles GridTiles => throw new NotImplementedException();
-
-
     #endregion
 
     [RuntimeInitializeOnLoadMethod]
@@ -75,6 +69,9 @@ public class SceneRefs : MonoBehaviour
     {
         //MyGrid.ReloadDomain();
         instance = this;
+
+        BuildingData = Instantiate(_buildingDataPrefab);
+        _buildingDataPrefab = null;
 
         foreach (IBeforeLoadAwaitable beforeLoad in instance.beforeLoadsAwaitable.Cast<IBeforeLoadAwaitable>())
             await beforeLoad.BeforeInit();

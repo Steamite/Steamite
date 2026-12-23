@@ -48,7 +48,7 @@ public partial class PipeInfo : InfoWindowControl
             bindItem =
                 (el, i) =>
                 {
-                    (el as Label).text = ((Building)connectedNetworks.itemsSource[i]).ToString();
+                    //(el as Label).text = ((Building)connectedNetworks.itemsSource[i]).ToString();
                 },
             selectionType = SelectionType.None
         };

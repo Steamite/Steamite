@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scripts.Editor.New.Resources;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 public class RecipeRegister : DataGridWindow<ProductionRecipeCategory, ProductionRecipe>
@@ -33,32 +35,19 @@ public class RecipeRegister : DataGridWindow<ProductionRecipeCategory, Productio
             minWidth = 80,
             makeCell = () =>
             {
-                return new IntegerField();
+                return new FloatField();
             },
             bindCell = (el, i) =>
             {
-                IntegerField field = (IntegerField)el;
-                field.value = SelectedCategory.Objects[i].timeInTicks;
-                field.RegisterValueChangedCallback(TimeChange);
+                FloatField field = (FloatField)el;
+                field.BindProperty(GetWrapperAt(i).FindPropertyRelative(nameof(ProductionRecipe.timeInTicks)));
             },
             unbindCell = (el, i) =>
             {
-                ((IntegerField)el).UnregisterValueChangedCallback(TimeChange);
+                ((IntegerField)el).Unbind();// UnregisterValueChangedCallback(TimeChange);
             }
         });
-        dataGrid.columns.Add(new()
-        {
-            title = "Type",
-            width = 200,
-            makeCell = () => new DropdownField(),
-            bindCell = (el, i) =>
-            {
-                DropdownField field = (DropdownField)el;
-                field.choices = choices;
-                field.value = SelectedCategory.Objects[i].GetType().Name;
-                field.RegisterValueChangedCallback(TypeChange);
-            }
-        });
+        
         dataGrid.columns.Add(new()
         {
             name = "cost",
@@ -66,12 +55,12 @@ public class RecipeRegister : DataGridWindow<ProductionRecipeCategory, Productio
             minWidth = 250,
             makeCell = () =>
             {
-                return new DoubleResCell();// { allowedCategories = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8 } };
+                return new ResourceCellNew();// { allowedCategories = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8 } };
             },
             bindCell = (el, i) =>
             {
-                DoubleResCell cell = (DoubleResCell)el;
-                cell.Open(SelectedCategory.Objects[i], Holder, true);
+                ResourceCellNew cell = (ResourceCellNew)el;
+                cell.Bind(GetWrapperAt(i).FindPropertyRelative(nameof(ProductionRecipe.resourceCost)));
             }
         });
 
@@ -82,35 +71,14 @@ public class RecipeRegister : DataGridWindow<ProductionRecipeCategory, Productio
             minWidth = 250,
             makeCell = () =>
             {
-                return new DoubleResCell();// { allowedCategories = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8 } };
+                return new ResourceCellNew();// { allowedCategories = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8 } };
             },
             bindCell = (el, i) =>
             {
-                DoubleResCell cell = (DoubleResCell)el;
-                cell.Open(SelectedCategory.Objects[i], Holder, false);
-                /*
-                                ResourceCell cell = (ResourceCell)el;
-                                cell.Open(selectedCategory.Objects[i].resourceYield, holder, false);*/
+                ResourceCellNew cell = (ResourceCellNew)el;
+                cell.Bind(GetWrapperAt(i).FindPropertyRelative(nameof(ProductionRecipe.resourceYield)));
             }
         });
     }
-    void TypeChange(ChangeEvent<string> ev)
-    {
-        int row = ev.target.GetRowIndex();
-        int newTypeIndex = choices.IndexOf(ev.newValue);
-        SelectedCategory.Objects[row] = Activator.CreateInstance(types[newTypeIndex], SelectedCategory.Objects[row]) as ProductionRecipe;
-
-        EditorUtility.SetDirty(Holder);
-        dataGrid.RefreshItem(row);
-    }
-
-    void TimeChange(ChangeEvent<int> ev)
-    {
-        int row = ev.target.GetRowIndex();
-        SelectedCategory.Objects[row].timeInTicks = ev.newValue;
-        EditorUtility.SetDirty(Holder);
-    }
-
-
 }
 

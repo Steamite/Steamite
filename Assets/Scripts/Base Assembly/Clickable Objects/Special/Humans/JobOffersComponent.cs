@@ -91,6 +91,7 @@ namespace JobFind
         /// </summary>
         public NativeList<Entity> constructionJobs;
         public NativeParallelMultiHashMap<int3, Entity> humanPositions;
+        public NativeList<Entity> humanLists;
 
         public void Dispose()
         {

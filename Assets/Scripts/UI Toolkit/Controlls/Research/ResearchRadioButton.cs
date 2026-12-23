@@ -66,7 +66,7 @@ namespace ResearchUI
                 VisualElement preview = new();
                 preview.style.rotate = new Rotate(0);
                 preview.AddToClassList("research-button-background");
-                BuildCategWrapper cat = SceneRefs.ObjectFactory.buildPrefabs
+                BuildCategWrapper cat = SceneRefs.BuildingData
                     .GetCategByID(node.objectConnection.categoryId);
                 if (cat == null)
                 {

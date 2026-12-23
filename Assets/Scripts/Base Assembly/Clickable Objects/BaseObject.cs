@@ -3,7 +3,7 @@
     public class BaseObject //: IUpdatable, INameChangable
     {
         /*
-        GridPos Pos;
+        float3 Pos;
         /// <summary>Bind event for updating.</summary>
         [HideInInspector]
         public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
@@ -60,7 +60,7 @@
         /// </summary>
         /// <returns>Calculated position.</returns>
         /// <exception cref="NotImplementedException"></exception>
-        public virtual GridPos GetPos() => throw new NotImplementedException();
+        public virtual float3 GetPos() => throw new NotImplementedException();
         /// <summary>
         /// Fills the <paramref name="jobSave"/> with object id and type.
         /// </summary>

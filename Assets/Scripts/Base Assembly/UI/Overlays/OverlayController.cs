@@ -17,7 +17,6 @@ public class OverlayController : MonoBehaviour, IAfterLoad
 
     [SerializeField] Texture2D gradientTexture;
     [SerializeField] FilterMode overlayFilter;
-    [SerializeField] GridTiles gridTiles;
 
     public IUIElement worldMenu;
 
@@ -174,9 +173,6 @@ public class OverlayController : MonoBehaviour, IAfterLoad
             map.gameObject.SetActive(false);
             activeOverlayIndex = -1;
             OverlayChanged?.Invoke(activeOverlayIndex, null);
-
-            gridTiles.ChangeSelMode(ControlModeOld.Nothing);
-
             return;
         }
 
@@ -217,10 +213,10 @@ public class OverlayController : MonoBehaviour, IAfterLoad
         Overlay(overlay.gradient);
 
         OverlayChanged?.Invoke(activeOverlayIndex, overlay);
-        if (gridTiles.activeControl != (int)ControlModeOld.Overlay)
+        /* if (gridTiles.activeControl != (int)ControlModeOld.Overlay)
             gridTiles.ChangeSelMode(ControlModeOld.Overlay);
         else
-            mainMapMaterial.SetVector("_MousePos", new(-50, 0, -50));
+            mainMapMaterial.SetVector("_MousePos", new(-50, 0, -50)); */
 
         map.gameObject.SetActive(true);
     }
@@ -292,11 +288,11 @@ public class OverlayController : MonoBehaviour, IAfterLoad
             mouseHitPoint.z = MathF.Floor(mouseHitPoint.z + 0.5f);
             mainMapMaterial.SetVector("_MousePos", mouseHitPoint);
 
-            if (mouseHitPoint.x >= 0 && mouseHitPoint.x < MyGrid.GridSize &&
+            /* if (mouseHitPoint.x >= 0 && mouseHitPoint.x < MyGrid.GridSize &&
                 mouseHitPoint.z >= 0 && mouseHitPoint.z < MyGrid.GridSize)
                 worldMenu.Open(MyGrid.GetGridTile((int)mouseHitPoint.x, (int)mouseHitPoint.z));
             else
-                worldMenu.Open(null);
+                worldMenu.Open(null); */
 
             MouseHitPoint = new(
                 (int)mouseHitPoint.x,

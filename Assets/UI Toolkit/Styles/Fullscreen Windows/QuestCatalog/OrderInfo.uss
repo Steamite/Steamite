@@ -94,11 +94,11 @@ OrderSelectionList {
 .order-card-time {
 }
 
-.order-card DoubleResList {
+/* .order-card DoubleResList {
     margin-top: 30px;
     flex-grow: 1;
     height: 100%;
-}
+} */
 
 .order-row-between {
     flex-direction: row;

@@ -1,3 +1,4 @@
+using Humans;
 using ResearchUI;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,25 +12,14 @@ public class NewGameInit : MonoBehaviour
     [SerializeField] List<Color> hatMaterial = new List<Color> { Color.azure, Color.forestGreen, Color.crimson };
 
     [SerializeField] int numberOfDays = 6;
+    /// <summary>
+    /// In ticks (minutes = ticks * 10)
+    /// </summary>
     [SerializeField] int dayTime = 6 * 12;
-    [SerializeField] List<JobState> priority;
+    [SerializeField] List<JobType> priority;
 
     [SerializeField] int numberOfHumans = 3;
 
-    #region Grid
-    public void CreateGrid(List<GroundLevel> levelPrefabs, out WorldSave save)
-    {
-        save = new();
-        save.gridSave = new GridSave[MyGrid.NUMBER_OF_LEVELS];
-        save.objectsSave = new(new BuildingSave[] { }, new ChunkSave[] { }, new VeinSave[] { });
-        for (int i = 0; i < MyGrid.NUMBER_OF_LEVELS; i++)
-        {
-            levelPrefabs[i].CreateGrid(save, i);
-        }
-    }
-
-
-    #endregion
     #region Game State
     public async Awaitable<TradeSave> InitTrade(int selectedColony)
     {
@@ -65,20 +55,20 @@ public class NewGameInit : MonoBehaviour
     public HumanSave[] InitHumans(int2 centerPosition)
     {
         HumanSave[] saves = new HumanSave[numberOfHumans];
-        GridPos pos = new(centerPosition.x, 0, centerPosition.y);
+        float3 pos = new(centerPosition.x, 0, centerPosition.y);
         for (int i = 0; i < numberOfHumans; i++)
         {
             saves[i] = new()
             {
                 color = new(hatMaterial[i % hatMaterial.Count]),
-                gridPos = pos,
+                float3 = pos,
                 houseID = -1,
                 id = i,
                 inventory = new(),
-                jobSave = new() { interestID = -1, destinationID = -1, path = new(), interestType = JobSave.InterestType.Nothing, job = JobState.Free },
+                //jobSave = new() { interestID = -1, destinationID = -1, path = new(), interestType = JobSave.InterestType.Nothing, job = JobState.Free },
                 name = $"Human {i}",
                 sleep = 10,
-                specs = Specializations.Worker,
+                //specs = Specializations.Worker,
                 workplaceId = -1
             };
         }
@@ -92,7 +82,7 @@ public class NewGameInit : MonoBehaviour
             autoSave = false,
             dayTime = dayTime,
             numberOfDays = numberOfDays,
-            priorities = priority
+            //priorities = priority
         };
     }
 

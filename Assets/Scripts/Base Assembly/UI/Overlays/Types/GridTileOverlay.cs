@@ -2,7 +2,7 @@
 
 public abstract class GridTileOverlay : BaseOverlay
 {
-    public override void CalculateOverlay(NativeArray<float> overlay)
+    /* public override void CalculateOverlay(NativeArray<float> overlay)
     {
         int size = MyGrid.GridSize;
         var grid = MyGrid.GetGridTilesCurrentLevel();
@@ -17,5 +17,5 @@ public abstract class GridTileOverlay : BaseOverlay
         }
     }
 
-    public abstract float Evaluate(GridTile tile);
+    public abstract float Evaluate(GridTile tile); */
 }

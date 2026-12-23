@@ -3,7 +3,7 @@ using Unity.Entities;
 
 /// <summary>Parsed data used directly for displaying.<br/>
 /// Parsed using binding convertors.</summary>
-public class UIResourceNew
+public class UIResource
 {
     /// <summary>Resource ammount.</summary>
     public int ammount;
@@ -15,7 +15,7 @@ public class UIResourceNew
     /// </summary>
     /// <param name="_ammount"></param>
     /// <param name="_type"></param>
-    public UIResourceNew(int _ammount, ResourceType _type)
+    public UIResource(int _ammount, ResourceType _type)
     {
         ammount = _ammount;
         type = _type;
@@ -25,13 +25,13 @@ public class UIResourceNew
     /// For money.
     /// </summary>
     /// <param name="_ammount"></param>
-    public UIResourceNew(int _ammount)
+    public UIResource(int _ammount)
     {
         ammount = _ammount;
         type = ResFluidTypes.None;
     }
 
-    public UIResourceNew(IResourceElementData item)
+    public UIResource(IResourceElementData item)
     {
         ammount = item.Ammount;
         type = ResFluidTypes.GetResByIndex(item.Type);
@@ -47,7 +47,7 @@ public class UIResourceNew
 /// <inheritdoc/> <br\>
 /// Adds a second ammount.(for costs)
 /// </summary>
-public class DoubleUIResourceNew : UIResourceNew
+public class DoubleUIResourceNew : UIResource
 {
     public int secondAmmount;
     bool isCost;

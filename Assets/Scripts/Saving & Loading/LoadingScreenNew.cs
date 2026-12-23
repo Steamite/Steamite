@@ -49,11 +49,6 @@ namespace Assets.Scripts.Saving___Loading
             }
         }
 
-
-        [SerializeField] List<GroundLevel> testLevels;
-        /// <summary>Empty template level.</summary>
-        [SerializeField] GroundLevel templateLevel;
-
         /// <summary>Action that is triggered after loading everything(Let's humans listen to ticks).</summary>
         public event Action humanActivation;
         public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
@@ -228,7 +223,6 @@ namespace Assets.Scripts.Saving___Loading
         /// <param name="obj"></param>
         async Awaitable LoadWorldData(SaveNew save, ProgressBar bar)
         {
-            MyGrid.worldName = worldName;
             WorldSaveNew worldSave = save.world;
             GameStateSave gameState = save.gameState;
             HumanSave[] humanSaves = save.humans;
@@ -287,36 +281,25 @@ namespace Assets.Scripts.Saving___Loading
         /// <param name="chunks"></param>
         void LoadChunks(ChunkSave[] chunks)
         {
+            // TODO
             foreach (ChunkSave chunkSave in chunks)
             {
+                throw new NotImplementedException();
+                /* 
                 SceneRefs.ObjectFactory
-                    .CreateChunk(chunkSave.gridPos, new(chunkSave.resSave), false)
+                    .CreateChunk(chunkSave.float3, new(chunkSave.resSave), false)
                     .Load(chunkSave);
-                ProgressGlobal += CHUNK_WEIGHT;
-            }
-        }
-
-        /// <summary>
-        /// Creates Buildings.
-        /// </summary>
-        /// <param name="progress"></param>
-        /// <param name="buildings"></param>
-        void LoadBuildings(BuildingSave[] buildings)
-        {
-            foreach (BuildingSave save in buildings) // for each saved building
-            {
-                SceneRefs.ObjectFactory.CreateSavedBuilding(save);
-                ProgressGlobal += BUILD_WEIGHT;
+                ProgressGlobal += CHUNK_WEIGHT; */
             }
         }
 
         void LoadVeins(VeinSave[] veins)
         {
-            foreach (VeinSave save in veins) // for each saved building
+            /* foreach (VeinSave save in veins) // for each saved building
             {
                 SceneRefs.ObjectFactory.CreateSavedVein(save);
                 ProgressGlobal += BUILD_WEIGHT;
-            }
+            } */
         }
 
         /// <summary>
@@ -345,7 +328,7 @@ namespace Assets.Scripts.Saving___Loading
         /// <param name="gameState"></param>
         void LoadGameState(GameStateSave gameState)
         {
-            SceneRefs.JobQueue.priority = gameState.priorities;
+            //SceneRefs.JobQueue.priority = gameState.priorities;
             SceneRefs.Tick.Load(gameState);
         }
 
@@ -403,7 +386,7 @@ namespace Assets.Scripts.Saving___Loading
         /// <param name="newGame">Is it the new game(used for calling the same methods just with different paramaters).</param>
         void AfterLevelLoad(bool newGame)
         {
-            MyGrid.worldName = worldName;
+            SceneRefs.World.worldName = worldName;
 
             MyRes.ActivateResources();
 

@@ -1,4 +1,5 @@
-﻿using ResearchUI;
+﻿using Assets.Scripts.Editor.New.Resources;
+using ResearchUI;
 using System;
 using System.Linq;
 using UnityEditor;
@@ -134,8 +135,10 @@ namespace EditorWindows.Research
             #endregion
 
             #region Cost and Dropdowns
-            ResourceCell cell = new ResourceCell();
-            cell.Open(_nodeData.reseachCost, data, true);
+            ResourceCellNew cell = new ResourceCellNew();
+            // TODO
+            //cell.Bind();
+            //cell.Open(_nodeData.reseachCost, data, true);
             body.Add(cell);
 
             EnumField stat = new(_nodeData.nodeType);

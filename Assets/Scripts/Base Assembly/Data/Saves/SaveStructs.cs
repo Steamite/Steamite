@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TradeData.Locations;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class JobSave
@@ -23,17 +24,18 @@ public class JobSave
         /// <summary>Interest is a <see cref="Pipe"/></summary>
         P
     }
-    public JobState job;
-    public List<GridPos> path;
+    public JobSave job;
+    public List<float3> path;
     public int destinationID;
     public int interestID;
-    public InterestType interestType; // -1 – unassigned; 0 – nothing; 1 – building; 2 – rock; 3 – chunk
-    public InterestType destType; // -1 – unassigned; 0 – nothing; 1 – building; 2 – rock; 3 – chunk; 4 -
+    public InterestType interestType; // -1 ï¿½ unassigned; 0 ï¿½ nothing; 1 ï¿½ building; 2 ï¿½ rock; 3 ï¿½ chunk
+    public InterestType destType; // -1 ï¿½ unassigned; 0 ï¿½ nothing; 1 ï¿½ building; 2 ï¿½ rock; 3 ï¿½ chunk; 4 -
     public JobSave()
     {
 
     }
-    public JobSave(JobData jobData, ClickableObject destination)
+    
+    /* public JobSave(JobData jobData, ClickableObject destination)
     {
         job = jobData.job;
         path = jobData.path;
@@ -55,7 +57,7 @@ public class JobSave
         }
         else
             destinationID = -1;
-    }
+    } */
 }
 ////////////////////////////////////////////////////////////
 //--------------------------Grid--------------------------//
@@ -165,7 +167,7 @@ public class WaterSave : ClickableObjectSave
 
 public class VeinSave : ClickableObjectSave
 {
-    public GridPos gridPos;
+    public float3 float3;
     public ResourceSave resource;
     public int sizeX;
     public int sizeZ;
@@ -178,7 +180,7 @@ public class VeinSave : ClickableObjectSave
 public class StorageObjectSave : ClickableObjectSave
 {
     public StorageResSave resSave;
-    public GridPos gridPos;
+    public float3 float3;
 }
 
 public class ChunkSave : StorageObjectSave
@@ -274,7 +276,7 @@ public class HumanSave : ClickableObjectSave
 {
     // Data mainly for loading
     public MyColor color;
-    public GridPos gridPos;
+    public float3 float3;
     public float rotation;
     // Job use
     public JobSave jobSave;
@@ -282,7 +284,7 @@ public class HumanSave : ClickableObjectSave
     // statuses
     public float sleep;
     // specializations
-    public Specializations specs;
+    //public Specializations specs;
     public int houseID;
     public int workplaceId;
 
@@ -294,12 +296,10 @@ public class HumanSave : ClickableObjectSave
 }
 public class StorageResSave : ResourceSave
 {
-    [JsonProperty, JsonRequired] public List<StorageRequestSave> Requests { get; set; }
-
-    public StorageResSave(StorageResource storageResource) : base(storageResource)
+    /* public StorageResSave(StorageResource storageResource) : base(storageResource)
     {
         Requests = storageResource.Requests.Select(q => new StorageRequestSave(q)).ToList();
-    }
+    } */
     public StorageResSave() : base()
     {
 
@@ -313,12 +313,12 @@ public class StorageResSave : ResourceSave
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(base.GetHashCode(), types, ammounts, Requests);
+        return HashCode.Combine(base.GetHashCode(), types, ammounts);
     }
 }
 public class GameStateSave
 {
-    public List<JobState> priorities;
+    //public List<JobState> priorities;
     public float dayTime;
     public int numberOfDays;
     public bool autoSave;
@@ -365,23 +365,6 @@ public class ResourceSave
     }
 }
 
-public class StorageRequestSave
-{
-    public ResourceSave request;
-    public StorageRequestType mod;
-    public int humanId;
-
-    public StorageRequestSave()
-    {
-    }
-
-    public StorageRequestSave(StorageRequest request)
-    {
-        this.request = new(request.resource);
-        this.mod = request.mod;
-        this.humanId = request.carrier.id;
-    }
-}
 
 public class TradeDealSave
 {
@@ -398,7 +381,7 @@ public class TradeDealSave
 
 public class LocationSave
 {
-    public GridPos position;
+    public float2 position;
     public string name;
 
     public LocationSave(Location location)

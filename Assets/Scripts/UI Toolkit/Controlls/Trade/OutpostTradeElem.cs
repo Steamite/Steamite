@@ -1,5 +1,6 @@
 using AbstractControls;
 using Outposts;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -37,7 +38,7 @@ public partial class OutpostTradeElem : VisualElement
 
     CustomRadioButtonGroup group;
     Button commitButton;
-    SliderResList sliderRes;
+    //SliderResList sliderRes;
     Label storageTitle;
     public OutpostTradeElem() { }
 
@@ -66,7 +67,7 @@ public partial class OutpostTradeElem : VisualElement
         group.Add(button);*/
 
         Add(group);
-        Add(sliderRes = new(false, "stored") { showEmpty = true });
+        //Add(sliderRes = new(false, "stored") { showEmpty = true });
         Add(commitButton = new(Commit)
         {
             style =
@@ -80,7 +81,7 @@ public partial class OutpostTradeElem : VisualElement
                 bottom = 0
             }
         });
-        sliderRes.Open(this);
+        //sliderRes.Open(this);
         //Add(new TestList());
         group.buttons[0].SelectWithoutTransition(true);
 
@@ -88,9 +89,9 @@ public partial class OutpostTradeElem : VisualElement
 
 
     void ResetSliders()
-    {
+    {/* 
         if (sliderRes != null)
-            sliderRes.Reset();
+            sliderRes.Reset(); */
     }
 
     void StorageControlChange(int choice)
@@ -100,14 +101,14 @@ public partial class OutpostTradeElem : VisualElement
             commitButton.text = "sell";
             group.AddToClassList("sell");
             group.RemoveFromClassList("collect");
-            sliderRes.ChangeType(true);
+            //sliderRes.ChangeType(true);
         }
         else
         {
             commitButton.text = "collect";
             group.AddToClassList("collect");
             group.RemoveFromClassList("sell");
-            sliderRes.ChangeType(false);
+            //sliderRes.ChangeType(false);
         }
     }
 
@@ -120,6 +121,7 @@ public partial class OutpostTradeElem : VisualElement
 
     void Commit()
     {
+        throw new NotImplementedException();/* 
         List<int> selectedVals = sliderRes.GetVals();
         if (selectedVals.Sum() > 0)
         {
@@ -145,6 +147,6 @@ public partial class OutpostTradeElem : VisualElement
             }
             storageTitle.text = $"Storage ({outpost.storedResources.Sum()} / {outpost.storedResources.capacity})";
             sliderRes.Open(this);
-        }
+        } */
     }
 }

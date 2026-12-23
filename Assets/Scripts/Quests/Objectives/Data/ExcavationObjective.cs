@@ -83,6 +83,7 @@ namespace Objectives
 
         public override bool UpdateProgress(object data, QuestController controller)
         {
+            throw new NotImplementedException();/* 
             bool res = false;
             if (data is Rock rock)
             {
@@ -90,7 +91,7 @@ namespace Objectives
                 if (res)
                     Cancel(controller);
             }
-            return res;
+            return res; */
         }
 
         public override void Load(int _currentProgressGlobal, Quest _quest, QuestController controller)

@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-
+/* 
 [UxmlElement]
 public partial class PipeNetworkControl : VisualElement, IUIElement
 {
@@ -30,4 +30,4 @@ public partial class PipeNetworkControl : VisualElement, IUIElement
                 break;
         }
     }
-}
+} */

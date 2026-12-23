@@ -17,7 +17,7 @@ namespace Assets.Scripts.Editor.Buildings.LevelList
         }
         public LevelCell(MultiColumnListView view)
         {
-            Add(intSlider = new SliderInt(1, Building.MAX_LEVEL) { showInputField = true });
+            Add(intSlider = new SliderInt(1, 3) { showInputField = true });
             //Add(dropdownField = new DropdownField());
             Add(group = new RadioButtonGroup());
             listView = view;

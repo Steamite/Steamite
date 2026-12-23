@@ -111,7 +111,7 @@ namespace StartMenu
                         Directory.Delete(Application.persistentDataPath + "/saves/" + worldName, true);
                     Directory.CreateDirectory(Application.persistentDataPath + "/saves/" + worldName);
                     if (selectedOption == 0)
-                        GameObject.Find("Loading Screen").GetComponent<LoadingScreen>().StartNewGame(worldName);
+                        GameObject.Find("Loading Screen New").GetComponent<LoadingScreenNew>().StartNewGame(worldName);
                     else
                         GameObject.Find("Loading Screen New").GetComponent<LoadingScreenNew>().StartNewGame(worldName, gameObject.GetComponent<MapGenParameterController>().Seed);
                 }

@@ -14,7 +14,7 @@ public partial class RockInfo : InfoWindowControl
     }
 
     Label assigned, durability;
-    ResourceList yeild;
+    //ResourceList yeild;
 
     int levelIndex;
     int localIndex;
@@ -119,8 +119,8 @@ public partial class RockInfo : InfoWindowControl
         //inventory
         element = new() { name = "Group" };
         element.Add(new Label("Yeild") { name = "Resource-Header" });
-        element.Add(yeild = new ResourceList());
+        /* element.Add(yeild = new());
         Add(element);
-        yeild.verticalPadding = 2;
+        yeild.verticalPadding = 2; */
     }
 }

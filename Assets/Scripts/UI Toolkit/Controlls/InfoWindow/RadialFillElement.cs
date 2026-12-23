@@ -131,6 +131,7 @@ namespace InfoWindowElements
         /// <inheritdoc/>
         public void Open(object data)
         {
+            /* 
             Debug.Log(((IProduction)data).ProdTime);
             maxValue = ((IProduction)data).ProdTime;
             DataBinding binding = BindingUtil.CreateBinding(nameof(IProduction.CurrentTime));
@@ -139,7 +140,7 @@ namespace InfoWindowElements
                 {
                     return time / maxValue;
                 });
-            InfoWindow.Window.RegisterTempBinding(new(this, nameof(value)), binding, data);
+            InfoWindow.Window.RegisterTempBinding(new(this, nameof(value)), binding, data); */
         }
 
         #region Radial Logic

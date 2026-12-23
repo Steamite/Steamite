@@ -17,8 +17,7 @@ namespace TradeData.Stats
 
         public override void DoStat()
         {
-            for (int i = 0; i < CurrentState * workersPerLevel; i++)
-                SceneRefs.Humans.AddHuman();
+            SceneRefs.Humans.SpawnHumans(CurrentState * workersPerLevel);
         }
 
         public override string GetText(int state)

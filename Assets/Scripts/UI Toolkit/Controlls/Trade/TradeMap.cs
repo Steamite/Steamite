@@ -67,11 +67,11 @@ namespace TradeWindowElements
             sliderGroup.name = "Sliders";
             mapElem.Add(sliderGroup);
             Slider slider;
-            Vector2 basePos = UIRefs.Trading.ColonyLocation.pos.ToVecUI();
+            Vector2 basePos = UIRefs.Trading.ColonyLocation.pos;
             List<TradeConvoy> convoys = UIRefs.Trading.Convoys;
             for (int i = 0; i < UIRefs.Trading.TradeLocations.Count; i++)
             {
-                Vector2 locationPos = UIRefs.Trading.TradeLocations[i].pos.ToVecUI();
+                Vector2 locationPos = UIRefs.Trading.TradeLocations[i].pos;
 
                 float distance = Vector2.Distance(basePos, locationPos) / DISTANCE_MOD;
                 UIRefs.Trading.TradeLocations[i].distance = distance;
@@ -118,17 +118,17 @@ namespace TradeWindowElements
                 if (index == -1)
                 {
                     location = UIRefs.Trading.ColonyLocation;
-                    locationButton = new(location.pos.ToVecUI(), 0, locationGroup);
+                    locationButton = new(location.pos, 0, locationGroup);
                     locationButton.AddToClassList("colony-button");
                 }
                 else
                 {
                     location = UIRefs.Trading.TradeLocations[index];
                     locationButton = new TradeLocationButton(
-                        location.pos.ToVecUI(),
+                        location.pos,
                         index + 1,
                         (Slider)sliderGroup.ElementAt(index).ElementAt(0),
-                        UIRefs.Trading.ColonyLocation.pos.ToVecUI(),
+                        UIRefs.Trading.ColonyLocation.pos,
                         locationGroup);
                 }
                 locationButton.RegisterLocalMenu(location);

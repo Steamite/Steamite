@@ -79,10 +79,6 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
         panMove = cameraMap.FindAction("Drag - Move");
         isMod = mainShortcuts?.inputAsset.actionMaps[1].FindAction("Shift");
 
-
-        //SceneRefs.CameraSceneMover.SetRaycastMask(SceneRefs.GridTiles.defaultMask);
-        SceneRefs.CameraSceneMover.Toggle(true);
-
         levelRender = GameObject.FindAnyObjectByType<LevelRenderer>();
         mouseListener = GameObject.FindAnyObjectByType<MouseController>();
         enabled = true;

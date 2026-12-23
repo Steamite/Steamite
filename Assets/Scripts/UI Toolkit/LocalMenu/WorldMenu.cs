@@ -31,7 +31,8 @@ namespace LocalMenuUtility
         {
             switch (activeObject)
             {
-                case GridTile tile:
+
+                /* case GridTile tile:
                     header.text = tile.TileBase.Name;
 
                     switch (SceneRefs.Overlays.overlay.ActiveOverlay)
@@ -43,7 +44,7 @@ namespace LocalMenuUtility
                     }
                     costList.style.display = DisplayStyle.None;
                     description.text = "";
-                    break;
+                    break; */
             }
         }
     }

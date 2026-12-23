@@ -15,7 +15,7 @@ where T : unmanaged, IBufferElementData, IResourceElementData
 {
 
     protected Entity buildingEntity;
-    protected List<UIResourceNew> resources;
+    protected List<UIResource> resources;
 
     [UxmlAttribute]
     public string Empty = "Empty";

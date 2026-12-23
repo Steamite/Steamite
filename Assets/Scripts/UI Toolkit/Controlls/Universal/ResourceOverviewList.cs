@@ -15,7 +15,7 @@ namespace Assets.Scripts.UI_Toolkit.Controlls.Universal
         Label title;
 
         List<ResourceListElem> icons;
-        [CreateProperty] public List<UIRes> res { get; set; }
+        [CreateProperty] public List<UIResource> res { get; set; }
 
         VisualElement body;
 
@@ -99,7 +99,7 @@ namespace Assets.Scripts.UI_Toolkit.Controlls.Universal
             }
         }
 
-        protected List<UIRes> ToUIRes(Resource storage)
+        protected List<UIResource> ToUIRes(Resource storage)
         {
             if (types == null)
                 return null;

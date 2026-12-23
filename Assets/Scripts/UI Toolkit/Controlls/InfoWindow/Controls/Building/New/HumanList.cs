@@ -37,5 +37,9 @@ public partial class HumanList : MultiColumnListView
         itemsSource = entities;
     }
 
-    public void Select(List<Entity> entityList) => entities = entityList;
+    public void Select(List<Entity> entityList)
+    {
+        entities = entityList;
+        RefreshItems();
+    }
 }

@@ -1,4 +1,0 @@
-﻿internal interface IBuilderHut : IAssign
-{
-}
-

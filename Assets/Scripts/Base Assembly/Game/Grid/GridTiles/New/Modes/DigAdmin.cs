@@ -24,12 +24,12 @@ public class DigAdmin : GridTilesModeNew
         }
     }
 
-    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
+    protected override bool CheckObstructions(int2 tilefloat3ition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
         TileType tileType = tile.TType;
 
         if (tileType == TileType.Wall)
-            controller.SetGridHoverColor(tileGridPosition, toBeDugColor, tileType, tileLocalIndex, 0.0001f);
+            controller.SetGridHoverColor(tilefloat3ition, toBeDugColor, tileType, tileLocalIndex, 0.0001f);
         else
             return false;
 

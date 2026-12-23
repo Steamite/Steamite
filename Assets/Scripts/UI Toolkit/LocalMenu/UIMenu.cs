@@ -74,7 +74,7 @@ namespace LocalMenuUtility
                     }
                     else
                     {
-                        costList.Open(stat.resourceUpgradeCost[anchor.parent.IndexOf(anchor)]);
+                        //costList.Open(stat.resourceUpgradeCost[anchor.parent.IndexOf(anchor)]);
                         description.text = stat.GetText(anchor.parent.IndexOf(anchor) + 1);
                     }
                     break;
@@ -84,7 +84,7 @@ namespace LocalMenuUtility
                     description.text = "";
 
                     secondHeader.style.display = DisplayStyle.Flex;
-                    costList.style.display = DisplayStyle.None;
+                    //costList.style.display = DisplayStyle.None;
                     break;
             }
         }
@@ -112,7 +112,7 @@ namespace LocalMenuUtility
                 anchor = element;
 
             secondHeader.style.display = DisplayStyle.None;
-            costList.style.display = DisplayStyle.None;
+            //costList.style.display = DisplayStyle.None;
 
             HandleData();
 

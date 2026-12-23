@@ -55,7 +55,7 @@ public partial class ResourceListElem : VisualElement
         icon.RegisterLocalMenu(type);
     }
 
-    public void SetTextIcon(UIResourceNew resource)
+    public void SetTextIcon(UIResource resource)
     {
         value.text = resource.ToString();
         icon.style.unityBackgroundImageTintColor = resource.type.color;

@@ -1,6 +1,9 @@
 ﻿using System.Linq;
+using Grid.New;
+using Unity.Collections;
+using Unity.Mathematics;
 
-public class OverlayNew : GridTilesMode
+public class OverlayNew : GridTilesModeNew
 {
     public override void ExitMod()
     {
@@ -9,7 +12,7 @@ public class OverlayNew : GridTilesMode
 
     public override void DownObject()
     {
-        var MousePos = SceneRefs.Overlays.overlay.MouseHitPoint;
+        /* var MousePos = SceneRefs.Overlays.overlay.MouseHitPoint;
         if (MousePos.x < 0 && MousePos.y < 0)
             return;
 
@@ -25,6 +28,11 @@ public class OverlayNew : GridTilesMode
                 effect.EffectRoads.Select(q => q.GetPos().ToVecInt()).ToList());
         }
         else
-            SceneRefs.Overlays.overlay.ClearSelectedTiles();
+            SceneRefs.Overlays.overlay.ClearSelectedTiles(); */
+    }
+
+    protected override bool CheckObstructions(int2 tilefloat3ition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
+    {
+        throw new System.NotImplementedException();
     }
 }

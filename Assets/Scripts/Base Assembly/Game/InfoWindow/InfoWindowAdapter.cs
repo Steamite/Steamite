@@ -29,10 +29,6 @@ public interface IUIInfoWindow
 public class InfoWindowAdapter : MonoBehaviour
 {
     #region Variables
-
-    // TODO connect maybe sometimes?
-    public Action<Building> buildingCostChange;
-
     static InfoWindowAdapter instance;
     public static InfoWindowAdapter Window => instance;
 

@@ -54,7 +54,7 @@ public partial class OutpostView : TradeMapViewBase
         Label levelTitle;
         Label levelLabel;
         Label costListLabel;
-        ResourceList resourceList;
+        //ResourceList resourceList;
 
         // level Label
         Add(container = new());
@@ -72,8 +72,8 @@ public partial class OutpostView : TradeMapViewBase
         container.AddToClassList("view");
         container.Add(costListLabel = new("Production per week"));
         costListLabel.AddToClassList("level-label");
-        container.Add(resourceList = new() { name = "cost", cost = true, style = { flexGrow = 0 } });
-        resourceList.Open(outpost);
+        // container.Add(resourceList = new() { name = "cost", cost = true, style = { flexGrow = 0 } });
+        // resourceList.Open(outpost);
         CreateUpgradeOutpost(container);
 
 
@@ -88,7 +88,7 @@ public partial class OutpostView : TradeMapViewBase
     void CreateUpgradeOutpost(VisualElement root)
     {
         DropdownField dropdownField;
-        DoubleResList costList;
+        //DoubleResList costList;
 
 
         VisualElement newView = new()
@@ -104,8 +104,8 @@ public partial class OutpostView : TradeMapViewBase
         newView.Add(dropdownField = new() { choices = ResFluidTypes.GetOutpostTypes });
         dropdownField.index = 0;
 
-        newView.Add(costList = new(true, "cost") { showMoney = true });
-        costList.Open(Outpost.UpgradeCosts[outpost.level].resource);
+        // newView.Add(costList = new(true, "cost") { showMoney = true });
+        // costList.Open(Outpost.UpgradeCosts[outpost.level].resource);
 
 
         newView.Add(resText = new(1));

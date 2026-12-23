@@ -1,16 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
 [Serializable]
 public struct EntryTile
 {
-    public GridPos pos;
+    public float3 pos;
     public bool isActive;
 
-    public EntryTile(GridPos pos, bool isActive)
+    public EntryTile(float3 pos, bool isActive)
     {
         this.pos = pos;
         this.isActive = isActive;
@@ -26,9 +27,9 @@ public class BuildingEntryPoints
     readonly RectTransform group;
 
 
-    public IEnumerable<GridPos> AllTiles
+    public IEnumerable<float3> AllTiles
         => entryTiles.Select(q => q.pos);
-    public IEnumerable<GridPos> EnabledTiles
+    public IEnumerable<float3> EnabledTiles
         => entryTiles.Where(q => q.isActive).Select(q => q.pos);
 
     public int Enabled => entryTiles.Count(q => q.isActive);
@@ -42,7 +43,7 @@ public class BuildingEntryPoints
         this.group = group;
     }
 
-    public bool IsActiveAt(GridPos pos)
+    public bool IsActiveAt(float3 pos)
     {
         int i = entryTiles.FindIndex(q => q.pos.Equals(pos));
         if (i == -1)
@@ -51,7 +52,7 @@ public class BuildingEntryPoints
         return entryTiles[i].isActive;
     }
 
-    public void TogglePoint(GridPos pos, bool newState)
+    public void TogglePoint(float3 pos, bool newState)
     {
         int i = entryTiles.FindIndex(q => q.pos.Equals(pos));
         if (i == -1)

@@ -133,6 +133,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
 
         [NonSerialized] public LevelComponent currentLevel;
         [NonSerialized] public OverlayComponent currentOverlay;
+        public string worldName;
 
         public void LoadGrid(WorldSaveNew saveToLoad)
         {
@@ -267,7 +268,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
             return levelArray[i].Unlocked;
         }
 
-        public void UnlockLevel(Elevator selectedElevator, int selectedLevel)
+        public void UnlockLevel(int selectedLevel)
         {
             // TODO: need to use a pointer to change it
             //levelArray[selectedLevel] ; .Unlocked = true;
@@ -276,7 +277,7 @@ namespace Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="gridPos"></param>
+        /// <param name="float3"></param>
         /// <returns></returns>
         public void DamageRock(int localIndex, uint ammount, int levelIndex)
         {

@@ -21,23 +21,17 @@ namespace Assets.Scripts.Editor.New.Resources
                     (el as ResourceRow).Bind(resourceProp.GetArrayElementAtIndex(i));
                 },
                 showAddRemoveFooter = true
-                /*
-                allowAdd = true,
-                allowRemove = true,
-                showBoundCollectionSize = true*/
-                //bindingPath = nameof(MoneyNew.resource)
             });
 
             Add(cost = new()
             {
-                //  bindingPath = nameof(MoneyNew.moneyCost)
             });
 
         }
 
         SerializedProperty resourceProp;
 
-        public void Bind(SerializedProperty property)
+        public virtual void Bind(SerializedProperty property)
         {
             resourceProp = property.FindPropertyRelative(nameof(MoneyNew.resource));
             view.BindProperty(resourceProp);

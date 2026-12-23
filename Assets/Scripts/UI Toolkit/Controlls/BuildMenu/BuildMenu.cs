@@ -22,7 +22,7 @@ namespace BottomBar.Building
         /// </summary>
         public void Init(ResearchData data)
         {
-            buildingData = SceneRefs.ObjectFactory.buildPrefabs;
+            buildingData = SceneRefs.BuildingData;// .ObjectFactory.buildPrefabs;
             foreach (var item in buildingData.Categories)
             {
                 foreach (var wrapper in item.Objects)

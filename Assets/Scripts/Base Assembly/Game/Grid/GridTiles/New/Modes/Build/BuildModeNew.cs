@@ -44,12 +44,12 @@ public class BuildModeNew : GridTilesModeNew
 
     public void AttachToWrapperChange(Action<BuildingWrapper> action) => onWrapperChange += action;
 
-    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
+    protected override bool CheckObstructions(int2 tilefloat3ition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
         TileType type = tile.TType;
         if (TestRock(type))
         {
-            controller.hoverWorldPosition = tileGridPosition;
+            controller.hoverWorldPosition = tilefloat3ition;
             return true;
         }
         return false;

@@ -82,7 +82,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
     public virtual void MouseTrack(float highHeight, Ray ray)
     {
-        int2 tileGridPosition = new();
+        int2 tilefloat3ition = new();
 
         origin = ray.origin;
 
@@ -92,8 +92,8 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         topPoint = origin - directionNormalized * mod;
         float3 currentFloat = topPoint;
 
-        tileGridPosition.x = Mathf.FloorToInt(currentFloat.x);
-        tileGridPosition.y = Mathf.FloorToInt(currentFloat.z);
+        tilefloat3ition.x = Mathf.FloorToInt(currentFloat.x);
+        tilefloat3ition.y = Mathf.FloorToInt(currentFloat.z);
 
         int2 step = new(
             directionNormalized.x < 0 ? -1 : 1,
@@ -109,14 +109,14 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
 
         bool found = false;
-        int2 prevTileGridPosition;
+        int2 prevTilefloat3ition;
         do
         {
-            tile = controller.world.GetActiveTile(tileGridPosition.x, tileGridPosition.y, out tileLocalIndex);
+            tile = controller.world.GetActiveTile(tilefloat3ition.x, tilefloat3ition.y, out tileLocalIndex);
 
-            prevTileGridPosition = tileGridPosition;
-            tileGridPosition = MovePosition(
-                tileGridPosition,
+            prevTilefloat3ition = tilefloat3ition;
+            tilefloat3ition = MovePosition(
+                tilefloat3ition,
                 modDir,
                 currentFloat,
                 directionNormalized,
@@ -126,7 +126,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
 
             // Chained if(s) based on the nextPos.y
             if (CheckObstructions(
-                prevTileGridPosition,
+                prevTilefloat3ition,
                 tileLocalIndex,
                 tile,
                 nextPos,
@@ -142,11 +142,11 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         visitedChunks.Dispose();
 
         if (!found)
-            FallbackColor(tile, tileLocalIndex, prevTileGridPosition);
+            FallbackColor(tile, tileLocalIndex, prevTilefloat3ition);
     }
 
     protected abstract bool CheckObstructions(
-        int2 tileGridPosition,
+        int2 tilefloat3ition,
         int tileLocalIndex,
         LevelGridTile tile,
         float3 nextPos,
@@ -199,7 +199,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         yPos <= 1 &&
         type >= TileType.Building;
 
-    protected bool TestHuman(float yPos, TileType type, int2 tileGridPosition, ref NativeList<int3> visitedChunks, out float humanId, out Entity human)
+    protected bool TestHuman(float yPos, TileType type, int2 tilefloat3ition, ref NativeList<int3> visitedChunks, out float humanId, out Entity human)
     {
         humanId = -1;
         human = Entity.Null;
@@ -207,7 +207,7 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         if (yPos > FullHeight || !(type == TileType.Road || type == TileType.Empty || type >= TileType.PassableBuilding))
             return false;
 
-        var surroundingHumans = JobOfferManager.instance.GetHumansAround(tileGridPosition, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
+        var surroundingHumans = JobOfferManager.instance.GetHumansAround(tilefloat3ition, SceneRefs.World.CurrentLevelIndex, ref visitedChunks);
         if (surroundingHumans.Count > 0)
         {
             bool foundHuman = false;
@@ -266,21 +266,21 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
         return false;
     }
 
-    protected bool TestChunk(float yPos, TileType type, int2 tileGridPosition, out float id, out Entity entity)
+    protected bool TestChunk(float yPos, TileType type, int2 tilefloat3ition, out float id, out Entity entity)
     {
         id = -1;
         entity = Entity.Null;
         if (yPos > chunkRadius || !(type == TileType.Road || type == TileType.Empty))
             return false;
 
-        float3 tileCenter = new float3(tileGridPosition.x, 0, tileGridPosition.y) + chunkOffset;
+        float3 tileCenter = new float3(tilefloat3ition.x, 0, tilefloat3ition.y) + chunkOffset;
         if (!CollisionDetector.ChunkIntersect(origin, directionNormalized, tileCenter, ChunkRadiusSqr))
             return false;
 
         int globalPos = Recalculation.GlobalIndexFromGlobalPos(
-            new(tileGridPosition.x,
+            new(tilefloat3ition.x,
                 controller.world.CurrentLevelIndex,
-                tileGridPosition.y),
+                tilefloat3ition.y),
             controller.world.GridSizeScaled,
             controller.world.LargestLevelDimensionScaled);
 

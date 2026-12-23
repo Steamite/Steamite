@@ -55,8 +55,6 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
     /// <summary>List containing all temp bindings, are destroyed with object.</summary>
     List<BindingContext> activeBindings = new();
 
-    public Action<Building> buildingCostChange;
-
     [SerializeField] InfoWindowControlHolder controls;
 
 

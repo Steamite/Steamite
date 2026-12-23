@@ -10,6 +10,10 @@ namespace InfoWindowViews
     [UxmlElement]
     public partial class ProductionInfo : InfoWindowControl
     {
+        #if true
+        public ProductionInfo(){}
+        #else
+
         #region Variables
         bool enable;
         [UxmlAttribute]
@@ -269,6 +273,8 @@ namespace InfoWindowViews
         {
             return base.Update(firstUpdate);
         }
+        #endif
+
     }
 
 }

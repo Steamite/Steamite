@@ -1,3 +1,4 @@
+using Assets.Scripts.Saving___Loading;
 using RadioGroups;
 using StartMenu;
 using System;
@@ -65,8 +66,8 @@ public class LoadGameMenu : DoubleWindow
         else
         {
             worlds = new Folder[] { new() };
-            worlds[0].path = $"{Application.persistentDataPath}/saves/{MyGrid.worldName}";
-            root.Q<Label>("Load-Header").text += " - " + MyGrid.worldName;
+            worlds[0].path = $"{Application.persistentDataPath}/saves/{SceneRefs.World.worldName}";
+            root.Q<Label>("Load-Header").text += " - " + SceneRefs.World.worldName;
         }
 
         #region Save List
@@ -207,7 +208,7 @@ public class LoadGameMenu : DoubleWindow
             await SceneManager.LoadSceneAsync("Loading Screen", LoadSceneMode.Additive); // scene 1 is loading screen
             await SceneManager.UnloadSceneAsync("Splash Screen");
         }
-        LoadingScreen screen = GameObject.Find("Loading Screen").GetComponent<LoadingScreen>();
+        LoadingScreenNew screen = GameObject.Find("Loading Screen New").GetComponent<LoadingScreenNew>();
         await screen.LoadGame(_savePath);
     }
     #endregion

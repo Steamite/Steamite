@@ -54,7 +54,7 @@ public class NothingNew : GridTilesModeNew
     float entityId;
     Entity hoverEntity;
 
-    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
+    protected override bool CheckObstructions(int2 tilefloat3ition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
         entityId = -1;
         TileType type = tile.TType;
@@ -62,17 +62,17 @@ public class NothingNew : GridTilesModeNew
         if (TestRock(type))
         {
             lastHoverObject = InfoMode.Rock;
-            controller.SetGridHoverColor(tileGridPosition, hoverColor, type, tileLocalIndex, 0.001f);
+            controller.SetGridHoverColor(tilefloat3ition, hoverColor, type, tileLocalIndex, 0.001f);
             return true;
         }
 
-        if (TestHuman(nextPos.y, type, tileGridPosition, ref visitedChunks, out float humanId, out Entity human))
+        if (TestHuman(nextPos.y, type, tilefloat3ition, ref visitedChunks, out float humanId, out Entity human))
         {
             entityId = humanId;
             hoverEntity = human;
 
             lastHoverObject = InfoMode.Human;
-            controller.SetHumanHighlight(humanId, true, tileGridPosition);
+            controller.SetHumanHighlight(humanId, true, tilefloat3ition);
             return true;
         }
 
@@ -80,17 +80,17 @@ public class NothingNew : GridTilesModeNew
         {
             entityId = tile.Amount;
             lastHoverObject = InfoMode.Building;
-            controller.SetBuildingHighligh(tileGridPosition, true, tile.Amount);
+            controller.SetBuildingHighligh(tilefloat3ition, true, tile.Amount);
             return true;
         }
 
-        if (TestChunk(nextPos.y, type, tileGridPosition, out float chunkId, out Entity chunk))
+        if (TestChunk(nextPos.y, type, tilefloat3ition, out float chunkId, out Entity chunk))
         {
             entityId = chunkId;
             hoverEntity = chunk;
 
             lastHoverObject = InfoMode.Chunk;
-            controller.SetChunkHighlight(chunkId, true, tileGridPosition);
+            controller.SetChunkHighlight(chunkId, true, tilefloat3ition);
             return true;
         }
 

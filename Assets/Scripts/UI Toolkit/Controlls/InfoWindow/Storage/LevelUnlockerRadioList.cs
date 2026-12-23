@@ -20,6 +20,7 @@ namespace RadioGroups
     [UxmlElement]
     public partial class LevelUnlockerRadioList : CustomRadioButtonList
     {
+        #if true
         #region Variables
         new public LevelState this[int i]
         {
@@ -34,6 +35,10 @@ namespace RadioGroups
             }
         }
         #endregion
+        public LevelUnlockerRadioList(){}
+        #else
+
+        
 
         #region Constructors
         public LevelUnlockerRadioList() : base()
@@ -70,28 +75,28 @@ namespace RadioGroups
         /// <returns>New level.</returns>
         public int Open(Elevator storage, LevelPresent levelData)
         {
-            GridPos gridPos = storage.GetPos();
+            float3 float3 = storage.GetPos();
 
             if (SelectedChoice > -1)
             {
                 ((LevelUnlocker)contentContainer[SelectedChoice]).Deselect();
                 _selID = -1;
             }
-            int level = gridPos.y;
+            int level = float3.y;
             bool unlocked = true;
             // check up
             for (int i = level - 1; i > -1; i--)
             {
-                gridPos.y = i;
-                CheckLevel(gridPos, ref unlocked, levelData);
+                float3.y = i;
+                CheckLevel(float3, ref unlocked, levelData);
             }
 
             // check down
             unlocked = true;
             for (int i = level + 1; i < 5; i++)
             {
-                gridPos.y = i;
-                CheckLevel(gridPos, ref unlocked, levelData);
+                float3.y = i;
+                CheckLevel(float3, ref unlocked, levelData);
             }
 
             ((RadioLevelButtonData)itemsSource[level]).active = true;
@@ -105,26 +110,26 @@ namespace RadioGroups
         /// Checks level supplyied by for loop.
         /// </summary>
         /// <param name="i">level number</param>
-        /// <param name="gridPos">elevator position</param>
+        /// <param name="float3">elevator position</param>
         /// <param name="unlocked">Is it contineous?</param>
-        void CheckLevel(GridPos gridPos, ref bool unlocked, LevelPresent levelData)
+        void CheckLevel(float3 float3, ref bool unlocked, LevelPresent levelData)
         {
-            ((RadioLevelButtonData)itemsSource[gridPos.y]).active = false;
+            ((RadioLevelButtonData)itemsSource[float3.y]).active = false;
             if (unlocked)
             {
-                if (MyGrid.GetGridItem(gridPos) is Elevator)
-                    SetStates(gridPos.y, LevelState.Unlocked);
-                else if (MyGrid.GetGridItem(gridPos) is Road)
+                if (MyGrid.GetGridItem(float3) is Elevator)
+                    SetStates(float3.y, LevelState.Unlocked);
+                else if (MyGrid.GetGridItem(float3) is Road)
                 {
                     unlocked = false;
-                    if (MyRes.CanAfford(levelData.costs[gridPos.y]))
-                        SetStates(gridPos.y, LevelState.CanUnlock);
+                    if (MyRes.CanAfford(levelData.costs[float3.y]))
+                        SetStates(float3.y, LevelState.CanUnlock);
                     else
-                        SetStates(gridPos.y, LevelState.Available);
+                        SetStates(float3.y, LevelState.Available);
                 }
             }
             else
-                SetStates(gridPos.y, LevelState.Unavailable);
+                SetStates(float3.y, LevelState.Unavailable);
         }
 
         /// <summary>
@@ -143,5 +148,6 @@ namespace RadioGroups
             }
             return false;
         }
+        #endif
     }
 }

@@ -70,7 +70,7 @@ public partial class ObjectiveGridEditor : QuestCompositorList<Objective>
                         button = new Button() { text = "set positions" };
                         el.Add(button);
 
-                        GridPosList list = new GridPosList();
+                        float3List list = new float3List();
                         button.clicked += () => ButtonClick(i, list);
                         list.Bind(item, (x) => RefreshItem(i));
                         break;

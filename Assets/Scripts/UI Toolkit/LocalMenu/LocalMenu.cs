@@ -17,7 +17,7 @@ namespace LocalMenuUtility
         protected VisualElement menu;
         protected Label header;
         protected Label secondHeader;
-        protected DoubleResList costList;
+        //protected DoubleResList costList;
         protected Label description;
 
         public bool isOpen;
@@ -31,8 +31,8 @@ namespace LocalMenuUtility
             menu.style.display = DisplayStyle.None;
             header = menu.ElementAt(0) as Label;
             secondHeader = menu.ElementAt(1) as Label;
-            costList = menu.ElementAt(2) as DoubleResList;
-            description = menu.ElementAt(3) as Label;
+            //costList = menu.ElementAt(2) as DoubleResList;
+            description = menu.ElementAt(2) as Label;
         }
 
 
@@ -54,8 +54,8 @@ namespace LocalMenuUtility
                         if (node.CurrentTime < 0)
                         {
                             secondHeader.text = $"({0}/{node.researchTime})";
-                            costList.style.display = DisplayStyle.Flex;
-                            costList.Open(node.reseachCost);
+                            /* costList.style.display = DisplayStyle.Flex;
+                            costList.Open(node.reseachCost); */
                         }
                         else
                         {
@@ -71,7 +71,7 @@ namespace LocalMenuUtility
 
                     if (wrapper.unlocked)
                     {
-                        costList.Open(wrapper.cost);
+                        //costList.Open(wrapper.cost);
                     }
                     else
                     {
@@ -134,7 +134,7 @@ namespace LocalMenuUtility
         public void Close()
         {
             activeObject = null;
-            costList.ClearBindings();
+            //costList.ClearBindings();
             isOpen = false;
             menu.RegisterCallbackOnce<TransitionEndEvent>(
                 (q) =>

@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿using Assets.Scripts.Saving___Loading;
+using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -59,7 +60,7 @@ namespace Tests
             LoadGameMenu menu = GameObject.FindAnyObjectByType<LoadGameMenu>();
             await menu.Continue();
 
-            Debug.Log(GameObject.FindAnyObjectByType<Rock>());
+            //Debug.Log(GameObject.FindAnyObjectByType<Rock>());
             Debug.Log("loaded");
 
             ClickOnLoadingScreen();
@@ -68,10 +69,10 @@ namespace Tests
         public async Awaitable CreatePredefinedWorld()
         {
             await LoadMainMenu();
-            LoadingScreen loadingScreen = GameObject.FindAnyObjectByType<LoadingScreen>();
+            LoadingScreenNew loadingScreen = GameObject.FindAnyObjectByType<LoadingScreenNew>();
             await loadingScreen.StartNewGame("_test_predefined");
 
-            Debug.Log(GameObject.FindAnyObjectByType<Rock>());
+            //Debug.Log(GameObject.FindAnyObjectByType<Rock>());
             Debug.Log("loaded");
 
             ClickOnLoadingScreen();
@@ -80,10 +81,10 @@ namespace Tests
         public async Awaitable CreateRandomWorld(string name, string seed)
         {
             await LoadMainMenu();
-            LoadingScreen loadingScreen = GameObject.FindAnyObjectByType<LoadingScreen>();
+            LoadingScreenNew loadingScreen = GameObject.FindAnyObjectByType<LoadingScreenNew>();
             await loadingScreen.StartNewGame(name, seed);
 
-            Debug.Log(GameObject.FindAnyObjectByType<Rock>());
+            //Debug.Log(GameObject.FindAnyObjectByType<Rock>());
             Debug.Log("loaded");
 
             ClickOnLoadingScreen();

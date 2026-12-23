@@ -206,7 +206,7 @@ namespace ResearchUI
             if (stat == null)
                 return description;
             string statDescription = "";
-            string[] strings = Enum.GetNames(typeof(BuildingCategType));
+            string[] strings = {"Empty, fill me!"};// Enum.GetNames(typeof(BuildingCategType));
             foreach (var pair in stat.pairs)
             {
                 statDescription += "\n";

@@ -25,8 +25,8 @@ public class ProductionRecipeHolder : InitializableHolder<ProductionRecipeCatego
         {
             foreach (var obj in category.Objects)
             {
-                obj.resourceCost?.Init();
-                obj.resourceYield?.Init();
+                /* obj.resourceCost?.Init();
+                obj.resourceYield?.Init(); */
             }
         }
     }

@@ -88,7 +88,7 @@ public class SaveController : MonoBehaviour, IAfterLoad
         saveUIAction += ((IGridMenu)UIRefs.LoadMenu).UpdateButtonState;
         saveUIAction += () => ((IGridMenu)UIRefs.SaveDialog).CloseWindow();
 
-        worldName = MyGrid.worldName;
+        worldName = SceneRefs.World.worldName;
     }
 
     void OnApplicationQuit()
@@ -158,7 +158,7 @@ public class SaveController : MonoBehaviour, IAfterLoad
             Directory.CreateDirectory($"{Application.persistentDataPath}/saves");
 
         if (!autoSave &&
-            Directory.GetDirectories($"{Application.persistentDataPath}/saves/{MyGrid.worldName}")
+            Directory.GetDirectories($"{Application.persistentDataPath}/saves/{SceneRefs.World.worldName}")
             .Select(q => GetSaveName(q)).Contains(saveName))
         {
             ConfirmWindow.window.Open(
@@ -194,7 +194,7 @@ public class SaveController : MonoBehaviour, IAfterLoad
         JsonSerializer jsonSerializer = PrepSerializer();
         try
         {
-            WriteSave(
+            /* WriteSave(
                 $"{tmpPath}/Grid.json",
                 jsonSerializer,
                 new BuildsAndChunksSave(SaveBuildings(), SaveChunks(), SaveVeins()));
@@ -213,7 +213,7 @@ public class SaveController : MonoBehaviour, IAfterLoad
             WriteSave(
                $"{tmpPath}/Game State.json",
                jsonSerializer,
-               SaveGameState(autoSave));
+               SaveGameState(autoSave)); */
 
             WriteSave(
                $"{tmpPath}/Research.json",
@@ -282,7 +282,7 @@ public class SaveController : MonoBehaviour, IAfterLoad
 
 
     #region Save Parts
-    BuildingSave[] SaveBuildings()
+    /* BuildingSave[] SaveBuildings()
     {
         BuildingSave[] bSaves = new BuildingSave[MyGrid.Buildings.Count];
         for (int i = 0; i < bSaves.Length; i++)
@@ -317,7 +317,7 @@ public class SaveController : MonoBehaviour, IAfterLoad
         SceneRefs.Tick.Save(gameState);
         gameState.autoSave = autoSave;
         return gameState;
-    }
+    } */
 
     void WriteSave(string path, JsonSerializer jsonSerializer, object data)
     {

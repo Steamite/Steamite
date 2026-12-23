@@ -30,7 +30,7 @@ public class SplashScreen : MonoBehaviour
         await SceneManager.LoadSceneAsync("Loading Screen");
 
         await ResFluidTypes.Init();
-        LoadingScreen screen = GameObject.Find("Loading Screen").GetComponent<LoadingScreen>();
+        LoadingScreenNew screen = GameObject.Find("Loading Screen New").GetComponent<LoadingScreenNew>();
 
 #if UNITY_EDITOR || DEV
         switch (loadAction)
@@ -39,7 +39,7 @@ public class SplashScreen : MonoBehaviour
                 await screen.StartNewGame("test - TopGun");
                 break;
             case LoadActions.NewGameGen:
-                await GameObject.Find("Loading Screen New").GetComponent<LoadingScreenNew>().StartNewGame("test - TopGun", SEED);
+                await screen.StartNewGame("test - TopGun", SEED);
                 break;
             case LoadActions.MainMenu:
                 await screen.OpenMainMenu(true);

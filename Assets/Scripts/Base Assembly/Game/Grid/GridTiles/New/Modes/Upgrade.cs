@@ -1,28 +1,17 @@
-﻿using UnityEngine;
+﻿using Grid.New;
+using Unity.Collections;
+using Unity.Mathematics;
+using UnityEngine;
 
-public class UpgradeNew : GridTilesMode
+public class UpgradeNew : GridTilesModeNew
 {
-    public override void EnterObject(ClickableObject enterObject)
+    protected override bool CheckObstructions(int2 tilefloat3ition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
-        Building building = enterObject as Building;
-        if (building == null)
-            return;
-
-        if (building.CanUpgrade())
-            building.Highlight(Color.darkGreen);
-        else
-            building.Highlight(Color.red);
-    }
-    public override void ExitObject(ClickableObject exitObject)
-    {
-        Building building = exitObject as Building;
-        if (building == null)
-            building.Highlight(default);// return;
+        throw new System.NotImplementedException();
     }
 
     public override void DownObject()
-    {
-        Building building = gridTiles.ActiveObject as Building;
-        building.StartUpgrade();
+    {        
+        throw new System.NotImplementedException();
     }
 }

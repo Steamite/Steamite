@@ -10,6 +10,7 @@ namespace InfoWindowElements
     [UxmlElement]
     public partial class StorageInfo : InfoWindowControl
     {
+        #if false
         /// <summary>Stores references for one resource type in view.</summary>
         struct StorageElem
         {
@@ -211,5 +212,11 @@ namespace InfoWindowElements
         }
         #endregion
 
+    #else
+        public StorageInfo()
+        {
+            
+        }
+    #endif
     }
 }

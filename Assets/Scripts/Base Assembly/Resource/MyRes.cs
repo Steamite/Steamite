@@ -38,19 +38,19 @@ public static class MyRes
             resDataSource.InitializeResources();
             globalStorageSpace = 0;
 
-            foreach (IStorage _s in SceneRefs.JobQueue.Storages)
+           /*  foreach (IStorage _s in SceneRefs.JobQueue.Storages)
             {
                 globalStorageSpace += _s.LocalResources.capacity - _s.LocalResources.Sum();
-            }
+            } */
             // TODO change resource system
             /*foreach (Chunk chunk in GridWorld.worldInstance.chunks)
             {
                 UpdateResource(chunk.LocalRes, true);
             }*/
-            foreach (Human human in SceneRefs.Humans.GetHumans())
+            /* foreach (Human human in SceneRefs.Humans.GetHumans())
             {
                 UpdateResource(human.Inventory, true);
-            }
+            } */
             /*foreach (BuildingDataNew building in GridWorld.worldInstance.Buildings)
             {
                 if (!building.IsConstructing)
@@ -164,183 +164,8 @@ public static class MyRes
     }
     #endregion
 
-    #region Job finding
-    /// <summary>
-    /// Finds the closest stockpite with needed resources, if found some, orders to move to it.
-    /// </summary>
-    /// <param name="human">human to assign</param>
-    /// <param name="building">building to assign to, and take diff</param>
-    /// <param name="j">job to cancel if all requested resource have been requested</param>
-    public static bool FindResources(Human human, Building building)
-    {
-        JobQueue jQ = SceneRefs.JobQueue;
-        Resource diff = building.GetDiff(human.Inventory);
-        List<StorageObject> stores = MyGrid.chunks.Union(jQ.pickupNeeded.Union(jQ.Storages.Cast<Building>())).ToList();
-        if (stores.Count > 0)
-        {
-            List<ClickableObject> filtered = ResCmp(diff, stores, true, human.Inventory.capacity - human.Inventory.Sum());
-            if (filtered.Count > 0)
-            {
-                JobData job = PathFinder.FindPath(filtered, human);
-                if (job.interest && PathFinder.FindPath(new() { building }, human).interest != null)
-                {
-                    human.destination = building;
-                    job.job = JobState.Pickup;
-                    StorageObject sResource = job.interest as StorageObject;
-                    CapacityResource resource = new(human.Inventory.capacity - human.Inventory.Sum());
-                    Resource future = sResource.LocalRes.Future(true);
-
-                    MoveRes(resource, future, diff, -1);
-                    sResource.RequestRes(resource, human, StorageRequestType.Take);
-                    human.destination.RequestRes(new(resource), human, StorageRequestType.Store);
-                    human.SetJob(job);
-                    human.lookingForAJob = false;
-                    if (diff.Sum() == 0)
-                    {
-                        //diff = diff;
-                        //human.transform.parent.parent.GetComponent<JobQueue>().CancelJob(j, human.jData.interest);
-                    }
-                    return true;
-                }
-                human.SetJob(job, false);
-            }
-        }
-        return false;
-    }
-
-    /// <summary>
-    /// find only where to store, not how to get there
-    /// </summary>
-    /// <param name="r"></param>
-    /// <param name="h"></param>
-    public static void FindStorage(Resource r, Human h)
-    {
-        List<IStorage> storages = FilterStorages(r, h, true);
-        List<ClickableObject> objects = storages.Select(
-            q => ((MonoBehaviour)q).GetComponent<ClickableObject>()).ToList();
-        h.destination = PathFinder.FindPath(objects, h).interest?.GetComponent<Building>();
-    }
-
-    /// <summary>
-    /// Creates job data for storing the Human Inventory. Call from <see cref="Human.StartStore"/>.
-    /// </summary>
-    /// <param name="h"></param>
-    public static JobData FindStorage(Human h)
-    {
-        if (h.Inventory.Sum() > 0)
-        {
-            List<IStorage> storages = FilterStorages(h.Inventory, h, true);
-            JobData job = PathFinder.FindPath(storages.Cast<ClickableObject>().ToList(), h);
-
-            if (job.interest)
-            {
-                job.job = JobState.Supply;
-                job.interest.GetComponent<StorageObject>().RequestRes(h.Inventory, h, StorageRequestType.Store);
-                return job;
-            }
-            SceneRefs.ObjectFactory.CreateChunk(h.GetPos(), h.Inventory, false);
-        }
-        return default;
-        //h.SetJob(JobState.Free);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="r"></param>
-    /// <param name="h"></param>
-    /// <param name="perfect"></param>
-    /// <returns></returns>
-    static List<IStorage> FilterStorages(Resource r, Human h, bool perfect, bool onlyFirst = false)
-    {
-        List<IStorage> storages = SceneRefs.JobQueue.Storages;
-        int wantToStore = r.Sum();
-        for (int i = storages.Count - 1; i >= 0; i--)
-        {
-            int spaceToStore = storages[i].LocalResources.capacity - storages[i].LocalResources.Future().Sum();
-            if (spaceToStore <= 0)
-            {
-                storages.RemoveAt(i);
-                continue;
-            }
-            for (int j = 0; j < r.types.Count; j++)
-            {
-                int x = storages[i].LocalResources.types.IndexOf(r.types[j]);
-                if (x > -1)
-                {
-                    if (storages[i].CanStore[x] == true)
-                    {
-                        if (perfect)
-                        {
-                            if (wantToStore <= spaceToStore)
-                                continue;
-                        }
-                        else
-                        {
-                            continue;
-                        }
-                    }
-                }
-
-                storages.RemoveAt(i);
-                break;
-            }
-        }
-        if (storages.Count == 0 && perfect)
-        {
-            return FilterStorages(r, h, false);
-        }
-        return storages;
-    }
-    #endregion
-
     #region Comparing
-    /// <summary>
-    /// Filters storages, first with those that have all that's needed, if none found try atleast part of the diff
-    /// </summary>
-    /// <param name="diff">resource to find</param>
-    /// <param name="stores">list of storages to go filter</param>
-    /// <param name="perfect">true = has all the resources</param>
-    /// <returns></returns>
-    static List<ClickableObject> ResCmp(Resource diff, List<StorageObject> stores, bool perfect, int resCap)
-    {
-        List<ClickableObject> storages = new();
-        for (int i = 0; i < stores.Count; i++)
-        {
-            Resource future = stores[i].LocalRes.Future(true);
-            for (int j = 0; j < diff.types.Count; j++)
-            {
-                int index = future.types.IndexOf(diff.types[j]);
-                if (index > -1)
-                {
-                    if (perfect)
-                    {
-                        if (future.ammounts[index] >= diff.ammounts[j] || future.ammounts[index] >= resCap)
-                        {
-                            if (j == diff.types.Count - 1)
-                            {
-                                storages.Add(stores[i]);
-                            }
-                            continue;
-                        }
-                    }
-                    else
-                    {
-                        if (future.ammounts[index] > 0)
-                            storages.Add(stores[i]);
-                    }
-                }
-                break;
-            }
-        }
-        if (storages.Count > 0)
-            return storages;
-        else if (perfect)
-            return ResCmp(diff, stores, false, resCap);
-        else
-            return new();
-    }
-
+    
     /// <summary>
     /// Compares against global resources.
     /// </summary>
@@ -357,7 +182,7 @@ public static class MyRes
     /// Removes one unit of <see cref="ResourceType.Food"/> from a random storage.
     /// </summary>
     /// <param name="human">Human that is effected by result.</param>
-    public static void EatFood(Human human)
+    /* public static void EatFood(Human human)
     {
         ResourceType food = ResFluidTypes.GetResByName("Meat");
         IStorage store = SceneRefs.JobQueue.Storages.FirstOrDefault(q => q.LocalResources.ammounts[q.LocalResources.Future(true).types.IndexOf(food)] > 0);
@@ -371,7 +196,7 @@ public static class MyRes
         {
             human.ModifyEfficiencyState(ModType.Food, false);
         }
-    }
+    } */
 
     /// <summary>
     /// Passive production or trade, just resources that come from the outside and "Magicly spawn".<br/>
@@ -380,7 +205,8 @@ public static class MyRes
     /// <param name="resource">Resources to add.</param>
     public static void DeliverToElevator(Resource resource)
     {
-        IStorage store = MyGrid.GetLevelElevator(0);
+        throw new NotImplementedException();
+        /* IStorage store = MyGrid.GetLevelElevator(0);
         if (store != null)
         {
             UpdateResource(resource, true);
@@ -389,7 +215,7 @@ public static class MyRes
         else
         {
             Debug.LogError("find a way to store over capacity.");
-        }
+        } */
     }
 
     /// <summary>
@@ -398,7 +224,7 @@ public static class MyRes
     /// <param name="cost">Cost to pay.</param>
     static void RemoveFromStorageGlobal(Resource cost)
     {
-        UpdateResource(cost, false);
+        /* UpdateResource(cost, false);
         Resource toRemove = new(cost);
         List<IStorage> storages = SceneRefs.JobQueue.Storages;
         for (int i = 0; i < storages.Count; i++)
@@ -406,7 +232,7 @@ public static class MyRes
             storages[i].LocalResources.TakeResource(toRemove);
             if (toRemove.types.Count == 0)
                 break;
-        }
+        } */
     }
 
     /// <summary>
@@ -443,11 +269,6 @@ public static class MyRes
             moneyCost = -moneyCost;
         }
         ManageMoneyGlobal(-moneyCost);
-    }
-
-    public static bool CanStore(Resource resource, Human h)
-    {
-        return FilterStorages(resource, h, false, true).Count > 0;
     }
     #endregion
 }

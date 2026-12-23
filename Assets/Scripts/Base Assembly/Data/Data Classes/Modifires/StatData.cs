@@ -93,12 +93,12 @@ namespace BuildingStats
             }*/
         }
 
-        void HandleCases(Building building, StatValue statValue)
+        void HandleCases(object building, StatValue statValue)
         {
 
             switch (statValue.mod)
             {
-                case StatModifiers.Cost:
+                /* case StatModifiers.Cost:
                     if (building.id == -1)
                     {
                         DoMod(
@@ -142,11 +142,11 @@ namespace BuildingStats
                         statValue,
                         nameof(building.LocalRes),
                         building);
-                    break;
+                    break; */
             }
             //Debug.Log(pair.mask);
         }
-
+/* 
         void DoModWithUpdate(IModifiable obj, StatValue statValue, string propName, Building building)
         {
             obj.AddMod(statValue);
@@ -158,7 +158,7 @@ namespace BuildingStats
             obj.AddMod(statValue);
             InfoWindowAdapter.Window.buildingCostChange?.Invoke(building);
         }
-
+ */
         public void AddEffect()
         {
             ApplyStat(true);

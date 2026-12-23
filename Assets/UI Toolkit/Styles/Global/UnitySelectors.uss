@@ -233,11 +233,11 @@ ________________ {
     border-bottom-color: var(--border);
 }
 
-DoubleResList TemplateContainer {
+/* DoubleResList TemplateContainer {
     min-width: 90%;
     max-width: 90%;
     align-self: center;
-}
+} */
 
 .unity-base-text-field {
     margin-top: 0;

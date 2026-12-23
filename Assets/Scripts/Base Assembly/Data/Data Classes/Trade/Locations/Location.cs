@@ -2,6 +2,7 @@
 
 using Newtonsoft.Json;
 using System;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace TradeData.Locations
@@ -15,7 +16,7 @@ namespace TradeData.Locations
         [JsonProperty]
         string name;
         /// <summary>Location world position.</summary>
-        public GridPos pos;
+        public float2 pos;
 
         [JsonIgnore] public string Name { get => name; set => name = value; }
     }

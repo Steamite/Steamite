@@ -76,7 +76,7 @@ public class CapacityResource : Resource
         capacity.RecalculateMod();
     }
 
-    public void ChangeFluidStorage(List<ResourceType> _types, IFluidWork work)
+    /* public void ChangeFluidStorage(List<ResourceType> _types, IFluidWork work)
     {
         if (Sum() > 0)
         {
@@ -106,5 +106,5 @@ public class CapacityResource : Resource
         }
         types = tempTypes;
         ammounts = tempAmmounts;
-    }
+    } */
 }

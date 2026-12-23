@@ -9,6 +9,8 @@ using UnityEngine;
 [Serializable]
 public class FluidNetwork
 {
+#if false
+
     #region Variables
     /// <summary>All connected pipes in the network.</summary>
     public List<Pipe> pipes = new();
@@ -124,4 +126,6 @@ public class FluidNetwork
         return false;
     }
     #endregion
+#endif
+
 }

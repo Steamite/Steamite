@@ -1,35 +1,19 @@
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class CameraSceneMovement : MonoBehaviour
-{
-    //[SerializeField] PhysicsRaycaster raycaster;
+{    public AudioListener Listener { get; set; }
 
-    public AudioListener Listener { get; set; }
-
-    public void MoveToPosition(GridPos pos, bool setCursor = false)
+    public void MoveToPosition(float3 pos, bool setCursor = false)
     {
-        transform.position = pos.ToVec();
+        transform.position = pos;
         if (setCursor)
             SetCursor(pos);
     }
-    public void SetCursor(GridPos pos)
+    public void SetCursor(float3 pos)
     {
-        Vector3 vector = Camera.main.WorldToScreenPoint(pos.ToVec());
+        Vector3 vector = Camera.main.WorldToScreenPoint(pos);
         Mouse.current.WarpCursorPosition(vector);
-    }
-    /*public void SetRaycastMask(LayerMask mask)
-    {
-        raycaster.eventMask = mask;
-    }*/
-
-    public void Toggle(bool enable)
-    {
-        //raycaster.enabled = enable;
-    }
-
-    public void MoveToLevel(int currentLevel)
-    {
-        transform.position = new(transform.position.x, 1 + currentLevel * ClickableObjectFactory.LEVEL_HEIGHT, transform.position.z);
     }
 }

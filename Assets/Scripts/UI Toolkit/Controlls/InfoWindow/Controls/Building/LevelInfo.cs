@@ -24,6 +24,7 @@ namespace InfoWindowElements
     [UxmlElement]
     public partial class LevelInfo : InfoWindowControl
     {
+        #if false
         /// <summary>Data for unlocking and displaying info about each of the levels.</summary>
         public LevelPresent LevelData { get; private set; }
         /// <summary>Active level in the <see cref="levelGroup"/>.</summary>
@@ -242,7 +243,7 @@ namespace InfoWindowElements
                         ConfirmWindow.window.Open(
                             () =>
                             {
-                                GridPos pos = selectedElevator.GetPos();
+                                float3 pos = selectedElevator.GetPos();
                                 MyRes.PayCostGlobal(LevelData.costs[SelectedLevel]);
                                 SceneRefs.ObjectFactory.CreateElevator(
                                     new(pos.x, SelectedLevel, pos.z),
@@ -259,7 +260,7 @@ namespace InfoWindowElements
                         ConfirmWindow.window.Open(
                             () =>
                             {
-                                GridPos pos = selectedElevator.GetPos();
+                                float3 pos = selectedElevator.GetPos();
                                 MyRes.PayCostGlobal(LevelData.costs[SelectedLevel]);
                                 SceneRefs.ObjectFactory.CreateElevator(new(pos.x, SelectedLevel, pos.z));
                                 world.UnlockLevel(selectedElevator, SelectedLevel);
@@ -281,5 +282,11 @@ namespace InfoWindowElements
                     throw new NotImplementedException();
             }
         }
+        #else
+        public LevelInfo()
+        {
+            
+        }
+        #endif
     }
 }

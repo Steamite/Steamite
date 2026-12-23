@@ -81,9 +81,9 @@ public class StatRegister : DataGridWindow<BuildingStatCateg, Stat>
                         VisualElement element = new();
                         element.style.flexDirection = FlexDirection.Row;
 
-                        MaskField field = new MaskField(Enum.GetNames(typeof(BuildingCategType)).ToList(), 0);
+                        /* MaskField field = new MaskField(Enum.GetNames(typeof(BuildingCategType)).ToList(), 0);
                         field.style.width = 350;
-                        element.Add(field);
+                        element.Add(field); */
 
                         element.Add(new StatRow());
                         return element;

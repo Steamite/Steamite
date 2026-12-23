@@ -30,25 +30,25 @@ public class DigReal : GridTilesModeNew
         }
     }
 
-    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
+    protected override bool CheckObstructions(int2 tilefloat3ition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
         TileType tileType = tile.TType;
 
         if (tileType == TileType.Wall)
         {
             var world = SceneRefs.World;
-            int worldIndex = world.GetWorldIndex(tileGridPosition);
+            int worldIndex = world.GetWorldIndex(tilefloat3ition);
 
             if (drag)
             {
-                controller.SetGridHoverColor(tileGridPosition, removing ? RemoveColor : toBeDugColor, tileType, tileLocalIndex, 0.0001f);
+                controller.SetGridHoverColor(tilefloat3ition, removing ? RemoveColor : toBeDugColor, tileType, tileLocalIndex, 0.0001f);
             }
             else
             {
                 if (SceneRefs.World.currentOverlay.markedTilesGrid.GetBits(worldIndex) == 1)
-                    controller.SetGridHoverColor(tileGridPosition, RemoveColor, tileType, tileLocalIndex, 0.0001f);
+                    controller.SetGridHoverColor(tilefloat3ition, RemoveColor, tileType, tileLocalIndex, 0.0001f);
                 else
-                    controller.SetGridHoverColor(tileGridPosition, toBeDugColor, tileType, tileLocalIndex, 0.0001f);
+                    controller.SetGridHoverColor(tilefloat3ition, toBeDugColor, tileType, tileLocalIndex, 0.0001f);
             }
         }
         else

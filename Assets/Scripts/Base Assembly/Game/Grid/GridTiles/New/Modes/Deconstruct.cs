@@ -4,12 +4,12 @@ using Unity.Mathematics;
 using UnityEngine;
 public class DeconstructNew : GridTilesModeNew
 {
-    protected override bool CheckObstructions(int2 tileGridPosition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
+    protected override bool CheckObstructions(int2 tilefloat3ition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
         TileType tileType = (TileType)tile.Type;
         if (tileType >= TileType.Building)
         {
-            controller.SetBuildingHighligh(tileGridPosition, true, tile.Amount, hoverColor);
+            controller.SetBuildingHighligh(tilefloat3ition, true, tile.Amount, hoverColor);
             return true;
         }
         return false;

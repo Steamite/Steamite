@@ -11,7 +11,7 @@ public partial class OrderInterface : Tab, IUIElement
     readonly Label rewardLabel;
     readonly Label penaltyLabel;
 
-    readonly DoubleResList cost;
+    //readonly DoubleResList cost;
     readonly Button button;
 
 
@@ -43,9 +43,7 @@ public partial class OrderInterface : Tab, IUIElement
         element.Add(penaltyLabel = new("- ### Trust"));
         element.AddToClassList("order-row-between");
         container.Add(element);
-
-        container.Add(cost = new());
-        cost.AddToClassList("order-cost");
+/* s */
 
         container.Add(button = new() { name = "Button" });
         button.AddToClassList("order-button");
@@ -87,8 +85,8 @@ public partial class OrderInterface : Tab, IUIElement
                 rewardLabel.text = $"{order.rewards[0]}";
                 penaltyLabel.text = $"{order.penalties[0]}";
 
-                cost.Open(order);
                 // TODO
+                //cost.Open(order);
                 /*if (MyRes.CanAfford(
                     (order.objectives[0] as ResourceObjective).resource))
                 {

@@ -45,10 +45,10 @@ public partial class OrderSelectionList : VisualElement, IUIElement
         card.Add(label = new Label($"{order.orderDifficulty}"));
         label.AddToClassList("order-card-header");
 
-        DoubleResList list;
+        /* DoubleResList list;
         card.Add(list = new DoubleResList(true, ""));
         list.Q<VisualElement>("unity-content-container").style.justifyContent = Justify.FlexStart;
-        list.Open(order);
+        list.Open(order); */
         Button button;
         card.Add(button = new Button(() => SelectOrder(i)) { text = "Select" });
         return card;
