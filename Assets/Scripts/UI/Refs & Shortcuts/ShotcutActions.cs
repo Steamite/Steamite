@@ -1,4 +1,5 @@
-﻿using ModesNew;
+﻿using System;
+using ModesNew;
 using UnityEngine.InputSystem;
 
 namespace Assets.Scripts.UI.Refs___Shortcuts
@@ -74,10 +75,15 @@ namespace Assets.Scripts.UI.Refs___Shortcuts
             UIRefs.ResearchWindow.ToggleWindow();
         }
 
+        public static void Human_performed(InputAction.CallbackContext context)
+        {
+            UIRefs.HumanWindow.ToggleWindow();
+        }
 
         public static void Menu_performed(InputAction.CallbackContext obj)
         {
             UIRefs.PauseMenu.Toggle();
         }
+
     }
 }

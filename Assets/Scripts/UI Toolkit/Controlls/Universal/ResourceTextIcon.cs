@@ -1,4 +1,5 @@
-﻿using InfoWindowElements;
+﻿using System;
+using InfoWindowElements;
 using Outposts;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,7 +11,8 @@ public partial class ResourceListElem : VisualElement
 
     public const int ICON_SIZE = 50;
     [UxmlAttribute] public float scale = 1;
-    ResourceType resType;
+
+    
 
     public ResourceListElem()
     {
@@ -37,7 +39,7 @@ public partial class ResourceListElem : VisualElement
 
         value.style.fontSize = 40 * scale;
 
-        icon.style.backgroundImage = ResFluidTypes.None.image;
+        icon.style.backgroundImage = ResFluidTypes.None?.image;
         icon.style.marginLeft = 10 * scale;
         icon.style.minWidth = ICON_SIZE * scale;
         icon.style.minHeight = ICON_SIZE * scale;
@@ -50,7 +52,6 @@ public partial class ResourceListElem : VisualElement
     {
         value.text = newText;
         icon.style.unityBackgroundImageTintColor = type.color;
-        resType = type;
         icon.RegisterLocalMenu(type);
     }
 
@@ -58,7 +59,6 @@ public partial class ResourceListElem : VisualElement
     {
         value.text = resource.ToString();
         icon.style.unityBackgroundImageTintColor = resource.type.color;
-        resType = resource.type;
         icon.RegisterLocalMenu(resource.type);
     }
 

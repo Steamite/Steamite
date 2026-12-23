@@ -4,17 +4,18 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Research))]
-public class ResearchWindow : FullscreenWindow
+public class ResearchWindow : FullscreenWindow, IGameDatacontrollerWindow
 {
     IUIElement UI;
     Research research;
 
-    private void Awake()
-    {
-        research = GetComponent<Research>();
-        AddOnLoad(ref research.OnLoad);
-    }
 
+    public void UIInit(object obj)
+    {
+        research = (Research)obj;
+        SetupReload();
+    }
+    
     protected override void OnUIReload()
     {
         UI = Root.Q<TabView>() as IUIElement;
@@ -23,6 +24,8 @@ public class ResearchWindow : FullscreenWindow
 
     protected override void OnDataLoadLogic()
     {
+        //research.OnLoad();
+
         ResearchData data = research.GetResearchData();
         ((IInitiableUI<ResearchData>)UI).Init(data);
     }

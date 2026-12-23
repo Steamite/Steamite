@@ -78,9 +78,9 @@ public class OrderController
         currentOrder = null;
     }
 
-    public void UpdateTimers()
+    public void UpdateTimers(float change)
     {
-        currentOrder?.DecreaseTimeToFail(this);
+        currentOrder?.DecreaseTimeToFail(this,  change);
     }
 
     public Order GenerateOrder()
@@ -97,57 +97,57 @@ public class OrderController
         ResourceObjective objective = new();
         List<ResourceGen> gen = orderGenConfig.resourceGens.ToList();
 
-        /*
-                for (int i = 0; i < resTypeCount; i++)
-                {
-                    if (gen.Count == 0)
-                        break;
-                    int max = gen.Sum(q => q.typeChance) + 1;
-                    int random = Random.Range(0, max);
-                    ResourceGen selType = null;
-                    foreach (var item in gen)
-                    {
-                        if (random > item.typeChance)
-                            random -= item.typeChance;
-                        else
-                        {
-                            selType = item;
-                            break;
-                        }
-                    }
-                    gen.Remove(selType);
-                    int resAmmount = selType.ammountRange.Random();
-                    objective.resource
-                        .ManageSimple(
-                            selType.type,
-                            resAmmount,
-                            true,
-                            mod);
-                    orderDifficulty += resAmmount / (float)selType.typeChance;
-                }
 
-                Order order = new()
+        for (int i = 0; i < resTypeCount; i++)
+        {
+            if (gen.Count == 0)
+                break;
+            int max = gen.Sum(q => q.typeChance) + 1;
+            int random = Random.Range(0, max);
+            ResourceGen selType = null;
+            foreach (var item in gen)
+            {
+                if (random > item.typeChance)
+                    random -= item.typeChance;
+                else
                 {
-                    orderDifficulty = (OrderDifficulty)Mathf.FloorToInt(orderDifficulty),
-                    TimeToFail = Mathf.RoundToInt(orderGenConfig.timeToFail.Random() * mod * orderDifficulty),
-                    objectives =
-                    {
-                        objective
-                    },
-                    rewards =
-                    {
-                        new TrustReward(
-                            Mathf.RoundToInt(
-                                orderGenConfig.trustGain.Random() * mod * orderDifficulty / 2))
-                    },
-                    penalties =
-                    {
-                        new TrustPenalty(
-                            Mathf.RoundToInt(
-                                orderGenConfig.trustLoss.Random() * mod * orderDifficulty / 2))
-                    }
-                };*/
-        Order order = new();
+                    selType = item;
+                    break;
+                }
+            }
+            gen.Remove(selType);
+            int resAmmount = selType.ammountRange.Random();
+            /* objective.resource.resource.Add(new(){})
+                .ManageSimple(
+                    selType.type,
+                    resAmmount,
+                    true,
+                    mod); */
+            orderDifficulty += resAmmount / (float)selType.typeChance;
+        }
+
+        Order order = new()
+        {
+            orderDifficulty = (OrderDifficulty)Mathf.FloorToInt(orderDifficulty),
+            TimeToFail = Mathf.RoundToInt(orderGenConfig.timeToFail.Random() * mod * orderDifficulty),
+            objectives =
+            {
+                objective
+            },
+            rewards =
+            {
+                new TrustReward(
+                    Mathf.RoundToInt(
+                        orderGenConfig.trustGain.Random() * mod * orderDifficulty / 2))
+            },
+            penalties =
+            {
+                new TrustPenalty(
+                    Mathf.RoundToInt(
+                        orderGenConfig.trustLoss.Random() * mod * orderDifficulty / 2))
+            }
+        };
+        //Order order = new();
         /*
         order.objectives.Add(objective);
         order.rewards.Add(;

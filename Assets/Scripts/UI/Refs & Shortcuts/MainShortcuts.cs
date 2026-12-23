@@ -16,6 +16,7 @@ public class MainShortcuts : MonoBehaviour, IBeforeLoad
     InputAction research;
     InputAction trade;
     InputAction quests;
+    InputAction humans;
 
     [SerializeField] public InputActionAsset inputAsset;
     public static bool handleGrid;
@@ -33,6 +34,7 @@ public class MainShortcuts : MonoBehaviour, IBeforeLoad
         research = bindingMap.FindAction("Research");
         trade = bindingMap.FindAction("Trade");
         quests = bindingMap.FindAction("Quests");
+        humans = bindingMap.FindAction("Humans");
 
         instance = this;
         enabled = false;
@@ -95,6 +97,7 @@ public class MainShortcuts : MonoBehaviour, IBeforeLoad
         research.performed += ShotcutActions.Research_performed;
         trade.performed += ShotcutActions.Trade_performed;
         quests.performed += ShotcutActions.Quests_performed;
+        humans.performed += ShotcutActions.Human_performed;
 
         menu.performed += ShotcutActions.Menu_performed;
     }
@@ -111,6 +114,7 @@ public class MainShortcuts : MonoBehaviour, IBeforeLoad
         research.performed -= ShotcutActions.Research_performed;
         trade.performed -= ShotcutActions.Trade_performed;
         quests.performed -= ShotcutActions.Quests_performed;
+        humans.performed -= ShotcutActions.Human_performed;
 
         menu.performed -= ShotcutActions.Menu_performed;
     }

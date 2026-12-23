@@ -98,20 +98,21 @@ public class QuestController : IGameDataController<QuestControllerSave>, IQuestC
         orderController = new(
                 this,
                 saveData);
-        SceneRefs.Tick.SubscribeToEvent(UpdateTimers, Tick.TimeEventType.Ticks);
+        SceneRefs.Tick.TickSubscribe(UpdateTimers);
+        SceneRefs.Tick.TickSubscribe(orderController.UpdateTimers);
 
 
         IsLoaded = true;
-        GetComponent<PanelRendererRoot>().Renderer.enabled = true;
+        EnableUI();
     }
 
-    public void UpdateTimers()
+    public void UpdateTimers(float change)
     {
         for (int i = activeQuests.Count - 1; i > -1; i--)
         {
-            activeQuests[i].DecreaseTimeToFail(this);
+            activeQuests[i].DecreaseTimeToFail(this, change);
         }
-        orderController.UpdateTimers();
+        //orderController.UpdateTimers(change);
     }
 
     public void AddDummy()

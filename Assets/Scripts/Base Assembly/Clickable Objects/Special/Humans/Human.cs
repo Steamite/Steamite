@@ -274,11 +274,11 @@ public class Human : ClickableObject
 #if UNITY_EDITOR
         transform.GetChild(0).gameObject.SetActive(true);
 #endif
-        SceneRefs.Tick.SubscribeToEvent(DoRepetableAction, Tick.TimeEventType.Ticks);
+        /* SceneRefs.Tick.TickSubscribe(DoRepetableAction);
         SceneRefs.Tick.SubscribeToEvent(Day, Tick.TimeEventType.DayStart);
         ((IModifiable)Inventory.capacity).Init();
         SceneRefs.Tick.SubscribeToEvent(Night, Tick.TimeEventType.Night);
-        nightTime = SceneRefs.Tick.timeInMinutes < 60 * SceneRefs.Tick.dayTime || SceneRefs.Tick.timeInMinutes > 60 * SceneRefs.Tick.nightTime;
+        nightTime = SceneRefs.Tick.timeInMinutes < 60 * SceneRefs.Tick.dayTime || SceneRefs.Tick.timeInMinutes > 60 * SceneRefs.Tick.nightTime; */
     }
 
     /// <summary>

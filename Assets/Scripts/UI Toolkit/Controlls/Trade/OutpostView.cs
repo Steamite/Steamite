@@ -38,7 +38,7 @@ public partial class OutpostView : TradeMapViewBase
         constructionView.Add(progress = new());
         progress.AddToClassList("construction-bar");
         progress.lowValue = 0;
-        int time = Outpost.UpgradeCosts[outpost.level].timeInTicks;
+        float time = Outpost.UpgradeCosts[outpost.level].timeInTicks;
         progress.highValue = time;
         time -= outpost.timeToFinish;
         progress.value = time;

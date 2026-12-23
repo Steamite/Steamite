@@ -89,7 +89,7 @@ public class OutpostSave : LocationSave
     /// If <see cref="exists"/> is false marks start date of production, <br/>
     /// else shows how much time is left until finishing the upgrade.
     /// </summary>
-    public int timeToFinish;
+    public float timeToFinish;
     public bool exists;
     public bool buildInProgress;
     public ResourceSave production;

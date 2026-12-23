@@ -74,11 +74,13 @@ namespace JobFind.Chunks
                 });*/
 
             var storage = ecb.SetBuffer<StorageComponent>(chunk);
+            bool cleanUp = false;
             foreach (var item in storageOld)
             {
                 storage.Add(item);
                 if (item.amountAvailable > 0)
                 {
+                    cleanUp = true;
                     jobOffers.SourceEntities.Add(item.resourceType, chunk);
 
 
@@ -89,7 +91,8 @@ namespace JobFind.Chunks
 
             var entryPoints = ecb.SetBuffer<EntryPoints>(chunk);
             entryPoints.Add(new() { position = globalPos });
-            jobOffers.cleanpJobs.Add(chunk);
+            if(cleanUp)
+                jobOffers.cleanupJobs.Add(chunk);
 
             jobOffers.chunksByPos.Add(globalPos, chunk);
             return chunk;

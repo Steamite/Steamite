@@ -28,10 +28,7 @@ public class TopMenu : InitilizablePanelRenderer, IAfterLoad
         timeDisplay.Init(Root);
     }
 
-    public void AfterLoad()
-    {
-        RegisterLoad();
-    }
+    public void AfterLoad() => SetupReload();
 
     protected override void OnDataLoadLogic()
     {

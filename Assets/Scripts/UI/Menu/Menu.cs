@@ -33,7 +33,7 @@ public class Menu : InitilizablePanelRenderer
     public void AddSaveAction(Action<string> save)
     {
         this.save = save;
-        RegisterLoad();
+        SetupReload();
     }
 
     protected override void OnDataLoadLogic()

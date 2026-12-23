@@ -19,14 +19,7 @@ public partial class MapGenNew : MonoBehaviour
         int2 constructionPos = new(centerPos, centerPos);
 
         List<InputResources> empty = new();
-        List<InputResources> storageInventory = wrappers[2].FillCost(true).ToList();
-        for (int i = 0; i < storageInventory.Count; i++)
-        {
-            var inv = storageInventory[i];
-            inv.stored *= 2;
-
-            storageInventory[i] = inv;
-        }
+        List<InputResources> storageInventory = wrappers[2].FillCost(true, 2).ToList();
 
 
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();

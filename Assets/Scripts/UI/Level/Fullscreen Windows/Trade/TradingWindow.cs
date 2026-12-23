@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Trading))]
-public class TradingWindow : FullscreenWindow
+public class TradingWindow : FullscreenWindow, IGameDatacontrollerWindow
 {
     public VisualElement Map { get; private set; }
 
@@ -11,12 +11,13 @@ public class TradingWindow : FullscreenWindow
 
     Trading trading;
 
-    private void Awake()
-    {
-        trading = GetComponent<Trading>();
-        AddOnLoad(ref trading.OnLoad);
-    }
 
+    public void UIInit(object obj)
+    {
+        trading = (Trading)obj;
+        SetupReload();
+    }
+    
     protected override void OnUIReload()
     {
         Map = Root.Q<VisualElement>("Map");

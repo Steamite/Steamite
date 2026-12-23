@@ -72,7 +72,7 @@ namespace JobFind
         public NativeList<Entity> supplyJobs;
         /*
         public NativeList<Entity> inputSupplyJobs;*/
-        public NativeList<Entity> cleanpJobs;
+        public NativeList<Entity> cleanupJobs;
 
 
         public NativeList<Entity> filledSupplyJobs;
@@ -111,8 +111,8 @@ namespace JobFind
             if (impossibleSupplyJobs.IsCreated)
                 impossibleSupplyJobs.Dispose();
 
-            if (cleanpJobs.IsCreated)
-                cleanpJobs.Dispose();
+            if (cleanupJobs.IsCreated)
+                cleanupJobs.Dispose();
             if (filledCleanupJobs.IsCreated)
                 filledCleanupJobs.Dispose();
             if (impossibleCleanupJobs.IsCreated)

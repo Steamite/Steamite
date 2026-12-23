@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 public partial class ChunkInfo : InfoWindowControl
 {
     Label assigned;
-    Label contains;
+    DoubleResourceInfoNew<StorageComponent> storage;
     //ResourceList contains;
 
     /*public override void Open(object data)
@@ -27,7 +27,7 @@ public partial class ChunkInfo : InfoWindowControl
     public ChunkInfo()
     {
         Add(assigned = new Label("Assigned") { name = "" });
-        Add(contains = new Label("Contains") { name = "" });
+        Add(storage = new(false));
     }
 
 
@@ -36,6 +36,7 @@ public partial class ChunkInfo : InfoWindowControl
     {
         chunkEntity = data.entity;
         base.Select(data);
+        storage.Select(chunkEntity);
     }
 
 
@@ -60,7 +61,9 @@ public partial class ChunkInfo : InfoWindowControl
             textBuilder.AppendLine($"{item}");
         }
         assigned.text = textBuilder.ToString();
-
+        
+        storage.Update();
+/* 
         textBuilder.Clear();
         textBuilder.AppendLine("Stored resources (available): ");
         var resourceComponent = manager.GetBuffer<StorageComponent>(chunkEntity);
@@ -68,6 +71,6 @@ public partial class ChunkInfo : InfoWindowControl
         {
             textBuilder.AppendLine(item.ToString());
         }
-        contains.text = textBuilder.ToString();
+        contains.text = textBuilder.ToString(); */
     }
 }

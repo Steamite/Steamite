@@ -9,7 +9,7 @@ namespace Outposts
 {
     public struct UpgradeCost
     {
-        public int timeInTicks;
+        public float timeInTicks;
         public MoneyResource resource;
 
         public UpgradeCost(float _timeInHours, MoneyResource _resource)
@@ -80,7 +80,7 @@ namespace Outposts
         /// If <see cref="exists"/> is false marks start date of production, <br/>
         /// else shows how much time is left until finishing the upgrade.
         /// </summary>
-        public int timeToFinish;
+        public float timeToFinish;
         public bool exists;
         public bool buildInProgress;
         public Resource production;
@@ -120,7 +120,7 @@ namespace Outposts
                 /*Trade trade = UIRefs.trade;
                 Button button = trade.AddOutpostButton(trade.transform.GetChild(0).GetChild(2), trade.outposts.Count+1);*/
             }
-            SceneRefs.Tick.SubscribeToEvent(ProgressBuilding, Tick.TimeEventType.Ticks);
+            SceneRefs.Tick.TickSubscribe(ProgressBuilding);//, Tick.TimeEventType.Ticks);
         }
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace Outposts
         /// </summary>
         public void FinishUpgrade()
         {
-            SceneRefs.Tick.UnsubscribeToEvent(ProgressBuilding, Tick.TimeEventType.Ticks);
+            SceneRefs.Tick.TickSubscribe(ProgressBuilding);//, Tick.TimeEventType.Ticks);
             exists = true;
             buildInProgress = false;
             if (level == 0)
@@ -157,9 +157,9 @@ namespace Outposts
             return MyRes.CanAfford(UpgradeCosts[level].resource);
         }
 
-        public void ProgressBuilding()
+        public void ProgressBuilding(float diff)
         {
-            timeToFinish--;
+            timeToFinish -= diff;
             if (timeToFinish == 0)
             {
                 FinishUpgrade();

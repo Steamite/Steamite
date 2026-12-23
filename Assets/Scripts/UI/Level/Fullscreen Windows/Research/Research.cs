@@ -38,7 +38,7 @@ public class Research : IGameDataController<ResearchSave>
         SceneRefs.ResearchAdapter.Init(DoResearch);
         InitResearchStats();
 
-        AfterLoad();
+        EnableUI();
     }
 
     /// <summary>

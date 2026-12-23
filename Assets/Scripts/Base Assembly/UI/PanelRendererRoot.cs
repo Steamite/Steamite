@@ -11,13 +11,12 @@ public class PanelRendererRoot : MonoBehaviour
     public PanelRenderer Renderer => GetComponent<PanelRenderer>();
     readonly List<VersionedUIReloadCallback> callbacks = new();
 
-
-
     public void RegisterReload(VersionedUIReloadCallback callback)
     {
         Renderer.RegisterUIReloadCallback(callback);
         callbacks.Add(callback);
     }
+    
     private void OnEnable()
     {
         Renderer.RegisterUIReloadCallback(SaveRoot);

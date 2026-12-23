@@ -16,7 +16,7 @@ public class QuestControllerSave
 
 public class OrderChoiceSave
 {
-    public int timeToFail;
+    public float timeToFail;
     public MoneyNew resources;
     public int gain;
     public int penalty;
@@ -35,7 +35,7 @@ public class QuestSave
     public int objectId;
     public List<int> currentProgress;
     public QuestState state;
-    public int timeToFail;
+    public float timeToFail;
 
     public QuestSave() { }
     public QuestSave(Quest quest)

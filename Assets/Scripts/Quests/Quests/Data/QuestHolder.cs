@@ -21,8 +21,8 @@ public class Quest : DataObject, IUpdatable
     /// <summary>
     /// Use only in editor
     /// </summary>
-    [SerializeField] public int timeToFail;
-    [CreateProperty] public int TimeToFail { get => timeToFail; set => timeToFail = value; }
+    [SerializeField] public float timeToFail;
+    [CreateProperty] public float TimeToFail { get => timeToFail; set => timeToFail = value; }
     [SerializeReference] public List<QuestReward> rewards = new();
     [SerializeReference] public List<QuestPenalty> penalties = new();
     [SerializeReference] public List<Objective> objectives = new();
@@ -89,16 +89,13 @@ public class Quest : DataObject, IUpdatable
 
 
 
-    public void DecreaseTimeToFail(object controller)
+    public void DecreaseTimeToFail(object controller, float change)
     {
-        if (timeToFail > -1)
+        timeToFail -= change;
+        UIUpdate(nameof(TimeToFail));
+        if (timeToFail <= 0)
         {
-            timeToFail--;
-            UIUpdate(nameof(TimeToFail));
-            if (timeToFail == 0)
-            {
-                Complete(false, controller);
-            }
+            Complete(false, controller);
         }
     }
 
@@ -183,7 +180,7 @@ public enum OrderDifficulty
 
 public class Order : Quest
 {
-    public int originalTimeToFail;
+    public float originalTimeToFail;
     public ResourceObjective orderObjective;
     public OrderDifficulty orderDifficulty;
 

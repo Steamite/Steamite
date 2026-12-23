@@ -108,7 +108,7 @@ namespace JobFind
                 filledSupplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
                 impossibleSupplyJobs = new NativeList<Entity>(20, Allocator.Persistent),
 
-                cleanpJobs = new NativeList<Entity>(20, Allocator.Persistent),
+                cleanupJobs = new NativeList<Entity>(20, Allocator.Persistent),
                 filledCleanupJobs = new NativeList<Entity>(20, Allocator.Persistent),
                 impossibleCleanupJobs = new NativeList<Entity>(20, Allocator.Persistent),
 

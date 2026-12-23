@@ -19,18 +19,18 @@ public class TimeDisplay : MonoBehaviour, IToolkitController
         month = root.Q<Label>("Month");
         year = root.Q<Label>("Year");
 
-        SceneRefs.Tick.SubscribeToEvent(UpdateTime, Tick.TimeEventType.Ticks);
+        SceneRefs.Tick.TickSubscribe(UpdateTime);
         SceneRefs.Tick.SubscribeToEvent(UpdateDay, Tick.TimeEventType.Day);
         SceneRefs.Tick.SubscribeToEvent(UpdateYear, Tick.TimeEventType.Year);
 
 
 
-        UpdateTime();
+        UpdateTime(default);
         UpdateDay();
         UpdateYear();
     }
 
-    void UpdateTime()
+    void UpdateTime(float _)
     {
         hour.text = $"{SceneRefs.Tick.timeInMinutes / 60:00}";
         minute.text = $"{SceneRefs.Tick.timeInMinutes % 60:00}";

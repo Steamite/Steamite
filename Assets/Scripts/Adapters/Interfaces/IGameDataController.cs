@@ -1,16 +1,20 @@
 using System;
+using JetBrains.Annotations;
 using UnityEngine;
 
 public abstract class IGameDataController<T> : MonoBehaviour
 {
-    public Action OnLoad;
-
     public abstract Awaitable LoadState(T saveData);
 
-    protected void AfterLoad()
+    protected void EnableUI()
     {
-        OnLoad?.Invoke();
+        GetComponent<IGameDatacontrollerWindow>().UIInit(this);
     }
 
     public abstract T SaveState();
+}
+
+public interface IGameDatacontrollerWindow
+{
+    public void UIInit(object obj);
 }

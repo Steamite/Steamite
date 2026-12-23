@@ -152,7 +152,7 @@ public static class ResFluidTypes
         return names;
     }
     public static List<ResourceType> GetResList()
-        => resources.Skip(2).ToList();
+        => resources.ToList();
 
     public static byte GetResourceIndex(ResourceType resourceType)
         => (byte)resources.IndexOf(resourceType);

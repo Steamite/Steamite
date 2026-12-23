@@ -1,10 +1,11 @@
 ﻿using System;
+using ResourceInterface;
 using Unity.Entities;
 using Unity.Mathematics;
 
 namespace Humans
 {
-    public struct HumanInventory : IComponentData
+    public struct HumanInventory : IComponentData, IResourceElementData
     {
         /// <summary>
         /// 0 - 3
@@ -16,6 +17,10 @@ namespace Humans
         /// can be theoreticaly remove (and use just stored, if there's one storage trip)
         /// </summary>
         public byte ordered;
+
+        public readonly byte Ammount => stored;
+
+        public readonly byte Type => type;
 
         public override string ToString()
         {
@@ -68,6 +73,28 @@ namespace Humans
             currentInterest = Entity.Null;
             destinationInterest = Entity.Null;
             jobType = JobType.Free;
+        }
+
+        public override string ToString()
+        {
+            if(jobType == JobType.Free)
+                return "Free";
+
+            if((jobType & JobType.Pickup) == JobType.Pickup)
+                return $"Getting resources from {currentInterest.Index} for {destinationInterest.Index}";
+            if((jobType & JobType.Supply) == JobType.Supply)
+                return $"Taking resources to {currentInterest.Index}";
+            if((jobType & JobType.Dig) == JobType.Dig)
+                return $"Going to dig at {targetPosition}";
+            if((jobType & JobType.Construct) == JobType.Construct)
+                return $"Constructing {currentInterest.Index}";
+            
+
+            if((jobType & JobType.Fulltime) == JobType.Fulltime)
+                return $"Working at {currentInterest.Index}";
+            
+            throw new NotImplementedException();
+            //return "Free";
         }
     }
 

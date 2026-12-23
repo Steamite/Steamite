@@ -54,21 +54,18 @@ public class Trading : IGameDataController<TradeSave>
         SceneRefs.Stats.GetComponent<ResourceDisplay>().Money = tradeSave.money;
 
         //Moves all convoys each tick.
-        SceneRefs.Tick.SubscribeToEvent(
-            () =>
+        SceneRefs.Tick.TickSubscribe(
+            (float change) =>
             {
                 for (int i = convoys.Count - 1; i >= 0; i--)
-                    convoys[i].Move(CONVOY_SPEED);
-            },
-           Tick.TimeEventType.Ticks);
+                    convoys[i].Move(CONVOY_SPEED * change);
+            });
 
         foreach (var item in Outposts)
         {
             if (item.buildInProgress)
             {
-                SceneRefs.Tick.SubscribeToEvent(
-                    item.ProgressBuilding,
-                    Tick.TimeEventType.Ticks);
+                SceneRefs.Tick.TickSubscribe(item.ProgressBuilding);
             }
             else if (item.exists && item.production.Sum() != 0)
             {
@@ -82,7 +79,7 @@ public class Trading : IGameDataController<TradeSave>
             ColonyLocation.DoProduction,
             Tick.TimeEventType.Week);
 
-        AfterLoad();
+        EnableUI();
     }
     public void Trade(TradeConvoy convoy, Resource sellResource, int buyMoney)
     {

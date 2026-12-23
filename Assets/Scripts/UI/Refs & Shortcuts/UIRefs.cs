@@ -27,6 +27,8 @@ public class UIRefs : MonoBehaviour, IBeforeLoad
     public static Research Research => instance._research;
     public static ResearchWindow ResearchWindow => instance._researchWindow;
     public static FullscreenWindow Quests => instance._quests;
+    public static FullscreenWindow HumanWindow  { get; internal set; }
+
     public static Menu PauseMenu => instance._pauseMenu;
     public static PanelRendererRoot BottomBar => instance._bottomBar;
     public static VisualElement BottomBarRoot => instance._bottomBar.Root;

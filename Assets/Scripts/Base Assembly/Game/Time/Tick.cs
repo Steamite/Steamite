@@ -8,8 +8,6 @@ public class Tick : MonoBehaviour
     /// <summary>Events used for event subscribing.</summary>
     public enum TimeEventType
     {
-        /// <summary>Each tick</summary>
-        Ticks,
         /// <inheritdoc cref="day"/>
         Day,
         /// <inheritdoc cref="dayStart"/>
@@ -45,7 +43,7 @@ public class Tick : MonoBehaviour
 
     #region Actions
     /// <summary>The most subscribed action in the whole project, Triggers each tick.</summary>
-    event Action tickAction;
+    event Action<float> tickAction;
     /// <summary>Subscribable event, triggered when starting Day(00:00).</summary>
     event Action day;
     /// <summary>Subscribable event, triggered when starting Day(06:00).</summary>
@@ -92,9 +90,6 @@ public class Tick : MonoBehaviour
     {
         switch (timeEvent)
         {
-            case TimeEventType.Ticks:
-                tickAction += subscriber;
-                break;
             case TimeEventType.Day:
                 day += subscriber;
                 break;
@@ -128,9 +123,6 @@ public class Tick : MonoBehaviour
     {
         switch (timeEvent)
         {
-            case TimeEventType.Ticks:
-                tickAction -= subscriber;
-                break;
             case TimeEventType.Day:
                 day -= subscriber;
                 break;
@@ -152,6 +144,15 @@ public class Tick : MonoBehaviour
             default:
                 throw new NotImplementedException();
         }
+    }
+
+    public void TickSubscribe(Action<float> subscriber)
+    {
+        tickAction += subscriber;
+    }
+    public void TickUnSubscribe(Action<float> subscriber)
+    {
+        tickAction -= subscriber;
     }
 
     /// <summary>
@@ -205,6 +206,7 @@ public class Tick : MonoBehaviour
 
         timerSpeed = 0;
         GameTime.SetTimeScale(0);
+        GameTime.SetDeltaTime(0);
 
         speedIndex = 0;
         prevSpeedIndex = 1;
@@ -270,8 +272,11 @@ public class Tick : MonoBehaviour
     private void Update()
     {
         timeElapsed += GameTime.DeltaTime;
-        UpdateTime();
-        tickAction?.Invoke();
+        if(GameTime.DeltaTime > 0)
+        {
+            tickAction?.Invoke(GameTime.DeltaTime);
+            UpdateTime();
+        }
     }
 
     private void OnApplicationFocus(bool focus)
@@ -329,10 +334,10 @@ public class Tick : MonoBehaviour
 
     }
 
-    public static string RemainingTime(int time)
+    public static string RemainingTime(float time)
         => $"({RemainingTimeWithoutBrackets(time)})";
 
-    public static string RemainingTimeWithoutBrackets(int time)
+    public static string RemainingTimeWithoutBrackets(float time)
     {
         TimeSpan span = TimeSpan.FromMinutes(time * MinutesPerTick);
         if (span.Days < 1)

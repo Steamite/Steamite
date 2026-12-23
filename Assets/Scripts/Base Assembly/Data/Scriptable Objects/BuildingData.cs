@@ -83,7 +83,7 @@ public class BuildingWrapper : DataObject
     public BuildingWrapper() { }
 
 
-    public ICollection<InputResources> FillCost(bool fillStored = false)
+    public ICollection<InputResources> FillCost(bool fillStored = false, byte mult = 1)
     {
         var resource = cost.resource;
         InputResources[] buildingInventories = new InputResources[resource.Count];
@@ -95,8 +95,8 @@ public class BuildingWrapper : DataObject
             buildingInventories[i] = new()
             {
                 resourceType = ResFluidTypes.GetRuntimeIndex(item.assign),
-                cost = item.amount,
-                stored = fillStored ? item.amount : (byte)0
+                cost = (byte)(item.amount * mult),
+                stored = fillStored ? (byte)(item.amount*mult) : (byte)0
             };
         }
 

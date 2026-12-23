@@ -6,7 +6,11 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class HumanInfo : InfoWindowControl
 {
-    Label label;
+    Label id, job;
+    ResourceListElem resourceListElem;
+    //ResourceInfoNew<HumanInventory> resourceInfoNew;
+
+
     /*Label specialization, efficiency, jobType, jobPosition, jobObject, inventoryLabel;
     ResourceList inventory;*/
     /*public void Open(object data)
@@ -29,6 +33,8 @@ public partial class HumanInfo : InfoWindowControl
     {
         humanEntity = data.entity;
         base.Select(data);
+
+        id.text = humanEntity.Index.ToString();
     }
 
     public override bool Update(bool firstUpdate)
@@ -37,42 +43,28 @@ public partial class HumanInfo : InfoWindowControl
         if (!manager.Exists(humanEntity))
             return false;
 
-        UpdateData(ref manager);
+        var jobComponent = manager.GetComponentData<HumanJobData>(humanEntity);
+        job.text = jobComponent.ToString();
+
+        var resourceComponent = manager.GetComponentData<HumanInventory>(humanEntity);
+        if(resourceComponent.stored == 0)
+            resourceListElem.style.display = DisplayStyle.None;
+        else
+        {
+            resourceListElem.style.display = DisplayStyle.Flex;
+            resourceListElem.SetTextIcon(new (resourceComponent));
+        }
+
 
         return true;
     }
 
-    private void UpdateData(ref EntityManager manager)
-    {
-        StringBuilder textBuilder = new();
-        /*
-                textBuilder.AppendLine("Assigned: ");
-
-
-                foreach (var item in JobOfferManager.instance.getHuman.GetAssignedHumans(chunkEntity))
-                {
-                    textBuilder.AppendLine($"{item}");
-                }
-                assigned.text = textBuilder.ToString();
-
-                textBuilder.Clear();*/
-        textBuilder.AppendLine(humanEntity.Index.ToString());
-        textBuilder.AppendLine("Stored resources (available): ");
-
-        var resourceComponent = manager.GetComponentData<HumanInventory>(humanEntity);
-        textBuilder.Append(resourceComponent);
-        /*
-        foreach (var item in resourceComponent)
-        {
-            textBuilder.AppendLine(item.ToString());
-        }*/
-        label.text = textBuilder.ToString();
-    }
-
     public HumanInfo()
     {
-        Add(label = new());
-        /*VisualElement view = new();
+        Add(id = new());
+        Add(job = new());
+        Add(resourceListElem = new(1));
+        /*VisualElement view = new();   
         Add(view);
         // Stats
         VisualElement element = new() { name = "Group" };

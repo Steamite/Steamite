@@ -2,16 +2,19 @@
 using UnityEngine.UIElements;
 
 [UnityEngine.RequireComponent(typeof(QuestController))]
-public class QuestWindow : FullscreenWindow
+public class QuestWindow : FullscreenWindow, IGameDatacontrollerWindow
 {
     IUIElement questCatalog;
     IUIElement orderCatalog;
 
     QuestController questController;
-    private void Awake()
+
+
+    public void UIInit(object obj)
     {
-        questController = GetComponent<QuestController>();
+        questController = (QuestController)obj;
     }
+
     protected override void OnUIReload()
     {
         base.OnUIReload();
@@ -38,5 +41,4 @@ public class QuestWindow : FullscreenWindow
     {
         base.CloseWindow();
     }
-
 }
