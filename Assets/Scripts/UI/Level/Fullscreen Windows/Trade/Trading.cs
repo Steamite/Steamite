@@ -13,7 +13,7 @@ public class Trading : IGameDataController<TradeSave>
     public const int MAX_CONVOYS = 3;
     public const int MAX_OUTPOSTS = 3;
 
-    public static Dictionary<ResourceType, int> RESOURCE_COSTS = new();
+    //public static Dictionary<ResourceType, int> RESOURCE_COSTS = new();
     #endregion
 
     #region Variables

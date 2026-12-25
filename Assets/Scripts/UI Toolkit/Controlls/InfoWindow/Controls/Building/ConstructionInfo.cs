@@ -1,134 +1,64 @@
 using Assets.Scripts.Systems.Buildings;
 using InfoWindowElements;
+using JobFind;
 using System;
+using System.Text;
 using Unity.Entities;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 [UxmlElement]
-public partial class ConstructionInfo : InfoWindowControl
+public partial class ConstructionInfo : VisualElement
 {
     ProgressBar progressBar;
-    Label progress, status;
+    Label constructTitle, statusLabel;
+
+    HumanListSimple assignedHumans;
 
     DoubleResourceInfoNew<InputResources> resourceList;
-    Button button;
-
     Entity buildingEntity;
 
     public ConstructionInfo()
     {
         // Assigned
-        VisualElement element = new()
-        {
-            name = "Group",
-            style =
-            {
-                marginBottom=10
-            }
-        };
-
-        element.Add(status = new Label("No state")
-        {
-            style =
-            {
-                unityTextAlign = TextAnchor.MiddleCenter,
-                fontSize = 30,
-                marginBottom = 20
-            }
-        });
-        Add(element);
-
-
-
-        Add(status = new Label("Construction Progress"));
-        Add(resourceList = new(true) {Empty = "Filled"});
+        Add(constructTitle = new Label("Building ID: ###"));
+        Add(statusLabel = new Label("Construction Progress"));
+        Add(assignedHumans = new());
+        
+        Add(resourceList = new(true) {Empty = "Filled", style= {flexGrow = 1}});
         
         Add(progressBar = new() { title = "###/###"});
-
-        
-        /*//inventory
-        Add(resourceList = new DoubleResourceListWithEvent()
-        {
-            cost = true,
-            useBindings = true,
-            showMoney = false,
-            verticalPadding = 2,
-            style =
-            {
-                maxWidth = StyleKeyword.Auto
-            }
-        });
-
-        Add(button = new Button()
-        {
-            text = "Empty"
-        });
-        button.clicked +=
-            () =>
-            {
-                Building b = (Building)dataSource;
-                b.OrderDeconstruct();
-                if (b != null)
-                    UpdateConstructionText(b);
-            };*/
     }
 
-
-    public override void Select(SelectionData data)
+    public void Select(SelectionData building)
     {
-        buildingEntity = data.entity;
+        buildingEntity = building.entity;
         resourceList.Select(buildingEntity);
+
+        constructTitle.text = $"Building ID: {building.LocalIndex}";
+
+        EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+        var progress = manager.GetComponentData<ProgressComponent>(buildingEntity);
+        progressBar.highValue = progress.targetProgress;
+
     }
 
-    public override bool Update(bool firstUpdate)
+    public bool Update(ref BuildingComponent building)
     {
         EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-        
         var progress = manager.GetComponentData<ProgressComponent>(buildingEntity);
-        if (firstUpdate)
-        {
-            progressBar.highValue = progress.targetProgress;
-            progressBar.value = progress.currentProgress;
-        }
-
+        
+        assignedHumans.Select(JobOfferManager.instance.GetAssignedHumans(buildingEntity));
+        
         resourceList.Update();
+
+        statusLabel.text = building.state.ToString();
+
+
 
         progressBar.value = progress.currentProgress;
         progressBar.title = $"{progress.currentProgress:0.##}/{progress.targetProgress:0.##}";
         return true;
-    }
-
-    void UpdateConstructionText(BuildingComponent building)
-    {
-        /* if ((building.state & BuildingState.Constructing) == BuildingState.Constructing)
-        {
-            if (building.Deconstructing)
-            {
-                status.text = "Deconstructing";
-                button.text = "Cancel deconstruction";
-            }
-            else
-            {
-                status.text = "Reconstructing";
-                button.text = "Deconstruct";
-            }
-        }
-        else
-        {
-            if (building.Deconstructing)
-            {
-                status.text = "Removing construction";
-                button.text = "Continue construction";
-            }
-            else
-            {
-                if (building.LocalRes.Diff(building.Cost).Sum() > 0)
-                    status.text = "Waiting for resources";
-                else
-                    status.text = "Constructing";
-                button.text = "Cancel construction";
-            }
-        } */
     }
 }

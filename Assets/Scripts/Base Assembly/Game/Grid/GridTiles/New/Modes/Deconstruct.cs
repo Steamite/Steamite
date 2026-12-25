@@ -29,7 +29,7 @@ public class DeconstructNew : GridTilesModeNew
     protected override void FallbackColor(LevelGridTile tile, int index, int2 prevPos)
     {
         controller.hoverWorldPosition = prevPos;
-        controller.ClearHoverMaterial(ModesNew.MaterialType.Buildings);
+        controller.ClearHoverMaterial(ModesNew.MaterialType.Entities);
     }
 
     public override void DownObject()

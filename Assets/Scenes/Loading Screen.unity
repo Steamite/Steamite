@@ -210,6 +210,10 @@ PanelRenderer:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_Position: 0
+  m_GenerateAccessibilityHierarchy: 1
+  m_TrackScreenSpacePosition: 0
+  m_ScreenSpaceOffsetX: 0
+  m_ScreenSpaceOffsetY: 0
 --- !u!114 &854178998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,7 +226,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 454ec1f76f06c9c4199102c595a14c14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseLocation: Highlands
+  inits:
+  - {fileID: 11400000, guid: 89ea0df1c78f79d4cb72b630f9c14bb1, type: 2}
   hatMaterial:
   - {r: 0.9411765, g: 1, b: 1, a: 1}
   - {r: 0.1333333, g: 0.5450981, b: 0.1333333, a: 1}

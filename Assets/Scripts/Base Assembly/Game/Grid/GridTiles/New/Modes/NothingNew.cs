@@ -51,12 +51,12 @@ public class NothingNew : GridTilesModeNew
         int hoverId;*/
 
     InfoMode lastHoverObject;
-    float entityId;
+    float hoverHighlightIndex;
     Entity hoverEntity;
 
     protected override bool CheckObstructions(int2 tilefloat3ition, int tileLocalIndex, LevelGridTile tile, float3 nextPos, ref NativeList<int3> visitedChunks)
     {
-        entityId = -1;
+        hoverHighlightIndex = -1;
         TileType type = tile.TType;
 
         if (TestRock(type))
@@ -68,17 +68,17 @@ public class NothingNew : GridTilesModeNew
 
         if (TestHuman(nextPos.y, type, tilefloat3ition, ref visitedChunks, out float humanId, out Entity human))
         {
-            entityId = humanId;
+            hoverHighlightIndex = humanId;
             hoverEntity = human;
 
             lastHoverObject = InfoMode.Human;
-            controller.SetHumanHighlight(humanId, true, tilefloat3ition);
+            controller.SetHumanHighlight(humanId, human.Index, true, tilefloat3ition);
             return true;
         }
 
         if (TestBuilding(nextPos.y, type))
         {
-            entityId = tile.Amount;
+            hoverHighlightIndex = tile.Amount;
             lastHoverObject = InfoMode.Building;
             controller.SetBuildingHighligh(tilefloat3ition, true, tile.Amount);
             return true;
@@ -86,7 +86,7 @@ public class NothingNew : GridTilesModeNew
 
         if (TestChunk(nextPos.y, type, tilefloat3ition, out float chunkId, out Entity chunk))
         {
-            entityId = chunkId;
+            hoverHighlightIndex = chunkId;
             hoverEntity = chunk;
 
             lastHoverObject = InfoMode.Chunk;
@@ -121,14 +121,14 @@ public class NothingNew : GridTilesModeNew
             case TileType.Empty:
                 if (lastHoverObject == InfoMode.Chunk)
                 {
-                    controller.clickedIndex = (int)entityId;
-                    controller.SetChunkHighlight(entityId, false, worldPos);
+                    controller.clickedIndex = (int)hoverHighlightIndex;
+                    controller.SetChunkHighlight(hoverHighlightIndex, false, worldPos);
                     InfoWindowAdapter.Window.Open(hoverEntity, InfoMode.Chunk);
                 }
                 else if (lastHoverObject == InfoMode.Human)
                 {
-                    controller.clickedIndex = (int)entityId;
-                    controller.SetHumanHighlight(entityId, false, worldPos);
+                    controller.clickedIndex = (int)hoverHighlightIndex;
+                    controller.SetHumanHighlight(hoverHighlightIndex, hoverEntity.Index, false, worldPos);
                     InfoWindowAdapter.Window.Open(hoverEntity, InfoMode.Human);
                 }
                 else

@@ -15,88 +15,92 @@ MonoBehaviour:
   startingLocation:
     name: Snowlandia
     pos:
-      x: 1100
-      z: 1420
-      y: 0
+      x: 900
+      y: 1500
     config:
       production:
       - min: 2
-        max: 3
-      stats:
-      - min: 0
+        max: 5
+      - min: 2
         max: 4
-    production: []
+      stats: []
     stats:
     - {fileID: 11400000, guid: 3780807cb90310743a9367fdf8d146c1, type: 2}
+    production: []
   tradeLocations:
-  - name: Dean Forrest
+  - name: London
     pos:
-      x: 1127
-      z: 1702
-      y: 0
+      x: 1200
+      y: 1750
     Buy:
-    - name: 
-      type: 1
+    - type:
+        rid: -2
       cost: 3
-    - name: 
-      type: 2
+    - type:
+        rid: -2
       cost: 5
     Sell:
-    - name: 
-      type: 3
+    - type:
+        rid: -2
       cost: 1
-    - name: 
-      type: 4
+    - type:
+        rid: -2
       cost: 2
+    distance: 387.21216
   - name: Wye valley
     pos:
       x: 496
-      z: 987
-      y: 0
+      y: 1000
     Buy:
-    - name: 
-      type: 1
+    - type:
+        rid: -2
       cost: 3
-    - name: 
-      type: 2
+    - type:
+        rid: -2
       cost: 5
     Sell: []
+    distance: 152.13892
   - name: Scottish Highlands
     pos:
       x: 896
-      z: 448
-      y: 0
+      y: 300
     Buy: []
     Sell:
-    - name: 
-      type: 1
+    - type:
+        rid: -2
       cost: 3
-    - name: 
-      type: 2
+    - type:
+        rid: -2
       cost: 5
-  - name: test1
+    distance: 280.14282
+  - name: abc
     pos:
       x: 300
-      z: 1700
-      y: 0
+      y: 1500
     Buy:
-    - name: 
-      type: 1
+    - type:
+        rid: -2
       cost: 3
-    - name: 
-      type: 2
+    - type:
+        rid: -2
       cost: 5
     Sell: []
-  - name: test1
+    distance: 430.11627
+  - name: Dublin
     pos:
       x: 1000
-      z: 800
-      y: 0
+      y: 750
     Buy: []
     Sell:
-    - name: 
-      type: 1
+    - type:
+        rid: -2
       cost: 3
-    - name: 
-      type: 2
+    - type:
+        rid: -2
       cost: 5
+    distance: 141.42136
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

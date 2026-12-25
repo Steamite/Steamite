@@ -1,8 +1,12 @@
-﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
+﻿using System;
+using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Grid.New;
+using Humans;
+using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 namespace ModesNew
 {
@@ -27,7 +31,7 @@ namespace ModesNew
     {
         All,
         Grid,
-        Buildings
+        Entities
     }
     public class MouseController : MonoBehaviour, IAfterLoad
     {
@@ -47,6 +51,8 @@ namespace ModesNew
         public int2 hoverWorldPosition;
         public int hoverLocalIndex;
         public TileType hoverTileType;
+
+        [NonSerialized] public int selectedHumanIndex;
 
         Plane top;
         public bool isForcedUpdate = true;
@@ -102,6 +108,7 @@ namespace ModesNew
         {
             if (obscured)
                 return;
+            
             // maybe move to avoid querrying each frame
             maxDim.x = Screen.width;
             maxDim.y = Screen.height;
@@ -142,7 +149,7 @@ namespace ModesNew
 
         public void SetGridHoverColor(int2 pos, Color c, TileType hoverType, int hoverIndex, float mod = 0)
         {
-            ClearHoverMaterial(MaterialType.Buildings);
+            ClearHoverMaterial(MaterialType.Entities);
 
             gridMaterial.SetVector("_HoverRange", new(0.5f + mod, 0.5f + mod));
             gridMaterial.SetVector("_HoverPosition", new Vector3(pos.x + 0.5f, 0, pos.y + 0.5f));
@@ -168,11 +175,12 @@ namespace ModesNew
             }
         }
 
-        public void SetBuildingHighligh(int2 pos, bool hover, int buildingIndex = -1, Color color = default)
+        public void SetBuildingHighligh(int2 pos, bool hover, int buildingIndex, Color color = default)
         {
-            int renderIndex = buildingIndex;
-            if (renderIndex != -1)
-                renderIndex = SceneRefs.World.WorldBuildings.buildings[buildingIndex].renderIndex;
+            if (buildingIndex == -1)
+                return;
+            
+            int renderIndex = SceneRefs.World.WorldBuildings.buildings[buildingIndex].renderIndex;
 
             SetEntityHighlight(renderIndex, 1, hover);
 
@@ -194,10 +202,11 @@ namespace ModesNew
             SetEntityHighlight(instanceId, 2, hover);
         }
 
-        public void SetHumanHighlight(float instanceId, bool hover, int2 worldPos)
+        public void SetHumanHighlight(float instanceId, int entityId, bool hover, int2 worldPos)
         {
             hoverWorldPosition = worldPos;
             SetEntityHighlight(instanceId, 3, hover);
+            selectedHumanIndex = entityId;
         }
 
         /// <summary>
@@ -208,7 +217,7 @@ namespace ModesNew
         /// <param name="mod"></param>
         public void SetGridSelectColor(int2 pos, Color color, float mod = 0)
         {
-            ClearSelectMaterial(MaterialType.Buildings);
+            ClearSelectMaterial(MaterialType.Entities);
             gridMaterial.SetVector("_SelectionRange", new(0.5f + mod, 0.5f + mod));
             gridMaterial.SetVector("_SelectionPosition", new Vector3(pos.x + 0.5f, 0, pos.y + 0.5f));
             gridMaterial.SetColor("_SelectionColor", color);
@@ -221,17 +230,20 @@ namespace ModesNew
             if (typeToClear == MaterialType.All || typeToClear == MaterialType.Grid)
                 materials[0].SetVector("_HoverRange", default);
 
-            if (typeToClear == MaterialType.All || typeToClear == MaterialType.Buildings)
+            if (typeToClear == MaterialType.All || typeToClear == MaterialType.Entities)
                 Shader.SetGlobalVector(_HoverKey, new(-1, -1));
         }
 
         void ClearSelectMaterial(MaterialType typeToClear = MaterialType.All)
         {
+            selectedHumanIndex = -1;
             if (typeToClear == MaterialType.All || typeToClear == MaterialType.Grid)
                 materials[0].SetVector("_SelectionRange", default);
 
-            if (typeToClear == MaterialType.All || typeToClear == MaterialType.Buildings)
+            if (typeToClear == MaterialType.All || typeToClear == MaterialType.Entities)
+            {
                 Shader.SetGlobalVector(_SelectKey, new(-1, -1));
+            }
         }
 
         public void MouseDown()
@@ -378,6 +390,21 @@ namespace ModesNew
 
         private void ShiftAction(InputAction.CallbackContext obj)
             => isShiftPressed = obj.performed;
+
+        public void ForcedHumanSelect(Entity human, bool moveCamera = true, bool openWindow = true)
+        {
+            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+
+            var index = manager.GetComponentData<EntitySelectionId>(human).Value;
+            var pos = math.floor(manager.GetComponentData<PathfindComponent>(human).position);
+            SetHumanHighlight(index, human.Index, false, new int2((int)pos.x, (int)pos.z));
+
+            if(moveCamera)
+                SceneRefs.CameraSceneMover.MoveToPosition(pos);
+
+            if(openWindow)
+                InfoWindowAdapter.Window.Open(human, InfoMode.Human);
+        }
 
         #endregion
     }

@@ -1,0 +1,7 @@
+TabView {
+    flex-grow: 1;
+}
+
+Tab {
+    flex-grow: 1;
+}

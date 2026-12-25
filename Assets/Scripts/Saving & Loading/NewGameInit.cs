@@ -8,7 +8,7 @@ using UnityEngine.AddressableAssets;
 
 public class NewGameInit : MonoBehaviour
 {
-    [SerializeField] string baseLocation = "Highlands";
+    [SerializeField] List<TradeHolder> inits;
     [SerializeField] List<Color> hatMaterial = new List<Color> { Color.azure, Color.forestGreen, Color.crimson };
 
     [SerializeField] int numberOfDays = 6;
@@ -23,7 +23,7 @@ public class NewGameInit : MonoBehaviour
     #region Game State
     public async Awaitable<TradeSave> InitTrade(int selectedColony)
     {
-        TradeHolder tradeHolder = await Addressables.LoadAssetAsync<TradeHolder>($"Colony Locations/{baseLocation}.asset").Task;
+        TradeHolder tradeHolder = Instantiate(inits[selectedColony]);
         TradeSave save = new TradeSave()
         {
             colonyLocation = tradeHolder.startingLocation.Name,

@@ -214,9 +214,13 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
             float minMagnitude = float.MaxValue;
 
             int minId = int.MaxValue;
+            
+            int oldSelectedId = controller.selectedHumanIndex;
+            bool foundSelected = false; 
 
             foreach (var item in surroundingHumans)
             {
+                
                 float3 pos = new(item.realPos.x, humanRadius, item.realPos.z);
                 if (CollisionDetector.Capsule(
                     origin,
@@ -233,10 +237,19 @@ public abstract partial class GridTilesModeNew : MonoBehaviour
                     {
                         if (Mathf.Approximately(magnitude, minMagnitude))
                         {
-                            if (item.humanEntity.Index >= minId)
+                            if(foundSelected)
+                                continue;
+                            else if(item.humanEntity.Index == oldSelectedId)
+                            {
+                                foundSelected = true;
+                            }
+                            else if (item.humanEntity.Index >= minId)
                                 continue;
                         }
-
+                        else
+                        {
+                            foundSelected = false;
+                        }
                         minId = item.humanEntity.Index;
                         human = item.humanEntity;
 

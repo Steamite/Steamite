@@ -1,7 +1,6 @@
 .unity-progress-bar {
     position: relative;
     width: 100%;
-    margin-bottom: 50px;
 }
 
 .unity-progress-bar__container {

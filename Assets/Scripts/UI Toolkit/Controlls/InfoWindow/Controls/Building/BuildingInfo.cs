@@ -16,11 +16,6 @@ namespace InfoWindowViews
         Label title;
         Label secText;
 
-
-        Label constructTitle;
-        Label constructSecText;
-
-
         AssignInfo assign;
         ConstructionInfo constructionInfo;
 
@@ -44,9 +39,6 @@ namespace InfoWindowViews
             generalTab.Add(secText = new() { name = "secText" });
 
             tabView.Add(constructionTab = new("Construction"));
-            constructionTab.Add(new VisualElement() { style = { display = DisplayStyle.None } });
-            constructionTab.Add(constructTitle = new() { name = "title" });
-            //constructionTab.Add(constructSecText = new() { name = "secText" });
             constructionTab.Add(constructionInfo = new() { name = "" });
 
             tabView.Add(assignTab = new("Assign"));
@@ -116,7 +108,6 @@ namespace InfoWindowViews
 
 
             title.text = $"Building ID: {selectedIndex}";
-            constructTitle.text = $"Building ID: {selectedIndex}";
 
 
 
@@ -124,11 +115,11 @@ namespace InfoWindowViews
 
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
             var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
-
+/* 
             wasWaitingForResources = 
                 (buildComponent.state & BuildingState.Constructing) == BuildingState.Constructing && 
                 (buildComponent.state & BuildingState.WaitingForResources) == BuildingState.WaitingForResources;
-
+ */
 
             hasAssign = entManager.HasComponent<AssignLimit>(buildingEntity);
 
@@ -143,7 +134,7 @@ namespace InfoWindowViews
             if ((buildComponent.state & BuildingState.Constructing) == BuildingState.Constructing)
             {
                 additionalTabs[1] = true;
-                constructionInfo.Select(new() {entity = buildingEntity});
+                constructionInfo.Select(new() {entity = buildingEntity, LocalIndex = selectedIndex});
             }
             else
             {
@@ -153,7 +144,6 @@ namespace InfoWindowViews
             ToggleTabs();
         }
 
-        bool wasWaitingForResources;
         private void ConstructInfo(EntityManager entManager, BuildingComponent buildComponent, bool firstUpdate)
         {
             StringBuilder textBuilder = new();
@@ -175,7 +165,7 @@ namespace InfoWindowViews
                 }
                 constructSecText.text = textBuilder.ToString();
                  */
-                constructionInfo.Update(firstUpdate);
+                constructionInfo.Update(ref buildComponent);
             }
             else if (buildComponent.state.HasFlag(BuildingState.Constructing))
             {
@@ -183,8 +173,7 @@ namespace InfoWindowViews
                 textBuilder.AppendLine($"Progress: {constructionProgress.currentProgress:0.##}/{constructionProgress.targetProgress}");
                 constructSecText.text = textBuilder.ToString(); */
                 
-                constructionInfo.Update(wasWaitingForResources || firstOpen);
-                wasWaitingForResources = false;
+                constructionInfo.Update(ref buildComponent);
             }
             else
             {

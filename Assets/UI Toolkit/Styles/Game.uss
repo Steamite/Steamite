@@ -7,7 +7,6 @@
     max-width: 5%;
     min-height: 70%;
     min-width: 5%;
-    
     white-space: pre-wrap;
     padding-left: 0.3%;
     padding-right: 0.3%;
@@ -27,7 +26,6 @@
     max-width: 5%;
     min-height: 70%;
     min-width: 5%;
-    
     white-space: pre-wrap;
     padding-left: 0.3%;
     padding-right: 0.3%;
@@ -47,3 +45,9 @@
     margin-top: 0;
     margin-bottom: 0;
 }
+
+
+
+
+
+

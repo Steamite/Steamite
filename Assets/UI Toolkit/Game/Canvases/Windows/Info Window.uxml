@@ -2,6 +2,8 @@
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Game.uss?fileID=7433441132597879392&amp;guid=2c1bda3cb30822d47b53f433952363da&amp;type=3#Game"/>
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Info%20window.uss?fileID=7433441132597879392&amp;guid=4aace8491f3a9d54d9fc0b08e0d01660&amp;type=3#Info window"/>
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Global/Button.uss?fileID=7433441132597879392&amp;guid=9c069573d2a1ca645bcaf03cbee89a38&amp;type=3#Button"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Styles/Info%20Window/MultiColumn.uss?fileID=7433441132597879392&amp;guid=eaa65d68d67084c22be3e051d8a23fb3&amp;type=3#MultiColumn"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Styles/Info%20Window/Building%20Info.uss?fileID=7433441132597879392&amp;guid=da729027a57e93872afb235f2e08e9ac&amp;type=3#Building Info"/>
     <engine:VisualElement name="Info-Window" class="info-window">
         <engine:VisualElement name="Bar" style="flex-grow: 1; height: 12%; flex-direction: row; border-top-left-radius: 3px; border-top-right-radius: 3px; max-height: 12%; justify-content: space-between; min-height: 12%;">
             <TextFieldLabel value="Header" style="width: 85%; display: flex;"/>
