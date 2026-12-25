@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class ChunkInfo : InfoWindowControl
 {
-    Label assigned;
+    HumanListSimple assigned;
     DoubleResourceInfoNew<StorageComponent> storage;
     //ResourceList contains;
 
@@ -26,7 +26,7 @@ public partial class ChunkInfo : InfoWindowControl
 
     public ChunkInfo()
     {
-        Add(assigned = new Label("Assigned") { name = "" });
+        Add(assigned = new ());
         Add(storage = new(false));
     }
 
@@ -53,24 +53,9 @@ public partial class ChunkInfo : InfoWindowControl
 
     private void UpdateData(ref EntityManager manager)
     {
-        StringBuilder textBuilder = new();
-
-        textBuilder.AppendLine("Assigned: ");
-        foreach (var item in JobOfferManager.instance.GetAssignedHumans(chunkEntity))
-        {
-            textBuilder.AppendLine($"{item}");
-        }
-        assigned.text = textBuilder.ToString();
+        var humanList = JobOfferManager.instance.GetAssignedHumans(chunkEntity);
+        assigned.Select(humanList);
         
         storage.Update();
-/* 
-        textBuilder.Clear();
-        textBuilder.AppendLine("Stored resources (available): ");
-        var resourceComponent = manager.GetBuffer<StorageComponent>(chunkEntity);
-        foreach (var item in resourceComponent)
-        {
-            textBuilder.AppendLine(item.ToString());
-        }
-        contains.text = textBuilder.ToString(); */
     }
 }

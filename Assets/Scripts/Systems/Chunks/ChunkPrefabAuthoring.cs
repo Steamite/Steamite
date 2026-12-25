@@ -2,23 +2,6 @@ using JobFind;
 using Unity.Entities;
 using UnityEngine;
 
-public struct ChunkPrefab : IComponentData
-{
-    public Entity prefab;
-    public Entity bottom;
-    public Entity top;
-    public float lastId;
-}
-
-public struct ChunkTag : IComponentData
-{
-
-}
-
-
-
-
-
 public class ChunkPrefabAuthoring : MonoBehaviour
 {
     class ChunkBaker : Baker<ChunkPrefabAuthoring>
@@ -32,6 +15,7 @@ public class ChunkPrefabAuthoring : MonoBehaviour
             AddBuffer<StorageComponent>(chunkPrefab);
             AddBuffer<EntryPoints>(chunkPrefab);
             AddComponent<ChunkTag>(chunkPrefab);
+            AddComponent<ChunkLevel>(chunkPrefab);
 
             AddComponent<EntitySelectionId>(chunkPrefab);
             //AddComponent<TopColor>(chunkPrefab, new() { Value = new(Color.beige.r, Color.beige.g, Color.beige.b, Color.beige.a) });

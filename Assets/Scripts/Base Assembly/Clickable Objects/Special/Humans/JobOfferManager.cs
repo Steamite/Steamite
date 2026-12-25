@@ -1,6 +1,7 @@
 ﻿using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Buildings;
 using Humans;
+using Mono.Cecil;
 using System;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -139,6 +140,7 @@ namespace JobFind
             manager.AddComponentData(jobEntity, offers);
             manager.AddComponentData(jobEntity, cancels);
             manager.AddComponentData(jobEntity, assignQuery);
+            manager.AddComponentData(jobEntity, new HumanPositionHandle());
         }
 
         public bool GetAssignedHuman(int globalPosition, out Entity assigned)
@@ -216,11 +218,51 @@ namespace JobFind
             return false;
         }
 
+        /// <summary>
+        /// Might become slow if there's a lot of chunks, but since this doesn't happen frequently...
+        /// It's probably a better solution than saving positions on each chunk seperetly.
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        public float3 GetChunkPosition(Entity entity, int2 ab)
+        {
+            var world = SceneRefs.World;
+            for (int x = 0; x < 5; x++)
+            {
+                int3 pos = new(ab.x, x, ab.y);
+                int key = Recalculation.GlobalIndexFromGlobalPos(pos, world.GridSizeScaled, world.LargestLevelDimensionScaled);
+                if(offers.chunksByPos.TryGetValue(key, out Entity test) && test.Equals(entity))
+                {
+                    return pos + new float3(0.5f, 0.5f, 0.5f);
+                }
+            }
+            return new float3(world.LargestLevelDimensionScaled / 2, world.CurrentLevelIndex, world.LargestLevelDimensionScaled / 2);
+            
+            /* var entities = offers.chunksByPos.GetValueArray(Allocator.TempJob);
+
+            int i = 0, count = entities.Length;
+            for (i = 0; i < count; i++)
+            {
+                if(entities[i].Equals(entity))
+                    break;
+            }
+
+            entities.Dispose();
+            if(i == count)
+                return new float3(-1);
+
+            var positions = offers.chunksByPos.GetKeyArray(Allocator.TempJob);
+            int global = positions[i];
+            positions.Dispose();
+
+            return Recalculation.GlobalPosFromGlobalIndex(global, world.LargestLevelDimensionScaled, world.GridSizeScaled) + new float3(0.5f, 0.5f, 0.5f); */
+        }
 
 
         public NativeList<HumanHoverPos> GetHumansAround(int2 worldPos, int currentLevelIndex, ref NativeList<int3> visitedChunks)
         {
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+            manager.GetComponentData<HumanPositionHandle>(jobEntity).humanPosHandle.Complete();
             NativeList<HumanHoverPos> positions = new(5, Allocator.TempJob);
             for (int i = worldPos.x - 1; i <= worldPos.x + 1; i++)
             {

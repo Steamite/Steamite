@@ -18,6 +18,9 @@ public class CameraSceneMovement : MonoBehaviour
 
     public void MoveToPosition(float3 pos, bool setCursor = false)
     {
+        if(SceneRefs.World.CurrentLevelIndex != (int)pos.y)
+            SceneRefs.World.SetLevel((int)pos.y);
+
         camera.ForceCamMove();
         transform.position = pos;
         if (setCursor)

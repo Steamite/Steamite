@@ -7,18 +7,18 @@ namespace Assets.Scripts.Systems.HumanHiding
 {
 
     [BurstCompile]
-    public partial struct SphereHiderSystem : ISystem
+    public partial struct DynamicEntityHiderSystem : ISystem
     {
         public void OnCreate(ref SystemState state)
         {
-            state.RequireForUpdate<SphereHiderComponent>();
+            state.RequireForUpdate<DynamicEntityHiderComponent>();
         }
 
 
         [BurstCompile]
         public void OnUpdate(ref SystemState state)
         {
-            SphereHiderComponent component = SystemAPI.GetSingleton<SphereHiderComponent>();
+            DynamicEntityHiderComponent component = SystemAPI.GetSingleton<DynamicEntityHiderComponent>();
 
             foreach ((var pos, var trans) in SystemAPI.Query<RefRO<PathfindComponent>, RefRW<LocalTransform>>())
             {
@@ -29,7 +29,13 @@ namespace Assets.Scripts.Systems.HumanHiding
                     trans.ValueRW.Scale = 1;
             }
 
-            //state.Enabled = false;
+            foreach ((var pos, var trans) in SystemAPI.Query<RefRO<ChunkLevel>, RefRW<LocalTransform>>())
+            {
+                if (pos.ValueRO.levelIndex != component.currentLevel)
+                    trans.ValueRW.Scale = 0;
+                else
+                    trans.ValueRW.Scale = 1;
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
 using ResourceInterface;
+using System;
 using System.Collections.Generic;
 using Unity.Entities;
 using UnityEngine.UIElements;
@@ -9,10 +10,14 @@ where T : unmanaged, IBufferElementData, IDoubleResourceElementData
 {
 
     readonly bool isCost;
-    public DoubleResourceInfoNew() : base() {}
+    
+    /// <summary>
+    /// Default is false
+    /// </summary>
+    public DoubleResourceInfoNew() : this(false) {}
 
 
-    public DoubleResourceInfoNew(bool _isCost) : this()
+    public DoubleResourceInfoNew(bool _isCost) : base()
     {
         isCost = _isCost;
     }

@@ -14,7 +14,8 @@ namespace InfoWindowViews
     {
         [UxmlAttribute] VisualTreeAsset workerButton;
         Label title;
-        Label secText;
+        HumanListSimple assignSimple;
+        DoubleResourceInfoNew<StorageComponent> storageInfo;
 
         AssignInfo assign;
         ConstructionInfo constructionInfo;
@@ -36,7 +37,8 @@ namespace InfoWindowViews
             Add(tabView = new());
             tabView.Add(generalTab = new("General"));
             generalTab.Add(title = new() { name = "title" });
-            generalTab.Add(secText = new() { name = "secText" });
+            generalTab.Add(assignSimple = new());
+            generalTab.Add(storageInfo = new(false));
 
             tabView.Add(constructionTab = new("Construction"));
             constructionTab.Add(constructionInfo = new() { name = "" });
@@ -139,6 +141,7 @@ namespace InfoWindowViews
             else
             {
                 additionalTabs[0] = true;
+                storageInfo.Select(buildingEntity);
                 additionalTabs[2] = hasAssign && (buildComponent.state & BuildingState.Constructing) != BuildingState.Constructing;
             }
             ToggleTabs();
@@ -146,33 +149,8 @@ namespace InfoWindowViews
 
         private void ConstructInfo(EntityManager entManager, BuildingComponent buildComponent, bool firstUpdate)
         {
-            StringBuilder textBuilder = new();
-            textBuilder.AppendLine(buildComponent.state.ToString());
-
-            textBuilder.AppendLine("Assigned: ");
-            foreach (var item in JobOfferManager.instance.GetAssignedHumans(buildingEntity))
+            if (buildComponent.state.HasFlag(BuildingState.WaitingForResources) || buildComponent.state.HasFlag(BuildingState.Constructing))
             {
-                textBuilder.AppendLine($"{item}");
-            }
-
-            if (buildComponent.state.HasFlag(BuildingState.WaitingForResources))
-            {
-                textBuilder.AppendLine("Waiting for resources: ");
-                /* var resourceComponent = entManager.GetBuffer<InputResources>(buildingEntity);
-                foreach (InputResources invent in resourceComponent)
-                {
-                    textBuilder.AppendLine(invent.ToStringManaged());
-                }
-                constructSecText.text = textBuilder.ToString();
-                 */
-                constructionInfo.Update(ref buildComponent);
-            }
-            else if (buildComponent.state.HasFlag(BuildingState.Constructing))
-            {
-                /* var constructionProgress = entManager.GetComponentData<ProgressComponent>(buildingEntity);
-                textBuilder.AppendLine($"Progress: {constructionProgress.currentProgress:0.##}/{constructionProgress.targetProgress}");
-                constructSecText.text = textBuilder.ToString(); */
-                
                 constructionInfo.Update(ref buildComponent);
             }
             else
@@ -186,7 +164,6 @@ namespace InfoWindowViews
                     {
                         additionalTabs[2] = true;
                         assign.Update(true);
-
                     }
                     ToggleTabs();
                 }
@@ -198,15 +175,8 @@ namespace InfoWindowViews
                     }
                 }
 
-
-                textBuilder.AppendLine("Stored resources (available): ");
-                var resourceComponent = entManager.GetBuffer<StorageComponent>(buildingEntity);
-                foreach (var item in resourceComponent)
-                {
-                    textBuilder.AppendLine(item.ToString());
-                }
-
-                secText.text = textBuilder.ToString();
+                assignSimple.Select(JobOfferManager.instance.GetAssignedHumans(buildingEntity));
+                storageInfo.Update();
             }
 
         }

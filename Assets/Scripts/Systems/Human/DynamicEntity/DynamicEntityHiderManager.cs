@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Systems.HumanHiding
 {
-    public class SphereHiderManager : MonoBehaviour, IAfterLoad
+    public class DynamicEntityHiderManager : MonoBehaviour, IAfterLoad
     {
         Entity entity;
 
@@ -11,7 +11,7 @@ namespace Assets.Scripts.Systems.HumanHiding
         {
             var man = World.DefaultGameObjectInjectionWorld.EntityManager;
 
-            man.SetComponentData<SphereHiderComponent>(entity, new()
+            man.SetComponentData<DynamicEntityHiderComponent>(entity, new()
             {
                 prevLevel = oldLevel,
                 currentLevel = newLevel
@@ -25,8 +25,8 @@ namespace Assets.Scripts.Systems.HumanHiding
         {
             var man = World.DefaultGameObjectInjectionWorld.EntityManager;
             entity = man.CreateEntity();
-            man.AddComponent<SphereHiderComponent>(entity);
-            man.SetComponentData<SphereHiderComponent>(entity, new() { prevLevel = -1, currentLevel = 0 });
+            man.AddComponent<DynamicEntityHiderComponent>(entity);
+            man.SetComponentData<DynamicEntityHiderComponent>(entity, new() { prevLevel = -1, currentLevel = 0 });
 
             SceneRefs.World.AttachChange(OnLevelChange);
         }

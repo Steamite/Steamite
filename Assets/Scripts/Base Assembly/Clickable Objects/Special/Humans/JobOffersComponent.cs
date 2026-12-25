@@ -2,6 +2,7 @@
 using System;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Jobs;
 using Unity.Mathematics;
 
 namespace JobFind
@@ -21,6 +22,11 @@ namespace JobFind
     {
         public int position;
         public Entity assignHuman;
+    }
+
+    public struct HumanPositionHandle : IComponentData
+    {
+        public JobHandle humanPosHandle;
     }
 
     public struct JobOffersComponent : IComponentData, IDisposable
@@ -91,7 +97,6 @@ namespace JobFind
         /// </summary>
         public NativeList<Entity> constructionJobs;
         public NativeParallelMultiHashMap<int3, Entity> humanPositions;
-        public NativeList<Entity> humanLists;
 
         public void Dispose()
         {

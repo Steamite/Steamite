@@ -408,13 +408,14 @@ namespace ModesNew
 
             var index = manager.GetComponentData<EntitySelectionId>(human).Value;
             var pos = math.floor(manager.GetComponentData<PathfindComponent>(human).position);
-            SetHumanHighlight(index, human.Index, false, new int2((int)pos.x, (int)pos.z));
 
             if(moveCamera)
                 SceneRefs.CameraSceneMover.MoveToPosition(pos);
 
             if(openWindow)
                 InfoWindowAdapter.Window.Open(human, InfoMode.Human);
+                
+            SetHumanHighlight(index, human.Index, false, new int2((int)pos.x, (int)pos.z));
         }
 
         public void ForcedBuildingSelect(Entity building, bool moveCamera = true, bool openWindow = true)
@@ -426,13 +427,13 @@ namespace ModesNew
             int2 pos = Recalculation.WorldPosFromBuildingPos(renderData.encodedLocalPosition, out int level, out _); 
             pos += SceneRefs.World.levelArray[level].offsetsScaled;
 
-            SetBuildingHighligh(pos, false, index);
-
             if(moveCamera)
-                SceneRefs.CameraSceneMover.MoveToPosition(new(pos.x, 0, pos.y));
+                SceneRefs.CameraSceneMover.MoveToPosition(new(pos.x, level, pos.y));
 
             if(openWindow)
                 InfoWindowAdapter.Window.Open(index, InfoMode.Building);
+
+            SetBuildingHighligh(pos, false, index);
         }
 
         public void ForcedGridSelect(int localIndex, int level, bool moveCamera = true, bool openWindow = true)
@@ -441,17 +442,20 @@ namespace ModesNew
             int2 worldPos = Recalculation.WorldPosFromLocalIndex(localIndex, a.offsetsScaled, a.dimensionsScaled);
 
             bool isRock = a.renderGrid[localIndex].TType == TileType.Wall;
+            
+
+
+            if(moveCamera)
+                SceneRefs.CameraSceneMover.MoveToPosition(new(worldPos.x, level, worldPos.y));
+
+            if(openWindow)
+                InfoWindowAdapter.Window.Open(localIndex, isRock ? InfoMode.Rock : InfoMode.None);
+
+
             SetGridSelectColor(
                 worldPos, 
                 ((NothingNew)modes[0]).SelectionColor, 
                 isRock);
-
-
-            if(moveCamera)
-                SceneRefs.CameraSceneMover.MoveToPosition(new(worldPos.x, 0, worldPos.y));
-
-            if(openWindow)
-                InfoWindowAdapter.Window.Open(localIndex, isRock ? InfoMode.Rock : InfoMode.None);
         }
 
         public void ForcedChunkSelect(Entity target, bool moveCamera = true, bool openWindow = true)
@@ -459,19 +463,19 @@ namespace ModesNew
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
             float index = manager.GetComponentData<EntitySelectionId>(target).Value;
-            int ind = (int) index;
 
-            float3 pos = manager.GetComponentData<LocalTransform>(target).Position;// Recalculation.WorldPosFromBuildingPos(renderData.encodedLocalPosition, out _, out _); 
+            float3 pos = manager.GetComponentData<LocalTransform>(target).Position;
             
-            int2 roundedPos = new((int)math.floor(pos.x), (int)math.floor(pos.z));//math.floor(pos);
+            int2 roundedPos = new((int)math.floor(pos.x), (int)math.floor(pos.z));
 
-            SetChunkHighlight(index, false, roundedPos);
-
+            pos.y = manager.GetComponentData<ChunkLevel>(target).levelIndex;
             if(moveCamera)
-                SceneRefs.CameraSceneMover.MoveToPosition(new(pos.x, 0, pos.y));
+                SceneRefs.CameraSceneMover.MoveToPosition(pos);
 
             if(openWindow)
-                InfoWindowAdapter.Window.Open(index, InfoMode.Building);
+                InfoWindowAdapter.Window.Open(target, InfoMode.Chunk);
+
+            SetChunkHighlight(index, false, roundedPos);
         }
         #endregion
     }

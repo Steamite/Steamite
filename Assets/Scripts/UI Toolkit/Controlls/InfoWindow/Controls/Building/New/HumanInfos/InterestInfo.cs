@@ -1,5 +1,4 @@
-﻿using UnityEditor.Experimental.GraphView;
-using UnityEngine.UIElements;
+﻿using UnityEngine.UIElements;
 
 [UxmlElement]
 public partial class InterestInfo : VisualElement

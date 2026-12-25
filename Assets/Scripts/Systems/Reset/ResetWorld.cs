@@ -27,7 +27,7 @@ namespace Assets.Scripts.Systems.Reset
             spawner.Enabled = true;
 
             ref var hider = ref World.DefaultGameObjectInjectionWorld.Unmanaged
-                .GetExistingSystemState<SphereHiderSystem>();
+                .GetExistingSystemState<DynamicEntityHiderSystem>();
             hider.Enabled = true;
 
             var renderSystem = World.DefaultGameObjectInjectionWorld.GetExistingSystemManaged<BuildingRenderSystem>();

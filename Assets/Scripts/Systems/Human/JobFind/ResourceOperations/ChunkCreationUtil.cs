@@ -61,10 +61,8 @@ namespace JobFind.Chunks
             Entity chunk = ecb.Instantiate(chunkPrefab.prefab);
             int3 pos = Recalculation.GlobalPosFromGlobalIndex(globalPos, world.LargestLevelDimensionScaled, world.largestGridSize);
 
-
-
-            pos.y = 0;
-            ecb.SetComponent(chunk, new LocalTransform() { Position = pos, Scale = 1 });
+            ecb.SetComponent(chunk, new LocalTransform() { Position = new(pos.x, 0, pos.z), Scale = 1 });
+            ecb.SetComponent(chunk, new ChunkLevel() { levelIndex = (byte)pos.y });
             /*ecb.SetComponent(chunk,
                 new LocalToWorld() 
                 { 

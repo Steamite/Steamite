@@ -4,6 +4,7 @@ using Pathing;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Jobs;
 using Unity.Mathematics;
 
 namespace Assets.Scripts.Systems.Pathfind
@@ -39,11 +40,15 @@ namespace Assets.Scripts.Systems.Pathfind
             if (GameTime.DeltaTime == 0)
                 return;
 
-            var positions = SystemAPI.GetSingleton<JobOffersComponent>().humanPositions;
 
+            var positions = SystemAPI.GetSingleton<JobOffersComponent>().humanPositions;
             positions.Clear();
+
             HumanPositionJob job = new() { humanPosition = positions };
-            state.Dependency = job.ScheduleByRef(state.Dependency);
+            JobHandle handle = job.ScheduleByRef(state.Dependency);
+            state.Dependency = handle;
+
+            SystemAPI.GetSingletonRW<HumanPositionHandle>().ValueRW.humanPosHandle = handle;
         }
     }
 }
