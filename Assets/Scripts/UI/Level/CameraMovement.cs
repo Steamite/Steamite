@@ -5,7 +5,7 @@ using Unity.Entities;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CameraMovement : MonoBehaviour, IAfterLoad
+public class CameraMovement : MonoBehaviour, IAfterLoad, IUpdateCamera
 {
     InputActionMap cameraMap;
     InputAction move;
@@ -57,6 +57,7 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
 
     float mod;
     bool hasMoved = false;
+    
 
     public bool CanZoom = true;
 
@@ -122,6 +123,11 @@ public class CameraMovement : MonoBehaviour, IAfterLoad
         }
 
         hasMoved = false;
+    }
+
+    public void ForceCamMove()
+    {
+        hasMoved = true;
     }
 
     void Reset()

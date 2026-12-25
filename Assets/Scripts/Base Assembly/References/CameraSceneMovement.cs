@@ -2,11 +2,23 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public interface IUpdateCamera
+{
+    public void ForceCamMove();
+}
+
 public class CameraSceneMovement : MonoBehaviour
-{    public AudioListener Listener { get; set; }
+{    
+    public AudioListener Listener { get; set; }
+    IUpdateCamera camera;
+    void Awake()
+    {
+        camera = GetComponent<IUpdateCamera>();
+    }
 
     public void MoveToPosition(float3 pos, bool setCursor = false)
     {
+        camera.ForceCamMove();
         transform.position = pos;
         if (setCursor)
             SetCursor(pos);

@@ -20,6 +20,7 @@ public class NothingNew : GridTilesModeNew
 {
     [Header("Colors")]
     [SerializeField] Color selectionColor;
+    public Color SelectionColor => selectionColor;
     [SerializeField] JobOfferManager manager;
     IMousePosSetter posSetter;
 
@@ -110,7 +111,7 @@ public class NothingNew : GridTilesModeNew
             case TileType.Wall:
                 InfoWindowAdapter.Window.Open(localIndex, InfoMode.Rock);
 
-                controller.SetGridSelectColor(worldPos, selectionColor, 0.0001f);
+                controller.SetGridSelectColor(worldPos, selectionColor, true);
 
                 controller.clickedWorldPosition = worldPos;
                 //controller.clickedType = tile.Type;
@@ -133,7 +134,7 @@ public class NothingNew : GridTilesModeNew
                 }
                 else
                 {
-                    controller.SetGridSelectColor(worldPos, selectionColor, -0.0001f);
+                    controller.SetGridSelectColor(worldPos, selectionColor, false);
                     InfoWindowAdapter.Window.Close();
                     //controller.clickedType = tile.Type;
                     controller.clickedIndex = localIndex;
@@ -145,9 +146,9 @@ public class NothingNew : GridTilesModeNew
             case TileType.Building:
             case TileType.Elevator:
             case TileType.PassableBuilding:
-                InfoWindowAdapter.Window.Open(localIndex, InfoMode.Building);
                 controller.SetBuildingHighligh(worldPos, false, tile.Amount, selectionColor);
-                //posSetter.SetBuilding(tile.Amount);
+
+                InfoWindowAdapter.Window.Open(tile.Amount, InfoMode.Building);
                 break;
         }
     }

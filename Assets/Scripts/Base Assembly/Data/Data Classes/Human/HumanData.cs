@@ -94,7 +94,6 @@ namespace Humans
                 return $"Working at {currentInterest.Index}";
             
             throw new NotImplementedException();
-            //return "Free";
         }
     }
 

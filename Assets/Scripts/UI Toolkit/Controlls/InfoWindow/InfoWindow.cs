@@ -173,12 +173,10 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
         {
             case InfoMode.Building:
                 mainControler = buildingInfo;
-                int amm = SceneRefs.World.currentLevel.renderGrid[(int)dataSource].Amount;
                 buildingInfo.Select(new()
                 {
-                    LocalIndex = amm,
+                    LocalIndex = (int)dataSource,
                 });
-                ///additionalContolers.Add(assignInfo);
                 break;
             case InfoMode.Rock:
                 mainControler = rockInfo;

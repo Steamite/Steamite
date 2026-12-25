@@ -6,8 +6,9 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class HumanInfo : InfoWindowControl
 {
-    Label id, job;
+    Label id;
     ResourceListElem resourceListElem;
+    JobInfo jobInfo;
     //ResourceInfoNew<HumanInventory> resourceInfoNew;
 
 
@@ -44,7 +45,7 @@ public partial class HumanInfo : InfoWindowControl
             return false;
 
         var jobComponent = manager.GetComponentData<HumanJobData>(humanEntity);
-        job.text = jobComponent.ToString();
+        jobInfo.Update(jobComponent);
 
         var resourceComponent = manager.GetComponentData<HumanInventory>(humanEntity);
         if(resourceComponent.stored == 0)
@@ -62,30 +63,7 @@ public partial class HumanInfo : InfoWindowControl
     public HumanInfo()
     {
         Add(id = new());
-        Add(job = new());
+        Add(jobInfo = new());
         Add(resourceListElem = new(1));
-        /*VisualElement view = new();   
-        Add(view);
-        // Stats
-        VisualElement element = new() { name = "Group" };
-        element.Add(new Label("Stats") { name = "Header" });
-
-        VisualElement secElement = new() { name = "Line-Container", style = { marginLeft = new Length(5, LengthUnit.Percent) } }; ;
-        secElement.Add(new Label("Specialization"));
-        secElement.Add(specialization = new Label("Unknown") { name = "Specialization" });
-        element.Add(secElement);
-
-        secElement = new() { name = "Line-Container", style = { marginLeft = new Length(5, LengthUnit.Percent) } };
-        secElement.Add(new Label("Efficiency"));
-        secElement.Add(efficiency = new Label("###%") { name = "Efficiency" });
-        element.Add(secElement);
-        view.Add(element);
-
-        //inventory
-        element = new() { name = "Group" };
-        element.Add(inventoryLabel = new Label("Inventory") { name = "Resource-Header" });
-        element.Add(inventory = new ResourceList());
-        inventory.verticalPadding = 2;
-        Add(element);*/
     }
 }
