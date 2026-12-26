@@ -2,6 +2,7 @@ using Objectives;
 using System;
 using System.Collections.Generic;
 using Unity.Properties;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -247,6 +248,6 @@ public class QuestCategory : DataCategory<Quest>
 public class QuestHolder : DataHolder<QuestCategory, Quest>
 {
 #if UNITY_EDITOR
-    public new static string PATH = "QuestData";
+    public new readonly static string PATH = "QuestData";
 #endif
 }

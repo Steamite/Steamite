@@ -1,10 +1,11 @@
 using ModesNew;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class UIRefs : MonoBehaviour, IBeforeLoad
+public partial class UIRefs : MonoBehaviour, IBeforeLoad
 {
-    static UIRefs instance;
+    [AutoStaticsCleanup] static UIRefs instance;
 
     [SerializeField] CameraMovement _levelCamera;
     [SerializeField] Trading _trading;
@@ -27,7 +28,7 @@ public class UIRefs : MonoBehaviour, IBeforeLoad
     public static Research Research => instance._research;
     public static ResearchWindow ResearchWindow => instance._researchWindow;
     public static FullscreenWindow Quests => instance._quests;
-    public static FullscreenWindow HumanWindow  { get; internal set; }
+    [AutoStaticsCleanup] public static FullscreenWindow HumanWindow  { get; internal set; }
 
     public static Menu PauseMenu => instance._pauseMenu;
     public static PanelRendererRoot BottomBar => instance._bottomBar;

@@ -32,9 +32,6 @@ namespace InfoWindowViews
         /// <summary>HumanUtil for accesing <see cref="Human"/>.</summary>
         //HumanUtil humans;
 
-        /// <summary>Item prefab.</summary>
-        public VisualTreeAsset prefab;
-
         /// <summary>Header label.</summary>
         Label assignLabel;
         /// <summary>Tab view for managment.</summary>
@@ -93,7 +90,16 @@ namespace InfoWindowViews
                 },
                 makeItem = () =>
                 {
-                    VisualElement visualElement = prefab.CloneTree();
+                    VisualElement visualElement = new()
+                    {
+                        style =
+                        {
+                            flexDirection = FlexDirection.Row
+                        }
+                    };
+                    visualElement.Add(new Label());
+                    visualElement.Add(new Button(){text="Assign"});
+                    visualElement.Add(new HumanSelector() );
                     return visualElement;
                 }
             };
@@ -106,16 +112,10 @@ namespace InfoWindowViews
                 Entity human = (Entity)view.itemsSource[i];
                 el.dataSource = human;
 
-                el.Q<Button>().clickable = new((_) => ManageHuman(i, isFree));
+                ((Label)el[0]).text = human.Index.ToString();
 
-                el.Q<Label>("Name").text = human.Index.ToString();
-                //el.Q<Label>("Spec").text = human.specialization.ToString();
-
-
-
-                /*DataBinding binding = BindingUtil.CreateBinding(nameof(Human.Job));
-                binding.sourceToUiConverters.AddConverter((ref JobData data) => data.job.ToString());
-                InfoWindow.Window.RegisterTempBinding(new(el.Q<Label>("Job"), "text"), binding, human);*/
+                ((Button)el[1]).clickable = new((_) => ManageHuman(i, isFree));
+                ((HumanSelector)el[2]).BindData(human);
             };
 
             view.unbindItem = (el, i) =>

@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace LocalMenuUtility
 {
-    public class LocalMenuController : MonoBehaviour, IBeforeLoad
+    public partial class LocalMenuController : MonoBehaviour, IBeforeLoad
     {
         [SerializeField] VisualTreeAsset window;
         [SerializeField] PanelSettings settings;
@@ -14,14 +15,9 @@ namespace LocalMenuUtility
         readonly UIMenu[] uiMenus = new UIMenu[MENU_COUNT];
         WorldMenu worldMenu;
 
-        static LocalMenuController instance;
+        [AutoStaticsCleanup] static LocalMenuController instance;
 
         Dictionary<VisualElement, object> registeredEvents;
-
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
-        static void Clear() => instance = null;
-
 
         /*void Awake()
         {

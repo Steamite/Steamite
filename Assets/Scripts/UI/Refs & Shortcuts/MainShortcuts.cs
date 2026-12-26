@@ -1,9 +1,10 @@
 using Assets.Scripts.UI.Refs___Shortcuts;
 using System.Linq;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class MainShortcuts : MonoBehaviour, IBeforeLoad
+public partial class MainShortcuts : MonoBehaviour, IBeforeLoad
 {
     InputActionMap bindingMap => inputAsset.actionMaps[1];
 
@@ -12,16 +13,15 @@ public class MainShortcuts : MonoBehaviour, IBeforeLoad
     InputAction deconstruction;
     InputAction buildRotate;
     InputAction menu;
-    InputAction shift;
     InputAction research;
     InputAction trade;
     InputAction quests;
     InputAction humans;
 
     [SerializeField] public InputActionAsset inputAsset;
-    public static bool handleGrid;
-    static bool handleWindows;
-    static MainShortcuts instance;
+    [AutoStaticsCleanup] public static bool handleGrid;
+    [AutoStaticsCleanup] static bool handleWindows;
+    [AutoStaticsCleanup] static MainShortcuts instance;
 
     public void BeforeInit()
     {
@@ -30,7 +30,6 @@ public class MainShortcuts : MonoBehaviour, IBeforeLoad
         deconstruction = bindingMap.FindAction("Deconstruct");
         buildRotate = bindingMap.FindAction("Build Rotate");
         menu = bindingMap.FindAction("Menu");
-        shift = bindingMap.FindAction("Shift");
         research = bindingMap.FindAction("Research");
         trade = bindingMap.FindAction("Trade");
         quests = bindingMap.FindAction("Quests");
@@ -60,8 +59,7 @@ public class MainShortcuts : MonoBehaviour, IBeforeLoad
         }
 
         UIRefs.LevelCamera.enabled = false;
-        SceneRefs.MouseController.ToggleMouse(handleGrid);// = false;
-        //SceneRefs.GridTiles.ActiveObject = null;
+        SceneRefs.MouseController.ToggleMouse(handleGrid);
     }
     public static void EnableInput()
     {
@@ -91,8 +89,6 @@ public class MainShortcuts : MonoBehaviour, IBeforeLoad
         upgrade.performed += ShotcutActions.Upgrade_performed;
         deconstruction.performed += ShotcutActions.Deconstruction_performed;
         buildRotate.performed += ShotcutActions.BuildRotate_performed;
-        /*shift.performed += ShotcutActions.Shift_performed;
-        shift.canceled += ShotcutActions.Shift_canceled;*/
 
         research.performed += ShotcutActions.Research_performed;
         trade.performed += ShotcutActions.Trade_performed;

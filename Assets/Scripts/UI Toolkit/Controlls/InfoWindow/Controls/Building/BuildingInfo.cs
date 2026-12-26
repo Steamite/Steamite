@@ -45,8 +45,25 @@ namespace InfoWindowViews
 
             tabView.Add(assignTab = new("Assign"));
             assignTab.Add(assign = new() { style = { display = DisplayStyle.None } });
-            firstOpen = true;
+            //firstOpen = true;
 
+
+            VisualElement headerList = tabView.hierarchy[0][0];
+
+            additionalTabs = new List<bool>();
+            headers = new List<VisualElement>();
+
+            for (int i = 0; i < headerList.childCount; i++)
+            {
+                VisualElement el = headerList.hierarchy[i];
+                if (el.ClassListContains("unity-tab__header"))
+                {
+                    headers.Add(el);
+                    additionalTabs.Add(false);
+                }
+            }
+
+            additionalTabs[0] = true;
         }
 
         void ToggleTabs()
@@ -72,34 +89,9 @@ namespace InfoWindowViews
         Entity buildingEntity;
 
         NativeArray<BuildingRenderData> buildingRenderDatas;
-        bool firstOpen;
 
         public override void Select(SelectionData data)
         {
-            if (firstOpen)
-            {
-                firstOpen = false;
-                VisualElement headerList = tabView.hierarchy[0][0];
-
-                additionalTabs = new List<bool>();
-                headers = new List<VisualElement>();
-
-                for (int i = 0; i < headerList.childCount; i++)
-                {
-                    VisualElement el = headerList.hierarchy[i];
-                    if (el.ClassListContains("unity-tab__header"))
-                    {
-                        headers.Add(el);
-                        additionalTabs.Add(false);
-                    }
-                }
-
-                additionalTabs[0] = true;
-
-                assign.prefab = workerButton;
-            }
-
-
             base.Select(data);
             
             

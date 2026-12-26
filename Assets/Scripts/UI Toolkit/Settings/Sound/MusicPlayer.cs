@@ -1,11 +1,12 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Settings.Sound
 {
     [RequireComponent(typeof(AudioSource))]
-    public class MusicPlayer : MonoBehaviour
+    public partial class MusicPlayer : MonoBehaviour
     {
         [SerializeField] List<AudioClip> clips = new List<AudioClip>();
 
@@ -22,15 +23,9 @@ namespace Settings.Sound
         bool playing = false;
         float effectVolume;
 
-        static MusicPlayer instance;
+        [AutoStaticsCleanup] static MusicPlayer instance;
 
         IEnumerator playNext;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
-        static void ClearInstance()
-        {
-            instance = null;
-        }
 
         private void Awake()
         {
