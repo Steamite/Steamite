@@ -2,14 +2,15 @@
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scripts.Editor.New.Resources;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
-public class RecipeRegister : DataGridWindow<ProductionRecipeCategory, ProductionRecipe>
+public partial class RecipeRegister : DataGridWindow<ProductionRecipeCategory, ProductionRecipe>
 {
-    static List<Type> types = TypeCache.GetTypesDerivedFrom(typeof(ProductionRecipe)).Prepend(typeof(ProductionRecipe)).ToList();
-    static List<string> choices = types.Select(q => q.Name).ToList();
+    [AutoStaticsCleanup] static List<Type> types = TypeCache.GetTypesDerivedFrom(typeof(ProductionRecipe)).Prepend(typeof(ProductionRecipe)).ToList();
+    [AutoStaticsCleanup] static List<string> choices = types.Select(q => q.Name).ToList();
 
     [MenuItem("Custom Editors/Recipe register %u", priority = 14)]
     public static void Open()

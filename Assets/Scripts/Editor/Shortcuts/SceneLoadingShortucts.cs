@@ -1,17 +1,18 @@
 using System.IO;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>Editor shorcuts for quickly switching levels(only in edit mode).</summary>
 [InitializeOnLoad]
-public class SceneLoadingShortucts : MonoBehaviour
+public partial class SceneLoadingShortucts : MonoBehaviour
 {
     public const string DISABLE_SCENELOADER = "DISABLE_SCENELOADER";
     /// <summary>Base path to the scene folde</summary>
     static readonly string scenePath = "Assets/Scenes/";
     //static readonly string dataPath = "Assets/Editor/EditorData.asset";
-    static bool continueGame = false;
+    [AutoStaticsCleanup] static bool continueGame = false;
     /// <summary>
     /// Needs to be initialized to register the event.
     /// </summary>
@@ -34,16 +35,6 @@ public class SceneLoadingShortucts : MonoBehaviour
             //Debug.Log("Go to level");
         }
     }
-    /*
-        [MenuItem("Custom Editors/Load/Toggle loading _1")]
-        static void ToggleLoading()
-        {
-            if(data == null)
-                data = AssetDatabase.LoadAssetAtPath<SceneLoadingData>(dataPath);
-            data.load = !data.load;
-            EditorUtility.SetDirty(data);
-            EditorUtility.DisplayDialog("Load mode changed", $"Continue is set to: {data.load}", "ok");
-        }*/
 
     /// <summary>
     /// If the scene is played from "Level" scene, then initializes all previus parts.

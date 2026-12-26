@@ -9,7 +9,7 @@ namespace Tests.Performance
 {
     internal class BasicGridInteractions : SceneLoadingForTests
     {
-        private static WaitForSeconds _waitForSeconds1 = new WaitForSeconds(1);
+        private WaitForSeconds _waitForSeconds1 = new WaitForSeconds(1);
         Vector2Int move = new Vector2Int(500, 200);
 
         [UnityTest]

@@ -2,21 +2,18 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(PanelRenderer))]
-public class NotificationController : PanelRendererRoot
+public partial class NotificationController : PanelRendererRoot
 {
-    private static readonly WaitForSeconds waitForMessageEnd = new WaitForSeconds(2);
-    static NotificationController instance;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
-    static void ClearStatic() => instance = null;
+    readonly WaitForSeconds waitForMessageEnd = new WaitForSeconds(2);
+    [AutoStaticsCleanup] static NotificationController instance;
 
     ListView view;
     readonly List<string> messages = new();
-
 
     private void Awake()
     {
@@ -25,8 +22,10 @@ public class NotificationController : PanelRendererRoot
 
     protected override void OnUIReload()
     {
-        base.OnUIReload();
         StopAllCoroutines();
+        //messages.Clear();
+
+        base.OnUIReload();
         view = Root.Q<ListView>();
         view.virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight;
         view.makeItem = () => new Label();

@@ -7,7 +7,6 @@ public partial class ResearchInfo : InfoWindowControl
     Label title;
     VisualElement image;
     ProgressBar progress;
-    bool wasOpened = false;
 
     public ResearchInfo()
     {

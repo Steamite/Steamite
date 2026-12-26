@@ -7,12 +7,13 @@ using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using Unity.Transforms;
 using UnityEngine;
 
 namespace JobFind
 {
-    public class JobOfferManager : MonoBehaviour, IBeforeLoad
+    public partial class JobOfferManager : MonoBehaviour, IBeforeLoad
     {
         Entity jobEntity;
         JobOffersComponent offers;
@@ -21,7 +22,7 @@ namespace JobFind
 
         NativeList<int> toDigMarks;
 
-        public static JobOfferManager instance;
+        [AutoStaticsCleanup] public static JobOfferManager instance;
 
 
         private void OnDestroy()

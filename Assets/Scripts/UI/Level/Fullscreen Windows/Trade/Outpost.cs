@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TradeData.Locations;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Outposts
@@ -22,7 +23,7 @@ namespace Outposts
     [Serializable]
     public class Outpost : Location
     {
-        public static Dictionary<ResourceType, int> ResourceCosts = new()
+        [NoAutoStaticsCleanup] public static Dictionary<ResourceType, int> ResourceCosts = new()
         {/*
             { ResFluidTypes.GetResByName("Coal"),  1 },
             { ResFluidTypes.GetResByName("Metal"), 2 },
@@ -30,7 +31,7 @@ namespace Outposts
             { ResFluidTypes.GetResByName("Meat"),  1 },*/
         };
 
-        public static Dictionary<ResourceType, int> ResourceAmmount = new()
+        [NoAutoStaticsCleanup] public static Dictionary<ResourceType, int> ResourceAmmount = new()
         {/*
             { ResFluidTypes.GetResByName("Coal"), 10 },
             { ResFluidTypes.GetResByName("Stone"), 7 },
@@ -39,7 +40,7 @@ namespace Outposts
             { ResFluidTypes.GetResByName("Meat"), 10 },*/
         };
 
-        public static List<UpgradeCost> UpgradeCosts = new()
+        [NoAutoStaticsCleanup] public static List<UpgradeCost> UpgradeCosts = new()
         {/*
             new
             (

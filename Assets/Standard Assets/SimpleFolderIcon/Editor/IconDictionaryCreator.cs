@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using System.IO;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 namespace SimpleFolderIcon.Editor
 {
-    public class IconDictionaryCreator : AssetPostprocessor
+    public partial class IconDictionaryCreator : AssetPostprocessor
     {
         private const string AssetsPath = "Standard Assets/SimpleFolderIcon/Icons";
-        internal static Dictionary<string, Texture> IconDictionary;
+        [AutoStaticsCleanup] internal static Dictionary<string, Texture> IconDictionary;
 
 
         private static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)

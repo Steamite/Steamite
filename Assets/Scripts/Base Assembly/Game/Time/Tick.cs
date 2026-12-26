@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 /// <summary>Handles the game clock.</summary>
-public class Tick : MonoBehaviour
+public partial class Tick : MonoBehaviour
 {
     /// <summary>Events used for event subscribing.</summary>
     public enum TimeEventType
@@ -27,7 +28,7 @@ public class Tick : MonoBehaviour
     [Header("Tick speed")]
     /// <summary>Progresses time</summary>
     [SerializeField] private int minutesPerTick = 5;
-    static int MinutesPerTick;
+    [AutoStaticsCleanup] static int MinutesPerTick;
 
     /// <summary>Current time of the dat in real world seconds.</summary>
     public float timeElapsed = 4;
@@ -39,7 +40,7 @@ public class Tick : MonoBehaviour
     /// <summary>Current number of days, increased each new day.<summary>
     public int numberOfDays = 5;
 
-    public static int TicksInDay;
+    [AutoStaticsCleanup]public static int TicksInDay;
 
     #region Actions
     /// <summary>The most subscribed action in the whole project, Triggers each tick.</summary>

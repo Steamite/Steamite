@@ -1,10 +1,11 @@
 using System;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class ConfirmWindow : MonoBehaviour, IToolkitController
+public partial class ConfirmWindow : MonoBehaviour, IToolkitController
 {
-    public static ConfirmWindow window;
+    [AutoStaticsCleanup] public static ConfirmWindow window;
     public bool opened = false;
 
     [SerializeField] VisualTreeAsset dialog;

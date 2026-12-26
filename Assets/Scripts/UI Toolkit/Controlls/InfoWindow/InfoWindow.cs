@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Entities;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -33,7 +34,7 @@ public class BindingContext
 
 
 /// <summary>Inspection window for everything in <see cref="InfoMode</summary>
-public class InfoWindow : PanelRendererRoot, IUIInfoWindow
+public partial class InfoWindow : PanelRendererRoot, IUIInfoWindow
 {
     #region Variables
     /// <summary>Info window text header.</summary>
@@ -55,14 +56,8 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
     /// <summary>List containing all temp bindings, are destroyed with object.</summary>
     List<BindingContext> activeBindings = new();
 
-    [SerializeField] InfoWindowControlHolder controls;
-
-
-    static InfoWindow instance;
+    [AutoStaticsCleanup] static InfoWindow instance;
     public static InfoWindow Window => instance;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
-    static void ClearInstance() => instance = null;
     private void Awake()
     {
         instance = this;
@@ -145,11 +140,6 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
             mainControler.style.display = DisplayStyle.None;
         mainControler = null;
 
-        /*foreach (var item in additionalContolers)
-            item.style.display = DisplayStyle.None;*/
-
-        //additionalContolers.Clear();
-
         deltaTime = updateInterval;
     }
     #endregion
@@ -195,8 +185,7 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
                 break;
         }
     }
-    InfoWindowControl mainControler;/*
-    List<InfoWindowControl> additionalContolers;*/
+    InfoWindowControl mainControler;
 
 
 
@@ -224,39 +213,7 @@ public class InfoWindow : PanelRendererRoot, IUIInfoWindow
         }
     }
 
-    public void CreateTabbedView(Dictionary<string, List<string>> controlsToCreate, System.Object building)
-    {
-        windowBody.Add(TabView = new TabView()
-        {
-            name = "Tab Info",
-            style =
-            {
-                flexGrow = 1
-            }
-        });
-        foreach (var key in controlsToCreate.Keys)
-        {
-            Tab activeTab;
-            TabView.Add(activeTab = new Tab(key)
-            {
-                style =
-                {
-                    flexGrow = 1
-                }
-            });
-            VisualElement tabContentContainer = activeTab.hierarchy.Children().ElementAt(0);
-            //float f = 100 / (float)controlsToCreate[key].Count;
-            //window.style.width = new Length(25 * controlsToCreate[key].Count, LengthUnit.Percent);
-            foreach (var control in controlsToCreate[key])
-            {
-                controls.CreateElementByName(control, tabContentContainer, building);
-            }
-        }
-        if (controlsToCreate.Keys.Count == 1)
-        {
-            TabView.hierarchy.Children().ElementAt(0).style.display = DisplayStyle.None;
-        }
-    }
+    
     #endregion
 
     #region Binding Creation

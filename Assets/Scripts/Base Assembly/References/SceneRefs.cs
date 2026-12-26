@@ -5,14 +5,15 @@ using ModesNew;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 /// <summary>Holds references to the most important and frequented classes.</summary>
-public class SceneRefs : MonoBehaviour
+public partial class SceneRefs : MonoBehaviour
 {
     #region Variables
     public static bool isInit => instance != null;
-    static SceneRefs instance;
+    [AutoStaticsCleanup]static SceneRefs instance;
     [Header("GridObjects")]
     [SerializeField] MouseController _mouseController;
     [SerializeField] UIOverlay _overlays;
@@ -40,7 +41,7 @@ public class SceneRefs : MonoBehaviour
     [SerializeField] GridWorld _world;
     
     [SerializeField] public BuildingData _buildingDataPrefab;
-    public static BuildingData BuildingData;
+    [AutoStaticsCleanup] public static BuildingData BuildingData;
 
     #endregion
 

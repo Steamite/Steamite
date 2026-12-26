@@ -1,18 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 /// <summary>A util library for resource operations</summary>
-public static class MyRes
+public static partial class MyRes
 {
     #region Variables
     /// <summary>Used for faster determening new jobs faster.</summary>
-    public static int globalStorageSpace;
+    [AutoStaticsCleanup] public static int globalStorageSpace;
     /// <summary>All storage buildings.</summary>
     //static List<IStorage> storage;
     /// <summary>Reference to global resource storage counter.</summary>
-    public static ResourceDisplay resDataSource;
+    [AutoStaticsCleanup] public static ResourceDisplay resDataSource;
     #endregion
 
     #region Getters

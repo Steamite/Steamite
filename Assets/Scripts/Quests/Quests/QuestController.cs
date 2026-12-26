@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Unity.Properties;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.UIElements;
@@ -14,7 +15,7 @@ public class QuestController : IGameDataController<QuestControllerSave>, IQuestC
 
     public QuestHolder data;
     public GameObject endMenu;
-    public static int difficulty = 1;
+    [NoAutoStaticsCleanup] public static int difficulty = 1;
 
     public OrderController orderController { get; set; }
 

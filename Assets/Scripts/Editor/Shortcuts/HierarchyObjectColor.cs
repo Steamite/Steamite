@@ -1,12 +1,12 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 /// <summary> Sets a background color for game objects in the Hierarchy tab</summary>
-[UnityEditor.InitializeOnLoad]
-public class HierarchyObjectColor
+public partial class HierarchyObjectColor
 {
-    private static Vector2 offset = new Vector2(20, 1);
-    static HighlightObjectHolder highlightObjects;
-    static Texture2D icon;
+    [NoAutoStaticsCleanup] static private Vector2 offset = new Vector2(20, 1);
+    [AutoStaticsCleanup] static HighlightObjectHolder highlightObjects;
+    [AutoStaticsCleanup] static Texture2D icon;
 
     static HierarchyObjectColor()
     {

@@ -1,23 +1,19 @@
 using System;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>The Blueprint editor window for mapping buildings to grid.</summary>
-class BuildEditor : EditorWindow
+partial class BuildEditor : EditorWindow
 {
     #region Variables
-    /// <summary>Target blueprint.</summary>
-    BuildingGrid actBuild;
     /// <summary>Bulding the modifing blueprint belongs to.</summary>
-    static SerializedProperty blueprint;
+    [AutoStaticsCleanup] static SerializedProperty blueprint;
     /// <summary>Map of the blueprint.</summary>
     GridItemType[] gridItemTypes;
-    /// <summary>Can only be saved if there are any changes.</summary>
-    bool canSave;
-
     int2 size;
 
     /// <summary>Number of optiuons in <see cref="GridItemType"/><summary>

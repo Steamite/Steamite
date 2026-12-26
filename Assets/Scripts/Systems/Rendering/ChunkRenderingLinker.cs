@@ -4,11 +4,12 @@ using System;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Rendering
 {
-    public class ChunkRenderingLinker : MonoBehaviour, IRenderInit, IOverlayUpdate
+    public partial class ChunkRenderingLinker : MonoBehaviour, IRenderInit, IOverlayUpdate
     {
         [NonSerialized] public Entity cameraEntity;
         [SerializeField] Material worldMaterial;
@@ -18,7 +19,7 @@ namespace Rendering
         MeshCombinerPlus combiner;
 
         NativeArray<int> renderArray;
-        public static ChunkRenderingLinker instance;
+        [AutoStaticsCleanup] public static ChunkRenderingLinker instance;
         public void Init(GridWorld world)
         {
             instance = this;

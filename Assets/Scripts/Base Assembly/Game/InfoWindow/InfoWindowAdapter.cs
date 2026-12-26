@@ -1,4 +1,5 @@
 using System;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 /// <summary>All groups of objects that can be inspected. For switching info window views.</summary>
 public enum InfoMode
@@ -26,14 +27,11 @@ public interface IUIInfoWindow
 }
 
 /// <summary>Inspection window for everything in <see cref="InfoMode</summary>
-public class InfoWindowAdapter : MonoBehaviour
+public partial class InfoWindowAdapter : MonoBehaviour
 {
     #region Variables
-    static InfoWindowAdapter instance;
+    [AutoStaticsCleanup] static InfoWindowAdapter instance;
     public static InfoWindowAdapter Window => instance;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
-    static void Clear() => instance = null;
 
     IUIInfoWindow realInfoWindow;
     private void Awake()

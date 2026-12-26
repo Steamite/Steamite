@@ -2,11 +2,12 @@
 using Settings.Sound;
 using System;
 using System.IO;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Settings
 {
-    public class Settings : MonoBehaviour
+    public partial class Settings : MonoBehaviour
     {
         [SerializeField] SettingsData defaultSettings;
         [SerializeField] SettingsData settings;
@@ -16,13 +17,7 @@ namespace Settings
         MusicPlayer player;
 
 
-        static Settings instance;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
-        static void ClearInstance()
-        {
-            instance = null;
-        }
+        [AutoStaticsCleanup] static Settings instance;
 
         void Awake()
         {

@@ -88,6 +88,7 @@ class ResourceTester : IPreprocessBuildWithReport
             throw new BuildFailedException($"Buildings have none resources assigned!");
     }
 
+
     static bool CheckResource(Resource testRes, string objectName, string categName, string problemName)
     {
         if (testRes.types.Any(q => q.Name == "None"))

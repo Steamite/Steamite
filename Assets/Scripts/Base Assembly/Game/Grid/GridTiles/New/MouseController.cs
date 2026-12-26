@@ -7,6 +7,7 @@ using Humans;
 using JobFind;
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using Unity.Transforms;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -37,7 +38,7 @@ namespace ModesNew
         Grid,
         Entities
     }
-    public class MouseController : MonoBehaviour, IAfterLoad
+    public partial class MouseController : MonoBehaviour, IAfterLoad
     {
         GridTilesModeNew[] modes;
         public GridTilesModeNew activeMode;
@@ -104,7 +105,7 @@ namespace ModesNew
             ClearSelectMaterial();
         }
 
-        static float2 maxDim = new(1920, 1080);
+        [NoAutoStaticsCleanup] static float2 maxDim = new(1920, 1080);
 
         float distance;
         Ray ray;
