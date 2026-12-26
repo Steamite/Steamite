@@ -44,8 +44,7 @@ public partial class HumanInfo : InfoWindowControl
         if (!manager.Exists(humanEntity))
             return false;
 
-        var jobComponent = manager.GetComponentData<HumanJobData>(humanEntity);
-        jobInfo.Update(jobComponent);
+        jobInfo.Update(humanEntity, ref manager);
 
         var resourceComponent = manager.GetComponentData<HumanInventory>(humanEntity);
         if(resourceComponent.stored == 0)

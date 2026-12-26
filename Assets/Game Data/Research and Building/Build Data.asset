@@ -83,6 +83,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 1153726817925070940
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -111,6 +114,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 3815251082451353677
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -139,6 +145,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 3815251082451353683
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -167,6 +176,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 5286523460443963457
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -195,6 +207,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 5286523460443963458
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -223,6 +238,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 5286523460443963459
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -251,6 +269,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251701909258314
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -296,10 +317,6 @@ MonoBehaviour:
               categoryId: 33938
               objectId: 35799
             amount: 0
-          - assign:
-              categoryId: 0
-              objectId: 0
-            amount: 0
           moneyCost: 30
         selectedLevel: 0
         components: 262
@@ -319,6 +336,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 5
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669980
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -347,6 +367,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669983
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -412,6 +435,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 5
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669985
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -483,6 +509,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 1
+          objectId: 2052974213
     - rid: 8808251703612669986
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -511,6 +540,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669987
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -539,6 +571,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669988
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -567,6 +602,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669989
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -595,6 +633,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669990
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -623,6 +664,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669991
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -651,6 +695,9 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0
     - rid: 8808251703612669992
       type: {class: BuildingWrapper, ns: , asm: BaseAssembly}
       data:
@@ -679,3 +726,6 @@ MonoBehaviour:
         canStore: 0
         stabilitySupport: 0
         range: 0
+        recipe:
+          categoryId: 0
+          objectId: 0

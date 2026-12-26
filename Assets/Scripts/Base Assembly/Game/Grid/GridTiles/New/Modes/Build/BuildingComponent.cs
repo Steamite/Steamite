@@ -32,7 +32,7 @@ namespace Assets.Scripts.Systems.Buildings
     /// </summary>
     public struct ProductionBuilding : IComponentData
     {
-        public bool keepProduction;
+        public bool keepResources;
     }
 
     /// <summary>

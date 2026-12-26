@@ -76,7 +76,7 @@ namespace Buildings
 
 
                     int index = AddBuildingToArray(b.data);
-                    CreateEntity(index, b.inventory, b.entryPoints, buildingPrefabs.GetBuilding(b.data.meshIndex), b.constructing);
+                    CreateEntity(index, b.inventory, b.entryPoints, buildingPrefabs.GetWrapper(b.data.meshIndex), b.constructing);
                 }
 
             }
@@ -218,7 +218,19 @@ namespace Buildings
 
 
                 if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
-                    manager.AddComponentData<ProgressComponent>(ent, new() { });
+                {
+                    var recipeData = SceneRefs.RecipeData;
+                    var recipes = recipeData.GetWrapper(wrapper.recipe);
+
+                    manager.AddComponentData<ProgressComponent>(ent, new() {targetProgress = recipes.timeInTicks });
+                    
+                    var inputBuffer = manager.AddBuffer<InputResources>(ent);
+                    var cost = recipes.resourceCost.ConvertToInputComponent();
+                    foreach (var item in cost)
+                    {
+                        inputBuffer.Add(item);
+                    }
+                }
             }
 
             manager.AddComponentData<BuildingComponent>(ent, new()
@@ -241,7 +253,7 @@ namespace Buildings
                 manager.AddComponentData<HomeComponent>(ent, new() { });
 
             if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
-                manager.AddComponentData<ProductionBuilding>(ent, new() { keepProduction = true });
+                manager.AddComponentData<ProductionBuilding>(ent, new() { keepResources = true });
         }
 
         /// <summary>
@@ -284,7 +296,7 @@ namespace Buildings
             // GET FROM COMPONENT
             BuildingRenderData building = buildings[index];
             RemoveBuildingFromArray(index);
-            BuildingWrapper wrapper = buildingPrefabs.GetBuilding(building.meshIndex);
+            BuildingWrapper wrapper = buildingPrefabs.GetWrapper(building.meshIndex);
             BuildingChanges.UnMarkTiles(
                 wrapper.blueprint,
                 building.encodedLocalPosition,
@@ -329,7 +341,7 @@ namespace Buildings
                 pts.Add(item);
             }
 
-            CreateEntity(arrayIndex, blueprint.FillCost(), pts, blueprint);
+            CreateEntity(arrayIndex, blueprint.cost.ConvertToInputComponent(), pts, blueprint);
             entryPoints.Dispose();
 
 

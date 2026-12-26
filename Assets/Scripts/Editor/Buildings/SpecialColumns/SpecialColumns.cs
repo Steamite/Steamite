@@ -1,4 +1,5 @@
 ﻿using Assets.Scripts.Editor.Columns;
+using Assets.Scripts.Editor.New;
 using EditorWindows.Windows;
 using System.Collections.Generic;
 using UnityEditor;
@@ -51,27 +52,30 @@ namespace Assets.Scripts.Editor.Buildings.SpecialColumns
 
             #region Production
 
-            ProductionRecipeHolder holder = AssetDatabase.LoadAssetAtPath<ProductionRecipeHolder>(ProductionRecipeHolder.PATH);
+            ProductionRecipeHolder holder = AssetDatabase.LoadAssetAtPath<ProductionRecipeHolder>(ProductionRecipeHolder.EDITOR_PATH);
             view.columns.Add(new()
             {
                 name = "recipes",
                 title = "Recipes",
                 width = 150,
                 resizable = false,
-                makeCell = () => new RecipeCell(),
+                makeCell = () => new DataAssignRow<ProductionRecipeHolder, ProductionRecipeCategory, ProductionRecipe>(), //new RecipeCell(),
                 bindCell = (el, i) =>
-                {/*
-                    var building = register.GetBuildingWrapperAt(i).FindPropertyRelative("building");
+                {
+                    var wrapper = register.GetWrapperAt(i);
+                    var building = wrapper.FindPropertyRelative(nameof(BuildingWrapper.components)).enumValueFlag;
 
-                    RecipeCell cell = el as RecipeCell;
-                    
-                    if (building.boxedValue is IResourceProduction production)
+                    DataAssignRow<ProductionRecipeHolder, ProductionRecipeCategory, ProductionRecipe> cell 
+                        = el as DataAssignRow<ProductionRecipeHolder, ProductionRecipeCategory, ProductionRecipe>;
+
+
+                    bool isFulltime = (building & (int)BuildingComponenents.Fulltime) == (int)BuildingComponenents.Fulltime;
+
+                    cell.style.display = isFulltime ? DisplayStyle.Flex : DisplayStyle.None;
+                    if(isFulltime)
                     {
-                        cell.userData = ((BuildingWrapper)view.itemsSource[i]).Building;
-                        cell.Open(production);
+                        cell.Bind(holder, wrapper.FindPropertyRelative(nameof(BuildingWrapper.recipe)));
                     }
-                    else
-                        cell.Open(null);*/
                 },
                 unbindCell = (el, i) =>
                 {

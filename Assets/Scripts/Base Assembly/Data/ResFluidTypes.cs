@@ -20,9 +20,6 @@ public static partial class ResFluidTypes
     [AutoStaticsCleanup] static List<ResourceTypeCategory> fullRes;
     public static List<ResourceTypeCategory> FullRes => fullRes;
 
-    [AutoStaticsCleanup] static Dictionary<DataAssign, byte> EditAssignsToRuntimeIndexes;
-    [AutoStaticsCleanup] static List<ResourceType> RuntimeAllignedIndexes;
-
     public static async Awaitable Init()
     {
         InitFill(await Addressables.LoadAssetAsync<ResourceData>(ResourceData.PATH).Task);
@@ -45,33 +42,21 @@ public static partial class ResFluidTypes
     static void InitFill(ResourceData _data)
     {
         data = _data;
+        data.Init();
+
         fullRes = _data.Categories;
         resources = fullRes.Skip(1).SkipLast(1).SelectMany(q => q.Objects).ToList();
 
         fluids = fullRes[^1].Objects.ToList();
-        none = fullRes[0].Objects[0];//.FirstOrDefault(q => q?.Name == "None");
-        Money = fullRes[0].Objects[1];//.FirstOrDefault(q => q?.Name == "Money");
+        none = fullRes[0].Objects[0];
+        Money = fullRes[0].Objects[1];
 
-        EditAssignsToRuntimeIndexes = new();
-        RuntimeAllignedIndexes = new();
-        byte i = 0;
         var filtered = fullRes.Skip(1).SkipLast(1);
-        foreach (var categ in filtered)
-        {
-            foreach (var item in categ.Objects)
-            {
-                EditAssignsToRuntimeIndexes.Add(new(categ.id, item.id), i);
-                RuntimeAllignedIndexes.Add(item);
-                i++;
-            }
-        }
-
 
         Debug.Log("Resources loaded");
     }
 
-    public static byte GetRuntimeIndex(DataAssign editorAssign) => EditAssignsToRuntimeIndexes[editorAssign];
-    public static ResourceType GetResourceTypeByRuntimeIndex(byte index) => RuntimeAllignedIndexes[index];
+    public static byte GetRuntimeIndex(DataAssign assign) => (byte)data.GetFlatIndex(assign);
 
     public static ResourceType GetTypeByName(string name)
     {

@@ -90,10 +90,9 @@ namespace JobFind.Cancels
 
             foreach (var item in _cancels.workplaceAssignChanges)
             {
+                Interrupt(ref ecb, item.humanEntity, true);
                 if (item.add)
                 {
-                    Interrupt(ref ecb, item.humanEntity, true);
-
                     Entity workplace = _humanRefs[item.humanEntity].workplace;
                     NativeList<Entity> entities = new(1, Allocator.TempJob)
                     {
@@ -119,6 +118,10 @@ namespace JobFind.Cancels
                     _j.ValueRW = true;
                     var time = _remainingTime.GetEnabledRefRW<RemainingTime>(item.humanEntity);
                     time.ValueRW = true;
+                }
+                else
+                {
+                    
                 }
             }
 

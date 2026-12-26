@@ -5,3 +5,32 @@ TabView {
 Tab {
     flex-grow: 1;
 }
+
+.assign-elem {
+    border-top-width: 5px;
+    border-right-width: 5px;
+    border-bottom-width: 5px;
+    border-left-width: 5px;
+    border-left-color: var(--border);
+    border-right-color: var(--border);
+    border-top-color: var(--border);
+    border-bottom-color: var(--border);
+    flex-direction: row;
+    justify-content: space-between;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    padding-top: 5px;
+    padding-right: 5px;
+    padding-bottom: 5px;
+    padding-left: 5px;
+}
+
+.assign-buttons {
+    flex-direction: row;
+}
+
+.assign-buttons > .unity-button {
+    -unity-slice-scale: 0.2px;
+}

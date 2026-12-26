@@ -45,7 +45,7 @@ public partial class RecipeRegister : DataGridWindow<ProductionRecipeCategory, P
             },
             unbindCell = (el, i) =>
             {
-                ((IntegerField)el).Unbind();// UnregisterValueChangedCallback(TimeChange);
+                ((FloatField)el).Unbind();// UnregisterValueChangedCallback(TimeChange);
             }
         });
         

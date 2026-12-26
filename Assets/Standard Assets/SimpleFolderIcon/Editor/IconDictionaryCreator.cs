@@ -8,7 +8,7 @@ namespace SimpleFolderIcon.Editor
     public partial class IconDictionaryCreator : AssetPostprocessor
     {
         private const string AssetsPath = "Standard Assets/SimpleFolderIcon/Icons";
-        [AutoStaticsCleanup] internal static Dictionary<string, Texture> IconDictionary;
+        [NoAutoStaticsCleanup] internal static Dictionary<string, Texture> IconDictionary;
 
 
         private static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)

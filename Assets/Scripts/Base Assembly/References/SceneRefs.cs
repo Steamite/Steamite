@@ -1,5 +1,3 @@
-
-
 using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using ModesNew;
 using System;
@@ -40,8 +38,13 @@ public partial class SceneRefs : MonoBehaviour
 
     [SerializeField] GridWorld _world;
     
-    [SerializeField] public BuildingData _buildingDataPrefab;
+
+    [Header("Data")]
+    [SerializeField] BuildingData _buildingDataPrefab;
     [AutoStaticsCleanup] public static BuildingData BuildingData;
+
+    [SerializeField] ProductionRecipeHolder _recipeDataPrefab;
+    [AutoStaticsCleanup] public static ProductionRecipeHolder RecipeData;
 
     #endregion
 
@@ -59,7 +62,6 @@ public partial class SceneRefs : MonoBehaviour
 
     public static ResearchAdapter ResearchAdapter => instance._researchAdapter;
     public static IQuestController QuestController => instance._questController as IQuestController;
-
     #endregion
 
     [RuntimeInitializeOnLoadMethod]
@@ -68,10 +70,15 @@ public partial class SceneRefs : MonoBehaviour
     /// <summary>Registers the <see cref="instance"/></summary>
     public async Awaitable BeforeLoad()
     {
-        //MyGrid.ReloadDomain();
         instance = this;
 
         BuildingData = Instantiate(_buildingDataPrefab);
+        BuildingData.Init();
+
+        RecipeData = Instantiate(_recipeDataPrefab);
+        RecipeData.Init();
+
+        _recipeDataPrefab = null;
         _buildingDataPrefab = null;
 
         foreach (IBeforeLoadAwaitable beforeLoad in instance.beforeLoadsAwaitable.Cast<IBeforeLoadAwaitable>())

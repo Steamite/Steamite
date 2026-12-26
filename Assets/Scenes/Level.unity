@@ -385,7 +385,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a68fce34aa4ab840af3166909b01b0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ToolkitUI::InfoWindow
-  controls: {fileID: 11400000, guid: 6ee198ecedba89642a9145722bc073de, type: 2}
   updateInterval: 0.1
   deltaTime: 0
 --- !u!1 &274122776
@@ -3001,6 +3000,7 @@ MonoBehaviour:
   - {fileID: 569057775}
   _world: {fileID: 4967022013944964021}
   _buildingDataPrefab: {fileID: 11400000, guid: 116323b1eb6a60342a1b0796e74ac72d, type: 2}
+  _recipeDataPrefab: {fileID: 11400000, guid: db1598235bbab6947a5097d2decd0e69, type: 2}
 --- !u!114 &8150810313726245686
 MonoBehaviour:
   m_ObjectHideFlags: 0

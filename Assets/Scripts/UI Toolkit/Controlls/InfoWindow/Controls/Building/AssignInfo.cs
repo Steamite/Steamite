@@ -1,3 +1,4 @@
+using Assets.Scripts.Base_Assembly.Data.Data_Classes.Grid.New;
 using Assets.Scripts.Systems.Buildings;
 using Buildings;
 using Humans;
@@ -5,6 +6,7 @@ using JobFind;
 using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Mathematics;
 using Unity.Properties;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -24,30 +26,11 @@ namespace InfoWindowViews
         /// <summary>Inspected building-</summary>
         Entity building;
 
-        AssignLimit assignLimit;
-
-        /// <summary>List of unassigned <see cref="Human"/>.</summary>
-        NativeList<Entity> unassigned;
-
-        /// <summary>HumanUtil for accesing <see cref="Human"/>.</summary>
-        //HumanUtil humans;
-
         /// <summary>Header label.</summary>
         Label assignLabel;
         /// <summary>Tab view for managment.</summary>
         TabView view;
 
-        string temp;
-        [CreateProperty]
-        string assignTextCap
-        {
-            get => temp;
-            set
-            {
-                temp = value;
-                assignLabel.text = value;
-            }
-        }
         #endregion
 
         ListView assignView;
@@ -85,21 +68,26 @@ namespace InfoWindowViews
                 style =
                 {
                     flexGrow = 1,
-                    backgroundColor = new StyleColor(Color.black),
                     unityTextAlign = TextAnchor.MiddleCenter
                 },
                 makeItem = () =>
                 {
-                    VisualElement visualElement = new()
-                    {
-                        style =
-                        {
-                            flexDirection = FlexDirection.Row
-                        }
-                    };
+                    VisualElement visualElement = new();
+                    visualElement.AddToClassList("assign-elem");
                     visualElement.Add(new Label());
-                    visualElement.Add(new Button(){text="Assign"});
-                    visualElement.Add(new HumanSelector() );
+
+                    VisualElement buttons = new();
+                    buttons.AddToClassList("assign-buttons");
+                    visualElement.Add(buttons);
+                    buttons.Add(new Button()
+                    {
+                        text = isFree ? "Assign": "Unassign", 
+                        name = "assign"
+                    });
+                    buttons.Add(new HumanSelector()
+                    {
+                        name = "select"
+                    });
                     return visualElement;
                 }
             };
@@ -114,8 +102,8 @@ namespace InfoWindowViews
 
                 ((Label)el[0]).text = human.Index.ToString();
 
-                ((Button)el[1]).clickable = new((_) => ManageHuman(i, isFree));
-                ((HumanSelector)el[2]).BindData(human);
+                ((Button)el[1][0]).clickable = new((_) => ManageHuman(i, isFree));
+                ((HumanSelector)el[1][1]).BindData(human);
             };
 
             view.unbindItem = (el, i) =>
@@ -145,12 +133,6 @@ namespace InfoWindowViews
             building = data.entity;
 
             EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-
-            /*if (manager.HasComponent<Construction>(building))
-            {
-                assignQuery = default;
-                return;
-            }*/
             AssignLimit limit = manager.GetComponentData<AssignLimit>(building);
             isProd = !manager.HasComponent<HomeComponent>(building);
 
@@ -164,9 +146,16 @@ namespace InfoWindowViews
             if (firstUpdate)
             {
                 List<Entity> entities = new(assignQuery.unassigned.Count);
+                
+                var entityManager = World.DefaultGameObjectInjectionWorld.EntityManager;
+                var world = SceneRefs.World;
+                var points = entityManager.GetBuffer<EntryPoints>(building);
+
+
                 foreach (var item in assignQuery.unassigned)
                 {
-                    entities.Add(item);
+                    if(TestPath(item, points, ref entityManager, world))
+                        entities.Add(item);
                 }
                 freeView.itemsSource = entities;
 
@@ -200,6 +189,13 @@ namespace InfoWindowViews
                     return;
 
                 humanEntity = (Entity)freeView.itemsSource[i];
+
+
+                var world = SceneRefs.World;
+                var points = entityManager.GetBuffer<EntryPoints>(building);
+
+                if (TestPath(humanEntity, points, ref entityManager, world) == false)
+                    return;
 
                 var humanReferences = entityManager.GetComponentDataRW<HumanReferences>(humanEntity);
                 if (isProd)
@@ -244,6 +240,24 @@ namespace InfoWindowViews
             assignLabel.text = $"Assigned {limit.ValueRO.current}/{limit.ValueRO.limit}";
 
             Debug.Log($"{humanEntity.Index}: {add}");
+        }
+
+        private bool TestPath(Entity human, DynamicBuffer<EntryPoints> points, ref EntityManager manager, GridWorld world)
+        {
+            int3 pos = (int3)math.floor(manager.GetComponentData<PathfindComponent>(human).position);
+            int globalPosHuman = Recalculation.GlobalIndexFromGlobalPos(pos, world.GridSizeScaled, world.LargestLevelDimensionScaled);
+
+            bool canFind = false;
+            foreach (var item in points)
+            {
+                if (world.pathRegions[globalPosHuman] == world.pathRegions[item.position])
+                {
+                    canFind = true;
+                    break;
+                }
+            }
+
+            return canFind;
         }
         #endregion
     }

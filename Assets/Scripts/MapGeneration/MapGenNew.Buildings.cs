@@ -19,7 +19,7 @@ public partial class MapGenNew : MonoBehaviour
         int2 constructionPos = new(centerPos, centerPos);
 
         List<InputResources> empty = new();
-        List<InputResources> storageInventory = wrappers[2].FillCost(true, 2).ToList();
+        List<InputResources> storageInventory = wrappers[2].cost.ConvertToInputComponent(true, 2).ToList();
 
 
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();
@@ -105,7 +105,7 @@ public partial class MapGenNew : MonoBehaviour
                 meshIndex = meshIndex,
             },
             // test without searching for resources
-            wrappers[meshIndex].FillCost(fill).ToList(),
+            wrappers[meshIndex].cost.ConvertToInputComponent(fill).ToList(),
             true);
     }
 }

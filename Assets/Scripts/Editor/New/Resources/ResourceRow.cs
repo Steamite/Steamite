@@ -12,6 +12,7 @@ namespace Assets.Scripts.Editor.New.Resources
         public ResourceRow()
         {
             style.flexDirection = FlexDirection.Row;
+            style.justifyContent = Justify.SpaceBetween;
             Add(assignField = new()
             {
             });
@@ -19,6 +20,10 @@ namespace Assets.Scripts.Editor.New.Resources
             {
                 label = "",
                 maxLength = 3,
+                style =
+                {
+                    width = 35
+                }
             });
         }
 

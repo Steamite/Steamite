@@ -14,13 +14,6 @@ namespace EditorWindows.Windows
         public const string BUILD_NAME = "/building.prefab";
         public const string TEX_NAME = "/texture.png";
 
-        Button rebindButton;
-
-        List<Type> buildingTypes;
-
-
-        bool changedType;
-
         SpecialColumns specialColumns;
         CommonColumns commonColumns;
 
@@ -34,9 +27,7 @@ namespace EditorWindows.Windows
 
         #region Overrides
         protected override void CreateGUI()
-        {/*
-            buildingTypes = TypeCache.GetTypesDerivedFrom<BuildingNew>().ToList();
-            buildingTypes.Prepend(typeof(BuildingNew));*/
+        {
             Holder = AssetDatabase.LoadAssetAtPath<BuildingData>(BuildingData.EDITOR_PATH);
             serializedHolder = new(Holder);
 
@@ -44,36 +35,6 @@ namespace EditorWindows.Windows
             base.CreateGUI();
             #endregion
 
-            /*rebindButton = rootVisualElement.Q<Button>("Rebind-Buildings");
-            rebindButton.enabledSelf = false;
-            rebindButton.clicked +=
-                () =>
-                {
-                    if (EditorUtility.DisplayDialog("Building reload?", "Do you want to reload buildings", "rebuild", "cancel"))
-                    {
-                        ResearchData researchData = AssetDatabase.LoadAssetAtPath<ResearchData>(ResearchData.EDITOR_PATH);
-                        List<ResearchNode> nodes = researchData.Categories.SelectMany(q => q.Objects).Where(q => q.nodeType == NodeType.Building).ToList();
-                        for (int i = 0; i < SelectedCategory.Objects.Count; i++)
-                        {
-                            Building building = SelectedCategory.Objects[i].Building;
-                            if (building != null)
-                            {
-                                byte categID = (byte)Holder.Categories.FirstOrDefault(q => q.Name == SelectedCategory.Name).id;
-                                ResearchNode node = nodes.FirstOrDefault(q => 
-                                    q.objectConnection.categoryId == building.PrefabConnection.categoryId && 
-                                    q.id == building.PrefabConnection.objectId);
-                                if (node != null)
-                                    node.objectConnection.categoryId = categID;
-
-                                building.PrefabConnection = new(categID, SelectedCategory.Objects[i].id);
-                                SelectedCategory.Objects[i].SetBuilding(SelectedCategory.Objects[i].Building, categID);
-                                EditorUtility.SetDirty(SelectedCategory.Objects[i].Building);
-                            }
-                        }
-                        EditorUtility.SetDirty(researchData);
-                        EditorUtility.SetDirty(Holder);
-                    }
-                };*/
             categorySelector.index = 0;
         }
 
@@ -113,29 +74,6 @@ namespace EditorWindows.Windows
         }
 
         #endregion
-        #endregion
-
-
-        #region Entry managment
-        /*protected override void AddEntry(BaseListView _, bool add = false)
-        {
-            BuildingWrapper wrapper = new(Holder.UniqueID());
-            wrapper.SetBuilding(new());
-            SelectedCategory.Objects.Add(wrapper);
-            base.AddEntry(_, false);
-        }*/
-
-        //public void RemoveEntryPublic(BuildingWrapper wrapper, bool removeFromGrid) => RemoveEntry(wrapper, removeFromGrid);
-        /*protected override void RemoveEntry(BuildingWrapper wrapper, bool removeFromGrid)
-        {
-            base.RemoveEntry(wrapper, removeFromGrid);
-            if (wrapper.Building)
-            {
-                AssetDatabase.MoveAsset($"{BUILDING_PATH}{SelectedCategory.Name}/{wrapper.Building?.Name}", $"{BUILDING_PATH}BCK/{wrapper.Building?.Name}");
-                Settings.RemoveAssetEntry(AssetDatabase.GUIDFromAssetPath($"{BUILDING_PATH}BCK/{wrapper.Building?.Name}").ToString(), Group);
-                Settings.SetDirty(AddressableAssetSettings.ModificationEvent.EntryRemoved, Group, true);
-            }
-        }*/
         #endregion
 
 

@@ -12,7 +12,6 @@ namespace InfoWindowViews
     [UxmlElement]
     public partial class BuildingInfo : InfoWindowControl
     {
-        [UxmlAttribute] VisualTreeAsset workerButton;
         Label title;
         HumanListSimple assignSimple;
         DoubleResourceInfoNew<StorageComponent> storageInfo;
@@ -25,6 +24,8 @@ namespace InfoWindowViews
         Tab constructionTab;
         Tab assignTab;
 
+        Tab productionTab;
+        ProductionInfoNew productionInfo;
         /// <summary>
         /// 0 - general
         /// 1 - construction
@@ -44,9 +45,10 @@ namespace InfoWindowViews
             constructionTab.Add(constructionInfo = new() { name = "" });
 
             tabView.Add(assignTab = new("Assign"));
-            assignTab.Add(assign = new() { style = { display = DisplayStyle.None } });
-            //firstOpen = true;
-
+            assignTab.Add(assign = new());
+            
+            tabView.Add(productionTab = new("Production"));
+            productionTab.Add(productionInfo = new());
 
             VisualElement headerList = tabView.hierarchy[0][0];
 
@@ -84,6 +86,7 @@ namespace InfoWindowViews
         }
 
         bool hasAssign;
+        bool hasProduction;
 
         int selectedIndex;
         Entity buildingEntity;
@@ -109,13 +112,10 @@ namespace InfoWindowViews
 
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
             var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
-/* 
-            wasWaitingForResources = 
-                (buildComponent.state & BuildingState.Constructing) == BuildingState.Constructing && 
-                (buildComponent.state & BuildingState.WaitingForResources) == BuildingState.WaitingForResources;
- */
 
             hasAssign = entManager.HasComponent<AssignLimit>(buildingEntity);
+            hasProduction = entManager.HasComponent<ProductionBuilding>(buildingEntity);
+
 
             if (hasAssign)
             {
@@ -135,11 +135,16 @@ namespace InfoWindowViews
                 additionalTabs[0] = true;
                 storageInfo.Select(buildingEntity);
                 additionalTabs[2] = hasAssign && (buildComponent.state & BuildingState.Constructing) != BuildingState.Constructing;
+                if (hasProduction)
+                {
+                    additionalTabs[3] = true;
+                    productionInfo.Select(buildingEntity);
+                }
             }
             ToggleTabs();
         }
 
-        private void ConstructInfo(EntityManager entManager, BuildingComponent buildComponent, bool firstUpdate)
+        private void ConstructInfo(BuildingComponent buildComponent, bool firstUpdate)
         {
             if (buildComponent.state.HasFlag(BuildingState.WaitingForResources) || buildComponent.state.HasFlag(BuildingState.Constructing))
             {
@@ -169,6 +174,8 @@ namespace InfoWindowViews
 
                 assignSimple.Select(JobOfferManager.instance.GetAssignedHumans(buildingEntity));
                 storageInfo.Update();
+                if(hasProduction)
+                    productionInfo.Update();
             }
 
         }
@@ -177,7 +184,7 @@ namespace InfoWindowViews
         {
             var entManager = World.DefaultGameObjectInjectionWorld.EntityManager;
             var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
-            ConstructInfo(entManager, buildComponent, firstUpdate);
+            ConstructInfo(buildComponent, firstUpdate);
 
             return buildingRenderDatas[selectedIndex].IsValid;
         }

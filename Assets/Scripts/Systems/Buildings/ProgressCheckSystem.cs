@@ -56,7 +56,7 @@ namespace Assets.Scripts.Systems.Buildings
                         ecb.RemoveComponent<Construction>(ent);
 
                         // add a check to keep it for production buildings
-                        if (production.ValueRO.keepProduction)
+                        if (production.ValueRO.keepResources)
                             ecb.RemoveComponent<InputResources>(ent);
 
                         ecb.AddBuffer<StorageComponent>(ent);
