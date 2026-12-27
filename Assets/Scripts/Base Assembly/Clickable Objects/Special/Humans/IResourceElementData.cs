@@ -7,6 +7,6 @@ namespace ResourceInterface{
 
     public interface IDoubleResourceElementData : IResourceElementData
     {
-        public byte Cost {get;}
+        public byte SecondAmmount {get;}
     }
 }

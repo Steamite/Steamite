@@ -18,8 +18,8 @@ public partial class MapGenNew : MonoBehaviour
 
         int2 constructionPos = new(centerPos, centerPos);
 
-        List<InputResources> empty = new();
-        List<InputResources> storageInventory = wrappers[2].cost.ConvertToInputComponent(true, 2).ToList();
+        List<DoubleBaseResource> empty = new();
+        List<DoubleBaseResource> storageInventory = wrappers[2].cost.ConvertToDoubleComponent(true, 2).ToList();
 
 
         List<BuildingSaveData> buildings = new List<BuildingSaveData>();
@@ -84,7 +84,7 @@ public partial class MapGenNew : MonoBehaviour
         return buildsAndChunksSaveNew;
     }
 
-    BuildingSaveData TestBuilding(int2 _centerPos, int level, List<InputResources> inventory, short meshIndex, bool isInConstruction = false, int rot = 0)
+    BuildingSaveData TestBuilding(int2 _centerPos, int level, List<DoubleBaseResource> inventory, short meshIndex, bool isInConstruction = false, int rot = 0)
     {
         return new BuildingSaveData(
             new BuildingRenderData()
@@ -105,7 +105,7 @@ public partial class MapGenNew : MonoBehaviour
                 meshIndex = meshIndex,
             },
             // test without searching for resources
-            wrappers[meshIndex].cost.ConvertToInputComponent(fill).ToList(),
+            wrappers[meshIndex].cost.ConvertToDoubleComponent(fill).ToList(),
             true);
     }
 }

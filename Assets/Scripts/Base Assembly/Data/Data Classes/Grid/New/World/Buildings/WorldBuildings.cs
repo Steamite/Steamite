@@ -20,7 +20,7 @@ namespace Buildings
     }
 
     [Serializable]
-    public class WorldBuildings : MonoBehaviour
+    public partial class WorldBuildings : MonoBehaviour
     {
         /// <summary>
         /// Used for bridging selection (tiles point to this array), rendering, and storing position.
@@ -155,107 +155,6 @@ namespace Buildings
             return index;
         }
 
-        void CreateEntity(int index, ICollection<InputResources> resource, IEnumerable<int> entrypoints, BuildingWrapper wrapper, bool constructing = true)
-        {
-            var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-
-            var ent = manager.CreateEntity();
-            buildingEntities[index] = ent;
-
-            BuildingState state;
-            if (constructing)
-            {
-                state = BuildingState.Constructing;
-                int sum = 0;
-                bool needsResources = false;
-
-                var inventory = manager.AddBuffer<InputResources>(ent);
-
-                foreach (var item in resource)
-                {
-                    inventory.Add(item);
-                    if (item.stored != item.cost)
-                    {
-                        needsResources = true;
-                    }
-                    sum += item.cost;
-                }
-
-                
-                if (needsResources)
-                {
-                    state |= BuildingState.WaitingForResources;
-                    jobOfferManager.AddSupplyJob(ent);
-                }
-                else
-                {
-                    jobOfferManager.AddConstructionJob(ent);
-                }
-
-                manager.AddComponent<Construction>(ent);
-                manager.AddComponentData<ProgressComponent>(ent, new()
-                {
-                    currentProgress = 0,
-                    targetProgress = sum
-                });
-            }
-            else
-            {
-                state = BuildingState.None;
-                var storage = manager.AddBuffer<StorageComponent>(ent);
-                foreach (var res in resource)
-                {
-                    storage.Add(new()
-                    {
-                        resourceType = res.resourceType,
-                        amountReal = res.stored,
-                        amountAvailable = res.cost
-                    });
-
-                    jobOfferManager.AddStorage(res.resourceType, ent);
-                }
-
-
-
-                if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
-                {
-                    var recipeData = SceneRefs.RecipeData;
-                    var recipes = recipeData.GetWrapper(wrapper.recipe);
-
-                    manager.AddComponentData<ProgressComponent>(ent, new() {targetProgress = recipes.timeInTicks });
-                    
-                    var inputBuffer = manager.AddBuffer<InputResources>(ent);
-                    var cost = recipes.resourceCost.ConvertToInputComponent();
-                    foreach (var item in cost)
-                    {
-                        inputBuffer.Add(item);
-                    }
-                }
-            }
-
-            manager.AddComponentData<BuildingComponent>(ent, new()
-            {
-                listIndex = index,
-                state = state
-            });
-
-            var buffer = manager.AddBuffer<EntryPoints>(ent);
-
-            foreach (var item in entrypoints)
-            {
-                buffer.Add(new() { position = item });
-            }
-
-            if ((wrapper.components & BuildingComponenents.Assign) == BuildingComponenents.Assign)
-                manager.AddComponentData<AssignLimit>(ent, new() { limit = wrapper.assignLimit });
-
-            if ((wrapper.components & BuildingComponenents.Home) == BuildingComponenents.Home)
-                manager.AddComponentData<HomeComponent>(ent, new() { });
-
-            if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
-                manager.AddComponentData<ProductionBuilding>(ent, new() { keepResources = true });
-        }
-
         /// <summary>
         /// Removes the data from render array, and updates renderIndexes.
         /// </summary>
@@ -341,7 +240,7 @@ namespace Buildings
                 pts.Add(item);
             }
 
-            CreateEntity(arrayIndex, blueprint.cost.ConvertToInputComponent(), pts, blueprint);
+            CreateEntity(arrayIndex, blueprint.cost.ConvertToDoubleComponent(), pts, blueprint);
             entryPoints.Dispose();
 
 

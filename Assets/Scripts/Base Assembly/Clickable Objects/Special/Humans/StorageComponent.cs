@@ -10,15 +10,22 @@ namespace JobFind
         public byte amountReal;
         public byte amountAvailable;
 
-        public byte Cost => amountAvailable;
+        public readonly byte SecondAmmount => amountAvailable;
 
-        public byte Ammount => amountReal;
+        public readonly byte Ammount => amountReal;
 
-        public byte Type => resourceType;
+        public readonly byte Type => resourceType;
 
         public override string ToString()
         {
             return $"type: {ResFluidTypes.GetResByIndex(resourceType).Name}, {amountReal} ({amountAvailable})";
+        }
+
+        public StorageComponent(IDoubleResourceElementData doubleResourceElementData)
+        {
+            resourceType = doubleResourceElementData.Type;
+            amountReal = doubleResourceElementData.Ammount;
+            amountAvailable = doubleResourceElementData.SecondAmmount;
         }
     }
 }

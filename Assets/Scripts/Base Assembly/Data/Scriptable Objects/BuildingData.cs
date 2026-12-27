@@ -1,5 +1,6 @@
 using Assets.Scripts.Systems.Buildings;
 using Levels;
+using ResourceInterface;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,9 +24,9 @@ public class MoneyNew
 
 
 
-    public ICollection<InputResources> ConvertToInputComponent(bool fillStored = false, byte mult = 1)
+    public ICollection<DoubleBaseResource> ConvertToDoubleComponent(bool fillStored = false, byte mult = 1)
     {
-        InputResources[] buildingInventories = new InputResources[resource.Count];
+        DoubleBaseResource[] buildingInventories = new DoubleBaseResource[resource.Count];
 
         for (int i = 0; i < resource.Count; i++)
         {
@@ -33,9 +34,26 @@ public class MoneyNew
 
             buildingInventories[i] = new()
             {
-                resourceType = ResFluidTypes.GetRuntimeIndex(item.assign),
-                cost = (byte)(item.amount * mult),
-                stored = fillStored ? (byte)(item.amount*mult) : (byte)0
+                type = ResFluidTypes.GetRuntimeIndex(item.assign),
+                ammount = fillStored ? (byte)(item.amount*mult) : (byte)0,
+                secondAmmount = (byte)(item.amount * mult),
+            };
+        }
+
+        return buildingInventories;
+    }
+    public ICollection<BaseResource> ConvertToBasicComponent(byte mult = 1)
+    {
+        BaseResource[] buildingInventories = new BaseResource[resource.Count];
+
+        for (int i = 0; i < resource.Count; i++)
+        {
+            ResourceNew item = resource[i];
+
+            buildingInventories[i] = new()
+            {
+                type = ResFluidTypes.GetRuntimeIndex(item.assign),
+                ammount = (byte)(item.amount * mult),
             };
         }
 
@@ -43,6 +61,27 @@ public class MoneyNew
     }
 }
 
+public struct BaseResource : IResourceElementData
+{
+    public byte type;
+    public byte ammount;
+
+    public byte Ammount => ammount;
+
+    public byte Type => type;
+}
+
+public struct DoubleBaseResource : IDoubleResourceElementData
+{
+    public byte type;
+    public byte ammount;
+    public byte secondAmmount;
+
+    public byte Ammount => ammount;
+    public byte SecondAmmount => secondAmmount;
+
+    public byte Type => type;
+}
 
 
 /// <summary>

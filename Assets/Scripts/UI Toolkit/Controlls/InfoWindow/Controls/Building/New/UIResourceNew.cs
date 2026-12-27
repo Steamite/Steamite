@@ -54,9 +54,16 @@ public class DoubleUIResourceNew : UIResource
 
     public DoubleUIResourceNew(IDoubleResourceElementData doubleResourceElementData, bool _isCost) : base(doubleResourceElementData)
     {
-        secondAmmount = doubleResourceElementData.Cost;
+        secondAmmount = doubleResourceElementData.SecondAmmount;
         isCost = _isCost;
     }
+
+    public DoubleUIResourceNew(IResourceElementData doubleResourceElementData, IResourceElementData doubleResourceElementData1, bool _isCost) : base(doubleResourceElementData)
+    {
+        secondAmmount = doubleResourceElementData1.Ammount;
+        isCost = _isCost;
+    }
+
 
     public override string ToString()
     {

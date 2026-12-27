@@ -1,4 +1,5 @@
 using Assets.Scripts.Systems.Buildings;
+using JobFind;
 using Unity.Entities;
 using UnityEngine.UIElements;
 
@@ -6,11 +7,16 @@ using UnityEngine.UIElements;
 public partial class ProductionInfoNew : VisualElement
 {
     ProgressBar progressBar;
+    DoubleResourceInfoNew<InputResources> inputResources;
+    CompositeDoubleResourceInfoNew<StorageComponent, ProductionYieldComponent> productionResources;
+
     public ProductionInfoNew()
     {
-        Add(progressBar = new());
         style.flexGrow = 1;
-
+        
+        Add(inputResources = new(true));
+        Add(progressBar = new());
+        Add(productionResources = new());
     }
 
 
@@ -23,8 +29,9 @@ public partial class ProductionInfoNew : VisualElement
 
         var progress = manager.GetComponentData<ProgressComponent>(entity);
         progressBar.highValue = progress.targetProgress;
-        progressBar.value = progress.currentProgress;
-        progressBar.title = $"{progress.currentProgress}/{progress.targetProgress}";
+
+        inputResources.Select(buildingEntity);
+        productionResources.Select(buildingEntity);
     }
 
     public void Update()
@@ -34,5 +41,8 @@ public partial class ProductionInfoNew : VisualElement
         var progress = manager.GetComponentData<ProgressComponent>(buildingEntity);
         progressBar.value = progress.currentProgress;
         progressBar.title = $"{progress.currentProgress:0.##}/{progress.targetProgress}";
+
+        inputResources.Update();
+        productionResources.Update();
     }
 }

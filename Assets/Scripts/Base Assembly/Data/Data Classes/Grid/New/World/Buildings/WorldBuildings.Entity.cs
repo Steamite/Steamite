@@ -1,0 +1,175 @@
+using System.Collections.Generic;
+using Assets.Scripts.Systems.Buildings;
+using JobFind;
+using Unity.Collections;
+using Unity.Entities;
+using UnityEngine;
+namespace Buildings
+{
+    public partial class WorldBuildings : MonoBehaviour
+    {
+        void CreateEntity(int index, ICollection<DoubleBaseResource> resource, IEnumerable<int> entrypoints, BuildingWrapper wrapper, bool constructing = true)
+        {
+            EntityCommandBuffer ecb = new EntityCommandBuffer(Allocator.Temp);
+
+            var entity = ecb.CreateEntity();
+
+            AddSpecialComponents(ref resource, wrapper, ref ecb, entity);
+            BuildingState state;
+            if (constructing)
+            {
+                state = AddConstructionComponents(resource, ref ecb, entity);
+            }
+            else
+            {
+                state = AddNormalComponents(resource, wrapper, ref ecb, entity);
+            }
+
+            AddCommonComponents(index, entrypoints, ref ecb, entity, state);
+
+            ecb.Playback(World.DefaultGameObjectInjectionWorld.EntityManager);
+            buildingEntities[index] = entity;
+        }
+
+        private void AddSpecialComponents(ref ICollection<DoubleBaseResource> resources, BuildingWrapper wrapper, ref EntityCommandBuffer ecb, Entity ent)
+        {
+            if ((wrapper.components & BuildingComponenents.Assign) == BuildingComponenents.Assign)
+            {
+                ecb.AddComponent<AssignLimit>(ent, new() 
+                { 
+                    limit = wrapper.assignLimit 
+                });
+
+                if ((wrapper.components & BuildingComponenents.Home) == BuildingComponenents.Home)
+                {
+                    ecb.AddComponent<HomeComponent>(ent, new()
+                    {
+                        
+                    });
+                }
+            }
+
+            
+
+            if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
+            {
+                bool isResearch = (wrapper.components & BuildingComponenents.Research) == BuildingComponenents.Research;
+                
+
+                ecb.AddComponent<ProductionBuilding>(ent, new() 
+                { 
+                    keepResources = !isResearch,
+                });
+
+                if (!isResearch)
+                {
+                    var recipeData = SceneRefs.RecipeData;
+                    var recipes = recipeData.GetWrapper(wrapper.recipe);
+                    var yieldAm = recipes.resourceYield.ConvertToBasicComponent();
+                    resources.Clear();
+
+                    var prodBuffer = ecb.AddBuffer<ProductionYieldComponent>(ent);
+                    foreach (var item in yieldAm)
+                    {
+                        prodBuffer.Add(new(item));
+                        resources.Add(new()
+                        {
+                           type = item.type 
+                        });
+                    }
+                }
+                else
+                {
+                    
+                }
+            }
+        }
+
+        private BuildingState AddNormalComponents(ICollection<DoubleBaseResource> resource, BuildingWrapper wrapper, ref EntityCommandBuffer ecb, Entity ent)
+        {
+            BuildingState state = BuildingState.None;
+            var storage = ecb.AddBuffer<StorageComponent>(ent);
+            foreach (var item in resource)
+            {
+                storage.Add(new(item));
+
+                jobOfferManager.AddStorage(item.Type, ent);
+            }
+
+            if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
+            {
+                var recipeData = SceneRefs.RecipeData;
+                var recipes = recipeData.GetWrapper(wrapper.recipe);
+
+                ecb.AddComponent<ProgressComponent>(ent, new()
+                {
+                    targetProgress = recipes.timeInTicks
+                });
+
+                var inputBuffer = ecb.AddBuffer<InputResources>(ent);
+                var cost = recipes.resourceCost.ConvertToDoubleComponent();
+                foreach (var item in cost)
+                {
+                    inputBuffer.Add(new(item));
+                }
+            }
+
+            return state;
+        }
+
+        private BuildingState AddConstructionComponents(ICollection<DoubleBaseResource> resource, ref EntityCommandBuffer ecb, Entity ent)
+        {
+            BuildingState state = BuildingState.Constructing;
+            int sum = 0;
+            bool needsResources = false;
+
+            var inventory = ecb.AddBuffer<InputResources>(ent);
+
+            foreach (var item in resource)
+            {
+                InputResources res = new(item);
+                inventory.Add(res);
+                if (res.stored != res.cost)
+                {
+                    needsResources = true;
+                }
+                sum += res.cost;
+            }
+
+
+            if (needsResources)
+            {
+                state |= BuildingState.WaitingForResources;
+                jobOfferManager.AddSupplyJob(ent);
+            }
+            else
+            {
+                jobOfferManager.AddConstructionJob(ent);
+            }
+
+            ecb.AddComponent<Construction>(ent);
+            ecb.AddComponent<ProgressComponent>(ent, new()
+            {
+                currentProgress = 0,
+                targetProgress = sum
+            });
+
+            return state;
+        }
+
+        private void AddCommonComponents(int index, IEnumerable<int> entrypoints, ref  EntityCommandBuffer ecb, Entity ent, BuildingState state)
+        {
+            ecb.AddComponent<BuildingComponent>(ent, new()
+            {
+                listIndex = index,
+                state = state
+            });
+
+            var entryPoints = ecb.AddBuffer<EntryPoints>(ent);
+            foreach (var item in entrypoints)
+            {
+                entryPoints.Add(new() { position = item });
+            }
+        }
+    }
+}

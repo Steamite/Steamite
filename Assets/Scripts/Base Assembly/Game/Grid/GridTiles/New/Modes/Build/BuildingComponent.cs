@@ -63,7 +63,7 @@ namespace Assets.Scripts.Systems.Buildings
         public byte ordered;
         public byte cost;
 
-        public readonly byte Cost => cost;
+        public readonly byte SecondAmmount => cost;
 
         public readonly byte Ammount => stored;
 
@@ -77,6 +77,15 @@ namespace Assets.Scripts.Systems.Buildings
         public readonly string ToStringManaged()
         {
             return $"type: {ResFluidTypes.GetResByIndex(resourceType).Name}, stored: {stored} / {cost}";
+        }
+
+        public InputResources(IDoubleResourceElementData data)
+        {
+            resourceType = data.Type;
+            stored = data.Ammount;
+            cost = data.SecondAmmount;
+            
+            ordered = 0;
         }
     }
 }

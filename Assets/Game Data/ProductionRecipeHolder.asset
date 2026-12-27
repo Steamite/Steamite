@@ -51,14 +51,22 @@ MonoBehaviour:
           - assign:
               categoryId: 33938
               objectId: 35799
-            amount: 5
+            amount: 1
           - assign:
               categoryId: 33938
               objectId: 5208
-            amount: 5
+            amount: 2
           moneyCost: 0
         resourceYield:
-          resource: []
+          resource:
+          - assign:
+              categoryId: 33938
+              objectId: 35799
+            amount: 3
+          - assign:
+              categoryId: 78954
+              objectId: 47920
+            amount: 4
           moneyCost: 0
         timeInTicks: 5
     - rid: 8808251983391621192
