@@ -162,7 +162,13 @@ namespace InfoWindowViews
                         additionalTabs[2] = true;
                         assign.Update(true);
                     }
+                    if (hasProduction)
+                    {
+                        additionalTabs[3] = true;       
+                        productionInfo.Select(buildingEntity);
+                    }
                     ToggleTabs();
+
                 }
                 else
                 {

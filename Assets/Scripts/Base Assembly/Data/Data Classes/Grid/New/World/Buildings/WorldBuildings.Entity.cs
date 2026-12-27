@@ -14,7 +14,7 @@ namespace Buildings
 
             var entity = ecb.CreateEntity();
 
-            AddSpecialComponents(ref resource, wrapper, ref ecb, entity);
+            AddSpecialComponents(ref resource, wrapper, ref ecb, entity, constructing);
             BuildingState state;
             if (constructing)
             {
@@ -31,7 +31,7 @@ namespace Buildings
             buildingEntities[index] = entity;
         }
 
-        private void AddSpecialComponents(ref ICollection<DoubleBaseResource> resources, BuildingWrapper wrapper, ref EntityCommandBuffer ecb, Entity ent)
+        private void AddSpecialComponents(ref ICollection<DoubleBaseResource> resources, BuildingWrapper wrapper, ref EntityCommandBuffer ecb, Entity ent, bool constructing)
         {
             if ((wrapper.components & BuildingComponenents.Assign) == BuildingComponenents.Assign)
             {
@@ -56,26 +56,25 @@ namespace Buildings
                 bool isResearch = (wrapper.components & BuildingComponenents.Research) == BuildingComponenents.Research;
                 
 
-                ecb.AddComponent<ProductionBuilding>(ent, new() 
-                { 
-                    keepResources = !isResearch,
-                });
+                ecb.AddComponent<ProductionBuilding>(ent);
 
                 if (!isResearch)
                 {
                     var recipeData = SceneRefs.RecipeData;
                     var recipes = recipeData.GetWrapper(wrapper.recipe);
                     var yieldAm = recipes.resourceYield.ConvertToBasicComponent();
-                    resources.Clear();
+                    if(!constructing)
+                        resources.Clear();
 
                     var prodBuffer = ecb.AddBuffer<ProductionYieldComponent>(ent);
                     foreach (var item in yieldAm)
                     {
                         prodBuffer.Add(new(item));
-                        resources.Add(new()
-                        {
-                           type = item.type 
-                        });
+                        if(!constructing)
+                            resources.Add(new()
+                            {
+                            type = item.type 
+                            });
                     }
                 }
                 else

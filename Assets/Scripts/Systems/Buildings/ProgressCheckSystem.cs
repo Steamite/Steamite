@@ -47,19 +47,44 @@ namespace Assets.Scripts.Systems.Buildings
                 RefRW<ProgressComponent>,
                 RefRW<Construction>,
                 RefRW<BuildingComponent>,
-                RefRO<ProductionBuilding>>().WithEntityAccess())
+                RefRO<ProductionBuilding>
+                >().WithAbsent<ProductionYieldComponent>().WithEntityAccess())
             {
                 if (progress.ValueRO.hasChanged)
                 {
                     if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
                     {
                         ecb.RemoveComponent<Construction>(ent);
+                        ecb.RemoveComponent<InputResources>(ent);
 
-                        // add a check to keep it for production buildings
-                        if (production.ValueRO.keepResources)
-                            ecb.RemoveComponent<InputResources>(ent);
+                        building.ValueRW.state = BuildingState.None;
+                        progress.ValueRW.currentProgress = 0;
+                        construction.ValueRW.finished = true;
+                    }
+                }
+            }
+            
+            foreach ((var progress, var construction, var building, var production, var input, var ent) in SystemAPI.Query<
+                RefRW<ProgressComponent>,
+                RefRW<Construction>,
+                RefRW<BuildingComponent>,
+                RefRO<ProductionBuilding>,
+                DynamicBuffer<ProductionYieldComponent>>().WithEntityAccess())
+            {
+                if (progress.ValueRO.hasChanged)
+                {
+                    if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
+                    {
+                        ecb.RemoveComponent<Construction>(ent);
+                        var storage = ecb.AddBuffer<StorageComponent>(ent);
 
-                        ecb.AddBuffer<StorageComponent>(ent);
+                        foreach (var item in input)
+                        {
+                            storage.Add(new()
+                            {
+                                resourceType = item.Type
+                            });
+                        }
 
                         building.ValueRW.state = BuildingState.None;
 
