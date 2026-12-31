@@ -156,6 +156,7 @@ namespace InfoWindowViews
                 {
                     additionalTabs[0] = true;
                     additionalTabs[1] = false;
+                    storageInfo.Select(buildingEntity);
 
                     if (hasAssign)
                     {

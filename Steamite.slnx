@@ -12,4 +12,5 @@
   <Project Path="MapGen.csproj" />
   <Project Path="Saving.csproj" />
   <Project Path="APIserialization.csproj" />
+  <Project Path="../Projects/Saqq/Saqq/Saqq.csproj" />
 </Solution>

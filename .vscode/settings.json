@@ -68,5 +68,8 @@
         "*.slnx": "*.csproj"
     },
     "dotnet.defaultSolution": "Steamite.slnx",
-    "dotnet.enableWorkspaceBasedDevelopment": false
+    "dotnet.enableWorkspaceBasedDevelopment": false,
+    "csharp-dev-tools.solutionViewer.selectedWorkspaceSolutions": [
+        "Steamite.slnx"
+    ]
 }

@@ -87,9 +87,7 @@ namespace Assets.Scripts.Systems.Buildings
                         }
 
                         building.ValueRW.state = BuildingState.None;
-
                         progress.ValueRW.currentProgress = 0;
-
                         construction.ValueRW.finished = true;
                     }
                 }
