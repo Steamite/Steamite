@@ -7,13 +7,13 @@ public class ProductionRecipe : DataObject
 {
     public MoneyNew resourceCost = new();
     public MoneyNew resourceYield = new();
-    public float timeInTicks;
+    public float timeToFinish;
 
     public ProductionRecipe(ProductionRecipe recipe) : base(recipe)
     {
         resourceCost = recipe.resourceCost;
         resourceYield = recipe.resourceYield;
-        timeInTicks = recipe.timeInTicks;
+        timeToFinish = recipe.timeToFinish;
     }
 
     public ProductionRecipe(int _id) : base(_id) { }

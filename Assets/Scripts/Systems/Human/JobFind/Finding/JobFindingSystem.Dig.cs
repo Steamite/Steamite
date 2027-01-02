@@ -16,7 +16,7 @@ namespace JobFind
             if (_offers.digJobs.Count == 0)
                 return false;
 
-            int foundIndex = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, _offers.digJobs.AsArray(), _world, true, _offers.digRegions);
+            int foundIndex = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, _offers.digJobs.AsArray(), _world, true, _offers.digRegions, false);
             if (foundIndex == -1)
                 return false;
 

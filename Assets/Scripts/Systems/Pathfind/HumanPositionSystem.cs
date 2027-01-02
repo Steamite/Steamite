@@ -47,7 +47,7 @@ namespace Assets.Scripts.Systems.Pathfind
             HumanPositionJob job = new() { humanPosition = positions };
             JobHandle handle = job.ScheduleByRef(state.Dependency);
             state.Dependency = handle;
-        //    handle.Complete();
+            handle.Complete();
             
             SystemAPI.GetSingletonRW<HumanPositionHandle>().ValueRW.humanPosHandle = handle;
         }

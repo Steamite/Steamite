@@ -121,4 +121,9 @@ namespace Assets.Scripts.Systems.Buildings
             ammount = data.Ammount;
         }
     }
+    
+    public struct TempProdTime : IComponentData
+    {
+        public float targetTime;
+    }
 }

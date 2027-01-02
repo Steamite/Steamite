@@ -32,7 +32,7 @@ public partial class RecipeRegister : DataGridWindow<ProductionRecipeCategory, P
         dataGrid.columns.Add(new()
         {
             name = "time",
-            title = "Time (in ticks)",
+            title = "Time",
             minWidth = 80,
             makeCell = () =>
             {
@@ -41,7 +41,7 @@ public partial class RecipeRegister : DataGridWindow<ProductionRecipeCategory, P
             bindCell = (el, i) =>
             {
                 FloatField field = (FloatField)el;
-                field.BindProperty(GetWrapperAt(i).FindPropertyRelative(nameof(ProductionRecipe.timeInTicks)));
+                field.BindProperty(GetWrapperAt(i).FindPropertyRelative(nameof(ProductionRecipe.timeToFinish)));
             },
             unbindCell = (el, i) =>
             {

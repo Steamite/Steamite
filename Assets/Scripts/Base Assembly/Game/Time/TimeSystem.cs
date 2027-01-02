@@ -8,13 +8,18 @@ namespace Assets.Scripts.Base_Assembly.Game.Time
     public partial struct TimeSystem : ISystem
     {
 
+        public void OnCreate(ref SystemState state)
+        {
+            state.RequireForUpdate<TimeTag>();
+            GameTime.SetTimeScale(0);
+            GameTime.SetDeltaTime(0);
+        }
+
         public void OnUpdate(ref SystemState state)
         {
             float delta = SystemAPI.Time.DeltaTime * GameTime.ScaleTime;
             GameTime.SetDeltaTime(delta);
 
-
-            //Debug.Log(delta);
             if (GameTime.ScaleTime == 0)
                 return;
 

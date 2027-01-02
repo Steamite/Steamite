@@ -158,3 +158,4 @@ namespace Assets.Scripts.Systems.Human.Jobs
         }
     }
 }
+

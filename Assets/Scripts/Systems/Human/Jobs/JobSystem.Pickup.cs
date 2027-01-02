@@ -51,7 +51,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             }
 
             // find path
-            int found = Pathing.Pathfind.FindPath(ref pathing.ValueRW, nodes, entryPoints, worldComponent);
+            int found = Pathing.Pathfind.FindPath(ref pathing.ValueRW, nodes, entryPoints, worldComponent, false);
             if (found == -1)
             {
                 jobCancel.cancelHuman.Add(humanEntity);

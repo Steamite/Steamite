@@ -27,6 +27,7 @@ namespace JobFind
                 ref possibleTargets,
                 out int globalPos,
                 out int buildingIndex,
+                false,
                 false);
 
             if (construction.Equals(Entity.Null))

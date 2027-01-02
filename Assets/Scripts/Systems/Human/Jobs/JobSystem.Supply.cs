@@ -23,6 +23,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 if (storage.resourceType == invType)
                 {
                     storage.stored += inventory.ordered;
+                    storage.ordered -= inventory.ordered;
                     storageComponent[i] = storage;
                 }
 

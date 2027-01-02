@@ -90,7 +90,7 @@ namespace JobFind.Cancels
             if (chunk.Equals(Entity.Null))
                 Debug.LogError("Chunk doesn't exist");
 
-            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, des, _world);
+            int i = Pathing.Pathfind.FindPath(ref pathfind.ValueRW, nodes, des, _world, false);
             if (i == -1)
             {
                 /// TODO

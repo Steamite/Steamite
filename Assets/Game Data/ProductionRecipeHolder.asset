@@ -39,7 +39,7 @@ MonoBehaviour:
         resourceYield:
           resource: []
           moneyCost: 0
-        timeInTicks: 3
+        timeToFinish: 0
     - rid: 8808251983391621191
       type: {class: ProductionRecipe, ns: , asm: BaseAssembly}
       data:
@@ -68,7 +68,7 @@ MonoBehaviour:
               objectId: 55019
             amount: 4
           moneyCost: 0
-        timeInTicks: 5
+        timeToFinish: 5
     - rid: 8808251983391621192
       type: {class: ProductionRecipe, ns: , asm: BaseAssembly}
       data:
@@ -81,4 +81,4 @@ MonoBehaviour:
         resourceYield:
           resource: []
           moneyCost: 0
-        timeInTicks: 2
+        timeToFinish: 0

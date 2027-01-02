@@ -50,7 +50,15 @@ namespace JobFind
 
             NativeList<Entity> entities = StoragesWithResource(destination, _offers.SourceEntities);
 
-            Entity storageEntity = Pathing.Pathfind.PathToBuildings(_world, pathfind, nodes, _entryPoints, ref entities, out int pos, out _);
+            Entity storageEntity = Pathing.Pathfind.PathToBuildings(
+                _world, 
+                pathfind, 
+                nodes, 
+                _entryPoints, 
+                ref entities, 
+                out int pos, 
+                out _, 
+                clearWaypointOnFail: false);
 
             if (storageEntity.Equals(Entity.Null))
                 return false;

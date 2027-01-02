@@ -20,7 +20,11 @@ namespace Pathing
 
 
         [BurstCompile]
-        public void Execute(ref PathfindComponent humanPosition, ref DynamicBuffer<PositionNodeBuffer> nodes, ref RemainingTime remainingTime, EnabledRefRW<RemainingTime> time)
+        public void Execute(
+            ref PathfindComponent humanPosition, 
+            ref DynamicBuffer<PositionNodeBuffer> nodes, 
+            ref RemainingTime remainingTime, 
+            EnabledRefRW<RemainingTime> time)
         {
             int found = Pathfind.FindPath(ref humanPosition, nodes, destination.positions, worldData);
 
@@ -58,7 +62,8 @@ namespace Pathing
             in NativeArray<int> destinations,
             in WorldComponent worldData,
             in bool removeLast = false,
-            in NativeList<uint> digRegions = default)
+            in NativeList<uint> digRegions = default,
+            in bool clearWaypointOnFail = true)
         {
             k_InitMarker.Begin();
             NativeList<int> positions = new NativeList<int>(20, Allocator.Temp);
@@ -85,7 +90,14 @@ namespace Pathing
             k_InitMarker.End();
 
             pathfindingNew.Execute();
-            int foundIndex = EndSearch(ref humanPosition, nodes, worldData, positions, foundDestination, removeLast);
+            int foundIndex = EndSearch(
+                ref humanPosition, 
+                nodes, 
+                worldData, 
+                positions, 
+                foundDestination, 
+                removeLast,
+                clearWaypointOnFail);
 
             return foundIndex;
         }
@@ -96,19 +108,26 @@ namespace Pathing
             WorldComponent worldData,
             NativeList<int> positions,
             NativeReference<int> foundDestination,
-            bool removeLast)
+            bool removeLast,
+            bool clearWaypointOnFail)
         {
             k_FinishMarker.Begin();
-            nodes.Clear();
 
             if (foundDestination.Value == -1)
             {
-                humanPosition.currentWaypoint = -1;
+                if (clearWaypointOnFail)
+                {
+                    nodes.Clear();
+                    humanPosition.currentWaypoint = -1;
+                }
+                
                 foundDestination.Dispose();
                 k_FinishMarker.End();
 
                 return -1;
             }
+            nodes.Clear();
+
             int len = removeLast ? positions.Length - 1 : positions.Length;
 
             // doesn't count the first node
@@ -151,7 +170,8 @@ namespace Pathing
             ref NativeList<Entity> possibleTargets,
             out int globalPos,
             out int targetIndex,
-            bool disposeTargets = true)
+            bool disposeTargets = true,
+            bool clearWaypointOnFail = true)
         {
             NativeList<int> entryPoints = new(possibleTargets.Count * 3, Allocator.TempJob);
             NativeArray<int> indexes = new(possibleTargets.Count, Allocator.TempJob);
@@ -168,7 +188,13 @@ namespace Pathing
                 }
             }
 
-            int entryPointIndex = FindPath(ref pathfind.ValueRW, nodes, entryPoints.AsArray(), world);
+            int entryPointIndex = FindPath(
+                ref pathfind.ValueRW,
+                nodes, 
+                entryPoints.AsArray(), 
+                world, 
+                clearWaypointOnFail: clearWaypointOnFail);
+                
             if (entryPointIndex == -1)
             {
                 indexes.Dispose();

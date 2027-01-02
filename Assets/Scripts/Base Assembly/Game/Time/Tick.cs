@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Entities;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
@@ -215,6 +216,10 @@ public partial class Tick : MonoBehaviour
         enabled = false;
 
         UpdateTime();
+
+        var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
+        var entity = manager.CreateEntity();
+        manager.AddComponent<TimeTag>(entity);
     }
     #endregion
 
@@ -372,4 +377,8 @@ public partial class Tick : MonoBehaviour
 
 
     #endregion
+}
+
+public struct TimeTag : IComponentData
+{
 }

@@ -31,11 +31,15 @@ namespace Buildings
                     var recipe = recipeData.GetWrapper(wrapper.recipe);
 
                     var inputBuffer = ecb.AddBuffer<TempProdInputBuffer>(entity);
-                    var cost = recipe.resourceCost.ConvertToDoubleComponent();
+                    var cost = recipe.resourceCost.ConvertToBasicComponent();
                     foreach (var item in cost)
                     {
                         inputBuffer.Add(new(item));
                     }
+                    ecb.AddComponent<TempProdTime>(entity, new()
+                    {
+                        targetTime = recipe.timeToFinish
+                    });
                 }
             }
             else
@@ -125,7 +129,7 @@ namespace Buildings
                 ecb.AddComponent<FrameProgressComponent>(ent);
                 ecb.AddComponent<ProgressComponent>(ent, new()
                 {
-                    targetProgress = recipes.timeInTicks
+                    targetProgress = recipes.timeToFinish
                 });
 
                 var inputBuffer = ecb.AddBuffer<InputResourceBuffer>(ent);

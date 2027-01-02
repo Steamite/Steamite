@@ -66,11 +66,11 @@ namespace Assets.Scripts.Systems.Buildings
             
 
             JobOffersComponent offers = SystemAPI.GetSingleton<JobOffersComponent>();
-            foreach ((var progress, var construction, var building, var production, var input, var yield, var tempInput, var ent) in SystemAPI.Query<
+            foreach ((var progress, var construction, var building, var prodTime, var input, var yield, var tempInput, var ent) in SystemAPI.Query<
                 RefRW<ProgressComponent>,
                 RefRW<ConstructionTag>,
                 RefRW<BuildingComponent>,
-                RefRO<ProductionBuildingTag>,
+                RefRO<TempProdTime>,
                 DynamicBuffer<InputResourceBuffer>,
                 DynamicBuffer<ProductionYieldBuffer>,
                 DynamicBuffer<TempProdInputBuffer>>().WithEntityAccess())
@@ -81,6 +81,8 @@ namespace Assets.Scripts.Systems.Buildings
                     {
                         ecb.RemoveComponent<ConstructionTag>(ent);
                         ecb.RemoveComponent<TempProdInputBuffer>(ent);
+                        ecb.RemoveComponent<TempProdTime>(ent);
+
                         ecb.AddComponent<FrameProgressComponent>(ent);
                         
                         var storage = ecb.AddBuffer<StorageBuffer>(ent);
@@ -101,6 +103,8 @@ namespace Assets.Scripts.Systems.Buildings
 
                         building.ValueRW.state = BuildingState.WaitingForResources;
                         progress.ValueRW.currentProgress = 0;
+                        progress.ValueRW.targetProgress = prodTime.ValueRO.targetTime;
+                        
                         construction.ValueRW.finished = true;
 
                         offers.supplyJobs.Add(ent);
