@@ -19,9 +19,8 @@ namespace LocalMenuUtility
 
         Dictionary<VisualElement, object> registeredEvents;
 
-        /*void Awake()
+        void Awake()
         {
-            return;
             instance = this;
             registeredEvents = new();
 
@@ -40,7 +39,7 @@ namespace LocalMenuUtility
                 else
                 {
                     worldMenu = menuObject.AddComponent<WorldMenu>();
-                    SceneRefs.Overlays.overlay.worldMenu = worldMenu;
+                    //SceneRefs.Overlays.overlay.worldMenu = worldMenu;
                     root = worldMenu;
                     menuObject.name = $"World Menu";
                 }
@@ -51,7 +50,7 @@ namespace LocalMenuUtility
 
                 menuObject.transform.parent = transform;
             }
-        }*/
+        }
 
         public static void OpenUI(object data, VisualElement element = null, bool onlyUpdate = false)
             => instance.UI(data, element, onlyUpdate);

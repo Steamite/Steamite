@@ -19,6 +19,19 @@ namespace Buildings
             if (constructing)
             {
                 state = AddConstructionComponents(resource, ref ecb, entity);
+
+                if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
+                {
+                    var recipeData = SceneRefs.RecipeData;
+                    var recipe = recipeData.GetWrapper(wrapper.recipe);
+
+                    var inputBuffer = ecb.AddBuffer<TempProdInputBuffer>(entity);
+                    var cost = recipe.resourceCost.ConvertToDoubleComponent();
+                    foreach (var item in cost)
+                    {
+                        inputBuffer.Add(new(item));
+                    }
+                }
             }
             else
             {
@@ -66,7 +79,7 @@ namespace Buildings
                     if(!constructing)
                         resources.Clear();
 
-                    var prodBuffer = ecb.AddBuffer<ProductionYieldComponent>(ent);
+                    var prodBuffer = ecb.AddBuffer<ProductionYieldBuffer>(ent);
                     foreach (var item in yieldAm)
                     {
                         prodBuffer.Add(new(item));

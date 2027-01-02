@@ -8,7 +8,7 @@ public partial class ProductionInfoNew : VisualElement
 {
     ProgressBar progressBar;
     DoubleResourceInfoNew<InputResources> inputResources;
-    CompositeDoubleResourceInfoNew<StorageComponent, ProductionYieldComponent> productionResources;
+    CompositeDoubleResourceInfoNew<StorageComponent, ProductionYieldBuffer> productionResources;
 
     public ProductionInfoNew()
     {

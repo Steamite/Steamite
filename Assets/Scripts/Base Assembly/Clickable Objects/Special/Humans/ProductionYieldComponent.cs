@@ -6,7 +6,7 @@ namespace JobFind
 {
     [InternalBufferCapacity(5)]
 
-    public struct ProductionYieldComponent : IBufferElementData, IResourceElementData
+    public struct ProductionYieldBuffer : IBufferElementData, IResourceElementData
     {
         public byte resourceType;
         public byte yield;
@@ -14,7 +14,7 @@ namespace JobFind
         public readonly byte Type => resourceType;
         public readonly byte Ammount => yield;
 
-        public ProductionYieldComponent(IResourceElementData data)
+        public ProductionYieldBuffer(IResourceElementData data)
         {
             resourceType = data.Type;
             yield = data.Ammount;

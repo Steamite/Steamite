@@ -86,5 +86,33 @@ namespace Assets.Scripts.Systems.Buildings
             
             ordered = 0;
         }
+        public InputResources(IResourceElementData data)
+        {
+            resourceType = data.Type;
+            stored = 0;
+            cost = data.Ammount;
+            
+            ordered = 0;
+        }
+    }
+
+
+    /// <summary>
+    /// Temporary holds input resource for the default recipe.
+    /// </summary>
+    [InternalBufferCapacity(3)]
+    public struct TempProdInputBuffer : IBufferElementData, IResourceElementData
+    {
+        public byte ammount;
+        public byte type;
+
+
+        public readonly byte Ammount => ammount;
+        public readonly byte Type => type;
+        public TempProdInputBuffer(IResourceElementData data)
+        {
+            type = data.Type;
+            ammount = data.Ammount;
+        }
     }
 }

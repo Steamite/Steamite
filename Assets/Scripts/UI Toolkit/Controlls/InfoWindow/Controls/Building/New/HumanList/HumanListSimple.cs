@@ -64,7 +64,8 @@ public partial class HumanListSimple : MultiColumnListView
             },
             resizable = true,
             stretchable = true,
-            maxWidth = new Length(20, LengthUnit.Percent)
+            maxWidth = new Length(20, LengthUnit.Percent),
+            minWidth = new Length(20, LengthUnit.Percent)
         });
 
         selectionType = SelectionType.None;

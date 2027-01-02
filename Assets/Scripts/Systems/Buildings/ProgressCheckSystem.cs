@@ -48,7 +48,7 @@ namespace Assets.Scripts.Systems.Buildings
                 RefRW<Construction>,
                 RefRW<BuildingComponent>,
                 RefRO<ProductionBuilding>
-                >().WithAbsent<ProductionYieldComponent>().WithEntityAccess())
+                >().WithAbsent<ProductionYieldBuffer>().WithEntityAccess())
             {
                 if (progress.ValueRO.hasChanged)
                 {
@@ -64,27 +64,37 @@ namespace Assets.Scripts.Systems.Buildings
                 }
             }
             
-            foreach ((var progress, var construction, var building, var production, var input, var ent) in SystemAPI.Query<
+            foreach ((var progress, var construction, var building, var production, var input, var yield, var tempInput, var ent) in SystemAPI.Query<
                 RefRW<ProgressComponent>,
                 RefRW<Construction>,
                 RefRW<BuildingComponent>,
                 RefRO<ProductionBuilding>,
-                DynamicBuffer<ProductionYieldComponent>>().WithEntityAccess())
+                DynamicBuffer<InputResources>,
+                DynamicBuffer<ProductionYieldBuffer>,
+                DynamicBuffer<TempProdInputBuffer>>().WithEntityAccess())
             {
                 if (progress.ValueRO.hasChanged)
                 {
                     if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
                     {
                         ecb.RemoveComponent<Construction>(ent);
+                        ecb.RemoveComponent<TempProdInputBuffer>(ent);
+
                         var storage = ecb.AddBuffer<StorageComponent>(ent);
 
-                        foreach (var item in input)
+                        foreach (var item in yield)
                         {
                             storage.Add(new()
                             {
                                 resourceType = item.Type
                             });
                         }
+                        input.Clear();
+                        foreach (var item in tempInput)
+                        {
+                            input.Add(new(item));
+                        }
+                        
 
                         building.ValueRW.state = BuildingState.None;
                         progress.ValueRW.currentProgress = 0;
@@ -92,6 +102,9 @@ namespace Assets.Scripts.Systems.Buildings
                     }
                 }
             }
+
+
+
 
 
             foreach ((var progress, var building) in SystemAPI.Query<
