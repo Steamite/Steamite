@@ -14,7 +14,7 @@ namespace InfoWindowViews
     {
         Label title;
         HumanListSimple assignSimple;
-        DoubleResourceInfoNew<StorageComponent> storageInfo;
+        DoubleResourceInfoNew<StorageBuffer> storageInfo;
 
         AssignInfo assign;
         ConstructionInfo constructionInfo;
@@ -114,7 +114,7 @@ namespace InfoWindowViews
             var buildComponent = entManager.GetComponentData<BuildingComponent>(buildingEntity);
 
             hasAssign = entManager.HasComponent<AssignLimit>(buildingEntity);
-            hasProduction = entManager.HasComponent<ProductionBuilding>(buildingEntity);
+            hasProduction = entManager.HasComponent<ProductionBuildingTag>(buildingEntity);
 
 
             if (hasAssign)
@@ -146,7 +146,7 @@ namespace InfoWindowViews
 
         private void ConstructInfo(BuildingComponent buildComponent, bool firstUpdate)
         {
-            if (buildComponent.state.HasFlag(BuildingState.WaitingForResources) || buildComponent.state.HasFlag(BuildingState.Constructing))
+            if (buildComponent.state.HasFlag(BuildingState.Constructing))
             {
                 constructionInfo.Update(ref buildComponent);
             }

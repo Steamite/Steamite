@@ -7,7 +7,7 @@ namespace Assets.Scripts.Systems.Buildings
     /// <summary>
     /// Updates <see cref="HumanAssignQuery.unassigned"/> of entities that match the query, each query runs only once.
     /// </summary>
-    [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(ProgressCheckSystem))]
+    [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(ConstructionCompletionSystem))]
     public partial struct AssignQuery : ISystem
     {
         public void OnCreate(ref SystemState state)

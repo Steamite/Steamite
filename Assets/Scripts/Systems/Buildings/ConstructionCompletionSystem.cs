@@ -6,7 +6,7 @@ namespace Assets.Scripts.Systems.Buildings
 {
     [UpdateInGroup(typeof(HumanUpdateGroup)), UpdateAfter(typeof(JobSystem))]
 
-    public partial struct ProgressCheckSystem : ISystem
+    public partial struct ConstructionCompletionSystem : ISystem
     {
 
         public void OnCreate(ref SystemState state)
@@ -21,21 +21,21 @@ namespace Assets.Scripts.Systems.Buildings
 
             foreach ((var progress, var construction, var building, var ent) in SystemAPI.Query<
                 RefRW<ProgressComponent>,
-                RefRW<Construction>,
+                RefRW<ConstructionTag>,
                 RefRW<BuildingComponent>>()
-                .WithAbsent<ProductionBuilding>().WithEntityAccess())
+                .WithAbsent<ProductionBuildingTag>().WithEntityAccess())
             {
                 if (progress.ValueRO.hasChanged)
                 {
                     if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
                     {
                         // add a check to keep it for production buildings
-                        ecb.RemoveComponent<InputResources>(ent);
-                        ecb.RemoveComponent<Construction>(ent);
+                        ecb.RemoveComponent<InputResourceBuffer>(ent);
+                        ecb.RemoveComponent<ConstructionTag>(ent);
 
                         ecb.RemoveComponent<ProgressComponent>(ent);
 
-                        ecb.AddBuffer<StorageComponent>(ent);
+                        ecb.AddBuffer<StorageBuffer>(ent);
                         building.ValueRW.state = BuildingState.None;
 
                         construction.ValueRW.finished = true;
@@ -45,17 +45,17 @@ namespace Assets.Scripts.Systems.Buildings
 
             foreach ((var progress, var construction, var building, var production, var ent) in SystemAPI.Query<
                 RefRW<ProgressComponent>,
-                RefRW<Construction>,
+                RefRW<ConstructionTag>,
                 RefRW<BuildingComponent>,
-                RefRO<ProductionBuilding>
+                RefRO<ProductionBuildingTag>
                 >().WithAbsent<ProductionYieldBuffer>().WithEntityAccess())
             {
                 if (progress.ValueRO.hasChanged)
                 {
                     if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
                     {
-                        ecb.RemoveComponent<Construction>(ent);
-                        ecb.RemoveComponent<InputResources>(ent);
+                        ecb.RemoveComponent<ConstructionTag>(ent);
+                        ecb.RemoveComponent<InputResourceBuffer>(ent);
 
                         building.ValueRW.state = BuildingState.None;
                         progress.ValueRW.currentProgress = 0;
@@ -64,12 +64,14 @@ namespace Assets.Scripts.Systems.Buildings
                 }
             }
             
+
+            JobOffersComponent offers = SystemAPI.GetSingleton<JobOffersComponent>();
             foreach ((var progress, var construction, var building, var production, var input, var yield, var tempInput, var ent) in SystemAPI.Query<
                 RefRW<ProgressComponent>,
-                RefRW<Construction>,
+                RefRW<ConstructionTag>,
                 RefRW<BuildingComponent>,
-                RefRO<ProductionBuilding>,
-                DynamicBuffer<InputResources>,
+                RefRO<ProductionBuildingTag>,
+                DynamicBuffer<InputResourceBuffer>,
                 DynamicBuffer<ProductionYieldBuffer>,
                 DynamicBuffer<TempProdInputBuffer>>().WithEntityAccess())
             {
@@ -77,10 +79,11 @@ namespace Assets.Scripts.Systems.Buildings
                 {
                     if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
                     {
-                        ecb.RemoveComponent<Construction>(ent);
+                        ecb.RemoveComponent<ConstructionTag>(ent);
                         ecb.RemoveComponent<TempProdInputBuffer>(ent);
-
-                        var storage = ecb.AddBuffer<StorageComponent>(ent);
+                        ecb.AddComponent<FrameProgressComponent>(ent);
+                        
+                        var storage = ecb.AddBuffer<StorageBuffer>(ent);
 
                         foreach (var item in yield)
                         {
@@ -96,35 +99,14 @@ namespace Assets.Scripts.Systems.Buildings
                         }
                         
 
-                        building.ValueRW.state = BuildingState.None;
+                        building.ValueRW.state = BuildingState.WaitingForResources;
                         progress.ValueRW.currentProgress = 0;
                         construction.ValueRW.finished = true;
+
+                        offers.supplyJobs.Add(ent);
                     }
                 }
             }
-
-
-
-
-
-            foreach ((var progress, var building) in SystemAPI.Query<
-                RefRW<ProgressComponent>,
-                RefRO<ProductionBuilding>>().WithAbsent<Construction>())
-            {
-                if (progress.ValueRO.hasChanged)
-                {
-                    progress.ValueRW.hasChanged = false;
-                    if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
-                    {
-                        progress.ValueRW.currentProgress = 0;
-
-
-
-                    }
-                }
-            }
-
-
         }
     }
 }

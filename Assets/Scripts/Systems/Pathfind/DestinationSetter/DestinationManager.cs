@@ -47,7 +47,7 @@ public class DestinationManager : MonoBehaviour, IMousePosSetter
         var bEntity = world.WorldBuildings.buildingEntities[index];
 
         var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
-        var buffer = manager.GetBuffer<EntryPoints>(bEntity);
+        var buffer = manager.GetBuffer<EntryPointBuffer>(bEntity);
 
         positions.Clear();
         foreach (var item in buffer)

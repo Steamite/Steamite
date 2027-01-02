@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 public partial class ChunkInfo : InfoWindowControl
 {
     HumanListSimple assigned;
-    DoubleResourceInfoNew<StorageComponent> storage;
+    DoubleResourceInfoNew<StorageBuffer> storage;
     //ResourceList contains;
 
     /*public override void Open(object data)

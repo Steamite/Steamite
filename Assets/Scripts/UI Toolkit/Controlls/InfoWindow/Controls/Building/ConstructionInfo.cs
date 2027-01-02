@@ -16,7 +16,7 @@ public partial class ConstructionInfo : VisualElement
 
     HumanListSimple assignedHumans;
 
-    DoubleResourceInfoNew<InputResources> resourceList;
+    DoubleResourceInfoNew<InputResourceBuffer> resourceList;
     Entity buildingEntity;
 
     public ConstructionInfo()

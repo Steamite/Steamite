@@ -20,8 +20,8 @@ public static class ResourceOrderUtil
     /// <returns>Returns true if the storage no longer has any available resource of this type</returns>
     [BurstCompile]
     public static void OrderResources(
-        ref DynamicBuffer<InputResources> destination,
-        ref DynamicBuffer<StorageComponent> storage,
+        ref DynamicBuffer<InputResourceBuffer> destination,
+        ref DynamicBuffer<StorageBuffer> storage,
         in Entity sourceEntity,
         byte type,
         byte amount,
@@ -40,8 +40,8 @@ public static class ResourceOrderUtil
     /// <returns></returns>
     [BurstCompile]
     public static bool UnOrderResource(
-        ref BufferLookup<InputResources> constructions,
-        in BufferLookup<StorageComponent> storages,
+        ref BufferLookup<InputResourceBuffer> constructions,
+        in BufferLookup<StorageBuffer> storages,
         in NativeParallelMultiHashMap<byte, Entity> sourceEntities,
         in HumanJobData jobData,
         in HumanInventory inventory)
@@ -81,7 +81,7 @@ public static class ResourceOrderUtil
 
     [BurstCompile]
     private static int StorageOrder(
-        ref DynamicBuffer<StorageComponent> source,
+        ref DynamicBuffer<StorageBuffer> source,
         in Entity sourceEntity,
         byte type,
         byte ordered,
@@ -120,7 +120,7 @@ public static class ResourceOrderUtil
 
     [BurstCompile]
     static int ConstructionOrder(
-        ref DynamicBuffer<InputResources> construction,
+        ref DynamicBuffer<InputResourceBuffer> construction,
         byte type,
         byte amount,
         bool add = true)

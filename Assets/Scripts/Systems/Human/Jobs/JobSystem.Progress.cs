@@ -7,7 +7,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
     public partial struct JobSystem : ISystem
     {
         [BurstCompile]
-        private bool Progress(HumanJobData jobData, RefRW<RemainingTime> time)
+        private bool ConstructionProgress(HumanJobData jobData, RefRW<RemainingTime> time)
         {
             var constructionEntity = jobData.currentInterest;
             var construction = _progressLookup.GetRefRW(constructionEntity);
@@ -22,6 +22,31 @@ namespace Assets.Scripts.Systems.Human.Jobs
 
             time.ValueRW.remainingTime = 0;
             return false;
+        }
+
+        [BurstCompile]
+        private void FulltimeProgress(HumanJobData jobData, RefRW<RemainingTime> time)
+        {
+            var target = jobData.currentInterest;
+            var progress = _frameProgressLookup.GetRefRW(target);
+            progress.ValueRW.change += time.ValueRO.remainingTime;
+            time.ValueRW.remainingTime = 0;
+
+            // if(building.ValueRO.state == Buildings.BuildingState.None)
+            // {
+                
+            // } 
+            // progress.ValueRW.currentProgress += time.ValueRO.remainingTime;
+            // progress.ValueRW.hasChanged = true;
+
+            // if (progress.ValueRO.currentProgress >= progress.ValueRO.targetProgress)
+            // {
+            //     time.ValueRW.remainingTime = progress.ValueRO.currentProgress - progress.ValueRO.targetProgress;
+            //     return true;
+            // }
+
+            // time.ValueRW.remainingTime = 0;
+            // return false;
         }
     }
 }

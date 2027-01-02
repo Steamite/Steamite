@@ -20,7 +20,7 @@ namespace JobFind.Chunks
             in WorldComponent world,
             int globalPos)
         {
-            NativeArray<StorageComponent> storage = new(1, Allocator.TempJob);
+            NativeArray<StorageBuffer> storage = new(1, Allocator.TempJob);
             storage[0] = new() { resourceType = type, amountReal = amount, amountAvailable = amount };
 
             Entity chunk = CreateDumpChunk(ref ecb, jobOffers, Entity.Null, ref chunkPrefab, storage, globalPos, world);
@@ -35,7 +35,7 @@ namespace JobFind.Chunks
             JobOffersComponent jobOffers,
             Entity prevBuilding,
             ref ChunkPrefab chunkPrefab,
-            NativeArray<StorageComponent> storageOld,
+            NativeArray<StorageBuffer> storageOld,
             int globalPos,
             WorldComponent world)
         {
@@ -71,7 +71,7 @@ namespace JobFind.Chunks
                     Vector3.one) 
                 });*/
 
-            var storage = ecb.SetBuffer<StorageComponent>(chunk);
+            var storage = ecb.SetBuffer<StorageBuffer>(chunk);
             bool cleanUp = false;
             foreach (var item in storageOld)
             {
@@ -87,7 +87,7 @@ namespace JobFind.Chunks
                 }
             }
 
-            var entryPoints = ecb.SetBuffer<EntryPoints>(chunk);
+            var entryPoints = ecb.SetBuffer<EntryPointBuffer>(chunk);
             entryPoints.Add(new() { position = globalPos });
             if(cleanUp)
                 jobOffers.cleanupJobs.Add(chunk);
@@ -101,11 +101,11 @@ namespace JobFind.Chunks
             JobOffersComponent jobOffers,
             Entity prevBuilding,
             ref ChunkPrefab chunkPrefab,
-            DynamicBuffer<InputResources> storageOld,
+            DynamicBuffer<InputResourceBuffer> storageOld,
             int globalPos,
             WorldComponent world)
         {
-            NativeArray<StorageComponent> storages = new(storageOld.Length, Allocator.TempJob);
+            NativeArray<StorageBuffer> storages = new(storageOld.Length, Allocator.TempJob);
             for (int i = 0; i < storageOld.Length; i++)
             {
                 storages[i] = (new()
@@ -137,7 +137,7 @@ namespace JobFind.Chunks
             Entity currentInterest,
             int globalPos,
             JobOffersComponent jobOffers,
-            DynamicBuffer<StorageComponent> storage)
+            DynamicBuffer<StorageBuffer> storage)
         {
             foreach (var item in storage)
             {

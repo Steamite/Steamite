@@ -5,6 +5,7 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using UnityEngine;
 
 namespace JobFind
 {
@@ -13,7 +14,7 @@ namespace JobFind
         [BurstCompile]
         bool FindSupplyJob(
             in RefRW<PathfindComponent> pathfind,
-            in DynamicBuffer<PositionNode> nodes,
+            in DynamicBuffer<PositionNodeBuffer> nodes,
 
             in RefRW<HumanJobData> job,
 
@@ -45,7 +46,7 @@ namespace JobFind
 
             /// possible to change order, eg. if I add priority :)
             /// right now it's ordered by time of addition (FIFO)
-            var destination = _constructionLookups[destinationEntity];
+            var destination = _supplyLookups[destinationEntity];
 
             NativeList<Entity> entities = StoragesWithResource(destination, _offers.SourceEntities);
 
@@ -63,12 +64,27 @@ namespace JobFind
 
             job.ValueRW.currentInterest = storageEntity;
             job.ValueRW.destinationInterest = destinationEntity;
-            job.ValueRW.jobType = JobType.Pickup | JobType.Construct;
+
+            
+            job.ValueRW.jobType = JobType.Pickup;
+            if (_constructionLookups.HasComponent(destinationEntity))
+            {
+                job.ValueRW.jobType |= JobType.Construct;
+            }
+            else if (_productionLookups.HasComponent(destinationEntity))
+            {
+                job.ValueRW.jobType |= JobType.Fulltime;
+            }
 
             var storage = _storageLookups[storageEntity];
 
             // TODO: more material types ?
             GetBestResources(destination, storage, out FindData found);
+            if(found.amount == 0)
+            {
+                Debug.LogError("Found resource with ammount 0!");
+                Debug.DebugBreak();
+            }
             ResourceOrderUtil.OrderResources(ref destination, ref storage, storageEntity, found.type, found.amount, _offers.SourceEntities);
 
             _offers.assignedJobs.Add(storageEntity, new() { human = humanEntity, type = JobType.Pickup });
@@ -86,6 +102,7 @@ namespace JobFind
                     break;
                 }
             }
+
             if (finished)
                 _offers.supplyJobs.RemoveAt(jobIndex);
             return true;
@@ -104,8 +121,8 @@ namespace JobFind
         }
         [BurstCompile]
         static void GetBestResources(
-            in DynamicBuffer<InputResources> destination,
-            in DynamicBuffer<StorageComponent> storage,
+            in DynamicBuffer<InputResourceBuffer> destination,
+            in DynamicBuffer<StorageBuffer> storage,
             out FindData data)
         {
             byte bestType = default;
@@ -149,9 +166,9 @@ namespace JobFind
         /// <returns></returns>
         public bool FindClosestStorage(
             in NativeParallelMultiHashMap<byte, Entity> sourceEntities,
-            in DynamicBuffer<InputResources> inventory,
+            in DynamicBuffer<InputResourceBuffer> inventory,
             in int3 pos,
-            ref BufferLookup<EntryPoints> points,
+            ref BufferLookup<EntryPointBuffer> points,
             in WorldComponent world,
             out Entity bestStorage)
         {
@@ -160,7 +177,7 @@ namespace JobFind
             bool found = false;
 
 
-            foreach (InputResources invent in inventory)
+            foreach (InputResourceBuffer invent in inventory)
             {
                 byte resType = invent.resourceType;
                 int done = invent.ordered + invent.stored;
@@ -184,7 +201,7 @@ namespace JobFind
         }
 
         public NativeList<Entity> StoragesWithResource(
-            DynamicBuffer<InputResources> construction,
+            DynamicBuffer<InputResourceBuffer> construction,
             NativeParallelMultiHashMap<byte, Entity> sourceEntities)
         {
             NativeList<Entity> entities = new(10, Allocator.TempJob);
@@ -207,7 +224,7 @@ namespace JobFind
 
         [BurstCompile]
         public void CompareDistance(
-            ref BufferLookup<EntryPoints> points,
+            ref BufferLookup<EntryPointBuffer> points,
             in WorldComponent world,
             in int3 pos,
             ref Entity bestStorage,

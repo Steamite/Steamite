@@ -22,7 +22,7 @@ namespace Assets.Scripts.Systems.Buildings
         public BuildingState state;
     }
 
-    public struct Construction : IComponentData
+    public struct ConstructionTag : IComponentData
     {
         public bool finished;
     }
@@ -30,8 +30,9 @@ namespace Assets.Scripts.Systems.Buildings
     /// <summary>
     /// Marks a production building (tag for filtering, might add a buffer link for assigned humans)
     /// </summary>
-    public struct ProductionBuilding : IComponentData
+    public struct ProductionBuildingTag : IComponentData
     {
+        
     }
 
     /// <summary>
@@ -41,6 +42,11 @@ namespace Assets.Scripts.Systems.Buildings
     {
         public byte limit;
         public byte current;
+    }
+
+    public struct FrameProgressComponent: IComponentData
+    {
+        public float change;
     }
 
     public struct ProgressComponent : IComponentData
@@ -55,7 +61,7 @@ namespace Assets.Scripts.Systems.Buildings
     /// Works for both constructions and productions.
     /// </summary>
     [InternalBufferCapacity(3)]
-    public struct InputResources : IBufferElementData, IDoubleResourceElementData
+    public struct InputResourceBuffer : IBufferElementData, IDoubleResourceElementData
     {
         public byte resourceType;
         public byte stored;
@@ -78,7 +84,7 @@ namespace Assets.Scripts.Systems.Buildings
             return $"type: {ResFluidTypes.GetResByIndex(resourceType).Name}, stored: {stored} / {cost}";
         }
 
-        public InputResources(IDoubleResourceElementData data)
+        public InputResourceBuffer(IDoubleResourceElementData data)
         {
             resourceType = data.Type;
             stored = data.Ammount;
@@ -86,7 +92,7 @@ namespace Assets.Scripts.Systems.Buildings
             
             ordered = 0;
         }
-        public InputResources(IResourceElementData data)
+        public InputResourceBuffer(IResourceElementData data)
         {
             resourceType = data.Type;
             stored = 0;

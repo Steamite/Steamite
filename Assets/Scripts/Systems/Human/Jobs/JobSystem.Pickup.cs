@@ -40,7 +40,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
             ref JobCancelComponent jobCancel,
             RefRW<HumanJobData> jobData,
             RefRW<PathfindComponent> pathing,
-            DynamicBuffer<PositionNode> nodes,
+            DynamicBuffer<PositionNodeBuffer> nodes,
             Entity humanEntity)
         {
             var epBuffer = _entryLookup[jobData.ValueRO.destinationInterest];

@@ -8,7 +8,12 @@ namespace Buildings
 {
     public partial class WorldBuildings : MonoBehaviour
     {
-        void CreateEntity(int index, ICollection<DoubleBaseResource> resource, IEnumerable<int> entrypoints, BuildingWrapper wrapper, bool constructing = true)
+        void CreateEntity(
+            int index, 
+            ICollection<DoubleBaseResource> resource, 
+            IEnumerable<int> entrypoints, 
+            BuildingWrapper wrapper,
+            bool constructing = true)
         {
             EntityCommandBuffer ecb = new EntityCommandBuffer(Allocator.Temp);
 
@@ -69,7 +74,7 @@ namespace Buildings
                 bool isResearch = (wrapper.components & BuildingComponenents.Research) == BuildingComponenents.Research;
                 
 
-                ecb.AddComponent<ProductionBuilding>(ent);
+                ecb.AddComponent<ProductionBuildingTag>(ent);
 
                 if (!isResearch)
                 {
@@ -86,7 +91,7 @@ namespace Buildings
                         if(!constructing)
                             resources.Add(new()
                             {
-                            type = item.type 
+                                type = item.type 
                             });
                     }
                 }
@@ -97,15 +102,19 @@ namespace Buildings
             }
         }
 
-        private BuildingState AddNormalComponents(ICollection<DoubleBaseResource> resource, BuildingWrapper wrapper, ref EntityCommandBuffer ecb, Entity ent)
+        private BuildingState AddNormalComponents(
+            ICollection<DoubleBaseResource> resource, 
+            BuildingWrapper wrapper, 
+            ref EntityCommandBuffer ecb,
+            Entity ent)
         {
             BuildingState state = BuildingState.None;
-            var storage = ecb.AddBuffer<StorageComponent>(ent);
+            var storage = ecb.AddBuffer<StorageBuffer>(ent);
             foreach (var item in resource)
             {
                 storage.Add(new(item));
 
-                jobOfferManager.AddStorage(item.Type, ent);
+                jobOfferManager.AddStorage(item.Type, item.ammount, ent);
             }
 
             if ((wrapper.components & BuildingComponenents.Fulltime) == BuildingComponenents.Fulltime)
@@ -113,17 +122,21 @@ namespace Buildings
                 var recipeData = SceneRefs.RecipeData;
                 var recipes = recipeData.GetWrapper(wrapper.recipe);
 
+                ecb.AddComponent<FrameProgressComponent>(ent);
                 ecb.AddComponent<ProgressComponent>(ent, new()
                 {
                     targetProgress = recipes.timeInTicks
                 });
 
-                var inputBuffer = ecb.AddBuffer<InputResources>(ent);
+                var inputBuffer = ecb.AddBuffer<InputResourceBuffer>(ent);
                 var cost = recipes.resourceCost.ConvertToDoubleComponent();
                 foreach (var item in cost)
                 {
                     inputBuffer.Add(new(item));
                 }
+                
+                state = BuildingState.WaitingForResources;
+                JobOfferManager.instance.AddSupplyJob(ent);
             }
 
             return state;
@@ -135,11 +148,11 @@ namespace Buildings
             int sum = 0;
             bool needsResources = false;
 
-            var inventory = ecb.AddBuffer<InputResources>(ent);
+            var inventory = ecb.AddBuffer<InputResourceBuffer>(ent);
 
             foreach (var item in resource)
             {
-                InputResources res = new(item);
+                InputResourceBuffer res = new(item);
                 inventory.Add(res);
                 if (res.stored != res.cost)
                 {
@@ -159,7 +172,7 @@ namespace Buildings
                 jobOfferManager.AddConstructionJob(ent);
             }
 
-            ecb.AddComponent<Construction>(ent);
+            ecb.AddComponent<ConstructionTag>(ent);
             ecb.AddComponent<ProgressComponent>(ent, new()
             {
                 currentProgress = 0,
@@ -177,7 +190,7 @@ namespace Buildings
                 state = state
             });
 
-            var entryPoints = ecb.AddBuffer<EntryPoints>(ent);
+            var entryPoints = ecb.AddBuffer<EntryPointBuffer>(ent);
             foreach (var item in entrypoints)
             {
                 entryPoints.Add(new() { position = item });

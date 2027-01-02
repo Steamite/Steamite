@@ -12,8 +12,8 @@ public class ChunkPrefabAuthoring : MonoBehaviour
 
             AddComponent<Prefab>(chunkPrefab);
 
-            AddBuffer<StorageComponent>(chunkPrefab);
-            AddBuffer<EntryPoints>(chunkPrefab);
+            AddBuffer<StorageBuffer>(chunkPrefab);
+            AddBuffer<EntryPointBuffer>(chunkPrefab);
             AddComponent<ChunkTag>(chunkPrefab);
             AddComponent<ChunkLevel>(chunkPrefab);
 

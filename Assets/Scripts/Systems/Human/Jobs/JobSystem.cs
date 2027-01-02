@@ -13,11 +13,12 @@ namespace Assets.Scripts.Systems.Human.Jobs
     public partial struct JobSystem : ISystem
     {
         public ComponentLookup<ProgressComponent> _progressLookup;
+        public ComponentLookup<FrameProgressComponent> _frameProgressLookup;
         public ComponentLookup<BuildingComponent> _buildingLookup;
 
-        public BufferLookup<EntryPoints> _entryLookup;
-        public BufferLookup<StorageComponent> _storageLookup;
-        public BufferLookup<InputResources> _inputLookups;
+        public BufferLookup<EntryPointBuffer> _entryLookup;
+        public BufferLookup<StorageBuffer> _storageLookup;
+        public BufferLookup<InputResourceBuffer> _inputLookups;
 
         public void OnCreate(ref SystemState state)
         {
@@ -27,11 +28,12 @@ namespace Assets.Scripts.Systems.Human.Jobs
             state.RequireForUpdate<JobCancelComponent>();
 
             _progressLookup = state.GetComponentLookup<ProgressComponent>();
+            _frameProgressLookup = state.GetComponentLookup<FrameProgressComponent>();
             _buildingLookup = state.GetComponentLookup<BuildingComponent>();
 
-            _entryLookup = state.GetBufferLookup<EntryPoints>();
-            _storageLookup = state.GetBufferLookup<StorageComponent>();
-            _inputLookups = state.GetBufferLookup<InputResources>();
+            _entryLookup = state.GetBufferLookup<EntryPointBuffer>();
+            _storageLookup = state.GetBufferLookup<StorageBuffer>();
+            _inputLookups = state.GetBufferLookup<InputResourceBuffer>();
 
         }
 
@@ -42,6 +44,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 return;
 
             _progressLookup.Update(ref state);
+            _frameProgressLookup.Update(ref state);
             _buildingLookup.Update(ref state);
 
             _entryLookup.Update(ref state);
@@ -65,7 +68,7 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 RefRW<PathfindComponent>,
                 RefRW<HumanInventory>,
                 RefRW<RemainingTime>,
-                DynamicBuffer<PositionNode>>().WithEntityAccess())
+                DynamicBuffer<PositionNodeBuffer>>().WithEntityAccess())
             {
                 var jobType = jobData.ValueRO.jobType;
                 if (jobType == JobType.Free)
@@ -85,14 +88,14 @@ namespace Assets.Scripts.Systems.Human.Jobs
                 }
                 else if (jobType == JobType.Construct)
                 {
-                    if (Progress(jobData.ValueRO, time))
+                    if (ConstructionProgress(jobData.ValueRO, time))
                     {
                         jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                     }
                 }
                 else if (jobType == JobType.Fulltime)
                 {
-                    Progress(jobData.ValueRO, time);
+                    FulltimeProgress(jobData.ValueRO, time);
                 }
                 else if ((jobType & JobType.Pickup) == JobType.Pickup)
                 {
@@ -122,6 +125,20 @@ namespace Assets.Scripts.Systems.Human.Jobs
                                 _buildingLookup.GetRefRW(ent).ValueRW.state = BuildingState.Constructing;
 
                                 jobOffers.ValueRO.constructionJobs.Add(ent);
+                            }
+                            jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
+                        }
+                    }
+                    else if((jobType & JobType.Fulltime) == JobType.Fulltime)
+                    {
+                        if (Supply(ref inventory.ValueRW, ent, time, out bool finished))
+                        {
+                            if (finished)
+                            {
+                                var buildingState = _buildingLookup.GetRefRW(ent).ValueRO.state;
+                                buildingState &= ~BuildingState.WaitingForResources;
+                                _buildingLookup.GetRefRW(ent).ValueRW.state = buildingState;
+                                
                             }
                             jobCancel.finishHuman.Add(FinishHuman.Finish(humanEntity));
                         }

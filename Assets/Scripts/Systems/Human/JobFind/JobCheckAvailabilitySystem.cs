@@ -22,10 +22,10 @@ namespace JobFind
 
             TestDigs(offers, world);
 
-            TestSupplies(offers, SystemAPI.GetBufferLookup<InputResources>());
+            TestSupplies(offers, SystemAPI.GetBufferLookup<InputResourceBuffer>());
         }
 
-        private static void TestSupplies(in JobOffersComponent offers, BufferLookup<InputResources> inventories)
+        private static void TestSupplies(in JobOffersComponent offers, BufferLookup<InputResourceBuffer> inventories)
         {
             offers.impossibleSupplyJobs.AddRange(offers.supplyJobs);
             offers.supplyJobs.Clear();

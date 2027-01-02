@@ -20,7 +20,7 @@ namespace Pathing
 
 
         [BurstCompile]
-        public void Execute(ref PathfindComponent humanPosition, ref DynamicBuffer<PositionNode> nodes, ref RemainingTime remainingTime, EnabledRefRW<RemainingTime> time)
+        public void Execute(ref PathfindComponent humanPosition, ref DynamicBuffer<PositionNodeBuffer> nodes, ref RemainingTime remainingTime, EnabledRefRW<RemainingTime> time)
         {
             int found = Pathfind.FindPath(ref humanPosition, nodes, destination.positions, worldData);
 
@@ -54,7 +54,7 @@ namespace Pathing
         [BurstCompile]
         public static int FindPath(
             ref PathfindComponent humanPosition,
-            in DynamicBuffer<PositionNode> nodes,
+            in DynamicBuffer<PositionNodeBuffer> nodes,
             in NativeArray<int> destinations,
             in WorldComponent worldData,
             in bool removeLast = false,
@@ -92,7 +92,7 @@ namespace Pathing
 
         static int EndSearch(
             ref PathfindComponent humanPosition,
-            in DynamicBuffer<PositionNode> nodes,
+            in DynamicBuffer<PositionNodeBuffer> nodes,
             WorldComponent worldData,
             NativeList<int> positions,
             NativeReference<int> foundDestination,
@@ -146,8 +146,8 @@ namespace Pathing
         public static Entity PathToBuildings(
             WorldComponent world,
             RefRW<PathfindComponent> pathfind,
-            DynamicBuffer<PositionNode> nodes,
-            BufferLookup<EntryPoints> bufferLookup,
+            DynamicBuffer<PositionNodeBuffer> nodes,
+            BufferLookup<EntryPointBuffer> bufferLookup,
             ref NativeList<Entity> possibleTargets,
             out int globalPos,
             out int targetIndex,

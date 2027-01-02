@@ -149,7 +149,7 @@ namespace InfoWindowViews
                 
                 var entityManager = World.DefaultGameObjectInjectionWorld.EntityManager;
                 var world = SceneRefs.World;
-                var points = entityManager.GetBuffer<EntryPoints>(building);
+                var points = entityManager.GetBuffer<EntryPointBuffer>(building);
 
 
                 foreach (var item in assignQuery.unassigned)
@@ -192,7 +192,7 @@ namespace InfoWindowViews
 
 
                 var world = SceneRefs.World;
-                var points = entityManager.GetBuffer<EntryPoints>(building);
+                var points = entityManager.GetBuffer<EntryPointBuffer>(building);
 
                 if (TestPath(humanEntity, points, ref entityManager, world) == false)
                     return;
@@ -242,7 +242,7 @@ namespace InfoWindowViews
             Debug.Log($"{humanEntity.Index}: {add}");
         }
 
-        private bool TestPath(Entity human, DynamicBuffer<EntryPoints> points, ref EntityManager manager, GridWorld world)
+        private bool TestPath(Entity human, DynamicBuffer<EntryPointBuffer> points, ref EntityManager manager, GridWorld world)
         {
             int3 pos = (int3)math.floor(manager.GetComponentData<PathfindComponent>(human).position);
             int globalPosHuman = Recalculation.GlobalIndexFromGlobalPos(pos, world.GridSizeScaled, world.LargestLevelDimensionScaled);

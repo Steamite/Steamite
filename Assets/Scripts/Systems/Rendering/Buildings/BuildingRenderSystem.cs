@@ -44,7 +44,7 @@ namespace Assets.Scripts.Systems.Rendering.Buildings
                 var construction,
                 var build) in SystemAPI.Query<
                     RefRW<ProgressComponent>,
-                    RefRO<Construction>,
+                    RefRO<ConstructionTag>,
                     RefRO<BuildingComponent>>())
             {
                 if (progress.ValueRO.hasChanged)

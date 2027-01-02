@@ -45,7 +45,7 @@ namespace Humans
 
 
     [InternalBufferCapacity(20)]
-    public struct PositionNode : IBufferElementData
+    public struct PositionNodeBuffer : IBufferElementData
     {
         public float3 position;
     }

@@ -18,7 +18,7 @@ namespace Pathing
             ref PathfindComponent path,
             ref LocalTransform transform,
             ref RemainingTime time,
-            in DynamicBuffer<PositionNode> nodes,
+            in DynamicBuffer<PositionNodeBuffer> nodes,
             EnabledRefRW<RemainingTime> timeEnabled,
             EnabledRefRO<HumanJobData> jobData,
             in Entity entity)

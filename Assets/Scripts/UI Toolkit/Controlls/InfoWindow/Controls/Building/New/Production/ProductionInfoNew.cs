@@ -7,8 +7,8 @@ using UnityEngine.UIElements;
 public partial class ProductionInfoNew : VisualElement
 {
     ProgressBar progressBar;
-    DoubleResourceInfoNew<InputResources> inputResources;
-    CompositeDoubleResourceInfoNew<StorageComponent, ProductionYieldBuffer> productionResources;
+    DoubleResourceInfoNew<InputResourceBuffer> inputResources;
+    CompositeDoubleResourceInfoNew<StorageBuffer, ProductionYieldBuffer> productionResources;
 
     public ProductionInfoNew()
     {

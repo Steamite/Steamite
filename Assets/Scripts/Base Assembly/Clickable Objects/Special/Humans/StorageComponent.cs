@@ -4,7 +4,7 @@ using Unity.Entities;
 namespace JobFind
 {
     [InternalBufferCapacity(5)]
-    public struct StorageComponent : IBufferElementData, IDoubleResourceElementData
+    public struct StorageBuffer : IBufferElementData, IDoubleResourceElementData
     {
         public byte resourceType;
         public byte amountReal;
@@ -21,7 +21,7 @@ namespace JobFind
             return $"type: {ResFluidTypes.GetResByIndex(resourceType).Name}, {amountReal} ({amountAvailable})";
         }
 
-        public StorageComponent(IDoubleResourceElementData doubleResourceElementData)
+        public StorageBuffer(IDoubleResourceElementData doubleResourceElementData)
         {
             resourceType = doubleResourceElementData.Type;
             amountReal = doubleResourceElementData.Ammount;

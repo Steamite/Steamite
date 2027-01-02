@@ -10,7 +10,7 @@ namespace JobFind
         [BurstCompile]
         bool FindConstructionJob(
             in RefRW<PathfindComponent> pathfind,
-            in DynamicBuffer<PositionNode> nodes,
+            in DynamicBuffer<PositionNodeBuffer> nodes,
             in RefRW<HumanJobData> job,
             in Entity humanEntity)
         {

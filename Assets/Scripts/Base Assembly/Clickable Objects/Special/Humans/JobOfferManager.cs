@@ -170,9 +170,10 @@ namespace JobFind
         }
 
 
-        public void AddStorage(byte type, Entity ent)
+        public void AddStorage(byte type, byte ammount, Entity ent)
         {
-            offers.SourceEntities.Add(type, ent);
+            if(ammount > 0)
+                offers.SourceEntities.Add(type, ent);
             offers.StorageEntities.Add(type, ent);
         }
 
@@ -182,7 +183,7 @@ namespace JobFind
             offers.StorageEntities.Remove(type, ent);
         }
 
-        public void RemoveStorageAll(Entity entity, DynamicBuffer<StorageComponent> storage)
+        public void RemoveStorageAll(Entity entity, DynamicBuffer<StorageBuffer> storage)
         {
             foreach (var item in storage)
             {
@@ -194,14 +195,14 @@ namespace JobFind
         {
             var manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
-            if (manager.HasComponent<Construction>(buildEntity))
+            if (manager.HasComponent<ConstructionTag>(buildEntity))
             {
                 CancelConstructionJob(buildEntity);
             }
 
-            if (manager.HasComponent<StorageComponent>(buildEntity))
+            if (manager.HasComponent<StorageBuffer>(buildEntity))
             {
-                RemoveStorageAll(buildEntity, manager.GetBuffer<StorageComponent>(buildEntity));
+                RemoveStorageAll(buildEntity, manager.GetBuffer<StorageBuffer>(buildEntity));
             }
             cancels.removedBuildigs.Add(buildEntity);
         }

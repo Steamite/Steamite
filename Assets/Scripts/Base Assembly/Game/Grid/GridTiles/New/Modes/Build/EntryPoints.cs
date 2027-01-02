@@ -1,7 +1,7 @@
 ﻿using Unity.Entities;
 
 [InternalBufferCapacity(3)]
-public struct EntryPoints : IBufferElementData
+public struct EntryPointBuffer : IBufferElementData
 {
     public int position;
 }

@@ -81,7 +81,7 @@ namespace JobFind.Cancels
         bool RelinkChunk(
             RefRW<HumanJobData> job,
             RefRW<PathfindComponent> pathfind,
-            DynamicBuffer<PositionNode> nodes,
+            DynamicBuffer<PositionNodeBuffer> nodes,
             RefRW<HumanInventory> inventory,
             NativeArray<int> des,
             Entity chunk,

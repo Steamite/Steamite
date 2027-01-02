@@ -36,7 +36,7 @@ namespace Pathing
                     stored = 0
 
                 });
-                AddBuffer<PositionNode>(ent);
+                AddBuffer<PositionNodeBuffer>(ent);
 
                 var e = CreateAdditionalEntity(TransformUsageFlags.None);
                 AddComponent<HumanPrefab>(e, new() { entity = ent, count = count, speed = speed, pos = pos });

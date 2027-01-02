@@ -13,9 +13,11 @@ namespace JobFind
     [BurstCompile]
     public partial struct JobFindingSystem : ISystem
     {
-        BufferLookup<StorageComponent> _storageLookups;
-        BufferLookup<InputResources> _constructionLookups;
-        BufferLookup<EntryPoints> _entryPoints;
+        BufferLookup<StorageBuffer> _storageLookups;
+        BufferLookup<InputResourceBuffer> _supplyLookups;
+        ComponentLookup<ConstructionTag> _constructionLookups;
+        ComponentLookup<ProductionBuildingTag> _productionLookups;
+        BufferLookup<EntryPointBuffer> _entryPoints;
 
 
         WorldComponent _world;
@@ -28,9 +30,12 @@ namespace JobFind
             state.RequireForUpdate<JobOffersComponent>();
             state.RequireForUpdate<WorldComponent>();
 
-            _storageLookups = state.GetBufferLookup<StorageComponent>();
-            _constructionLookups = state.GetBufferLookup<InputResources>();
-            _entryPoints = state.GetBufferLookup<EntryPoints>();
+            _storageLookups = state.GetBufferLookup<StorageBuffer>();
+            _supplyLookups = state.GetBufferLookup<InputResourceBuffer>();
+            _entryPoints = state.GetBufferLookup<EntryPointBuffer>();
+             
+            _constructionLookups = state.GetComponentLookup<ConstructionTag>();
+            _productionLookups = state.GetComponentLookup<ProductionBuildingTag>();
         }
 
 
@@ -44,17 +49,16 @@ namespace JobFind
 
             _world = SystemAPI.GetSingleton<WorldComponent>();
             _levels = SystemAPI.GetSingletonBuffer<LevelComponent>();
-            /*
-                        if (_offers.supplyJobs.Count > 0)
-                        {*/
-            _storageLookups.Update(ref state);// = SystemAPI.GetBufferLookup<StorageComponent>();
-            _constructionLookups.Update(ref state);// = SystemAPI.GetBufferLookup<InputResources>();
-            _entryPoints.Update(ref state);// = SystemAPI.GetBufferLookup<EntryPoints>();
-            //}
+            _storageLookups.Update(ref state);
+            _supplyLookups.Update(ref state);
+            _entryPoints.Update(ref state);
+            
+            _constructionLookups.Update(ref state);
+            _productionLookups.Update(ref state);
 
             foreach ((var pathfind, var nodes, var job, var inventory, var hasJob, var time, var humanEntity) in SystemAPI.Query<
                     RefRW<PathfindComponent>,
-                    DynamicBuffer<PositionNode>,
+                    DynamicBuffer<PositionNodeBuffer>,
                     RefRW<HumanJobData>,
                     RefRW<HumanInventory>,
                     EnabledRefRW<HumanJobData>,

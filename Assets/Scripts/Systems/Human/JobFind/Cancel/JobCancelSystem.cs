@@ -15,10 +15,10 @@ namespace JobFind.Cancels
     [BurstCompile]
     public partial struct JobCancelSystem : ISystem
     {
-        BufferLookup<InputResources> _constructionLookups;
-        BufferLookup<StorageComponent> _storageLookups;
-        BufferLookup<EntryPoints> _entryPointLookups;
-        BufferLookup<PositionNode> _positionNodes;
+        BufferLookup<InputResourceBuffer> _constructionLookups;
+        BufferLookup<StorageBuffer> _storageLookups;
+        BufferLookup<EntryPointBuffer> _entryPointLookups;
+        BufferLookup<PositionNodeBuffer> _positionNodes;
 
         ComponentLookup<HumanInventory> _humanInventories;
         ComponentLookup<HumanJobData> _humanJobs;
@@ -42,10 +42,10 @@ namespace JobFind.Cancels
             state.RequireForUpdate<ChunkPrefab>();
 
 
-            _constructionLookups = SystemAPI.GetBufferLookup<InputResources>();
-            _storageLookups = SystemAPI.GetBufferLookup<StorageComponent>();
-            _entryPointLookups = SystemAPI.GetBufferLookup<EntryPoints>();
-            _positionNodes = SystemAPI.GetBufferLookup<PositionNode>();
+            _constructionLookups = SystemAPI.GetBufferLookup<InputResourceBuffer>();
+            _storageLookups = SystemAPI.GetBufferLookup<StorageBuffer>();
+            _entryPointLookups = SystemAPI.GetBufferLookup<EntryPointBuffer>();
+            _positionNodes = SystemAPI.GetBufferLookup<PositionNodeBuffer>();
 
             _humanInventories = SystemAPI.GetComponentLookup<HumanInventory>();
             _humanJobs = SystemAPI.GetComponentLookup<HumanJobData>();
@@ -204,7 +204,7 @@ namespace JobFind.Cancels
             ref EntityCommandBuffer ecb,
             in RefRW<HumanJobData> job,
             in RefRW<PathfindComponent> pathfind,
-            in DynamicBuffer<PositionNode> nodes,
+            in DynamicBuffer<PositionNodeBuffer> nodes,
             in RefRW<HumanInventory> inventory,
             in Entity human)
         {
@@ -247,7 +247,7 @@ namespace JobFind.Cancels
         bool FindStorage(
             in RefRW<HumanJobData> job,
             in RefRW<PathfindComponent> pathfind,
-            in DynamicBuffer<PositionNode> nodes,
+            in DynamicBuffer<PositionNodeBuffer> nodes,
             in RefRW<HumanInventory> inventory,
             in Entity human)
         {
